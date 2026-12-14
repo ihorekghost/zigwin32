@@ -3,6 +3,16 @@
 // Section: Functions (16)
 //--------------------------------------------------------------------------------
 // TODO: this type is limited to platform 'windows6.1'
+const HWND = @import("../win32/foundation.zig").HWND;
+const HELPER_ATTRIBUTE = @import("../win32/network_management/network_diagnostics_framework.zig").HELPER_ATTRIBUTE;
+const RepairInfoEx = @import("../win32/network_management/network_diagnostics_framework.zig").RepairInfoEx;
+const RootCauseInfo = @import("../win32/network_management/network_diagnostics_framework.zig").RootCauseInfo;
+const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
+const SOCKET_ADDRESS_LIST = @import("../win32/networking/win_sock.zig").SOCKET_ADDRESS_LIST;
+const SID = @import("../win32/security.zig").SID;
+const Guid = @import("../win32/zig.zig").Guid;
+const HRESULT = @import("../win32/zig.zig").HRESULT;
+
 pub extern "ndfapi" fn NdfCancelIncident(
     Handle: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
@@ -80,7 +90,7 @@ pub extern "ndfapi" fn NdfCreateWebIncidentEx(
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "ndfapi" fn NdfCreateWinSockIncident(
-    sock: ?SOCKET,
+    sock: SOCKET,
     host: ?[*:0]const u16,
     port: u16,
     appId: ?[*:0]const u16,
@@ -116,25 +126,14 @@ pub extern "ndfapi" fn NdfRepairIncident(
     dwWait: u32,
 ) callconv(.winapi) HRESULT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (10)
 //--------------------------------------------------------------------------------
-const Guid = @import("../win32/zig.zig").Guid;
+
 const BOOL = i32;
-const HELPER_ATTRIBUTE = @import("../win32/network_management/network_diagnostics_framework.zig").HELPER_ATTRIBUTE;
-const HRESULT = @import("../win32/zig.zig").HRESULT;
-const HWND = @import("../win32/foundation.zig").HWND;
-const RepairInfoEx = @import("../win32/network_management/network_diagnostics_framework.zig").RepairInfoEx;
-const RootCauseInfo = @import("../win32/network_management/network_diagnostics_framework.zig").RootCauseInfo;
-const SID = @import("../win32/security.zig").SID;
-const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
-const SOCKET_ADDRESS_LIST = @import("../win32/networking/win_sock.zig").SOCKET_ADDRESS_LIST;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

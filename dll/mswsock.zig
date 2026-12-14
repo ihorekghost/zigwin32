@@ -3,9 +3,20 @@
 // Section: Functions (16)
 //--------------------------------------------------------------------------------
 // TODO: this type is limited to platform 'windows8.1'
+const HANDLE = @import("../win32/foundation.zig").HANDLE;
+const SERVICE_ASYNC_INFO = @import("../win32/networking/win_sock.zig").SERVICE_ASYNC_INFO;
+const SERVICE_INFOA = @import("../win32/networking/win_sock.zig").SERVICE_INFOA;
+const SERVICE_INFOW = @import("../win32/networking/win_sock.zig").SERVICE_INFOW;
+const SET_SERVICE_OPERATION = @import("../win32/networking/win_sock.zig").SET_SERVICE_OPERATION;
+const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
+const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
+const TRANSMIT_FILE_BUFFERS = @import("../win32/networking/win_sock.zig").TRANSMIT_FILE_BUFFERS;
+const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
+const Guid = @import("../win32/zig.zig").Guid;
+
 pub extern "mswsock" fn AcceptEx(
-    sListenSocket: ?SOCKET,
-    sAcceptSocket: ?SOCKET,
+    sListenSocket: SOCKET,
+    sAcceptSocket: SOCKET,
     lpOutputBuffer: ?*anyopaque,
     dwReceiveDataLength: u32,
     dwLocalAddressLength: u32,
@@ -146,7 +157,7 @@ pub extern "mswsock" fn SetServiceW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "mswsock" fn TransmitFile(
-    hSocket: ?SOCKET,
+    hSocket: SOCKET,
     hFile: ?HANDLE,
     nNumberOfBytesToWrite: u32,
     nNumberOfBytesPerSend: u32,
@@ -157,33 +168,21 @@ pub extern "mswsock" fn TransmitFile(
 
 // TODO: this type is limited to platform 'windows5.0'
 pub extern "mswsock" fn WSARecvEx(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "len" is the size in bytes
     buf: ?[*:0]u8,
     len: i32,
     flags: ?*i32,
 ) callconv(.winapi) i32;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (11)
 //--------------------------------------------------------------------------------
-const Guid = @import("../win32/zig.zig").Guid;
+
 const BOOL = i32;
-const HANDLE = @import("../win32/foundation.zig").HANDLE;
-const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
-const SERVICE_ASYNC_INFO = @import("../win32/networking/win_sock.zig").SERVICE_ASYNC_INFO;
-const SERVICE_INFOA = @import("../win32/networking/win_sock.zig").SERVICE_INFOA;
-const SERVICE_INFOW = @import("../win32/networking/win_sock.zig").SERVICE_INFOW;
-const SET_SERVICE_OPERATION = @import("../win32/networking/win_sock.zig").SET_SERVICE_OPERATION;
-const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
-const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
-const TRANSMIT_FILE_BUFFERS = @import("../win32/networking/win_sock.zig").TRANSMIT_FILE_BUFFERS;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

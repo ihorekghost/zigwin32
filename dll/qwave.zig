@@ -3,9 +3,19 @@
 // Section: Functions (11)
 //--------------------------------------------------------------------------------
 // TODO: this type is limited to platform 'windows6.0.6000'
+const HANDLE = @import("../win32/foundation.zig").HANDLE;
+const QOS_NOTIFY_FLOW = @import("../win32/network_management/qo_s.zig").QOS_NOTIFY_FLOW;
+const QOS_QUERY_FLOW = @import("../win32/network_management/qo_s.zig").QOS_QUERY_FLOW;
+const QOS_SET_FLOW = @import("../win32/network_management/qo_s.zig").QOS_SET_FLOW;
+const QOS_TRAFFIC_TYPE = @import("../win32/network_management/qo_s.zig").QOS_TRAFFIC_TYPE;
+const QOS_VERSION = @import("../win32/network_management/qo_s.zig").QOS_VERSION;
+const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
+const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
+const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
+
 pub extern "qwave" fn QOSAddSocketToFlow(
     QOSHandle: ?HANDLE,
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     DestAddr: ?*SOCKADDR,
     TrafficType: QOS_TRAFFIC_TYPE,
     Flags: u32,
@@ -63,7 +73,9 @@ pub extern "qwave" fn QOSQueryFlow(
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 // This function from dll 'qwave.dll' is being skipped because it has some sort of issue
-pub fn QOSRemoveSocketFromFlow() void { @panic("this function is not working"); }
+pub fn QOSRemoveSocketFromFlow() void {
+    @panic("this function is not working");
+}
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "qwave" fn QOSSetFlow(
@@ -91,25 +103,13 @@ pub extern "qwave" fn QOSStopTrackingClient(
     Flags: u32,
 ) callconv(.winapi) BOOL;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (10)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HANDLE = @import("../win32/foundation.zig").HANDLE;
-const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
-const QOS_NOTIFY_FLOW = @import("../win32/network_management/qo_s.zig").QOS_NOTIFY_FLOW;
-const QOS_QUERY_FLOW = @import("../win32/network_management/qo_s.zig").QOS_QUERY_FLOW;
-const QOS_SET_FLOW = @import("../win32/network_management/qo_s.zig").QOS_SET_FLOW;
-const QOS_TRAFFIC_TYPE = @import("../win32/network_management/qo_s.zig").QOS_TRAFFIC_TYPE;
-const QOS_VERSION = @import("../win32/network_management/qo_s.zig").QOS_VERSION;
-const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
-const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

@@ -1612,7 +1612,7 @@ pub const FallbackIndexMax = FALLBACK_INDEX.Max;
 
 pub const FD_SET = extern struct {
     fd_count: u32,
-    fd_array: [64]?SOCKET,
+    fd_array: [64]SOCKET,
 };
 
 pub const FLOWSPEC = extern struct {
@@ -2224,8 +2224,8 @@ pub const LPCONDITIONPROC = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPFN_ACCEPTEX = *const fn (
-    sListenSocket: ?SOCKET,
-    sAcceptSocket: ?SOCKET,
+    sListenSocket: SOCKET,
+    sAcceptSocket: SOCKET,
     lpOutputBuffer: ?*anyopaque,
     dwReceiveDataLength: u32,
     dwLocalAddressLength: u32,
@@ -2235,7 +2235,7 @@ pub const LPFN_ACCEPTEX = *const fn (
 ) callconv(.winapi) BOOL;
 
 pub const LPFN_CONNECTEX = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -2247,7 +2247,7 @@ pub const LPFN_CONNECTEX = *const fn (
 ) callconv(.winapi) BOOL;
 
 pub const LPFN_DISCONNECTEX = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     dwFlags: u32,
     dwReserved: u32,
@@ -2276,7 +2276,7 @@ pub const LPFN_RIOCREATECOMPLETIONQUEUE = *const fn (
 ) callconv(.winapi) ?*RIO_CQ_t;
 
 pub const LPFN_RIOCREATEREQUESTQUEUE = *const fn (
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     MaxOutstandingReceive: u32,
     MaxReceiveDataBuffers: u32,
     MaxOutstandingSend: u32,
@@ -2357,7 +2357,7 @@ pub const LPFN_RIOSENDEX = *const fn (
 ) callconv(.winapi) BOOL;
 
 pub const LPFN_TRANSMITFILE = *const fn (
-    hSocket: ?SOCKET,
+    hSocket: SOCKET,
     hFile: ?HANDLE,
     nNumberOfBytesToWrite: u32,
     nNumberOfBytesPerSend: u32,
@@ -2367,7 +2367,7 @@ pub const LPFN_TRANSMITFILE = *const fn (
 ) callconv(.winapi) BOOL;
 
 pub const LPFN_TRANSMITPACKETS = *const fn (
-    hSocket: ?SOCKET,
+    hSocket: SOCKET,
     lpPacketArray: ?*TRANSMIT_PACKETS_ELEMENT,
     nElementCount: u32,
     nSendSize: u32,
@@ -2382,7 +2382,7 @@ pub const LPFN_WSAPOLL = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPFN_WSARECVMSG = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpMsg: ?*WSAMSG,
     lpdwNumberOfBytesRecvd: ?*u32,
     lpOverlapped: ?*OVERLAPPED,
@@ -2390,7 +2390,7 @@ pub const LPFN_WSARECVMSG = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPFN_WSASENDMSG = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpMsg: ?*WSAMSG,
     dwFlags: u32,
     lpNumberOfBytesSent: ?*u32,
@@ -2526,7 +2526,7 @@ pub const LPWPUCLOSEEVENT = *const fn (
 ) callconv(.winapi) BOOL;
 
 pub const LPWPUCLOSESOCKETHANDLE = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
@@ -2536,7 +2536,7 @@ pub const LPWPUCLOSETHREAD = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWPUCOMPLETEOVERLAPPEDREQUEST = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     dwError: u32,
     cbTransferred: u32,
@@ -2551,10 +2551,10 @@ pub const LPWPUCREATESOCKETHANDLE = *const fn (
     dwCatalogEntryId: u32,
     dwContext: usize,
     lpErrno: ?*i32,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 pub const LPWPUFDISSET = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     fdset: ?*FD_SET,
 ) callconv(.winapi) i32;
 
@@ -2567,9 +2567,9 @@ pub const LPWPUGETPROVIDERPATH = *const fn (
 
 pub const LPWPUMODIFYIFSHANDLE = *const fn (
     dwCatalogEntryId: u32,
-    ProposedHandle: ?SOCKET,
+    ProposedHandle: SOCKET,
     lpErrno: ?*i32,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 pub const LPWPUOPENCURRENTTHREAD = *const fn (
     lpThreadId: ?*WSATHREADID,
@@ -2591,7 +2591,7 @@ pub const LPWPUQUERYBLOCKINGCALLBACK = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWPUQUERYSOCKETHANDLECONTEXT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpContext: ?*usize,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
@@ -2688,14 +2688,14 @@ pub const LPWSCWRITEPROVIDERORDER = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPACCEPT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "addrlen" is the size in bytes
     addr: ?*SOCKADDR,
     addrlen: ?*i32,
     lpfnCondition: ?LPCONDITIONPROC,
     dwCallbackData: usize,
     lpErrno: ?*i32,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 pub const LPWSPADDRESSTOSTRING = *const fn (
     /// parameter "dwAddressLength" is the size in bytes
@@ -2708,7 +2708,7 @@ pub const LPWSPADDRESSTOSTRING = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPASYNCSELECT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     hWnd: ?HWND,
     wMsg: u32,
     lEvent: i32,
@@ -2716,7 +2716,7 @@ pub const LPWSPASYNCSELECT = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPBIND = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -2732,12 +2732,12 @@ pub const LPWSPCLEANUP = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPCLOSESOCKET = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPCONNECT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -2749,28 +2749,28 @@ pub const LPWSPCONNECT = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPDUPLICATESOCKET = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     dwProcessId: u32,
     lpProtocolInfo: ?*WSAPROTOCOL_INFOW,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPENUMNETWORKEVENTS = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     hEventObject: ?HANDLE,
     lpNetworkEvents: ?*WSANETWORKEVENTS,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPEVENTSELECT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     hEventObject: ?HANDLE,
     lNetworkEvents: i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPGETOVERLAPPEDRESULT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     lpcbTransfer: ?*u32,
     fWait: BOOL,
@@ -2779,7 +2779,7 @@ pub const LPWSPGETOVERLAPPEDRESULT = *const fn (
 ) callconv(.winapi) BOOL;
 
 pub const LPWSPGETPEERNAME = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*SOCKADDR,
     namelen: ?*i32,
@@ -2787,14 +2787,14 @@ pub const LPWSPGETPEERNAME = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPGETQOSBYNAME = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpQOSName: ?*WSABUF,
     lpQOS: ?*QOS,
     lpErrno: ?*i32,
 ) callconv(.winapi) BOOL;
 
 pub const LPWSPGETSOCKNAME = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*SOCKADDR,
     namelen: ?*i32,
@@ -2802,7 +2802,7 @@ pub const LPWSPGETSOCKNAME = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPGETSOCKOPT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     level: i32,
     optname: i32,
     /// parameter "optlen" is the size in bytes
@@ -2812,7 +2812,7 @@ pub const LPWSPGETSOCKOPT = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPIOCTL = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     dwIoControlCode: u32,
     /// parameter "cbInBuffer" is the size in bytes
     lpvInBuffer: ?*anyopaque,
@@ -2828,7 +2828,7 @@ pub const LPWSPIOCTL = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPJOINLEAF = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -2838,16 +2838,16 @@ pub const LPWSPJOINLEAF = *const fn (
     lpGQOS: ?*QOS,
     dwFlags: u32,
     lpErrno: ?*i32,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 pub const LPWSPLISTEN = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     backlog: i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPRECV = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesRecvd: ?*u32,
@@ -2859,13 +2859,13 @@ pub const LPWSPRECV = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPRECVDISCONNECT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpInboundDisconnectData: ?*WSABUF,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPRECVFROM = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesRecvd: ?*u32,
@@ -2889,7 +2889,7 @@ pub const LPWSPSELECT = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPSEND = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesSent: ?*u32,
@@ -2901,13 +2901,13 @@ pub const LPWSPSEND = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPSENDDISCONNECT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpOutboundDisconnectData: ?*WSABUF,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
 pub const LPWSPSENDTO = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesSent: ?*u32,
@@ -2922,7 +2922,7 @@ pub const LPWSPSENDTO = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPSETSOCKOPT = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     level: i32,
     optname: i32,
     /// parameter "optlen" is the size in bytes
@@ -2932,7 +2932,7 @@ pub const LPWSPSETSOCKOPT = *const fn (
 ) callconv(.winapi) i32;
 
 pub const LPWSPSHUTDOWN = *const fn (
-    s: ?SOCKET,
+    s: SOCKET,
     how: i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
@@ -2945,7 +2945,7 @@ pub const LPWSPSOCKET = *const fn (
     g: u32,
     dwFlags: u32,
     lpErrno: ?*i32,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 pub const LPWSPSTARTUP = *const fn (
     wVersionRequested: u16,
@@ -4123,7 +4123,7 @@ pub const SNAP_HEADER = extern struct {
 };
 
 pub const SOCK_NOTIFY_REGISTRATION = extern struct {
-    socket: ?SOCKET,
+    socket: SOCKET,
     completionKey: ?*anyopaque,
     eventFilter: u16,
     operation: u8,
@@ -4255,7 +4255,12 @@ pub const SOCKADDR_VNS = extern struct {
 };
 
 // TODO: this type has a FreeFunc 'closesocket', what can Zig do with this information?
-pub const SOCKET = if (@import("builtin").zig_version.order(.{ .major = 0, .minor = 16, .patch = 0 }) != .lt) *opaque {} else @import("std").os.windows.ws2_32.SOCKET;
+pub const SOCKET = enum(usize) {
+    null = 0,
+    invalid = ~@as(usize, 0),
+
+    _,
+};
 
 pub const SOCKET_ADDRESS = extern struct {
     lpSockaddr: ?*SOCKADDR,
@@ -4997,7 +5002,7 @@ pub const WSAPOLLDATA = extern struct {
 };
 
 pub const WSAPOLLFD = extern struct {
-    fd: ?SOCKET,
+    fd: SOCKET,
     events: i16,
     revents: i16,
 };

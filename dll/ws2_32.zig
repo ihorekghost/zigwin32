@@ -3,14 +3,62 @@
 // Section: Functions (160)
 //--------------------------------------------------------------------------------
 // TODO: this type is limited to platform 'windows8.1'
+const FARPROC = @import("../win32/foundation.zig").FARPROC;
+const HANDLE = @import("../win32/foundation.zig").HANDLE;
+const HWND = @import("../win32/foundation.zig").HWND;
+const ADDRINFOA = @import("../win32/networking/win_sock.zig").ADDRINFOA;
+const ADDRINFOEXA = @import("../win32/networking/win_sock.zig").ADDRINFOEXA;
+const ADDRINFOEXW = @import("../win32/networking/win_sock.zig").ADDRINFOEXW;
+const ADDRINFOW = @import("../win32/networking/win_sock.zig").ADDRINFOW;
+const FD_SET = @import("../win32/networking/win_sock.zig").FD_SET;
+const HOSTENT = @import("../win32/networking/win_sock.zig").HOSTENT;
+const IN_ADDR = @import("../win32/networking/win_sock.zig").IN_ADDR;
+const LPCONDITIONPROC = @import("../win32/networking/win_sock.zig").LPCONDITIONPROC;
+const LPLOOKUPSERVICE_COMPLETION_ROUTINE = @import("../win32/networking/win_sock.zig").LPLOOKUPSERVICE_COMPLETION_ROUTINE;
+const LPWSAOVERLAPPED_COMPLETION_ROUTINE = @import("../win32/networking/win_sock.zig").LPWSAOVERLAPPED_COMPLETION_ROUTINE;
+const NSPV2_ROUTINE = @import("../win32/networking/win_sock.zig").NSPV2_ROUTINE;
+const PROTOENT = @import("../win32/networking/win_sock.zig").PROTOENT;
+const QOS = @import("../win32/networking/win_sock.zig").QOS;
+const SEND_RECV_FLAGS = @import("../win32/networking/win_sock.zig").SEND_RECV_FLAGS;
+const SERVENT = @import("../win32/networking/win_sock.zig").SERVENT;
+const SOCK_NOTIFY_REGISTRATION = @import("../win32/networking/win_sock.zig").SOCK_NOTIFY_REGISTRATION;
+const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
+const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
+const SOCKET_ADDRESS = @import("../win32/networking/win_sock.zig").SOCKET_ADDRESS;
+const SOCKET_ADDRESS_LIST = @import("../win32/networking/win_sock.zig").SOCKET_ADDRESS_LIST;
+const TIMEVAL = @import("../win32/networking/win_sock.zig").TIMEVAL;
+const WSA_ERROR = @import("../win32/networking/win_sock.zig").WSA_ERROR;
+const WSABUF = @import("../win32/networking/win_sock.zig").WSABUF;
+const WSACOMPLETION = @import("../win32/networking/win_sock.zig").WSACOMPLETION;
+const WSADATA = @import("../win32/networking/win_sock.zig").WSADATA;
+const WSAESETSERVICEOP = @import("../win32/networking/win_sock.zig").WSAESETSERVICEOP;
+const WSAMSG = @import("../win32/networking/win_sock.zig").WSAMSG;
+const WSANAMESPACE_INFOA = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOA;
+const WSANAMESPACE_INFOEXA = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOEXA;
+const WSANAMESPACE_INFOEXW = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOEXW;
+const WSANAMESPACE_INFOW = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOW;
+const WSANETWORKEVENTS = @import("../win32/networking/win_sock.zig").WSANETWORKEVENTS;
+const WSAPOLLFD = @import("../win32/networking/win_sock.zig").WSAPOLLFD;
+const WSAPROTOCOL_INFOA = @import("../win32/networking/win_sock.zig").WSAPROTOCOL_INFOA;
+const WSAPROTOCOL_INFOW = @import("../win32/networking/win_sock.zig").WSAPROTOCOL_INFOW;
+const WSAQUERYSETA = @import("../win32/networking/win_sock.zig").WSAQUERYSETA;
+const WSAQUERYSETW = @import("../win32/networking/win_sock.zig").WSAQUERYSETW;
+const WSASERVICECLASSINFOA = @import("../win32/networking/win_sock.zig").WSASERVICECLASSINFOA;
+const WSASERVICECLASSINFOW = @import("../win32/networking/win_sock.zig").WSASERVICECLASSINFOW;
+const WSC_PROVIDER_INFO_TYPE = @import("../win32/networking/win_sock.zig").WSC_PROVIDER_INFO_TYPE;
+const BLOB = @import("../win32/system/com.zig").BLOB;
+const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
+const OVERLAPPED_ENTRY = @import("../win32/system/io.zig").OVERLAPPED_ENTRY;
+const Guid = @import("../win32/zig.zig").Guid;
+
 pub extern "ws2_32" fn __WSAFDIsSet(
-    fd: ?SOCKET,
+    fd: SOCKET,
     param1: ?*FD_SET,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn accept(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "addrlen" is the size in bytes
     addr: ?*SOCKADDR,
     addrlen: ?*i32,
@@ -18,7 +66,7 @@ pub extern "ws2_32" fn accept(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn bind(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -26,12 +74,12 @@ pub extern "ws2_32" fn bind(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn closesocket(
-    s: ?SOCKET,
+    s: SOCKET,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "ws2_32" fn connect(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -163,7 +211,7 @@ pub extern "ws2_32" fn GetNameInfoW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn getpeername(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*SOCKADDR,
     namelen: ?*i32,
@@ -193,7 +241,7 @@ pub extern "ws2_32" fn getservbyport(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn getsockname(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*SOCKADDR,
     namelen: ?*i32,
@@ -201,7 +249,7 @@ pub extern "ws2_32" fn getsockname(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn getsockopt(
-    s: ?SOCKET,
+    s: SOCKET,
     level: i32,
     optname: i32,
     /// parameter "optlen" is the size in bytes
@@ -261,14 +309,14 @@ pub extern "ws2_32" fn InetPtonW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn ioctlsocket(
-    s: ?SOCKET,
+    s: SOCKET,
     cmd: i32,
     argp: ?*u32,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn listen(
-    s: ?SOCKET,
+    s: SOCKET,
     backlog: i32,
 ) callconv(.winapi) i32;
 
@@ -294,7 +342,7 @@ pub extern "ws2_32" fn ProcessSocketNotifications(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn recv(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "len" is the size in bytes
     buf: ?[*:0]u8,
     len: i32,
@@ -303,7 +351,7 @@ pub extern "ws2_32" fn recv(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn recvfrom(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "len" is the size in bytes
     buf: ?[*:0]u8,
     len: i32,
@@ -324,7 +372,7 @@ pub extern "ws2_32" fn select(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn send(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "len" is the size in bytes
     buf: ?[*:0]const u8,
     len: i32,
@@ -333,7 +381,7 @@ pub extern "ws2_32" fn send(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn sendto(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "len" is the size in bytes
     buf: ?[*:0]const u8,
     len: i32,
@@ -377,7 +425,7 @@ pub extern "ws2_32" fn SetAddrInfoExW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn setsockopt(
-    s: ?SOCKET,
+    s: SOCKET,
     level: i32,
     optname: i32,
     /// parameter "optlen" is the size in bytes
@@ -387,7 +435,7 @@ pub extern "ws2_32" fn setsockopt(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn shutdown(
-    s: ?SOCKET,
+    s: SOCKET,
     how: i32,
 ) callconv(.winapi) i32;
 
@@ -400,7 +448,7 @@ pub extern "ws2_32" fn socket(
 
 // TODO: this type is limited to platform 'windows5.0'
 pub extern "ws2_32" fn WPUCompleteOverlappedRequest(
-    s: ?SOCKET,
+    s: SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     dwError: u32,
     cbTransferred: u32,
@@ -409,13 +457,13 @@ pub extern "ws2_32" fn WPUCompleteOverlappedRequest(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAAccept(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "addrlen" is the size in bytes
     addr: ?*SOCKADDR,
     addrlen: ?*i32,
     lpfnCondition: ?LPCONDITIONPROC,
     dwCallbackData: usize,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAAddressToStringA(
@@ -510,7 +558,7 @@ pub extern "ws2_32" fn WSAAsyncGetServByPort(
 
 // TODO: this type is limited to platform 'windows5.0'
 pub extern "ws2_32" fn WSAAsyncSelect(
-    s: ?SOCKET,
+    s: SOCKET,
     hWnd: ?HWND,
     wMsg: u32,
     lEvent: i32,
@@ -521,12 +569,10 @@ pub extern "ws2_32" fn WSACancelAsyncRequest(
     hAsyncTaskHandle: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub extern "ws2_32" fn WSACancelBlockingCall(
-) callconv(.winapi) i32;
+pub extern "ws2_32" fn WSACancelBlockingCall() callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
-pub extern "ws2_32" fn WSACleanup(
-) callconv(.winapi) i32;
+pub extern "ws2_32" fn WSACleanup() callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSACloseEvent(
@@ -535,7 +581,7 @@ pub extern "ws2_32" fn WSACloseEvent(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAConnect(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -547,7 +593,7 @@ pub extern "ws2_32" fn WSAConnect(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAConnectByList(
-    s: ?SOCKET,
+    s: SOCKET,
     SocketAddress: ?*SOCKET_ADDRESS_LIST,
     LocalAddressLength: ?*u32,
     /// parameter "LocalAddressLength" is the size in bytes
@@ -561,7 +607,7 @@ pub extern "ws2_32" fn WSAConnectByList(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAConnectByNameA(
-    s: ?SOCKET,
+    s: SOCKET,
     nodename: ?[*:0]const u8,
     servicename: ?[*:0]const u8,
     LocalAddressLength: ?*u32,
@@ -576,7 +622,7 @@ pub extern "ws2_32" fn WSAConnectByNameA(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAConnectByNameW(
-    s: ?SOCKET,
+    s: SOCKET,
     nodename: ?[*:0]u16,
     servicename: ?[*:0]u16,
     LocalAddressLength: ?*u32,
@@ -590,19 +636,18 @@ pub extern "ws2_32" fn WSAConnectByNameW(
 ) callconv(.winapi) BOOL;
 
 // TODO: this type is limited to platform 'windows8.1'
-pub extern "ws2_32" fn WSACreateEvent(
-) callconv(.winapi) ?HANDLE;
+pub extern "ws2_32" fn WSACreateEvent() callconv(.winapi) ?HANDLE;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSADuplicateSocketA(
-    s: ?SOCKET,
+    s: SOCKET,
     dwProcessId: u32,
     lpProtocolInfo: ?*WSAPROTOCOL_INFOA,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSADuplicateSocketW(
-    s: ?SOCKET,
+    s: SOCKET,
     dwProcessId: u32,
     lpProtocolInfo: ?*WSAPROTOCOL_INFOW,
 ) callconv(.winapi) i32;
@@ -637,7 +682,7 @@ pub extern "ws2_32" fn WSAEnumNameSpaceProvidersW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAEnumNetworkEvents(
-    s: ?SOCKET,
+    s: SOCKET,
     hEventObject: ?HANDLE,
     lpNetworkEvents: ?*WSANETWORKEVENTS,
 ) callconv(.winapi) i32;
@@ -660,18 +705,17 @@ pub extern "ws2_32" fn WSAEnumProtocolsW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAEventSelect(
-    s: ?SOCKET,
+    s: SOCKET,
     hEventObject: ?HANDLE,
     lNetworkEvents: i32,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
-pub extern "ws2_32" fn WSAGetLastError(
-) callconv(.winapi) WSA_ERROR;
+pub extern "ws2_32" fn WSAGetLastError() callconv(.winapi) WSA_ERROR;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAGetOverlappedResult(
-    s: ?SOCKET,
+    s: SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     lpcbTransfer: ?*u32,
     fWait: BOOL,
@@ -680,7 +724,7 @@ pub extern "ws2_32" fn WSAGetOverlappedResult(
 
 // TODO: this type is limited to platform 'windows5.0'
 pub extern "ws2_32" fn WSAGetQOSByName(
-    s: ?SOCKET,
+    s: SOCKET,
     lpQOSName: ?*WSABUF,
     lpQOS: ?*QOS,
 ) callconv(.winapi) BOOL;
@@ -721,14 +765,14 @@ pub extern "ws2_32" fn WSAGetServiceClassNameByClassIdW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAHtonl(
-    s: ?SOCKET,
+    s: SOCKET,
     hostlong: u32,
     lpnetlong: ?*u32,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAHtons(
-    s: ?SOCKET,
+    s: SOCKET,
     hostshort: u16,
     lpnetshort: ?*u16,
 ) callconv(.winapi) i32;
@@ -745,7 +789,7 @@ pub extern "ws2_32" fn WSAInstallServiceClassW(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAIoctl(
-    s: ?SOCKET,
+    s: SOCKET,
     dwIoControlCode: u32,
     /// parameter "cbInBuffer" is the size in bytes
     lpvInBuffer: ?*anyopaque,
@@ -758,12 +802,11 @@ pub extern "ws2_32" fn WSAIoctl(
     lpCompletionRoutine: ?LPWSAOVERLAPPED_COMPLETION_ROUTINE,
 ) callconv(.winapi) i32;
 
-pub extern "ws2_32" fn WSAIsBlocking(
-) callconv(.winapi) BOOL;
+pub extern "ws2_32" fn WSAIsBlocking() callconv(.winapi) BOOL;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAJoinLeaf(
-    s: ?SOCKET,
+    s: SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
     namelen: i32,
@@ -772,7 +815,7 @@ pub extern "ws2_32" fn WSAJoinLeaf(
     lpSQOS: ?*QOS,
     lpGQOS: ?*QOS,
     dwFlags: u32,
-) callconv(.winapi) ?SOCKET;
+) callconv(.winapi) SOCKET;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSALookupServiceBeginA(
@@ -827,14 +870,14 @@ pub extern "ws2_32" fn WSANSPIoctl(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSANtohl(
-    s: ?SOCKET,
+    s: SOCKET,
     netlong: u32,
     lphostlong: ?*u32,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSANtohs(
-    s: ?SOCKET,
+    s: SOCKET,
     netshort: u16,
     lphostshort: ?*u16,
 ) callconv(.winapi) i32;
@@ -861,7 +904,7 @@ pub extern "ws2_32" fn WSAProviderConfigChange(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSARecv(
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesRecvd: ?*u32,
@@ -872,13 +915,13 @@ pub extern "ws2_32" fn WSARecv(
 
 // TODO: this type is limited to platform 'windows5.0'
 pub extern "ws2_32" fn WSARecvDisconnect(
-    s: ?SOCKET,
+    s: SOCKET,
     lpInboundDisconnectData: ?*WSABUF,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSARecvFrom(
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesRecvd: ?*u32,
@@ -902,7 +945,7 @@ pub extern "ws2_32" fn WSAResetEvent(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSASend(
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesSent: ?*u32,
@@ -913,13 +956,13 @@ pub extern "ws2_32" fn WSASend(
 
 // TODO: this type is limited to platform 'windows5.0'
 pub extern "ws2_32" fn WSASendDisconnect(
-    s: ?SOCKET,
+    s: SOCKET,
     lpOutboundDisconnectData: ?*WSABUF,
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSASendMsg(
-    Handle: ?SOCKET,
+    Handle: SOCKET,
     lpMsg: ?*WSAMSG,
     dwFlags: u32,
     lpNumberOfBytesSent: ?*u32,
@@ -929,7 +972,7 @@ pub extern "ws2_32" fn WSASendMsg(
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSASendTo(
-    s: ?SOCKET,
+    s: SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
     lpNumberOfBytesSent: ?*u32,
@@ -1020,8 +1063,7 @@ pub extern "ws2_32" fn WSAUnadvertiseProvider(
     puuidProviderId: ?*const Guid,
 ) callconv(.winapi) i32;
 
-pub extern "ws2_32" fn WSAUnhookBlockingHook(
-) callconv(.winapi) i32;
+pub extern "ws2_32" fn WSAUnhookBlockingHook() callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows8.1'
 pub extern "ws2_32" fn WSAWaitForMultipleEvents(
@@ -1039,15 +1081,14 @@ pub extern "ws2_32" fn WSCDeinstallProvider(
 ) callconv(.winapi) i32;
 
 pub const WSCDeinstallProvider32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCDeinstallProvider32(
-    lpProviderId: ?*Guid,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCDeinstallProvider32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCDeinstallProvider32(
+            lpProviderId: ?*Guid,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCDeinstallProvider32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCDeinstallProvider32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1058,43 +1099,40 @@ pub extern "ws2_32" fn WSCEnableNSProvider(
 ) callconv(.winapi) i32;
 
 pub const WSCEnableNSProvider32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCEnableNSProvider32(
-    lpProviderId: ?*Guid,
-    fEnable: BOOL,
-) callconv(.winapi) i32;
-
-}).WSCEnableNSProvider32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCEnableNSProvider32(
+            lpProviderId: ?*Guid,
+            fEnable: BOOL,
+        ) callconv(.winapi) i32;
+    }).WSCEnableNSProvider32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCEnableNSProvider32' is not supported on architecture " ++ @tagName(a)),
 };
 
 pub const WSCEnumNameSpaceProviders32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCEnumNameSpaceProviders32(
-    lpdwBufferLength: ?*u32,
-    /// parameter "lpdwBufferLength" is the size in bytes
-    lpnspBuffer: ?*WSANAMESPACE_INFOW,
-) callconv(.winapi) i32;
-
-}).WSCEnumNameSpaceProviders32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCEnumNameSpaceProviders32(
+            lpdwBufferLength: ?*u32,
+            /// parameter "lpdwBufferLength" is the size in bytes
+            lpnspBuffer: ?*WSANAMESPACE_INFOW,
+        ) callconv(.winapi) i32;
+    }).WSCEnumNameSpaceProviders32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCEnumNameSpaceProviders32' is not supported on architecture " ++ @tagName(a)),
 };
 
 pub const WSCEnumNameSpaceProvidersEx32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCEnumNameSpaceProvidersEx32(
-    lpdwBufferLength: ?*u32,
-    /// parameter "lpdwBufferLength" is the size in bytes
-    lpnspBuffer: ?*WSANAMESPACE_INFOEXW,
-) callconv(.winapi) i32;
-
-}).WSCEnumNameSpaceProvidersEx32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCEnumNameSpaceProvidersEx32(
+            lpdwBufferLength: ?*u32,
+            /// parameter "lpdwBufferLength" is the size in bytes
+            lpnspBuffer: ?*WSANAMESPACE_INFOEXW,
+        ) callconv(.winapi) i32;
+    }).WSCEnumNameSpaceProvidersEx32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCEnumNameSpaceProvidersEx32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1108,18 +1146,17 @@ pub extern "ws2_32" fn WSCEnumProtocols(
 ) callconv(.winapi) i32;
 
 pub const WSCEnumProtocols32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCEnumProtocols32(
-    lpiProtocols: ?*i32,
-    /// parameter "lpdwBufferLength" is the size in bytes
-    lpProtocolBuffer: ?*WSAPROTOCOL_INFOW,
-    lpdwBufferLength: ?*u32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCEnumProtocols32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCEnumProtocols32(
+            lpiProtocols: ?*i32,
+            /// parameter "lpdwBufferLength" is the size in bytes
+            lpProtocolBuffer: ?*WSAPROTOCOL_INFOW,
+            lpdwBufferLength: ?*u32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCEnumProtocols32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCEnumProtocols32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1145,20 +1182,19 @@ pub extern "ws2_32" fn WSCGetProviderInfo(
 ) callconv(.winapi) i32;
 
 pub const WSCGetProviderInfo32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCGetProviderInfo32(
-    lpProviderId: ?*Guid,
-    InfoType: WSC_PROVIDER_INFO_TYPE,
-    /// parameter "InfoSize" is the size in bytes
-    Info: ?*u8,
-    InfoSize: ?*usize,
-    Flags: u32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCGetProviderInfo32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCGetProviderInfo32(
+            lpProviderId: ?*Guid,
+            InfoType: WSC_PROVIDER_INFO_TYPE,
+            /// parameter "InfoSize" is the size in bytes
+            Info: ?*u8,
+            InfoSize: ?*usize,
+            Flags: u32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCGetProviderInfo32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCGetProviderInfo32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1171,17 +1207,16 @@ pub extern "ws2_32" fn WSCGetProviderPath(
 ) callconv(.winapi) i32;
 
 pub const WSCGetProviderPath32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCGetProviderPath32(
-    lpProviderId: ?*Guid,
-    lpszProviderDllPath: [*:0]u16,
-    lpProviderDllPathLen: ?*i32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCGetProviderPath32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCGetProviderPath32(
+            lpProviderId: ?*Guid,
+            lpszProviderDllPath: [*:0]u16,
+            lpProviderDllPathLen: ?*i32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCGetProviderPath32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCGetProviderPath32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1195,18 +1230,17 @@ pub extern "ws2_32" fn WSCInstallNameSpace(
 ) callconv(.winapi) i32;
 
 pub const WSCInstallNameSpace32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCInstallNameSpace32(
-    lpszIdentifier: ?[*:0]u16,
-    lpszPathName: ?[*:0]u16,
-    dwNameSpace: u32,
-    dwVersion: u32,
-    lpProviderId: ?*Guid,
-) callconv(.winapi) i32;
-
-}).WSCInstallNameSpace32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCInstallNameSpace32(
+            lpszIdentifier: ?[*:0]u16,
+            lpszPathName: ?[*:0]u16,
+            dwNameSpace: u32,
+            dwVersion: u32,
+            lpProviderId: ?*Guid,
+        ) callconv(.winapi) i32;
+    }).WSCInstallNameSpace32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCInstallNameSpace32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1221,19 +1255,18 @@ pub extern "ws2_32" fn WSCInstallNameSpaceEx(
 ) callconv(.winapi) i32;
 
 pub const WSCInstallNameSpaceEx32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCInstallNameSpaceEx32(
-    lpszIdentifier: ?[*:0]u16,
-    lpszPathName: ?[*:0]u16,
-    dwNameSpace: u32,
-    dwVersion: u32,
-    lpProviderId: ?*Guid,
-    lpProviderSpecific: ?*BLOB,
-) callconv(.winapi) i32;
-
-}).WSCInstallNameSpaceEx32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCInstallNameSpaceEx32(
+            lpszIdentifier: ?[*:0]u16,
+            lpszPathName: ?[*:0]u16,
+            dwNameSpace: u32,
+            dwVersion: u32,
+            lpProviderId: ?*Guid,
+            lpProviderSpecific: ?*BLOB,
+        ) callconv(.winapi) i32;
+    }).WSCInstallNameSpaceEx32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCInstallNameSpaceEx32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1247,38 +1280,36 @@ pub extern "ws2_32" fn WSCInstallProvider(
 ) callconv(.winapi) i32;
 
 pub const WSCInstallProvider64_32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows5.1.2600'
-pub extern "ws2_32" fn WSCInstallProvider64_32(
-    lpProviderId: ?*Guid,
-    lpszProviderDllPath: ?[*:0]const u16,
-    lpProtocolInfoList: [*]const WSAPROTOCOL_INFOW,
-    dwNumberOfEntries: u32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCInstallProvider64_32,
+        // TODO: this type is limited to platform 'windows5.1.2600'
+        pub extern "ws2_32" fn WSCInstallProvider64_32(
+            lpProviderId: ?*Guid,
+            lpszProviderDllPath: ?[*:0]const u16,
+            lpProtocolInfoList: [*]const WSAPROTOCOL_INFOW,
+            dwNumberOfEntries: u32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCInstallProvider64_32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCInstallProvider64_32' is not supported on architecture " ++ @tagName(a)),
 };
 
 pub const WSCInstallProviderAndChains64_32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCInstallProviderAndChains64_32(
-    lpProviderId: ?*Guid,
-    lpszProviderDllPath: ?[*:0]const u16,
-    lpszProviderDllPath32: ?[*:0]const u16,
-    lpszLspName: ?[*:0]const u16,
-    dwServiceFlags: u32,
-    lpProtocolInfoList: [*]WSAPROTOCOL_INFOW,
-    dwNumberOfEntries: u32,
-    lpdwCatalogEntryId: ?*u32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCInstallProviderAndChains64_32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCInstallProviderAndChains64_32(
+            lpProviderId: ?*Guid,
+            lpszProviderDllPath: ?[*:0]const u16,
+            lpszProviderDllPath32: ?[*:0]const u16,
+            lpszLspName: ?[*:0]const u16,
+            dwServiceFlags: u32,
+            lpProtocolInfoList: [*]WSAPROTOCOL_INFOW,
+            dwNumberOfEntries: u32,
+            lpdwCatalogEntryId: ?*u32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCInstallProviderAndChains64_32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCInstallProviderAndChains64_32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1305,20 +1336,19 @@ pub extern "ws2_32" fn WSCSetProviderInfo(
 ) callconv(.winapi) i32;
 
 pub const WSCSetProviderInfo32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCSetProviderInfo32(
-    lpProviderId: ?*Guid,
-    InfoType: WSC_PROVIDER_INFO_TYPE,
-    /// parameter "InfoSize" is the size in bytes
-    Info: ?*u8,
-    InfoSize: usize,
-    Flags: u32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCSetProviderInfo32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCSetProviderInfo32(
+            lpProviderId: ?*Guid,
+            InfoType: WSC_PROVIDER_INFO_TYPE,
+            /// parameter "InfoSize" is the size in bytes
+            Info: ?*u8,
+            InfoSize: usize,
+            Flags: u32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCSetProviderInfo32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCSetProviderInfo32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1328,14 +1358,13 @@ pub extern "ws2_32" fn WSCUnInstallNameSpace(
 ) callconv(.winapi) i32;
 
 pub const WSCUnInstallNameSpace32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCUnInstallNameSpace32(
-    lpProviderId: ?*Guid,
-) callconv(.winapi) i32;
-
-}).WSCUnInstallNameSpace32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCUnInstallNameSpace32(
+            lpProviderId: ?*Guid,
+        ) callconv(.winapi) i32;
+    }).WSCUnInstallNameSpace32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCUnInstallNameSpace32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1349,18 +1378,17 @@ pub extern "ws2_32" fn WSCUpdateProvider(
 ) callconv(.winapi) i32;
 
 pub const WSCUpdateProvider32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCUpdateProvider32(
-    lpProviderId: ?*Guid,
-    lpszProviderDllPath: ?[*:0]const u16,
-    lpProtocolInfoList: [*]const WSAPROTOCOL_INFOW,
-    dwNumberOfEntries: u32,
-    lpErrno: ?*i32,
-) callconv(.winapi) i32;
-
-}).WSCUpdateProvider32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCUpdateProvider32(
+            lpProviderId: ?*Guid,
+            lpszProviderDllPath: ?[*:0]const u16,
+            lpProtocolInfoList: [*]const WSAPROTOCOL_INFOW,
+            dwNumberOfEntries: u32,
+            lpErrno: ?*i32,
+        ) callconv(.winapi) i32;
+    }).WSCUpdateProvider32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCUpdateProvider32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1371,15 +1399,14 @@ pub extern "ws2_32" fn WSCWriteNameSpaceOrder(
 ) callconv(.winapi) i32;
 
 pub const WSCWriteNameSpaceOrder32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCWriteNameSpaceOrder32(
-    lpProviderId: ?*Guid,
-    dwNumberOfEntries: u32,
-) callconv(.winapi) i32;
-
-}).WSCWriteNameSpaceOrder32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCWriteNameSpaceOrder32(
+            lpProviderId: ?*Guid,
+            dwNumberOfEntries: u32,
+        ) callconv(.winapi) i32;
+    }).WSCWriteNameSpaceOrder32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCWriteNameSpaceOrder32' is not supported on architecture " ++ @tagName(a)),
 };
 
@@ -1390,75 +1417,25 @@ pub extern "ws2_32" fn WSCWriteProviderOrder(
 ) callconv(.winapi) i32;
 
 pub const WSCWriteProviderOrder32 = switch (@import("../win32/zig.zig").arch) {
-.X64, .Arm64 => (struct {
+    .X64, .Arm64 => (struct {
 
-// TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "ws2_32" fn WSCWriteProviderOrder32(
-    lpwdCatalogEntryId: ?*u32,
-    dwNumberOfEntries: u32,
-) callconv(.winapi) i32;
-
-}).WSCWriteProviderOrder32,
+        // TODO: this type is limited to platform 'windows6.0.6000'
+        pub extern "ws2_32" fn WSCWriteProviderOrder32(
+            lpwdCatalogEntryId: ?*u32,
+            dwNumberOfEntries: u32,
+        ) callconv(.winapi) i32;
+    }).WSCWriteProviderOrder32,
     else => |a| if (@import("builtin").is_test) void else @compileError("function 'WSCWriteProviderOrder32' is not supported on architecture " ++ @tagName(a)),
 };
-
 
 //--------------------------------------------------------------------------------
 // Section: Imports (48)
 //--------------------------------------------------------------------------------
-const Guid = @import("../win32/zig.zig").Guid;
-const ADDRINFOA = @import("../win32/networking/win_sock.zig").ADDRINFOA;
-const ADDRINFOEXA = @import("../win32/networking/win_sock.zig").ADDRINFOEXA;
-const ADDRINFOEXW = @import("../win32/networking/win_sock.zig").ADDRINFOEXW;
-const ADDRINFOW = @import("../win32/networking/win_sock.zig").ADDRINFOW;
-const BLOB = @import("../win32/system/com.zig").BLOB;
+
 const BOOL = i32;
-const FARPROC = @import("../win32/foundation.zig").FARPROC;
-const FD_SET = @import("../win32/networking/win_sock.zig").FD_SET;
-const HANDLE = @import("../win32/foundation.zig").HANDLE;
-const HOSTENT = @import("../win32/networking/win_sock.zig").HOSTENT;
-const HWND = @import("../win32/foundation.zig").HWND;
-const IN_ADDR = @import("../win32/networking/win_sock.zig").IN_ADDR;
-const LPCONDITIONPROC = @import("../win32/networking/win_sock.zig").LPCONDITIONPROC;
-const LPLOOKUPSERVICE_COMPLETION_ROUTINE = @import("../win32/networking/win_sock.zig").LPLOOKUPSERVICE_COMPLETION_ROUTINE;
-const LPWSAOVERLAPPED_COMPLETION_ROUTINE = @import("../win32/networking/win_sock.zig").LPWSAOVERLAPPED_COMPLETION_ROUTINE;
-const NSPV2_ROUTINE = @import("../win32/networking/win_sock.zig").NSPV2_ROUTINE;
-const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
-const OVERLAPPED_ENTRY = @import("../win32/system/io.zig").OVERLAPPED_ENTRY;
-const PROTOENT = @import("../win32/networking/win_sock.zig").PROTOENT;
-const QOS = @import("../win32/networking/win_sock.zig").QOS;
-const SEND_RECV_FLAGS = @import("../win32/networking/win_sock.zig").SEND_RECV_FLAGS;
-const SERVENT = @import("../win32/networking/win_sock.zig").SERVENT;
-const SOCK_NOTIFY_REGISTRATION = @import("../win32/networking/win_sock.zig").SOCK_NOTIFY_REGISTRATION;
-const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
-const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
-const SOCKET_ADDRESS = @import("../win32/networking/win_sock.zig").SOCKET_ADDRESS;
-const SOCKET_ADDRESS_LIST = @import("../win32/networking/win_sock.zig").SOCKET_ADDRESS_LIST;
-const TIMEVAL = @import("../win32/networking/win_sock.zig").TIMEVAL;
-const WSA_ERROR = @import("../win32/networking/win_sock.zig").WSA_ERROR;
-const WSABUF = @import("../win32/networking/win_sock.zig").WSABUF;
-const WSACOMPLETION = @import("../win32/networking/win_sock.zig").WSACOMPLETION;
-const WSADATA = @import("../win32/networking/win_sock.zig").WSADATA;
-const WSAESETSERVICEOP = @import("../win32/networking/win_sock.zig").WSAESETSERVICEOP;
-const WSAMSG = @import("../win32/networking/win_sock.zig").WSAMSG;
-const WSANAMESPACE_INFOA = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOA;
-const WSANAMESPACE_INFOEXA = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOEXA;
-const WSANAMESPACE_INFOEXW = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOEXW;
-const WSANAMESPACE_INFOW = @import("../win32/networking/win_sock.zig").WSANAMESPACE_INFOW;
-const WSANETWORKEVENTS = @import("../win32/networking/win_sock.zig").WSANETWORKEVENTS;
-const WSAPOLLFD = @import("../win32/networking/win_sock.zig").WSAPOLLFD;
-const WSAPROTOCOL_INFOA = @import("../win32/networking/win_sock.zig").WSAPROTOCOL_INFOA;
-const WSAPROTOCOL_INFOW = @import("../win32/networking/win_sock.zig").WSAPROTOCOL_INFOW;
-const WSAQUERYSETA = @import("../win32/networking/win_sock.zig").WSAQUERYSETA;
-const WSAQUERYSETW = @import("../win32/networking/win_sock.zig").WSAQUERYSETW;
-const WSASERVICECLASSINFOA = @import("../win32/networking/win_sock.zig").WSASERVICECLASSINFOA;
-const WSASERVICECLASSINFOW = @import("../win32/networking/win_sock.zig").WSASERVICECLASSINFOW;
-const WSC_PROVIDER_INFO_TYPE = @import("../win32/networking/win_sock.zig").WSC_PROVIDER_INFO_TYPE;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

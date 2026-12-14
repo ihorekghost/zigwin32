@@ -3,6 +3,103 @@
 // Section: Functions (192)
 //--------------------------------------------------------------------------------
 // TODO: this type is limited to platform 'windows6.0.6000'
+const HANDLE = @import("../win32/foundation.zig").HANDLE;
+const PSID = @import("../win32/foundation.zig").PSID;
+const FWP_BYTE_BLOB = @import("../win32/network_management/windows_filtering_platform.zig").FWP_BYTE_BLOB;
+const FWP_VALUE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWP_VALUE0;
+const FWPM_CALLOUT0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT0;
+const FWPM_CALLOUT_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT_CHANGE_CALLBACK0;
+const FWPM_CALLOUT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT_ENUM_TEMPLATE0;
+const FWPM_CALLOUT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT_SUBSCRIPTION0;
+const FWPM_CONNECTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION0;
+const FWPM_CONNECTION_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION_CALLBACK0;
+const FWPM_CONNECTION_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION_ENUM_TEMPLATE0;
+const FWPM_CONNECTION_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION_SUBSCRIPTION0;
+const FWPM_DYNAMIC_KEYWORD_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_DYNAMIC_KEYWORD_CALLBACK0;
+const FWPM_ENGINE_OPTION = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_ENGINE_OPTION;
+const FWPM_FILTER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER0;
+const FWPM_FILTER_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_CHANGE_CALLBACK0;
+const FWPM_FILTER_CONDITION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_CONDITION0;
+const FWPM_FILTER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_ENUM_TEMPLATE0;
+const FWPM_FILTER_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_SUBSCRIPTION0;
+const FWPM_LAYER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_LAYER0;
+const FWPM_LAYER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_LAYER_ENUM_TEMPLATE0;
+const FWPM_NET_EVENT0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT0;
+const FWPM_NET_EVENT1 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT1;
+const FWPM_NET_EVENT2 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT2;
+const FWPM_NET_EVENT3 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT3;
+const FWPM_NET_EVENT4 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT4;
+const FWPM_NET_EVENT5 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT5;
+const FWPM_NET_EVENT_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK0;
+const FWPM_NET_EVENT_CALLBACK1 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK1;
+const FWPM_NET_EVENT_CALLBACK2 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK2;
+const FWPM_NET_EVENT_CALLBACK3 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK3;
+const FWPM_NET_EVENT_CALLBACK4 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK4;
+const FWPM_NET_EVENT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_ENUM_TEMPLATE0;
+const FWPM_NET_EVENT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_SUBSCRIPTION0;
+const FWPM_PROVIDER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER0;
+const FWPM_PROVIDER_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CHANGE_CALLBACK0;
+const FWPM_PROVIDER_CONTEXT0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT0;
+const FWPM_PROVIDER_CONTEXT1 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT1;
+const FWPM_PROVIDER_CONTEXT2 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT2;
+const FWPM_PROVIDER_CONTEXT3 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT3;
+const FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0;
+const FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0;
+const FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0;
+const FWPM_PROVIDER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_ENUM_TEMPLATE0;
+const FWPM_PROVIDER_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_SUBSCRIPTION0;
+const FWPM_SESSION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SESSION0;
+const FWPM_SESSION_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SESSION_ENUM_TEMPLATE0;
+const FWPM_SUBLAYER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER0;
+const FWPM_SUBLAYER_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER_CHANGE_CALLBACK0;
+const FWPM_SUBLAYER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER_ENUM_TEMPLATE0;
+const FWPM_SUBLAYER_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER_SUBSCRIPTION0;
+const FWPM_SYSTEM_PORTS0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SYSTEM_PORTS0;
+const FWPM_SYSTEM_PORTS_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SYSTEM_PORTS_CALLBACK0;
+const FWPM_VSWITCH_EVENT_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_VSWITCH_EVENT_CALLBACK0;
+const FWPM_VSWITCH_EVENT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_VSWITCH_EVENT_SUBSCRIPTION0;
+const IKEEXT_SA_DETAILS0 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_DETAILS0;
+const IKEEXT_SA_DETAILS1 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_DETAILS1;
+const IKEEXT_SA_DETAILS2 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_DETAILS2;
+const IKEEXT_SA_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_ENUM_TEMPLATE0;
+const IKEEXT_STATISTICS0 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_STATISTICS0;
+const IKEEXT_STATISTICS1 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_STATISTICS1;
+const IPSEC_DOSP_STATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_DOSP_STATE0;
+const IPSEC_DOSP_STATE_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_DOSP_STATE_ENUM_TEMPLATE0;
+const IPSEC_DOSP_STATISTICS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_DOSP_STATISTICS0;
+const IPSEC_GETSPI0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_GETSPI0;
+const IPSEC_GETSPI1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_GETSPI1;
+const IPSEC_KEY_MANAGER0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_KEY_MANAGER0;
+const IPSEC_KEY_MANAGER_CALLBACKS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_KEY_MANAGER_CALLBACKS0;
+const IPSEC_SA_BUNDLE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_BUNDLE0;
+const IPSEC_SA_BUNDLE1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_BUNDLE1;
+const IPSEC_SA_CONTEXT0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT0;
+const IPSEC_SA_CONTEXT1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT1;
+const IPSEC_SA_CONTEXT_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT_CALLBACK0;
+const IPSEC_SA_CONTEXT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT_ENUM_TEMPLATE0;
+const IPSEC_SA_CONTEXT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT_SUBSCRIPTION0;
+const IPSEC_SA_DETAILS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_DETAILS0;
+const IPSEC_SA_DETAILS1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_DETAILS1;
+const IPSEC_SA_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_ENUM_TEMPLATE0;
+const IPSEC_STATISTICS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_STATISTICS0;
+const IPSEC_STATISTICS1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_STATISTICS1;
+const IPSEC_TRAFFIC0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_TRAFFIC0;
+const IPSEC_TRAFFIC1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_TRAFFIC1;
+const IPSEC_VIRTUAL_IF_TUNNEL_INFO0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_VIRTUAL_IF_TUNNEL_INFO0;
+const LPWSAOVERLAPPED_COMPLETION_ROUTINE = @import("../win32/networking/win_sock.zig").LPWSAOVERLAPPED_COMPLETION_ROUTINE;
+const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
+const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
+const SOCKET_PEER_TARGET_NAME = @import("../win32/networking/win_sock.zig").SOCKET_PEER_TARGET_NAME;
+const SOCKET_SECURITY_QUERY_INFO = @import("../win32/networking/win_sock.zig").SOCKET_SECURITY_QUERY_INFO;
+const SOCKET_SECURITY_QUERY_TEMPLATE = @import("../win32/networking/win_sock.zig").SOCKET_SECURITY_QUERY_TEMPLATE;
+const SOCKET_SECURITY_SETTINGS = @import("../win32/networking/win_sock.zig").SOCKET_SECURITY_SETTINGS;
+const ACL = @import("../win32/security.zig").ACL;
+const PSECURITY_DESCRIPTOR = @import("../win32/security.zig").PSECURITY_DESCRIPTOR;
+const SID = @import("../win32/security.zig").SID;
+const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
+const SEC_WINNT_AUTH_IDENTITY_W = @import("../win32/system/rpc.zig").SEC_WINNT_AUTH_IDENTITY_W;
+const Guid = @import("../win32/zig.zig").Guid;
+
 pub extern "fwpuclnt" fn FwpmCalloutAdd0(
     engineHandle: ?HANDLE,
     callout: ?*const FWPM_CALLOUT0,
@@ -1468,7 +1565,7 @@ pub extern "fwpuclnt" fn IPsecSaEnum1(
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "fwpuclnt" fn WSADeleteSocketPeerTargetName(
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     /// parameter "PeerAddrLen" is the size in bytes
     PeerAddr: ?*const SOCKADDR,
     PeerAddrLen: u32,
@@ -1478,7 +1575,7 @@ pub extern "fwpuclnt" fn WSADeleteSocketPeerTargetName(
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "fwpuclnt" fn WSAImpersonateSocketPeer(
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     /// parameter "PeerAddrLen" is the size in bytes
     PeerAddr: ?*const SOCKADDR,
     PeerAddrLen: u32,
@@ -1486,7 +1583,7 @@ pub extern "fwpuclnt" fn WSAImpersonateSocketPeer(
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "fwpuclnt" fn WSAQuerySocketSecurity(
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     /// parameter "SecurityQueryTemplateLen" is the size in bytes
     SecurityQueryTemplate: ?*const SOCKET_SECURITY_QUERY_TEMPLATE,
     SecurityQueryTemplateLen: u32,
@@ -1498,12 +1595,11 @@ pub extern "fwpuclnt" fn WSAQuerySocketSecurity(
 ) callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows6.0.6000'
-pub extern "fwpuclnt" fn WSARevertImpersonation(
-) callconv(.winapi) i32;
+pub extern "fwpuclnt" fn WSARevertImpersonation() callconv(.winapi) i32;
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "fwpuclnt" fn WSASetSocketPeerTargetName(
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     /// parameter "PeerTargetNameLen" is the size in bytes
     PeerTargetName: ?*const SOCKET_PEER_TARGET_NAME,
     PeerTargetNameLen: u32,
@@ -1513,7 +1609,7 @@ pub extern "fwpuclnt" fn WSASetSocketPeerTargetName(
 
 // TODO: this type is limited to platform 'windows6.0.6000'
 pub extern "fwpuclnt" fn WSASetSocketSecurity(
-    Socket: ?SOCKET,
+    Socket: SOCKET,
     /// parameter "SecuritySettingsLen" is the size in bytes
     SecuritySettings: ?*const SOCKET_SECURITY_SETTINGS,
     SecuritySettingsLen: u32,
@@ -1521,111 +1617,12 @@ pub extern "fwpuclnt" fn WSASetSocketSecurity(
     CompletionRoutine: ?LPWSAOVERLAPPED_COMPLETION_ROUTINE,
 ) callconv(.winapi) i32;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (96)
 //--------------------------------------------------------------------------------
-const Guid = @import("../win32/zig.zig").Guid;
-const ACL = @import("../win32/security.zig").ACL;
-const FWP_BYTE_BLOB = @import("../win32/network_management/windows_filtering_platform.zig").FWP_BYTE_BLOB;
-const FWP_VALUE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWP_VALUE0;
-const FWPM_CALLOUT0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT0;
-const FWPM_CALLOUT_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT_CHANGE_CALLBACK0;
-const FWPM_CALLOUT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT_ENUM_TEMPLATE0;
-const FWPM_CALLOUT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CALLOUT_SUBSCRIPTION0;
-const FWPM_CONNECTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION0;
-const FWPM_CONNECTION_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION_CALLBACK0;
-const FWPM_CONNECTION_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION_ENUM_TEMPLATE0;
-const FWPM_CONNECTION_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_CONNECTION_SUBSCRIPTION0;
-const FWPM_DYNAMIC_KEYWORD_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_DYNAMIC_KEYWORD_CALLBACK0;
-const FWPM_ENGINE_OPTION = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_ENGINE_OPTION;
-const FWPM_FILTER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER0;
-const FWPM_FILTER_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_CHANGE_CALLBACK0;
-const FWPM_FILTER_CONDITION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_CONDITION0;
-const FWPM_FILTER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_ENUM_TEMPLATE0;
-const FWPM_FILTER_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_FILTER_SUBSCRIPTION0;
-const FWPM_LAYER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_LAYER0;
-const FWPM_LAYER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_LAYER_ENUM_TEMPLATE0;
-const FWPM_NET_EVENT0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT0;
-const FWPM_NET_EVENT1 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT1;
-const FWPM_NET_EVENT2 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT2;
-const FWPM_NET_EVENT3 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT3;
-const FWPM_NET_EVENT4 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT4;
-const FWPM_NET_EVENT5 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT5;
-const FWPM_NET_EVENT_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK0;
-const FWPM_NET_EVENT_CALLBACK1 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK1;
-const FWPM_NET_EVENT_CALLBACK2 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK2;
-const FWPM_NET_EVENT_CALLBACK3 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK3;
-const FWPM_NET_EVENT_CALLBACK4 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_CALLBACK4;
-const FWPM_NET_EVENT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_ENUM_TEMPLATE0;
-const FWPM_NET_EVENT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_NET_EVENT_SUBSCRIPTION0;
-const FWPM_PROVIDER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER0;
-const FWPM_PROVIDER_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CHANGE_CALLBACK0;
-const FWPM_PROVIDER_CONTEXT0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT0;
-const FWPM_PROVIDER_CONTEXT1 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT1;
-const FWPM_PROVIDER_CONTEXT2 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT2;
-const FWPM_PROVIDER_CONTEXT3 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT3;
-const FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0;
-const FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0;
-const FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0;
-const FWPM_PROVIDER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_ENUM_TEMPLATE0;
-const FWPM_PROVIDER_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_PROVIDER_SUBSCRIPTION0;
-const FWPM_SESSION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SESSION0;
-const FWPM_SESSION_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SESSION_ENUM_TEMPLATE0;
-const FWPM_SUBLAYER0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER0;
-const FWPM_SUBLAYER_CHANGE_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER_CHANGE_CALLBACK0;
-const FWPM_SUBLAYER_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER_ENUM_TEMPLATE0;
-const FWPM_SUBLAYER_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SUBLAYER_SUBSCRIPTION0;
-const FWPM_SYSTEM_PORTS0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SYSTEM_PORTS0;
-const FWPM_SYSTEM_PORTS_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_SYSTEM_PORTS_CALLBACK0;
-const FWPM_VSWITCH_EVENT_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_VSWITCH_EVENT_CALLBACK0;
-const FWPM_VSWITCH_EVENT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").FWPM_VSWITCH_EVENT_SUBSCRIPTION0;
-const HANDLE = @import("../win32/foundation.zig").HANDLE;
-const IKEEXT_SA_DETAILS0 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_DETAILS0;
-const IKEEXT_SA_DETAILS1 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_DETAILS1;
-const IKEEXT_SA_DETAILS2 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_DETAILS2;
-const IKEEXT_SA_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_SA_ENUM_TEMPLATE0;
-const IKEEXT_STATISTICS0 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_STATISTICS0;
-const IKEEXT_STATISTICS1 = @import("../win32/network_management/windows_filtering_platform.zig").IKEEXT_STATISTICS1;
-const IPSEC_DOSP_STATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_DOSP_STATE0;
-const IPSEC_DOSP_STATE_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_DOSP_STATE_ENUM_TEMPLATE0;
-const IPSEC_DOSP_STATISTICS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_DOSP_STATISTICS0;
-const IPSEC_GETSPI0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_GETSPI0;
-const IPSEC_GETSPI1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_GETSPI1;
-const IPSEC_KEY_MANAGER0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_KEY_MANAGER0;
-const IPSEC_KEY_MANAGER_CALLBACKS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_KEY_MANAGER_CALLBACKS0;
-const IPSEC_SA_BUNDLE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_BUNDLE0;
-const IPSEC_SA_BUNDLE1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_BUNDLE1;
-const IPSEC_SA_CONTEXT0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT0;
-const IPSEC_SA_CONTEXT1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT1;
-const IPSEC_SA_CONTEXT_CALLBACK0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT_CALLBACK0;
-const IPSEC_SA_CONTEXT_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT_ENUM_TEMPLATE0;
-const IPSEC_SA_CONTEXT_SUBSCRIPTION0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_CONTEXT_SUBSCRIPTION0;
-const IPSEC_SA_DETAILS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_DETAILS0;
-const IPSEC_SA_DETAILS1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_DETAILS1;
-const IPSEC_SA_ENUM_TEMPLATE0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_SA_ENUM_TEMPLATE0;
-const IPSEC_STATISTICS0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_STATISTICS0;
-const IPSEC_STATISTICS1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_STATISTICS1;
-const IPSEC_TRAFFIC0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_TRAFFIC0;
-const IPSEC_TRAFFIC1 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_TRAFFIC1;
-const IPSEC_VIRTUAL_IF_TUNNEL_INFO0 = @import("../win32/network_management/windows_filtering_platform.zig").IPSEC_VIRTUAL_IF_TUNNEL_INFO0;
-const LPWSAOVERLAPPED_COMPLETION_ROUTINE = @import("../win32/networking/win_sock.zig").LPWSAOVERLAPPED_COMPLETION_ROUTINE;
-const OVERLAPPED = @import("../win32/system/io.zig").OVERLAPPED;
-const PSECURITY_DESCRIPTOR = @import("../win32/security.zig").PSECURITY_DESCRIPTOR;
-const PSID = @import("../win32/foundation.zig").PSID;
-const SEC_WINNT_AUTH_IDENTITY_W = @import("../win32/system/rpc.zig").SEC_WINNT_AUTH_IDENTITY_W;
-const SID = @import("../win32/security.zig").SID;
-const SOCKADDR = @import("../win32/networking/win_sock.zig").SOCKADDR;
-const SOCKET = @import("../win32/networking/win_sock.zig").SOCKET;
-const SOCKET_PEER_TARGET_NAME = @import("../win32/networking/win_sock.zig").SOCKET_PEER_TARGET_NAME;
-const SOCKET_SECURITY_QUERY_INFO = @import("../win32/networking/win_sock.zig").SOCKET_SECURITY_QUERY_INFO;
-const SOCKET_SECURITY_QUERY_TEMPLATE = @import("../win32/networking/win_sock.zig").SOCKET_SECURITY_QUERY_TEMPLATE;
-const SOCKET_SECURITY_SETTINGS = @import("../win32/networking/win_sock.zig").SOCKET_SECURITY_SETTINGS;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
