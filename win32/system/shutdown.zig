@@ -34,7 +34,7 @@ pub const EWX_REBOOT = EXIT_WINDOWS_FLAGS.REBOOT;
 pub const EWX_RESTARTAPPS = EXIT_WINDOWS_FLAGS.RESTARTAPPS;
 pub const EWX_SHUTDOWN = EXIT_WINDOWS_FLAGS.SHUTDOWN;
 
-pub const SHUTDOWN_FLAGS = packed struct(u32) {
+pub const SHUTDOWN_FLAGS = bitpack struct(u32) {
     FORCE_OTHERS: u1 = 0,
     FORCE_SELF: u1 = 0,
     RESTART: u1 = 0,
@@ -86,7 +86,7 @@ pub const SHUTDOWN_CHECK_SAFE_FOR_SERVER = SHUTDOWN_FLAGS{ .CHECK_SAFE_FOR_SERVE
 pub const SHUTDOWN_VAIL_CONTAINER = SHUTDOWN_FLAGS{ .VAIL_CONTAINER = 1 };
 pub const SHUTDOWN_SYSTEM_INITIATED = SHUTDOWN_FLAGS{ .SYSTEM_INITIATED = 1 };
 
-pub const SHUTDOWN_REASON = packed struct(u32) {
+pub const SHUTDOWN_REASON = bitpack struct(u32) {
     MINOR_MAINTENANCE: u1 = 0,
     MINOR_INSTALLATION: u1 = 0,
     MINOR_RECONFIG: u1 = 0,
@@ -120,7 +120,7 @@ pub const SHUTDOWN_REASON = packed struct(u32) {
     FLAG_USER_DEFINED: u1 = 0,
     FLAG_PLANNED: u1 = 0,
 };
-pub const SHTDN_REASON_NONE = SHUTDOWN_REASON{ };
+pub const SHTDN_REASON_NONE = SHUTDOWN_REASON{};
 pub const SHTDN_REASON_FLAG_COMMENT_REQUIRED = SHUTDOWN_REASON{ .FLAG_COMMENT_REQUIRED = 1 };
 pub const SHTDN_REASON_FLAG_DIRTY_PROBLEM_ID_REQUIRED = SHUTDOWN_REASON{ .FLAG_DIRTY_PROBLEM_ID_REQUIRED = 1 };
 pub const SHTDN_REASON_FLAG_CLEAN_UI = SHUTDOWN_REASON{ .FLAG_CLEAN_UI = 1 };
@@ -128,8 +128,8 @@ pub const SHTDN_REASON_FLAG_DIRTY_UI = SHUTDOWN_REASON{ .FLAG_DIRTY_UI = 1 };
 pub const SHTDN_REASON_FLAG_MOBILE_UI_RESERVED = SHUTDOWN_REASON{ .FLAG_MOBILE_UI_RESERVED = 1 };
 pub const SHTDN_REASON_FLAG_USER_DEFINED = SHUTDOWN_REASON{ .FLAG_USER_DEFINED = 1 };
 pub const SHTDN_REASON_FLAG_PLANNED = SHUTDOWN_REASON{ .FLAG_PLANNED = 1 };
-pub const SHTDN_REASON_MAJOR_OTHER = SHUTDOWN_REASON{ };
-pub const SHTDN_REASON_MAJOR_NONE = SHUTDOWN_REASON{ };
+pub const SHTDN_REASON_MAJOR_OTHER = SHUTDOWN_REASON{};
+pub const SHTDN_REASON_MAJOR_NONE = SHUTDOWN_REASON{};
 pub const SHTDN_REASON_MAJOR_HARDWARE = SHUTDOWN_REASON{ .MAJOR_HARDWARE = 1 };
 pub const SHTDN_REASON_MAJOR_OPERATINGSYSTEM = SHUTDOWN_REASON{ .MAJOR_OPERATINGSYSTEM = 1 };
 pub const SHTDN_REASON_MAJOR_SOFTWARE = SHUTDOWN_REASON{
@@ -150,7 +150,7 @@ pub const SHTDN_REASON_MAJOR_LEGACY_API = SHUTDOWN_REASON{
     .MAJOR_OPERATINGSYSTEM = 1,
     .MAJOR_APPLICATION = 1,
 };
-pub const SHTDN_REASON_MINOR_OTHER = SHUTDOWN_REASON{ };
+pub const SHTDN_REASON_MINOR_OTHER = SHUTDOWN_REASON{};
 pub const SHTDN_REASON_MINOR_NONE = SHUTDOWN_REASON{
     .MINOR_MAINTENANCE = 1,
     .MINOR_INSTALLATION = 1,
@@ -317,15 +317,12 @@ pub const SHTDN_REASON_VALID_BIT_MASK = SHUTDOWN_REASON{
     .FLAG_PLANNED = 1,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

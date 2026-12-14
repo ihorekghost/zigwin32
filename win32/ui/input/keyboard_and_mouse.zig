@@ -2,6 +2,8 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (133)
 //--------------------------------------------------------------------------------
+const HWND = @import("../../foundation.zig").HWND;
+
 pub const ACUTE = @as(u32, 769);
 pub const AX_KBD_DESKTOP_TYPE = @as(u32, 1);
 pub const BREVE = @as(u32, 774);
@@ -177,7 +179,7 @@ pub const HARDWAREINPUT = extern struct {
     wParamH: u16,
 };
 
-pub const HOT_KEY_MODIFIERS = packed struct(u32) {
+pub const HOT_KEY_MODIFIERS = bitpack struct(u32) {
     ALT: u1 = 0,
     CONTROL: u1 = 0,
     SHIFT: u1 = 0,
@@ -280,7 +282,7 @@ pub const KBDTABLES = extern struct {
     dwSubType: u32,
 };
 
-pub const KEYBD_EVENT_FLAGS = packed struct(u32) {
+pub const KEYBD_EVENT_FLAGS = bitpack struct(u32) {
     EXTENDEDKEY: u1 = 0,
     KEYUP: u1 = 0,
     UNICODE: u1 = 0,
@@ -381,7 +383,7 @@ pub const MODIFIERS = extern struct {
     ModNumber: [1]u8,
 };
 
-pub const MOUSE_EVENT_FLAGS = packed struct(u32) {
+pub const MOUSE_EVENT_FLAGS = bitpack struct(u32) {
     MOVE: u1 = 0,
     LEFTDOWN: u1 = 0,
     LEFTUP: u1 = 0,
@@ -453,7 +455,7 @@ pub const TRACKMOUSEEVENT = extern struct {
     dwHoverTime: u32,
 };
 
-pub const TRACKMOUSEEVENT_FLAGS = packed struct(u32) {
+pub const TRACKMOUSEEVENT_FLAGS = bitpack struct(u32) {
     HOVER: u1 = 0,
     LEAVE: u1 = 0,
     _2: u1 = 0,
@@ -1090,16 +1092,12 @@ pub const VSC_VK = extern struct {
     Vk: u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (1)
 //--------------------------------------------------------------------------------
-const HWND = @import("../../foundation.zig").HWND;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

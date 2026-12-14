@@ -2,6 +2,45 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (740)
 //--------------------------------------------------------------------------------
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const LUID = @import("../foundation.zig").LUID;
+const POINTL = @import("../foundation.zig").POINTL;
+const RECT = @import("../foundation.zig").RECT;
+const RECTL = @import("../foundation.zig").RECTL;
+const SIZE = @import("../foundation.zig").SIZE;
+const DD_CALLBACKS = @import("../graphics/direct_draw.zig").DD_CALLBACKS;
+const DD_DIRECTDRAW_GLOBAL = @import("../graphics/direct_draw.zig").DD_DIRECTDRAW_GLOBAL;
+const DD_HALINFO = @import("../graphics/direct_draw.zig").DD_HALINFO;
+const DD_PALETTECALLBACKS = @import("../graphics/direct_draw.zig").DD_PALETTECALLBACKS;
+const DD_SURFACE_LOCAL = @import("../graphics/direct_draw.zig").DD_SURFACE_LOCAL;
+const DD_SURFACECALLBACKS = @import("../graphics/direct_draw.zig").DD_SURFACECALLBACKS;
+const VIDEOMEMORY = @import("../graphics/direct_draw.zig").VIDEOMEMORY;
+const BLENDFUNCTION = @import("../graphics/gdi.zig").BLENDFUNCTION;
+const COLORADJUSTMENT = @import("../graphics/gdi.zig").COLORADJUSTMENT;
+const DESIGNVECTOR = @import("../graphics/gdi.zig").DESIGNVECTOR;
+const DEVMODEW = @import("../graphics/gdi.zig").DEVMODEW;
+const DISPLAYCONFIG_COLOR_ENCODING = @import("../graphics/gdi.zig").DISPLAYCONFIG_COLOR_ENCODING;
+const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
+const HDC = @import("../graphics/gdi.zig").HDC;
+const HPALETTE = @import("../graphics/gdi.zig").HPALETTE;
+const LOGFONTW = @import("../graphics/gdi.zig").LOGFONTW;
+const PANOSE = @import("../graphics/gdi.zig").PANOSE;
+const TRIVERTEX = @import("../graphics/gdi.zig").TRIVERTEX;
+const TTPOLYGONHEADER = @import("../graphics/gdi.zig").TTPOLYGONHEADER;
+const PIXELFORMATDESCRIPTOR = @import("../graphics/open_gl.zig").PIXELFORMATDESCRIPTOR;
+const IStream = @import("../system/com.zig").IStream;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const CHAR_INFO = @import("../system/console.zig").CHAR_INFO;
+const COORD = @import("../system/console.zig").COORD;
+const LOGCOLORSPACEW = @import("../ui/color_system.zig").LOGCOLORSPACEW;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const BITMAP_ARRAY_BYTE = @as(u32, 3);
 pub const BITMAP_BITS_BYTE_ALIGN = @as(u32, 8);
 pub const BITMAP_BITS_PIXEL = @as(u32, 1);
@@ -66,10 +105,10 @@ pub const DDI_DRIVER_VERSION_SP3 = @as(u32, 131075);
 pub const DDI_ERROR = @as(u32, 4294967295);
 pub const DEVHTADJF_ADDITIVE_DEVICE = @as(u32, 2);
 pub const DEVHTADJF_COLOR_DEVICE = @as(u32, 1);
-pub const DEVPKEY_Device_ActivityId = DEVPROPKEY { .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 4 };
-pub const DEVPKEY_Device_AdapterLuid = DEVPROPKEY { .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 3 };
-pub const DEVPKEY_Device_TerminalLuid = DEVPROPKEY { .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 2 };
-pub const DEVPKEY_IndirectDisplay = DEVPROPKEY { .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 1 };
+pub const DEVPKEY_Device_ActivityId = DEVPROPKEY{ .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 4 };
+pub const DEVPKEY_Device_AdapterLuid = DEVPROPKEY{ .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 3 };
+pub const DEVPKEY_Device_TerminalLuid = DEVPROPKEY{ .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 2 };
+pub const DEVPKEY_IndirectDisplay = DEVPROPKEY{ .fmtid = Guid.initString("c50a3f10-aa5c-4247-b830-d6a6f8eaa310"), .pid = 1 };
 pub const DISPLAYPOLICY_AC = @as(u32, 1);
 pub const DISPLAYPOLICY_DC = @as(u32, 2);
 pub const DM_DEFAULT = @as(u32, 1);
@@ -1576,13 +1615,6 @@ pub const FD_LIGATURE = extern struct {
     alig: [1]LIGATURE,
 };
 
-
-
-
-
-
-
-
 pub const FONT_IMAGE_INFO = extern struct {
     FontSize: COORD,
     ImageBits: ?*u8,
@@ -1630,7 +1662,7 @@ pub const FONTSIM = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const FREEOBJPROC = *const fn() callconv(.winapi) void;
+pub const FREEOBJPROC = *const fn () callconv(.winapi) void;
 
 pub const FSCNTL_SCREEN_INFO = extern struct {
     Position: COORD,
@@ -1770,67 +1802,67 @@ pub const GLYPHPOS = extern struct {
 };
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HBM = *opaque{};
+pub const HBM = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDEV = *opaque{};
+pub const HDEV = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDRVOBJ = *opaque{};
+pub const HDRVOBJ = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HFASTMUTEX = *opaque{};
+pub const HFASTMUTEX = *opaque {};
 
 // TODO: this type has a FreeFunc 'EngDeleteSemaphore', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HSEMAPHORE = *opaque{};
+pub const HSEMAPHORE = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HSURF = *opaque{};
+pub const HSURF = *opaque {};
 
 const IID_ICloneViewHelper_Value = Guid.initString("f6a3d4c4-5632-4d83-b0a1-fb88712b1eb7");
 pub const IID_ICloneViewHelper = &IID_ICloneViewHelper_Value;
 pub const ICloneViewHelper = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetConnectedIDs: *const fn(
+        GetConnectedIDs: *const fn (
             self: *const ICloneViewHelper,
             wszAdaptorName: ?[*:0]const u16,
             pulCount: ?*u32,
             pulID: ?*u32,
             ulFlags: u32,
         ) callconv(.winapi) HRESULT,
-        GetActiveTopology: *const fn(
+        GetActiveTopology: *const fn (
             self: *const ICloneViewHelper,
             wszAdaptorName: ?[*:0]const u16,
             ulSourceID: u32,
             pulCount: ?*u32,
             pulTargetID: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetActiveTopology: *const fn(
+        SetActiveTopology: *const fn (
             self: *const ICloneViewHelper,
             wszAdaptorName: ?[*:0]const u16,
             ulSourceID: u32,
             ulCount: u32,
             pulTargetID: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Commit: *const fn(
+        Commit: *const fn (
             self: *const ICloneViewHelper,
             fFinalCall: BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetConnectedIDs(self: *const ICloneViewHelper, wszAdaptorName: ?[*:0]const u16, pulCount: ?*u32, pulID: ?*u32, ulFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectedIDs(self: *const ICloneViewHelper, wszAdaptorName: ?[*:0]const u16, pulCount: ?*u32, pulID: ?*u32, ulFlags: u32) HRESULT {
         return self.vtable.GetConnectedIDs(self, wszAdaptorName, pulCount, pulID, ulFlags);
     }
-    pub fn GetActiveTopology(self: *const ICloneViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, pulCount: ?*u32, pulTargetID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetActiveTopology(self: *const ICloneViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, pulCount: ?*u32, pulTargetID: ?*u32) HRESULT {
         return self.vtable.GetActiveTopology(self, wszAdaptorName, ulSourceID, pulCount, pulTargetID);
     }
-    pub fn SetActiveTopology(self: *const ICloneViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, ulCount: u32, pulTargetID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetActiveTopology(self: *const ICloneViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, ulCount: u32, pulTargetID: ?*u32) HRESULT {
         return self.vtable.SetActiveTopology(self, wszAdaptorName, ulSourceID, ulCount, pulTargetID);
     }
-    pub fn Commit(self: *const ICloneViewHelper, fFinalCall: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Commit(self: *const ICloneViewHelper, fFinalCall: BOOL) HRESULT {
         return self.vtable.Commit(self, fFinalCall);
     }
 };
@@ -1844,8 +1876,6 @@ pub const IFIEXTRA = extern struct {
     aulReserved: [1]u32,
 };
 
-
-
 pub const INDIRECT_DISPLAY_INFO = extern struct {
     DisplayAdapterLuid: LUID,
     Flags: u32,
@@ -1858,57 +1888,57 @@ pub const IID_IViewHelper = &IID_IViewHelper_Value;
 pub const IViewHelper = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetConnectedIDs: *const fn(
+        GetConnectedIDs: *const fn (
             self: *const IViewHelper,
             wszAdaptorName: ?[*:0]const u16,
             pulCount: ?*u32,
             pulID: ?*u32,
             ulFlags: u32,
         ) callconv(.winapi) HRESULT,
-        GetActiveTopology: *const fn(
+        GetActiveTopology: *const fn (
             self: *const IViewHelper,
             wszAdaptorName: ?[*:0]const u16,
             ulSourceID: u32,
             pulCount: ?*u32,
             pulTargetID: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetActiveTopology: *const fn(
+        SetActiveTopology: *const fn (
             self: *const IViewHelper,
             wszAdaptorName: ?[*:0]const u16,
             ulSourceID: u32,
             ulCount: u32,
             pulTargetID: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Commit: *const fn(
+        Commit: *const fn (
             self: *const IViewHelper,
         ) callconv(.winapi) HRESULT,
-        SetConfiguration: *const fn(
+        SetConfiguration: *const fn (
             self: *const IViewHelper,
             pIStream: ?*IStream,
             pulStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetProceedOnNewConfiguration: *const fn(
+        GetProceedOnNewConfiguration: *const fn (
             self: *const IViewHelper,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetConnectedIDs(self: *const IViewHelper, wszAdaptorName: ?[*:0]const u16, pulCount: ?*u32, pulID: ?*u32, ulFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectedIDs(self: *const IViewHelper, wszAdaptorName: ?[*:0]const u16, pulCount: ?*u32, pulID: ?*u32, ulFlags: u32) HRESULT {
         return self.vtable.GetConnectedIDs(self, wszAdaptorName, pulCount, pulID, ulFlags);
     }
-    pub fn GetActiveTopology(self: *const IViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, pulCount: ?*u32, pulTargetID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetActiveTopology(self: *const IViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, pulCount: ?*u32, pulTargetID: ?*u32) HRESULT {
         return self.vtable.GetActiveTopology(self, wszAdaptorName, ulSourceID, pulCount, pulTargetID);
     }
-    pub fn SetActiveTopology(self: *const IViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, ulCount: u32, pulTargetID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetActiveTopology(self: *const IViewHelper, wszAdaptorName: ?[*:0]const u16, ulSourceID: u32, ulCount: u32, pulTargetID: ?*u32) HRESULT {
         return self.vtable.SetActiveTopology(self, wszAdaptorName, ulSourceID, ulCount, pulTargetID);
     }
-    pub fn Commit(self: *const IViewHelper) callconv(.@"inline") HRESULT {
+    pub inline fn Commit(self: *const IViewHelper) HRESULT {
         return self.vtable.Commit(self);
     }
-    pub fn SetConfiguration(self: *const IViewHelper, pIStream: ?*IStream, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetConfiguration(self: *const IViewHelper, pIStream: ?*IStream, pulStatus: ?*u32) HRESULT {
         return self.vtable.SetConfiguration(self, pIStream, pulStatus);
     }
-    pub fn GetProceedOnNewConfiguration(self: *const IViewHelper) callconv(.@"inline") HRESULT {
+    pub inline fn GetProceedOnNewConfiguration(self: *const IViewHelper) HRESULT {
         return self.vtable.GetProceedOnNewConfiguration(self);
     }
 };
@@ -1919,8 +1949,6 @@ pub const LIGATURE = extern struct {
     chglyph: u32,
     ahglyph: [1]u32,
 };
-
-
 
 pub const MC_COLOR_TEMPERATURE = enum(i32) {
     UNKNOWN = 0,
@@ -2216,15 +2244,14 @@ pub const PERBANDINFO = extern struct {
     ulVertRes: u32,
 };
 
-pub const PFN = *const fn(
-) callconv(.winapi) isize;
+pub const PFN = *const fn () callconv(.winapi) isize;
 
-pub const PFN_DrvAccumulateD3DDirtyRect = *const fn(
+pub const PFN_DrvAccumulateD3DDirtyRect = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*CDDDXGK_REDIRBITMAPPRESENTINFO,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvAlphaBlend = *const fn(
+pub const PFN_DrvAlphaBlend = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*CLIPOBJ,
@@ -2234,19 +2261,19 @@ pub const PFN_DrvAlphaBlend = *const fn(
     param6: ?*BLENDOBJ,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvAssertMode = *const fn(
+pub const PFN_DrvAssertMode = *const fn (
     param0: DHPDEV,
     param1: BOOL,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvAssociateSharedSurface = *const fn(
+pub const PFN_DrvAssociateSharedSurface = *const fn (
     param0: ?*SURFOBJ,
     param1: ?HANDLE,
     param2: ?HANDLE,
     param3: SIZE,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvBitBlt = *const fn(
+pub const PFN_DrvBitBlt = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*SURFOBJ,
@@ -2260,12 +2287,12 @@ pub const PFN_DrvBitBlt = *const fn(
     param10: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvCompletePDEV = *const fn(
+pub const PFN_DrvCompletePDEV = *const fn (
     param0: DHPDEV,
     param1: ?HDEV,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvCopyBits = *const fn(
+pub const PFN_DrvCopyBits = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*CLIPOBJ,
@@ -2274,13 +2301,13 @@ pub const PFN_DrvCopyBits = *const fn(
     param5: ?*POINTL,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvCreateDeviceBitmap = *const fn(
+pub const PFN_DrvCreateDeviceBitmap = *const fn (
     param0: DHPDEV,
     param1: SIZE,
     param2: u32,
 ) callconv(.winapi) ?HBITMAP;
 
-pub const PFN_DrvCreateDeviceBitmapEx = *const fn(
+pub const PFN_DrvCreateDeviceBitmapEx = *const fn (
     param0: DHPDEV,
     param1: SIZE,
     param2: u32,
@@ -2291,53 +2318,52 @@ pub const PFN_DrvCreateDeviceBitmapEx = *const fn(
     param7: ?*?HANDLE,
 ) callconv(.winapi) ?HBITMAP;
 
-pub const PFN_DrvDeleteDeviceBitmap = *const fn(
+pub const PFN_DrvDeleteDeviceBitmap = *const fn (
     param0: DHSURF,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvDeleteDeviceBitmapEx = *const fn(
+pub const PFN_DrvDeleteDeviceBitmapEx = *const fn (
     param0: DHSURF,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvDeriveSurface = *const fn(
+pub const PFN_DrvDeriveSurface = *const fn (
     param0: ?*DD_DIRECTDRAW_GLOBAL,
     param1: ?*DD_SURFACE_LOCAL,
 ) callconv(.winapi) ?HBITMAP;
 
-pub const PFN_DrvDescribePixelFormat = *const fn(
+pub const PFN_DrvDescribePixelFormat = *const fn (
     param0: DHPDEV,
     param1: i32,
     param2: u32,
     param3: ?*PIXELFORMATDESCRIPTOR,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvDestroyFont = *const fn(
+pub const PFN_DrvDestroyFont = *const fn (
     param0: ?*FONTOBJ,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvDisableDirectDraw = *const fn(
+pub const PFN_DrvDisableDirectDraw = *const fn (
     param0: DHPDEV,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvDisableDriver = *const fn(
-) callconv(.winapi) void;
+pub const PFN_DrvDisableDriver = *const fn () callconv(.winapi) void;
 
-pub const PFN_DrvDisablePDEV = *const fn(
+pub const PFN_DrvDisablePDEV = *const fn (
     param0: DHPDEV,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvDisableSurface = *const fn(
+pub const PFN_DrvDisableSurface = *const fn (
     param0: DHPDEV,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvDitherColor = *const fn(
+pub const PFN_DrvDitherColor = *const fn (
     param0: DHPDEV,
     param1: u32,
     param2: u32,
     param3: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvDrawEscape = *const fn(
+pub const PFN_DrvDrawEscape = *const fn (
     param0: ?*SURFOBJ,
     param1: u32,
     param2: ?*CLIPOBJ,
@@ -2346,20 +2372,20 @@ pub const PFN_DrvDrawEscape = *const fn(
     param5: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvEnableDirectDraw = *const fn(
+pub const PFN_DrvEnableDirectDraw = *const fn (
     param0: DHPDEV,
     param1: ?*DD_CALLBACKS,
     param2: ?*DD_SURFACECALLBACKS,
     param3: ?*DD_PALETTECALLBACKS,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvEnableDriver = *const fn(
+pub const PFN_DrvEnableDriver = *const fn (
     param0: u32,
     param1: u32,
     param2: ?*DRVENABLEDATA,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvEnablePDEV = *const fn(
+pub const PFN_DrvEnablePDEV = *const fn (
     param0: ?*DEVMODEW,
     param1: ?[*:0]u16,
     param2: u32,
@@ -2373,23 +2399,23 @@ pub const PFN_DrvEnablePDEV = *const fn(
     param10: ?HANDLE,
 ) callconv(.winapi) DHPDEV;
 
-pub const PFN_DrvEnableSurface = *const fn(
+pub const PFN_DrvEnableSurface = *const fn (
     param0: DHPDEV,
 ) callconv(.winapi) ?HSURF;
 
-pub const PFN_DrvEndDoc = *const fn(
+pub const PFN_DrvEndDoc = *const fn (
     pso: ?*SURFOBJ,
     fl: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvEndDxInterop = *const fn(
+pub const PFN_DrvEndDxInterop = *const fn (
     param0: ?*SURFOBJ,
     param1: BOOL,
     param2: ?*BOOL,
     KernelModeDeviceHandle: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvEscape = *const fn(
+pub const PFN_DrvEscape = *const fn (
     param0: ?*SURFOBJ,
     param1: u32,
     param2: u32,
@@ -2398,7 +2424,7 @@ pub const PFN_DrvEscape = *const fn(
     param5: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvFillPath = *const fn(
+pub const PFN_DrvFillPath = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*PATHOBJ,
     param2: ?*CLIPOBJ,
@@ -2408,7 +2434,7 @@ pub const PFN_DrvFillPath = *const fn(
     param6: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvFontManagement = *const fn(
+pub const PFN_DrvFontManagement = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*FONTOBJ,
     param2: u32,
@@ -2418,12 +2444,12 @@ pub const PFN_DrvFontManagement = *const fn(
     param6: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvFree = *const fn(
+pub const PFN_DrvFree = *const fn (
     param0: ?*anyopaque,
     param1: usize,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvGetDirectDrawInfo = *const fn(
+pub const PFN_DrvGetDirectDrawInfo = *const fn (
     param0: DHPDEV,
     param1: ?*DD_HALINFO,
     param2: ?*u32,
@@ -2432,23 +2458,23 @@ pub const PFN_DrvGetDirectDrawInfo = *const fn(
     param5: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvGetGlyphMode = *const fn(
+pub const PFN_DrvGetGlyphMode = *const fn (
     dhpdev: DHPDEV,
     pfo: ?*FONTOBJ,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvGetModes = *const fn(
+pub const PFN_DrvGetModes = *const fn (
     param0: ?HANDLE,
     param1: u32,
     param2: ?*DEVMODEW,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvGetTrueTypeFile = *const fn(
+pub const PFN_DrvGetTrueTypeFile = *const fn (
     param0: usize,
     param1: ?*u32,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFN_DrvGradientFill = *const fn(
+pub const PFN_DrvGradientFill = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*CLIPOBJ,
     param2: ?*XLATEOBJ,
@@ -2461,14 +2487,14 @@ pub const PFN_DrvGradientFill = *const fn(
     param9: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvIcmCheckBitmapBits = *const fn(
+pub const PFN_DrvIcmCheckBitmapBits = *const fn (
     param0: DHPDEV,
     param1: ?HANDLE,
     param2: ?*SURFOBJ,
     param3: ?*u8,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvIcmCreateColorTransform = *const fn(
+pub const PFN_DrvIcmCreateColorTransform = *const fn (
     param0: DHPDEV,
     param1: ?*LOGCOLORSPACEW,
     param2: ?*anyopaque,
@@ -2480,18 +2506,18 @@ pub const PFN_DrvIcmCreateColorTransform = *const fn(
     param8: u32,
 ) callconv(.winapi) ?HANDLE;
 
-pub const PFN_DrvIcmDeleteColorTransform = *const fn(
+pub const PFN_DrvIcmDeleteColorTransform = *const fn (
     param0: DHPDEV,
     param1: ?HANDLE,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvIcmSetDeviceGammaRamp = *const fn(
+pub const PFN_DrvIcmSetDeviceGammaRamp = *const fn (
     param0: DHPDEV,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvLineTo = *const fn(
+pub const PFN_DrvLineTo = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*CLIPOBJ,
     param2: ?*BRUSHOBJ,
@@ -2503,7 +2529,7 @@ pub const PFN_DrvLineTo = *const fn(
     param8: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvLoadFontFile = *const fn(
+pub const PFN_DrvLoadFontFile = *const fn (
     param0: u32,
     param1: ?*usize,
     param2: ?*?*anyopaque,
@@ -2513,30 +2539,30 @@ pub const PFN_DrvLoadFontFile = *const fn(
     param6: u32,
 ) callconv(.winapi) usize;
 
-pub const PFN_DrvLockDisplayArea = *const fn(
+pub const PFN_DrvLockDisplayArea = *const fn (
     param0: DHPDEV,
     param1: ?*RECTL,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvMovePointer = *const fn(
+pub const PFN_DrvMovePointer = *const fn (
     pso: ?*SURFOBJ,
     x: i32,
     y: i32,
     prcl: ?*RECTL,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvNextBand = *const fn(
+pub const PFN_DrvNextBand = *const fn (
     param0: ?*SURFOBJ,
     ppointl: ?*POINTL,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvNotify = *const fn(
+pub const PFN_DrvNotify = *const fn (
     param0: ?*SURFOBJ,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvPaint = *const fn(
+pub const PFN_DrvPaint = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*CLIPOBJ,
     param2: ?*BRUSHOBJ,
@@ -2544,7 +2570,7 @@ pub const PFN_DrvPaint = *const fn(
     param4: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvPlgBlt = *const fn(
+pub const PFN_DrvPlgBlt = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*SURFOBJ,
@@ -2558,7 +2584,7 @@ pub const PFN_DrvPlgBlt = *const fn(
     param10: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvQueryAdvanceWidths = *const fn(
+pub const PFN_DrvQueryAdvanceWidths = *const fn (
     param0: DHPDEV,
     param1: ?*FONTOBJ,
     param2: u32,
@@ -2567,7 +2593,7 @@ pub const PFN_DrvQueryAdvanceWidths = *const fn(
     param5: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvQueryDeviceSupport = *const fn(
+pub const PFN_DrvQueryDeviceSupport = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*XLATEOBJ,
     param2: ?*XFORMOBJ,
@@ -2578,19 +2604,19 @@ pub const PFN_DrvQueryDeviceSupport = *const fn(
     param7: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvQueryFont = *const fn(
+pub const PFN_DrvQueryFont = *const fn (
     param0: DHPDEV,
     param1: usize,
     param2: u32,
     param3: ?*usize,
 ) callconv(.winapi) ?*IFIMETRICS;
 
-pub const PFN_DrvQueryFontCaps = *const fn(
+pub const PFN_DrvQueryFontCaps = *const fn (
     param0: u32,
     param1: ?*u32,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvQueryFontData = *const fn(
+pub const PFN_DrvQueryFontData = *const fn (
     param0: DHPDEV,
     param1: ?*FONTOBJ,
     param2: u32,
@@ -2600,14 +2626,14 @@ pub const PFN_DrvQueryFontData = *const fn(
     param6: u32,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvQueryFontFile = *const fn(
+pub const PFN_DrvQueryFontFile = *const fn (
     param0: usize,
     param1: u32,
     param2: u32,
     param3: ?*u32,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvQueryFontTree = *const fn(
+pub const PFN_DrvQueryFontTree = *const fn (
     param0: DHPDEV,
     param1: usize,
     param2: u32,
@@ -2615,22 +2641,22 @@ pub const PFN_DrvQueryFontTree = *const fn(
     param4: ?*usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFN_DrvQueryGlyphAttrs = *const fn(
+pub const PFN_DrvQueryGlyphAttrs = *const fn (
     param0: ?*FONTOBJ,
     param1: u32,
 ) callconv(.winapi) ?*FD_GLYPHATTR;
 
-pub const PFN_DrvQueryPerBandInfo = *const fn(
+pub const PFN_DrvQueryPerBandInfo = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*PERBANDINFO,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvQuerySpoolType = *const fn(
+pub const PFN_DrvQuerySpoolType = *const fn (
     dhpdev: DHPDEV,
     pwchType: ?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvQueryTrueTypeOutline = *const fn(
+pub const PFN_DrvQueryTrueTypeOutline = *const fn (
     param0: DHPDEV,
     param1: ?*FONTOBJ,
     param2: u32,
@@ -2640,7 +2666,7 @@ pub const PFN_DrvQueryTrueTypeOutline = *const fn(
     param6: ?*TTPOLYGONHEADER,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvQueryTrueTypeSection = *const fn(
+pub const PFN_DrvQueryTrueTypeSection = *const fn (
     param0: u32,
     param1: u32,
     param2: u32,
@@ -2648,7 +2674,7 @@ pub const PFN_DrvQueryTrueTypeSection = *const fn(
     param4: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvQueryTrueTypeTable = *const fn(
+pub const PFN_DrvQueryTrueTypeTable = *const fn (
     param0: usize,
     param1: u32,
     param2: u32,
@@ -2659,7 +2685,7 @@ pub const PFN_DrvQueryTrueTypeTable = *const fn(
     param7: ?*u32,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvRealizeBrush = *const fn(
+pub const PFN_DrvRealizeBrush = *const fn (
     param0: ?*BRUSHOBJ,
     param1: ?*SURFOBJ,
     param2: ?*SURFOBJ,
@@ -2668,7 +2694,7 @@ pub const PFN_DrvRealizeBrush = *const fn(
     param5: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvRenderHint = *const fn(
+pub const PFN_DrvRenderHint = *const fn (
     dhpdev: DHPDEV,
     NotifyCode: u32,
     Length: usize,
@@ -2676,28 +2702,28 @@ pub const PFN_DrvRenderHint = *const fn(
     Data: ?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const PFN_DrvResetDevice = *const fn(
+pub const PFN_DrvResetDevice = *const fn (
     param0: DHPDEV,
     param1: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvResetPDEV = *const fn(
+pub const PFN_DrvResetPDEV = *const fn (
     dhpdevOld: DHPDEV,
     dhpdevNew: DHPDEV,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSaveScreenBits = *const fn(
+pub const PFN_DrvSaveScreenBits = *const fn (
     param0: ?*SURFOBJ,
     param1: u32,
     param2: usize,
     param3: ?*RECTL,
 ) callconv(.winapi) usize;
 
-pub const PFN_DrvSendPage = *const fn(
+pub const PFN_DrvSendPage = *const fn (
     param0: ?*SURFOBJ,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSetPalette = *const fn(
+pub const PFN_DrvSetPalette = *const fn (
     param0: DHPDEV,
     param1: ?*PALOBJ,
     param2: u32,
@@ -2705,13 +2731,13 @@ pub const PFN_DrvSetPalette = *const fn(
     param4: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSetPixelFormat = *const fn(
+pub const PFN_DrvSetPixelFormat = *const fn (
     param0: ?*SURFOBJ,
     param1: i32,
     param2: ?HWND,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSetPointerShape = *const fn(
+pub const PFN_DrvSetPointerShape = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*SURFOBJ,
@@ -2724,28 +2750,28 @@ pub const PFN_DrvSetPointerShape = *const fn(
     param9: u32,
 ) callconv(.winapi) u32;
 
-pub const PFN_DrvStartBanding = *const fn(
+pub const PFN_DrvStartBanding = *const fn (
     param0: ?*SURFOBJ,
     ppointl: ?*POINTL,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStartDoc = *const fn(
+pub const PFN_DrvStartDoc = *const fn (
     pso: ?*SURFOBJ,
     pwszDocName: ?[*:0]u16,
     dwJobId: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStartDxInterop = *const fn(
+pub const PFN_DrvStartDxInterop = *const fn (
     param0: ?*SURFOBJ,
     param1: BOOL,
     KernelModeDeviceHandle: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStartPage = *const fn(
+pub const PFN_DrvStartPage = *const fn (
     pso: ?*SURFOBJ,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStretchBlt = *const fn(
+pub const PFN_DrvStretchBlt = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*SURFOBJ,
@@ -2759,7 +2785,7 @@ pub const PFN_DrvStretchBlt = *const fn(
     param10: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStretchBltROP = *const fn(
+pub const PFN_DrvStretchBltROP = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*SURFOBJ,
@@ -2775,7 +2801,7 @@ pub const PFN_DrvStretchBltROP = *const fn(
     param12: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStrokeAndFillPath = *const fn(
+pub const PFN_DrvStrokeAndFillPath = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*PATHOBJ,
     param2: ?*CLIPOBJ,
@@ -2788,7 +2814,7 @@ pub const PFN_DrvStrokeAndFillPath = *const fn(
     param9: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvStrokePath = *const fn(
+pub const PFN_DrvStrokePath = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*PATHOBJ,
     param2: ?*CLIPOBJ,
@@ -2799,33 +2825,33 @@ pub const PFN_DrvStrokePath = *const fn(
     param7: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSurfaceComplete = *const fn(
+pub const PFN_DrvSurfaceComplete = *const fn (
     param0: DHPDEV,
     param1: ?HANDLE,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSwapBuffers = *const fn(
+pub const PFN_DrvSwapBuffers = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*WNDOBJ,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvSynchronize = *const fn(
+pub const PFN_DrvSynchronize = *const fn (
     param0: DHPDEV,
     param1: ?*RECTL,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvSynchronizeRedirectionBitmaps = *const fn(
+pub const PFN_DrvSynchronizeRedirectionBitmaps = *const fn (
     param0: DHPDEV,
     param1: ?*u64,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PFN_DrvSynchronizeSurface = *const fn(
+pub const PFN_DrvSynchronizeSurface = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*RECTL,
     param2: u32,
 ) callconv(.winapi) void;
 
-pub const PFN_DrvTextOut = *const fn(
+pub const PFN_DrvTextOut = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*STROBJ,
     param2: ?*FONTOBJ,
@@ -2838,7 +2864,7 @@ pub const PFN_DrvTextOut = *const fn(
     param9: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvTransparentBlt = *const fn(
+pub const PFN_DrvTransparentBlt = *const fn (
     param0: ?*SURFOBJ,
     param1: ?*SURFOBJ,
     param2: ?*CLIPOBJ,
@@ -2849,57 +2875,57 @@ pub const PFN_DrvTransparentBlt = *const fn(
     param7: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvUnloadFontFile = *const fn(
+pub const PFN_DrvUnloadFontFile = *const fn (
     param0: usize,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvUnlockDisplayArea = *const fn(
+pub const PFN_DrvUnlockDisplayArea = *const fn (
     param0: DHPDEV,
     param1: ?*RECTL,
 ) callconv(.winapi) void;
 
-pub const PFN_EngCombineRgn = *const fn(
+pub const PFN_EngCombineRgn = *const fn (
     hrgnTrg: ?HANDLE,
     hrgnSrc1: ?HANDLE,
     hrgnSrc2: ?HANDLE,
     imode: i32,
 ) callconv(.winapi) i32;
 
-pub const PFN_EngCopyRgn = *const fn(
+pub const PFN_EngCopyRgn = *const fn (
     hrgnDst: ?HANDLE,
     hrgnSrc: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const PFN_EngCreateRectRgn = *const fn(
+pub const PFN_EngCreateRectRgn = *const fn (
     left: i32,
     top: i32,
     right: i32,
     bottom: i32,
 ) callconv(.winapi) ?HANDLE;
 
-pub const PFN_EngDeleteRgn = *const fn(
+pub const PFN_EngDeleteRgn = *const fn (
     hrgn: ?HANDLE,
 ) callconv(.winapi) void;
 
-pub const PFN_EngIntersectRgn = *const fn(
+pub const PFN_EngIntersectRgn = *const fn (
     hrgnResult: ?HANDLE,
     hRgnA: ?HANDLE,
     hRgnB: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const PFN_EngSubtractRgn = *const fn(
+pub const PFN_EngSubtractRgn = *const fn (
     hrgnResult: ?HANDLE,
     hRgnA: ?HANDLE,
     hRgnB: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const PFN_EngUnionRgn = *const fn(
+pub const PFN_EngUnionRgn = *const fn (
     hrgnResult: ?HANDLE,
     hRgnA: ?HANDLE,
     hRgnB: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const PFN_EngXorRgn = *const fn(
+pub const PFN_EngXorRgn = *const fn (
     hrgnResult: ?HANDLE,
     hRgnA: ?HANDLE,
     hRgnB: ?HANDLE,
@@ -2909,8 +2935,6 @@ pub const PHYSICAL_MONITOR = extern struct {
     hPhysicalMonitor: ?HANDLE align(1),
     szPhysicalMonitorDescription: [128]u16 align(1),
 };
-
-
 
 pub const POINTFIX = extern struct {
     x: i32,
@@ -2922,11 +2946,11 @@ pub const POINTQF = extern struct {
     y: LARGE_INTEGER,
 };
 
-pub const PVIDEO_WIN32K_CALLOUT = *const fn(
+pub const PVIDEO_WIN32K_CALLOUT = *const fn (
     Params: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const QUERY_DISPLAY_CONFIG_FLAGS = packed struct(u32) {
+pub const QUERY_DISPLAY_CONFIG_FLAGS = bitpack struct(u32) {
     ALL_PATHS: u1 = 0,
     ONLY_ACTIVE_PATHS: u1 = 0,
     DATABASE_CURRENT: u1 = 0,
@@ -2983,7 +3007,7 @@ pub const SET_ACTIVE_COLOR_PROFILE_NAME = extern struct {
     ColorProfileName: [1]u16,
 };
 
-pub const SET_DISPLAY_CONFIG_FLAGS = packed struct(u32) {
+pub const SET_DISPLAY_CONFIG_FLAGS = bitpack struct(u32) {
     TOPOLOGY_INTERNAL: u1 = 0,
     TOPOLOGY_CLONE: u1 = 0,
     TOPOLOGY_EXTEND: u1 = 0,
@@ -3040,7 +3064,7 @@ pub const SDC_ALLOW_PATH_ORDER_CHANGES = SET_DISPLAY_CONFIG_FLAGS{ .ALLOW_PATH_O
 pub const SDC_VIRTUAL_MODE_AWARE = SET_DISPLAY_CONFIG_FLAGS{ .VIRTUAL_MODE_AWARE = 1 };
 pub const SDC_VIRTUAL_REFRESH_RATE_AWARE = SET_DISPLAY_CONFIG_FLAGS{ .VIRTUAL_REFRESH_RATE_AWARE = 1 };
 
-pub const SORTCOMP = *const fn(
+pub const SORTCOMP = *const fn (
     pv1: ?*const anyopaque,
     pv2: ?*const anyopaque,
 ) callconv(.winapi) i32;
@@ -3482,12 +3506,10 @@ pub const WNDOBJ = extern struct {
     psoOwner: ?*SURFOBJ,
 };
 
-pub const WNDOBJCHANGEPROC = *const fn(
+pub const WNDOBJCHANGEPROC = *const fn (
     pwo: ?*WNDOBJ,
     fl: u32,
 ) callconv(.winapi) void;
-
-
 
 pub const XFORMOBJ = extern struct {
     ulReserved: u32,
@@ -3502,7 +3524,7 @@ pub const XLATEOBJ = extern struct {
     pulXlate: ?*u32,
 };
 
-pub const FD_XFORM = switch(@import("../zig.zig").arch) {
+pub const FD_XFORM = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         eXX: f32,
         eXY: f32,
@@ -3516,7 +3538,7 @@ pub const FD_XFORM = switch(@import("../zig.zig").arch) {
         eYY: u32,
     },
 };
-pub const FLOAT_LONG = switch(@import("../zig.zig").arch) {
+pub const FLOAT_LONG = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern union {
         e: f32,
         l: i32,
@@ -3526,14 +3548,14 @@ pub const FLOAT_LONG = switch(@import("../zig.zig").arch) {
         l: i32,
     },
 };
-pub const FLOATOBJ = switch(@import("../zig.zig").arch) {
+pub const FLOATOBJ = switch (@import("../zig.zig").arch) {
     .X86 => extern struct {
         ul1: u32,
         ul2: u32,
     },
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const FLOATOBJ_XFORM = switch(@import("../zig.zig").arch) {
+pub const FLOATOBJ_XFORM = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         eM11: f32,
         eM12: f32,
@@ -3551,7 +3573,7 @@ pub const FLOATOBJ_XFORM = switch(@import("../zig.zig").arch) {
         eDy: FLOATOBJ,
     },
 };
-pub const IFIMETRICS = switch(@import("../zig.zig").arch) {
+pub const IFIMETRICS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cjThis: u32,
         cjIfiExtra: u32,
@@ -3676,7 +3698,7 @@ pub const IFIMETRICS = switch(@import("../zig.zig").arch) {
         panose: PANOSE,
     },
 };
-pub const LINEATTRS = switch(@import("../zig.zig").arch) {
+pub const LINEATTRS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         fl: u32,
         iJoin: u32,
@@ -3698,7 +3720,7 @@ pub const LINEATTRS = switch(@import("../zig.zig").arch) {
         elStyleState: FLOAT_LONG,
     },
 };
-pub const POINTE = switch(@import("../zig.zig").arch) {
+pub const POINTE = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         x: f32,
         y: f32,
@@ -3708,7 +3730,7 @@ pub const POINTE = switch(@import("../zig.zig").arch) {
         y: u32,
     },
 };
-pub const XFORML = switch(@import("../zig.zig").arch) {
+pub const XFORML = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         eM11: f32,
         eM12: f32,
@@ -3730,150 +3752,308 @@ pub const XFORML = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (39)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const BLENDFUNCTION = @import("../graphics/gdi.zig").BLENDFUNCTION;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const CHAR_INFO = @import("../system/console.zig").CHAR_INFO;
-const COLORADJUSTMENT = @import("../graphics/gdi.zig").COLORADJUSTMENT;
-const COORD = @import("../system/console.zig").COORD;
-const DD_CALLBACKS = @import("../graphics/direct_draw.zig").DD_CALLBACKS;
-const DD_DIRECTDRAW_GLOBAL = @import("../graphics/direct_draw.zig").DD_DIRECTDRAW_GLOBAL;
-const DD_HALINFO = @import("../graphics/direct_draw.zig").DD_HALINFO;
-const DD_PALETTECALLBACKS = @import("../graphics/direct_draw.zig").DD_PALETTECALLBACKS;
-const DD_SURFACE_LOCAL = @import("../graphics/direct_draw.zig").DD_SURFACE_LOCAL;
-const DD_SURFACECALLBACKS = @import("../graphics/direct_draw.zig").DD_SURFACECALLBACKS;
-const DESIGNVECTOR = @import("../graphics/gdi.zig").DESIGNVECTOR;
-const DEVMODEW = @import("../graphics/gdi.zig").DEVMODEW;
-const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
-const DISPLAYCONFIG_COLOR_ENCODING = @import("../graphics/gdi.zig").DISPLAYCONFIG_COLOR_ENCODING;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
-const HDC = @import("../graphics/gdi.zig").HDC;
-const HPALETTE = @import("../graphics/gdi.zig").HPALETTE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IStream = @import("../system/com.zig").IStream;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const LOGCOLORSPACEW = @import("../ui/color_system.zig").LOGCOLORSPACEW;
-const LOGFONTW = @import("../graphics/gdi.zig").LOGFONTW;
-const LUID = @import("../foundation.zig").LUID;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
-const PANOSE = @import("../graphics/gdi.zig").PANOSE;
-const PIXELFORMATDESCRIPTOR = @import("../graphics/open_gl.zig").PIXELFORMATDESCRIPTOR;
-const POINTL = @import("../foundation.zig").POINTL;
-const RECT = @import("../foundation.zig").RECT;
-const RECTL = @import("../foundation.zig").RECTL;
-const SIZE = @import("../foundation.zig").SIZE;
-const TRIVERTEX = @import("../graphics/gdi.zig").TRIVERTEX;
-const TTPOLYGONHEADER = @import("../graphics/gdi.zig").TTPOLYGONHEADER;
-const VIDEOMEMORY = @import("../graphics/direct_draw.zig").VIDEOMEMORY;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PFN")) { _ = PFN; }
-    if (@hasDecl(@This(), "PFN_DrvAccumulateD3DDirtyRect")) { _ = PFN_DrvAccumulateD3DDirtyRect; }
-    if (@hasDecl(@This(), "PFN_DrvAlphaBlend")) { _ = PFN_DrvAlphaBlend; }
-    if (@hasDecl(@This(), "PFN_DrvAssertMode")) { _ = PFN_DrvAssertMode; }
-    if (@hasDecl(@This(), "PFN_DrvAssociateSharedSurface")) { _ = PFN_DrvAssociateSharedSurface; }
-    if (@hasDecl(@This(), "PFN_DrvBitBlt")) { _ = PFN_DrvBitBlt; }
-    if (@hasDecl(@This(), "PFN_DrvCompletePDEV")) { _ = PFN_DrvCompletePDEV; }
-    if (@hasDecl(@This(), "PFN_DrvCopyBits")) { _ = PFN_DrvCopyBits; }
-    if (@hasDecl(@This(), "PFN_DrvCreateDeviceBitmap")) { _ = PFN_DrvCreateDeviceBitmap; }
-    if (@hasDecl(@This(), "PFN_DrvCreateDeviceBitmapEx")) { _ = PFN_DrvCreateDeviceBitmapEx; }
-    if (@hasDecl(@This(), "PFN_DrvDeleteDeviceBitmap")) { _ = PFN_DrvDeleteDeviceBitmap; }
-    if (@hasDecl(@This(), "PFN_DrvDeleteDeviceBitmapEx")) { _ = PFN_DrvDeleteDeviceBitmapEx; }
-    if (@hasDecl(@This(), "PFN_DrvDeriveSurface")) { _ = PFN_DrvDeriveSurface; }
-    if (@hasDecl(@This(), "PFN_DrvDescribePixelFormat")) { _ = PFN_DrvDescribePixelFormat; }
-    if (@hasDecl(@This(), "PFN_DrvDestroyFont")) { _ = PFN_DrvDestroyFont; }
-    if (@hasDecl(@This(), "PFN_DrvDisableDirectDraw")) { _ = PFN_DrvDisableDirectDraw; }
-    if (@hasDecl(@This(), "PFN_DrvDisableDriver")) { _ = PFN_DrvDisableDriver; }
-    if (@hasDecl(@This(), "PFN_DrvDisablePDEV")) { _ = PFN_DrvDisablePDEV; }
-    if (@hasDecl(@This(), "PFN_DrvDisableSurface")) { _ = PFN_DrvDisableSurface; }
-    if (@hasDecl(@This(), "PFN_DrvDitherColor")) { _ = PFN_DrvDitherColor; }
-    if (@hasDecl(@This(), "PFN_DrvDrawEscape")) { _ = PFN_DrvDrawEscape; }
-    if (@hasDecl(@This(), "PFN_DrvEnableDirectDraw")) { _ = PFN_DrvEnableDirectDraw; }
-    if (@hasDecl(@This(), "PFN_DrvEnableDriver")) { _ = PFN_DrvEnableDriver; }
-    if (@hasDecl(@This(), "PFN_DrvEnablePDEV")) { _ = PFN_DrvEnablePDEV; }
-    if (@hasDecl(@This(), "PFN_DrvEnableSurface")) { _ = PFN_DrvEnableSurface; }
-    if (@hasDecl(@This(), "PFN_DrvEndDoc")) { _ = PFN_DrvEndDoc; }
-    if (@hasDecl(@This(), "PFN_DrvEndDxInterop")) { _ = PFN_DrvEndDxInterop; }
-    if (@hasDecl(@This(), "PFN_DrvEscape")) { _ = PFN_DrvEscape; }
-    if (@hasDecl(@This(), "PFN_DrvFillPath")) { _ = PFN_DrvFillPath; }
-    if (@hasDecl(@This(), "PFN_DrvFontManagement")) { _ = PFN_DrvFontManagement; }
-    if (@hasDecl(@This(), "PFN_DrvFree")) { _ = PFN_DrvFree; }
-    if (@hasDecl(@This(), "PFN_DrvGetDirectDrawInfo")) { _ = PFN_DrvGetDirectDrawInfo; }
-    if (@hasDecl(@This(), "PFN_DrvGetGlyphMode")) { _ = PFN_DrvGetGlyphMode; }
-    if (@hasDecl(@This(), "PFN_DrvGetModes")) { _ = PFN_DrvGetModes; }
-    if (@hasDecl(@This(), "PFN_DrvGetTrueTypeFile")) { _ = PFN_DrvGetTrueTypeFile; }
-    if (@hasDecl(@This(), "PFN_DrvGradientFill")) { _ = PFN_DrvGradientFill; }
-    if (@hasDecl(@This(), "PFN_DrvIcmCheckBitmapBits")) { _ = PFN_DrvIcmCheckBitmapBits; }
-    if (@hasDecl(@This(), "PFN_DrvIcmCreateColorTransform")) { _ = PFN_DrvIcmCreateColorTransform; }
-    if (@hasDecl(@This(), "PFN_DrvIcmDeleteColorTransform")) { _ = PFN_DrvIcmDeleteColorTransform; }
-    if (@hasDecl(@This(), "PFN_DrvIcmSetDeviceGammaRamp")) { _ = PFN_DrvIcmSetDeviceGammaRamp; }
-    if (@hasDecl(@This(), "PFN_DrvLineTo")) { _ = PFN_DrvLineTo; }
-    if (@hasDecl(@This(), "PFN_DrvLoadFontFile")) { _ = PFN_DrvLoadFontFile; }
-    if (@hasDecl(@This(), "PFN_DrvLockDisplayArea")) { _ = PFN_DrvLockDisplayArea; }
-    if (@hasDecl(@This(), "PFN_DrvMovePointer")) { _ = PFN_DrvMovePointer; }
-    if (@hasDecl(@This(), "PFN_DrvNextBand")) { _ = PFN_DrvNextBand; }
-    if (@hasDecl(@This(), "PFN_DrvNotify")) { _ = PFN_DrvNotify; }
-    if (@hasDecl(@This(), "PFN_DrvPaint")) { _ = PFN_DrvPaint; }
-    if (@hasDecl(@This(), "PFN_DrvPlgBlt")) { _ = PFN_DrvPlgBlt; }
-    if (@hasDecl(@This(), "PFN_DrvQueryAdvanceWidths")) { _ = PFN_DrvQueryAdvanceWidths; }
-    if (@hasDecl(@This(), "PFN_DrvQueryDeviceSupport")) { _ = PFN_DrvQueryDeviceSupport; }
-    if (@hasDecl(@This(), "PFN_DrvQueryFont")) { _ = PFN_DrvQueryFont; }
-    if (@hasDecl(@This(), "PFN_DrvQueryFontCaps")) { _ = PFN_DrvQueryFontCaps; }
-    if (@hasDecl(@This(), "PFN_DrvQueryFontData")) { _ = PFN_DrvQueryFontData; }
-    if (@hasDecl(@This(), "PFN_DrvQueryFontFile")) { _ = PFN_DrvQueryFontFile; }
-    if (@hasDecl(@This(), "PFN_DrvQueryFontTree")) { _ = PFN_DrvQueryFontTree; }
-    if (@hasDecl(@This(), "PFN_DrvQueryGlyphAttrs")) { _ = PFN_DrvQueryGlyphAttrs; }
-    if (@hasDecl(@This(), "PFN_DrvQueryPerBandInfo")) { _ = PFN_DrvQueryPerBandInfo; }
-    if (@hasDecl(@This(), "PFN_DrvQuerySpoolType")) { _ = PFN_DrvQuerySpoolType; }
-    if (@hasDecl(@This(), "PFN_DrvQueryTrueTypeOutline")) { _ = PFN_DrvQueryTrueTypeOutline; }
-    if (@hasDecl(@This(), "PFN_DrvQueryTrueTypeSection")) { _ = PFN_DrvQueryTrueTypeSection; }
-    if (@hasDecl(@This(), "PFN_DrvQueryTrueTypeTable")) { _ = PFN_DrvQueryTrueTypeTable; }
-    if (@hasDecl(@This(), "PFN_DrvRealizeBrush")) { _ = PFN_DrvRealizeBrush; }
-    if (@hasDecl(@This(), "PFN_DrvRenderHint")) { _ = PFN_DrvRenderHint; }
-    if (@hasDecl(@This(), "PFN_DrvResetDevice")) { _ = PFN_DrvResetDevice; }
-    if (@hasDecl(@This(), "PFN_DrvResetPDEV")) { _ = PFN_DrvResetPDEV; }
-    if (@hasDecl(@This(), "PFN_DrvSaveScreenBits")) { _ = PFN_DrvSaveScreenBits; }
-    if (@hasDecl(@This(), "PFN_DrvSendPage")) { _ = PFN_DrvSendPage; }
-    if (@hasDecl(@This(), "PFN_DrvSetPalette")) { _ = PFN_DrvSetPalette; }
-    if (@hasDecl(@This(), "PFN_DrvSetPixelFormat")) { _ = PFN_DrvSetPixelFormat; }
-    if (@hasDecl(@This(), "PFN_DrvSetPointerShape")) { _ = PFN_DrvSetPointerShape; }
-    if (@hasDecl(@This(), "PFN_DrvStartBanding")) { _ = PFN_DrvStartBanding; }
-    if (@hasDecl(@This(), "PFN_DrvStartDoc")) { _ = PFN_DrvStartDoc; }
-    if (@hasDecl(@This(), "PFN_DrvStartDxInterop")) { _ = PFN_DrvStartDxInterop; }
-    if (@hasDecl(@This(), "PFN_DrvStartPage")) { _ = PFN_DrvStartPage; }
-    if (@hasDecl(@This(), "PFN_DrvStretchBlt")) { _ = PFN_DrvStretchBlt; }
-    if (@hasDecl(@This(), "PFN_DrvStretchBltROP")) { _ = PFN_DrvStretchBltROP; }
-    if (@hasDecl(@This(), "PFN_DrvStrokeAndFillPath")) { _ = PFN_DrvStrokeAndFillPath; }
-    if (@hasDecl(@This(), "PFN_DrvStrokePath")) { _ = PFN_DrvStrokePath; }
-    if (@hasDecl(@This(), "PFN_DrvSurfaceComplete")) { _ = PFN_DrvSurfaceComplete; }
-    if (@hasDecl(@This(), "PFN_DrvSwapBuffers")) { _ = PFN_DrvSwapBuffers; }
-    if (@hasDecl(@This(), "PFN_DrvSynchronize")) { _ = PFN_DrvSynchronize; }
-    if (@hasDecl(@This(), "PFN_DrvSynchronizeRedirectionBitmaps")) { _ = PFN_DrvSynchronizeRedirectionBitmaps; }
-    if (@hasDecl(@This(), "PFN_DrvSynchronizeSurface")) { _ = PFN_DrvSynchronizeSurface; }
-    if (@hasDecl(@This(), "PFN_DrvTextOut")) { _ = PFN_DrvTextOut; }
-    if (@hasDecl(@This(), "PFN_DrvTransparentBlt")) { _ = PFN_DrvTransparentBlt; }
-    if (@hasDecl(@This(), "PFN_DrvUnloadFontFile")) { _ = PFN_DrvUnloadFontFile; }
-    if (@hasDecl(@This(), "PFN_DrvUnlockDisplayArea")) { _ = PFN_DrvUnlockDisplayArea; }
-    if (@hasDecl(@This(), "PFN_EngCombineRgn")) { _ = PFN_EngCombineRgn; }
-    if (@hasDecl(@This(), "PFN_EngCopyRgn")) { _ = PFN_EngCopyRgn; }
-    if (@hasDecl(@This(), "PFN_EngCreateRectRgn")) { _ = PFN_EngCreateRectRgn; }
-    if (@hasDecl(@This(), "PFN_EngDeleteRgn")) { _ = PFN_EngDeleteRgn; }
-    if (@hasDecl(@This(), "PFN_EngIntersectRgn")) { _ = PFN_EngIntersectRgn; }
-    if (@hasDecl(@This(), "PFN_EngSubtractRgn")) { _ = PFN_EngSubtractRgn; }
-    if (@hasDecl(@This(), "PFN_EngUnionRgn")) { _ = PFN_EngUnionRgn; }
-    if (@hasDecl(@This(), "PFN_EngXorRgn")) { _ = PFN_EngXorRgn; }
-    if (@hasDecl(@This(), "PVIDEO_WIN32K_CALLOUT")) { _ = PVIDEO_WIN32K_CALLOUT; }
-    if (@hasDecl(@This(), "SORTCOMP")) { _ = SORTCOMP; }
-    if (@hasDecl(@This(), "WNDOBJCHANGEPROC")) { _ = WNDOBJCHANGEPROC; }
+    if (@hasDecl(@This(), "PFN")) {
+        _ = PFN;
+    }
+    if (@hasDecl(@This(), "PFN_DrvAccumulateD3DDirtyRect")) {
+        _ = PFN_DrvAccumulateD3DDirtyRect;
+    }
+    if (@hasDecl(@This(), "PFN_DrvAlphaBlend")) {
+        _ = PFN_DrvAlphaBlend;
+    }
+    if (@hasDecl(@This(), "PFN_DrvAssertMode")) {
+        _ = PFN_DrvAssertMode;
+    }
+    if (@hasDecl(@This(), "PFN_DrvAssociateSharedSurface")) {
+        _ = PFN_DrvAssociateSharedSurface;
+    }
+    if (@hasDecl(@This(), "PFN_DrvBitBlt")) {
+        _ = PFN_DrvBitBlt;
+    }
+    if (@hasDecl(@This(), "PFN_DrvCompletePDEV")) {
+        _ = PFN_DrvCompletePDEV;
+    }
+    if (@hasDecl(@This(), "PFN_DrvCopyBits")) {
+        _ = PFN_DrvCopyBits;
+    }
+    if (@hasDecl(@This(), "PFN_DrvCreateDeviceBitmap")) {
+        _ = PFN_DrvCreateDeviceBitmap;
+    }
+    if (@hasDecl(@This(), "PFN_DrvCreateDeviceBitmapEx")) {
+        _ = PFN_DrvCreateDeviceBitmapEx;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDeleteDeviceBitmap")) {
+        _ = PFN_DrvDeleteDeviceBitmap;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDeleteDeviceBitmapEx")) {
+        _ = PFN_DrvDeleteDeviceBitmapEx;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDeriveSurface")) {
+        _ = PFN_DrvDeriveSurface;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDescribePixelFormat")) {
+        _ = PFN_DrvDescribePixelFormat;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDestroyFont")) {
+        _ = PFN_DrvDestroyFont;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDisableDirectDraw")) {
+        _ = PFN_DrvDisableDirectDraw;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDisableDriver")) {
+        _ = PFN_DrvDisableDriver;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDisablePDEV")) {
+        _ = PFN_DrvDisablePDEV;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDisableSurface")) {
+        _ = PFN_DrvDisableSurface;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDitherColor")) {
+        _ = PFN_DrvDitherColor;
+    }
+    if (@hasDecl(@This(), "PFN_DrvDrawEscape")) {
+        _ = PFN_DrvDrawEscape;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEnableDirectDraw")) {
+        _ = PFN_DrvEnableDirectDraw;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEnableDriver")) {
+        _ = PFN_DrvEnableDriver;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEnablePDEV")) {
+        _ = PFN_DrvEnablePDEV;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEnableSurface")) {
+        _ = PFN_DrvEnableSurface;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEndDoc")) {
+        _ = PFN_DrvEndDoc;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEndDxInterop")) {
+        _ = PFN_DrvEndDxInterop;
+    }
+    if (@hasDecl(@This(), "PFN_DrvEscape")) {
+        _ = PFN_DrvEscape;
+    }
+    if (@hasDecl(@This(), "PFN_DrvFillPath")) {
+        _ = PFN_DrvFillPath;
+    }
+    if (@hasDecl(@This(), "PFN_DrvFontManagement")) {
+        _ = PFN_DrvFontManagement;
+    }
+    if (@hasDecl(@This(), "PFN_DrvFree")) {
+        _ = PFN_DrvFree;
+    }
+    if (@hasDecl(@This(), "PFN_DrvGetDirectDrawInfo")) {
+        _ = PFN_DrvGetDirectDrawInfo;
+    }
+    if (@hasDecl(@This(), "PFN_DrvGetGlyphMode")) {
+        _ = PFN_DrvGetGlyphMode;
+    }
+    if (@hasDecl(@This(), "PFN_DrvGetModes")) {
+        _ = PFN_DrvGetModes;
+    }
+    if (@hasDecl(@This(), "PFN_DrvGetTrueTypeFile")) {
+        _ = PFN_DrvGetTrueTypeFile;
+    }
+    if (@hasDecl(@This(), "PFN_DrvGradientFill")) {
+        _ = PFN_DrvGradientFill;
+    }
+    if (@hasDecl(@This(), "PFN_DrvIcmCheckBitmapBits")) {
+        _ = PFN_DrvIcmCheckBitmapBits;
+    }
+    if (@hasDecl(@This(), "PFN_DrvIcmCreateColorTransform")) {
+        _ = PFN_DrvIcmCreateColorTransform;
+    }
+    if (@hasDecl(@This(), "PFN_DrvIcmDeleteColorTransform")) {
+        _ = PFN_DrvIcmDeleteColorTransform;
+    }
+    if (@hasDecl(@This(), "PFN_DrvIcmSetDeviceGammaRamp")) {
+        _ = PFN_DrvIcmSetDeviceGammaRamp;
+    }
+    if (@hasDecl(@This(), "PFN_DrvLineTo")) {
+        _ = PFN_DrvLineTo;
+    }
+    if (@hasDecl(@This(), "PFN_DrvLoadFontFile")) {
+        _ = PFN_DrvLoadFontFile;
+    }
+    if (@hasDecl(@This(), "PFN_DrvLockDisplayArea")) {
+        _ = PFN_DrvLockDisplayArea;
+    }
+    if (@hasDecl(@This(), "PFN_DrvMovePointer")) {
+        _ = PFN_DrvMovePointer;
+    }
+    if (@hasDecl(@This(), "PFN_DrvNextBand")) {
+        _ = PFN_DrvNextBand;
+    }
+    if (@hasDecl(@This(), "PFN_DrvNotify")) {
+        _ = PFN_DrvNotify;
+    }
+    if (@hasDecl(@This(), "PFN_DrvPaint")) {
+        _ = PFN_DrvPaint;
+    }
+    if (@hasDecl(@This(), "PFN_DrvPlgBlt")) {
+        _ = PFN_DrvPlgBlt;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryAdvanceWidths")) {
+        _ = PFN_DrvQueryAdvanceWidths;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryDeviceSupport")) {
+        _ = PFN_DrvQueryDeviceSupport;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryFont")) {
+        _ = PFN_DrvQueryFont;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryFontCaps")) {
+        _ = PFN_DrvQueryFontCaps;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryFontData")) {
+        _ = PFN_DrvQueryFontData;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryFontFile")) {
+        _ = PFN_DrvQueryFontFile;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryFontTree")) {
+        _ = PFN_DrvQueryFontTree;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryGlyphAttrs")) {
+        _ = PFN_DrvQueryGlyphAttrs;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryPerBandInfo")) {
+        _ = PFN_DrvQueryPerBandInfo;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQuerySpoolType")) {
+        _ = PFN_DrvQuerySpoolType;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryTrueTypeOutline")) {
+        _ = PFN_DrvQueryTrueTypeOutline;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryTrueTypeSection")) {
+        _ = PFN_DrvQueryTrueTypeSection;
+    }
+    if (@hasDecl(@This(), "PFN_DrvQueryTrueTypeTable")) {
+        _ = PFN_DrvQueryTrueTypeTable;
+    }
+    if (@hasDecl(@This(), "PFN_DrvRealizeBrush")) {
+        _ = PFN_DrvRealizeBrush;
+    }
+    if (@hasDecl(@This(), "PFN_DrvRenderHint")) {
+        _ = PFN_DrvRenderHint;
+    }
+    if (@hasDecl(@This(), "PFN_DrvResetDevice")) {
+        _ = PFN_DrvResetDevice;
+    }
+    if (@hasDecl(@This(), "PFN_DrvResetPDEV")) {
+        _ = PFN_DrvResetPDEV;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSaveScreenBits")) {
+        _ = PFN_DrvSaveScreenBits;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSendPage")) {
+        _ = PFN_DrvSendPage;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSetPalette")) {
+        _ = PFN_DrvSetPalette;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSetPixelFormat")) {
+        _ = PFN_DrvSetPixelFormat;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSetPointerShape")) {
+        _ = PFN_DrvSetPointerShape;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStartBanding")) {
+        _ = PFN_DrvStartBanding;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStartDoc")) {
+        _ = PFN_DrvStartDoc;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStartDxInterop")) {
+        _ = PFN_DrvStartDxInterop;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStartPage")) {
+        _ = PFN_DrvStartPage;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStretchBlt")) {
+        _ = PFN_DrvStretchBlt;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStretchBltROP")) {
+        _ = PFN_DrvStretchBltROP;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStrokeAndFillPath")) {
+        _ = PFN_DrvStrokeAndFillPath;
+    }
+    if (@hasDecl(@This(), "PFN_DrvStrokePath")) {
+        _ = PFN_DrvStrokePath;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSurfaceComplete")) {
+        _ = PFN_DrvSurfaceComplete;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSwapBuffers")) {
+        _ = PFN_DrvSwapBuffers;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSynchronize")) {
+        _ = PFN_DrvSynchronize;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSynchronizeRedirectionBitmaps")) {
+        _ = PFN_DrvSynchronizeRedirectionBitmaps;
+    }
+    if (@hasDecl(@This(), "PFN_DrvSynchronizeSurface")) {
+        _ = PFN_DrvSynchronizeSurface;
+    }
+    if (@hasDecl(@This(), "PFN_DrvTextOut")) {
+        _ = PFN_DrvTextOut;
+    }
+    if (@hasDecl(@This(), "PFN_DrvTransparentBlt")) {
+        _ = PFN_DrvTransparentBlt;
+    }
+    if (@hasDecl(@This(), "PFN_DrvUnloadFontFile")) {
+        _ = PFN_DrvUnloadFontFile;
+    }
+    if (@hasDecl(@This(), "PFN_DrvUnlockDisplayArea")) {
+        _ = PFN_DrvUnlockDisplayArea;
+    }
+    if (@hasDecl(@This(), "PFN_EngCombineRgn")) {
+        _ = PFN_EngCombineRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngCopyRgn")) {
+        _ = PFN_EngCopyRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngCreateRectRgn")) {
+        _ = PFN_EngCreateRectRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngDeleteRgn")) {
+        _ = PFN_EngDeleteRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngIntersectRgn")) {
+        _ = PFN_EngIntersectRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngSubtractRgn")) {
+        _ = PFN_EngSubtractRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngUnionRgn")) {
+        _ = PFN_EngUnionRgn;
+    }
+    if (@hasDecl(@This(), "PFN_EngXorRgn")) {
+        _ = PFN_EngXorRgn;
+    }
+    if (@hasDecl(@This(), "PVIDEO_WIN32K_CALLOUT")) {
+        _ = PVIDEO_WIN32K_CALLOUT;
+    }
+    if (@hasDecl(@This(), "SORTCOMP")) {
+        _ = SORTCOMP;
+    }
+    if (@hasDecl(@This(), "WNDOBJCHANGEPROC")) {
+        _ = WNDOBJCHANGEPROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

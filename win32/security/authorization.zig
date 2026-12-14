@@ -492,7 +492,7 @@ pub const AUTHZ_ACCESS_REQUEST = extern struct {
 };
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const AUTHZ_AUDIT_EVENT_HANDLE = *opaque{};
+pub const AUTHZ_AUDIT_EVENT_HANDLE = *opaque {};
 
 pub const AUTHZ_AUDIT_EVENT_INFORMATION_CLASS = enum(i32) {
     Flags = 1,
@@ -602,7 +602,7 @@ pub const AUTHZ_REGISTRATION_OBJECT_TYPE_NAME_OFFSET = extern struct {
     dwOffset: u32,
 };
 
-pub const AUTHZ_RESOURCE_MANAGER_FLAGS = packed struct(u32) {
+pub const AUTHZ_RESOURCE_MANAGER_FLAGS = bitpack struct(u32) {
     NO_AUDIT: u1 = 0,
     INITIALIZE_UNDER_IMPERSONATION: u1 = 0,
     NO_CENTRAL_ACCESS_POLICIES: u1 = 0,
@@ -653,7 +653,7 @@ pub const AUTHZ_RPC_INIT_INFO_CLIENT = extern struct {
     ServerSpn: ?[*:0]u16,
 };
 
-pub const AUTHZ_SECURITY_ATTRIBUTE_FLAGS = packed struct(u32) {
+pub const AUTHZ_SECURITY_ATTRIBUTE_FLAGS = bitpack struct(u32) {
     NON_INHERITABLE: u1 = 0,
     VALUE_CASE_SENSITIVE: u1 = 0,
     _2: u1 = 0,
@@ -994,7 +994,7 @@ pub const FN_OBJECT_MGR_FUNCTS = extern struct {
     Placeholder: u32,
 };
 
-pub const FN_PROGRESS = *const fn(
+pub const FN_PROGRESS = *const fn (
     pObjectName: ?[*:0]u16,
     Status: u32,
     pInvokeSetting: ?*PROG_INVOKE_SETTING,
@@ -1009,256 +1009,256 @@ pub const IAzApplication = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzApplication,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const IAzApplication,
             bstrName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzApplication,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzApplication,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationData: *const fn(
+        get_ApplicationData: *const fn (
             self: *const IAzApplication,
             pbstrApplicationData: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationData: *const fn(
+        put_ApplicationData: *const fn (
             self: *const IAzApplication,
             bstrApplicationData: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AuthzInterfaceClsid: *const fn(
+        get_AuthzInterfaceClsid: *const fn (
             self: *const IAzApplication,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AuthzInterfaceClsid: *const fn(
+        put_AuthzInterfaceClsid: *const fn (
             self: *const IAzApplication,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Version: *const fn(
+        get_Version: *const fn (
             self: *const IAzApplication,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Version: *const fn(
+        put_Version: *const fn (
             self: *const IAzApplication,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_GenerateAudits: *const fn(
+        get_GenerateAudits: *const fn (
             self: *const IAzApplication,
             pbProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_GenerateAudits: *const fn(
+        put_GenerateAudits: *const fn (
             self: *const IAzApplication,
             bProp: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplyStoreSacl: *const fn(
+        get_ApplyStoreSacl: *const fn (
             self: *const IAzApplication,
             pbProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplyStoreSacl: *const fn(
+        put_ApplyStoreSacl: *const fn (
             self: *const IAzApplication,
             bProp: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzApplication,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzApplication,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAzApplication,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyAdministrators: *const fn(
+        get_PolicyAdministrators: *const fn (
             self: *const IAzApplication,
             pvarAdmins: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyReaders: *const fn(
+        get_PolicyReaders: *const fn (
             self: *const IAzApplication,
             pvarReaders: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyAdministrator: *const fn(
+        AddPolicyAdministrator: *const fn (
             self: *const IAzApplication,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyAdministrator: *const fn(
+        DeletePolicyAdministrator: *const fn (
             self: *const IAzApplication,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyReader: *const fn(
+        AddPolicyReader: *const fn (
             self: *const IAzApplication,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyReader: *const fn(
+        DeletePolicyReader: *const fn (
             self: *const IAzApplication,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Scopes: *const fn(
+        get_Scopes: *const fn (
             self: *const IAzApplication,
             ppScopeCollection: ?*?*IAzScopes,
         ) callconv(.winapi) HRESULT,
-        OpenScope: *const fn(
+        OpenScope: *const fn (
             self: *const IAzApplication,
             bstrScopeName: ?BSTR,
             varReserved: VARIANT,
             ppScope: ?*?*IAzScope,
         ) callconv(.winapi) HRESULT,
-        CreateScope: *const fn(
+        CreateScope: *const fn (
             self: *const IAzApplication,
             bstrScopeName: ?BSTR,
             varReserved: VARIANT,
             ppScope: ?*?*IAzScope,
         ) callconv(.winapi) HRESULT,
-        DeleteScope: *const fn(
+        DeleteScope: *const fn (
             self: *const IAzApplication,
             bstrScopeName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Operations: *const fn(
+        get_Operations: *const fn (
             self: *const IAzApplication,
             ppOperationCollection: ?*?*IAzOperations,
         ) callconv(.winapi) HRESULT,
-        OpenOperation: *const fn(
+        OpenOperation: *const fn (
             self: *const IAzApplication,
             bstrOperationName: ?BSTR,
             varReserved: VARIANT,
             ppOperation: ?*?*IAzOperation,
         ) callconv(.winapi) HRESULT,
-        CreateOperation: *const fn(
+        CreateOperation: *const fn (
             self: *const IAzApplication,
             bstrOperationName: ?BSTR,
             varReserved: VARIANT,
             ppOperation: ?*?*IAzOperation,
         ) callconv(.winapi) HRESULT,
-        DeleteOperation: *const fn(
+        DeleteOperation: *const fn (
             self: *const IAzApplication,
             bstrOperationName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Tasks: *const fn(
+        get_Tasks: *const fn (
             self: *const IAzApplication,
             ppTaskCollection: ?*?*IAzTasks,
         ) callconv(.winapi) HRESULT,
-        OpenTask: *const fn(
+        OpenTask: *const fn (
             self: *const IAzApplication,
             bstrTaskName: ?BSTR,
             varReserved: VARIANT,
             ppTask: ?*?*IAzTask,
         ) callconv(.winapi) HRESULT,
-        CreateTask: *const fn(
+        CreateTask: *const fn (
             self: *const IAzApplication,
             bstrTaskName: ?BSTR,
             varReserved: VARIANT,
             ppTask: ?*?*IAzTask,
         ) callconv(.winapi) HRESULT,
-        DeleteTask: *const fn(
+        DeleteTask: *const fn (
             self: *const IAzApplication,
             bstrTaskName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationGroups: *const fn(
+        get_ApplicationGroups: *const fn (
             self: *const IAzApplication,
             ppGroupCollection: ?*?*IAzApplicationGroups,
         ) callconv(.winapi) HRESULT,
-        OpenApplicationGroup: *const fn(
+        OpenApplicationGroup: *const fn (
             self: *const IAzApplication,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
             ppGroup: ?*?*IAzApplicationGroup,
         ) callconv(.winapi) HRESULT,
-        CreateApplicationGroup: *const fn(
+        CreateApplicationGroup: *const fn (
             self: *const IAzApplication,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
             ppGroup: ?*?*IAzApplicationGroup,
         ) callconv(.winapi) HRESULT,
-        DeleteApplicationGroup: *const fn(
+        DeleteApplicationGroup: *const fn (
             self: *const IAzApplication,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Roles: *const fn(
+        get_Roles: *const fn (
             self: *const IAzApplication,
             ppRoleCollection: ?*?*IAzRoles,
         ) callconv(.winapi) HRESULT,
-        OpenRole: *const fn(
+        OpenRole: *const fn (
             self: *const IAzApplication,
             bstrRoleName: ?BSTR,
             varReserved: VARIANT,
             ppRole: ?*?*IAzRole,
         ) callconv(.winapi) HRESULT,
-        CreateRole: *const fn(
+        CreateRole: *const fn (
             self: *const IAzApplication,
             bstrRoleName: ?BSTR,
             varReserved: VARIANT,
             ppRole: ?*?*IAzRole,
         ) callconv(.winapi) HRESULT,
-        DeleteRole: *const fn(
+        DeleteRole: *const fn (
             self: *const IAzApplication,
             bstrRoleName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        InitializeClientContextFromToken: *const fn(
+        InitializeClientContextFromToken: *const fn (
             self: *const IAzApplication,
             ullTokenHandle: u64,
             varReserved: VARIANT,
             ppClientContext: ?*?*IAzClientContext,
         ) callconv(.winapi) HRESULT,
-        AddPropertyItem: *const fn(
+        AddPropertyItem: *const fn (
             self: *const IAzApplication,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePropertyItem: *const fn(
+        DeletePropertyItem: *const fn (
             self: *const IAzApplication,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        Submit: *const fn (
             self: *const IAzApplication,
             lFlags: i32,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        InitializeClientContextFromName: *const fn(
+        InitializeClientContextFromName: *const fn (
             self: *const IAzApplication,
             ClientName: ?BSTR,
             DomainName: ?BSTR,
@@ -1266,21 +1266,21 @@ pub const IAzApplication = extern union {
             ppClientContext: ?*?*IAzClientContext,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DelegatedPolicyUsers: *const fn(
+        get_DelegatedPolicyUsers: *const fn (
             self: *const IAzApplication,
             pvarDelegatedPolicyUsers: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddDelegatedPolicyUser: *const fn(
+        AddDelegatedPolicyUser: *const fn (
             self: *const IAzApplication,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteDelegatedPolicyUser: *const fn(
+        DeleteDelegatedPolicyUser: *const fn (
             self: *const IAzApplication,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        InitializeClientContextFromStringSid: *const fn(
+        InitializeClientContextFromStringSid: *const fn (
             self: *const IAzApplication,
             SidString: ?BSTR,
             lOptions: i32,
@@ -1288,46 +1288,46 @@ pub const IAzApplication = extern union {
             ppClientContext: ?*?*IAzClientContext,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyAdministratorsName: *const fn(
+        get_PolicyAdministratorsName: *const fn (
             self: *const IAzApplication,
             pvarAdmins: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyReadersName: *const fn(
+        get_PolicyReadersName: *const fn (
             self: *const IAzApplication,
             pvarReaders: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyAdministratorName: *const fn(
+        AddPolicyAdministratorName: *const fn (
             self: *const IAzApplication,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyAdministratorName: *const fn(
+        DeletePolicyAdministratorName: *const fn (
             self: *const IAzApplication,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyReaderName: *const fn(
+        AddPolicyReaderName: *const fn (
             self: *const IAzApplication,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyReaderName: *const fn(
+        DeletePolicyReaderName: *const fn (
             self: *const IAzApplication,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DelegatedPolicyUsersName: *const fn(
+        get_DelegatedPolicyUsersName: *const fn (
             self: *const IAzApplication,
             pvarDelegatedPolicyUsers: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddDelegatedPolicyUserName: *const fn(
+        AddDelegatedPolicyUserName: *const fn (
             self: *const IAzApplication,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteDelegatedPolicyUserName: *const fn(
+        DeleteDelegatedPolicyUserName: *const fn (
             self: *const IAzApplication,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
@@ -1336,187 +1336,187 @@ pub const IAzApplication = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IAzApplication, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzApplication, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn put_Name(self: *const IAzApplication, bstrName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const IAzApplication, bstrName: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, bstrName);
     }
-    pub fn get_Description(self: *const IAzApplication, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzApplication, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzApplication, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzApplication, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn get_ApplicationData(self: *const IAzApplication, pbstrApplicationData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationData(self: *const IAzApplication, pbstrApplicationData: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationData(self, pbstrApplicationData);
     }
-    pub fn put_ApplicationData(self: *const IAzApplication, bstrApplicationData: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationData(self: *const IAzApplication, bstrApplicationData: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationData(self, bstrApplicationData);
     }
-    pub fn get_AuthzInterfaceClsid(self: *const IAzApplication, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AuthzInterfaceClsid(self: *const IAzApplication, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_AuthzInterfaceClsid(self, pbstrProp);
     }
-    pub fn put_AuthzInterfaceClsid(self: *const IAzApplication, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_AuthzInterfaceClsid(self: *const IAzApplication, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_AuthzInterfaceClsid(self, bstrProp);
     }
-    pub fn get_Version(self: *const IAzApplication, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Version(self: *const IAzApplication, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_Version(self, pbstrProp);
     }
-    pub fn put_Version(self: *const IAzApplication, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Version(self: *const IAzApplication, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_Version(self, bstrProp);
     }
-    pub fn get_GenerateAudits(self: *const IAzApplication, pbProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_GenerateAudits(self: *const IAzApplication, pbProp: ?*BOOL) HRESULT {
         return self.vtable.get_GenerateAudits(self, pbProp);
     }
-    pub fn put_GenerateAudits(self: *const IAzApplication, bProp: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_GenerateAudits(self: *const IAzApplication, bProp: BOOL) HRESULT {
         return self.vtable.put_GenerateAudits(self, bProp);
     }
-    pub fn get_ApplyStoreSacl(self: *const IAzApplication, pbProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplyStoreSacl(self: *const IAzApplication, pbProp: ?*BOOL) HRESULT {
         return self.vtable.get_ApplyStoreSacl(self, pbProp);
     }
-    pub fn put_ApplyStoreSacl(self: *const IAzApplication, bProp: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplyStoreSacl(self: *const IAzApplication, bProp: BOOL) HRESULT {
         return self.vtable.put_ApplyStoreSacl(self, bProp);
     }
-    pub fn get_Writable(self: *const IAzApplication, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzApplication, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzApplication, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzApplication, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzApplication, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzApplication, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn get_PolicyAdministrators(self: *const IAzApplication, pvarAdmins: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyAdministrators(self: *const IAzApplication, pvarAdmins: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyAdministrators(self, pvarAdmins);
     }
-    pub fn get_PolicyReaders(self: *const IAzApplication, pvarReaders: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyReaders(self: *const IAzApplication, pvarReaders: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyReaders(self, pvarReaders);
     }
-    pub fn AddPolicyAdministrator(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyAdministrator(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyAdministrator(self, bstrAdmin, varReserved);
     }
-    pub fn DeletePolicyAdministrator(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyAdministrator(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyAdministrator(self, bstrAdmin, varReserved);
     }
-    pub fn AddPolicyReader(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyReader(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyReader(self, bstrReader, varReserved);
     }
-    pub fn DeletePolicyReader(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyReader(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyReader(self, bstrReader, varReserved);
     }
-    pub fn get_Scopes(self: *const IAzApplication, ppScopeCollection: ?*?*IAzScopes) callconv(.@"inline") HRESULT {
+    pub inline fn get_Scopes(self: *const IAzApplication, ppScopeCollection: ?*?*IAzScopes) HRESULT {
         return self.vtable.get_Scopes(self, ppScopeCollection);
     }
-    pub fn OpenScope(self: *const IAzApplication, bstrScopeName: ?BSTR, varReserved: VARIANT, ppScope: ?*?*IAzScope) callconv(.@"inline") HRESULT {
+    pub inline fn OpenScope(self: *const IAzApplication, bstrScopeName: ?BSTR, varReserved: VARIANT, ppScope: ?*?*IAzScope) HRESULT {
         return self.vtable.OpenScope(self, bstrScopeName, varReserved, ppScope);
     }
-    pub fn CreateScope(self: *const IAzApplication, bstrScopeName: ?BSTR, varReserved: VARIANT, ppScope: ?*?*IAzScope) callconv(.@"inline") HRESULT {
+    pub inline fn CreateScope(self: *const IAzApplication, bstrScopeName: ?BSTR, varReserved: VARIANT, ppScope: ?*?*IAzScope) HRESULT {
         return self.vtable.CreateScope(self, bstrScopeName, varReserved, ppScope);
     }
-    pub fn DeleteScope(self: *const IAzApplication, bstrScopeName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteScope(self: *const IAzApplication, bstrScopeName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteScope(self, bstrScopeName, varReserved);
     }
-    pub fn get_Operations(self: *const IAzApplication, ppOperationCollection: ?*?*IAzOperations) callconv(.@"inline") HRESULT {
+    pub inline fn get_Operations(self: *const IAzApplication, ppOperationCollection: ?*?*IAzOperations) HRESULT {
         return self.vtable.get_Operations(self, ppOperationCollection);
     }
-    pub fn OpenOperation(self: *const IAzApplication, bstrOperationName: ?BSTR, varReserved: VARIANT, ppOperation: ?*?*IAzOperation) callconv(.@"inline") HRESULT {
+    pub inline fn OpenOperation(self: *const IAzApplication, bstrOperationName: ?BSTR, varReserved: VARIANT, ppOperation: ?*?*IAzOperation) HRESULT {
         return self.vtable.OpenOperation(self, bstrOperationName, varReserved, ppOperation);
     }
-    pub fn CreateOperation(self: *const IAzApplication, bstrOperationName: ?BSTR, varReserved: VARIANT, ppOperation: ?*?*IAzOperation) callconv(.@"inline") HRESULT {
+    pub inline fn CreateOperation(self: *const IAzApplication, bstrOperationName: ?BSTR, varReserved: VARIANT, ppOperation: ?*?*IAzOperation) HRESULT {
         return self.vtable.CreateOperation(self, bstrOperationName, varReserved, ppOperation);
     }
-    pub fn DeleteOperation(self: *const IAzApplication, bstrOperationName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteOperation(self: *const IAzApplication, bstrOperationName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteOperation(self, bstrOperationName, varReserved);
     }
-    pub fn get_Tasks(self: *const IAzApplication, ppTaskCollection: ?*?*IAzTasks) callconv(.@"inline") HRESULT {
+    pub inline fn get_Tasks(self: *const IAzApplication, ppTaskCollection: ?*?*IAzTasks) HRESULT {
         return self.vtable.get_Tasks(self, ppTaskCollection);
     }
-    pub fn OpenTask(self: *const IAzApplication, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) callconv(.@"inline") HRESULT {
+    pub inline fn OpenTask(self: *const IAzApplication, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) HRESULT {
         return self.vtable.OpenTask(self, bstrTaskName, varReserved, ppTask);
     }
-    pub fn CreateTask(self: *const IAzApplication, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) callconv(.@"inline") HRESULT {
+    pub inline fn CreateTask(self: *const IAzApplication, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) HRESULT {
         return self.vtable.CreateTask(self, bstrTaskName, varReserved, ppTask);
     }
-    pub fn DeleteTask(self: *const IAzApplication, bstrTaskName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteTask(self: *const IAzApplication, bstrTaskName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteTask(self, bstrTaskName, varReserved);
     }
-    pub fn get_ApplicationGroups(self: *const IAzApplication, ppGroupCollection: ?*?*IAzApplicationGroups) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationGroups(self: *const IAzApplication, ppGroupCollection: ?*?*IAzApplicationGroups) HRESULT {
         return self.vtable.get_ApplicationGroups(self, ppGroupCollection);
     }
-    pub fn OpenApplicationGroup(self: *const IAzApplication, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) callconv(.@"inline") HRESULT {
+    pub inline fn OpenApplicationGroup(self: *const IAzApplication, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) HRESULT {
         return self.vtable.OpenApplicationGroup(self, bstrGroupName, varReserved, ppGroup);
     }
-    pub fn CreateApplicationGroup(self: *const IAzApplication, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) callconv(.@"inline") HRESULT {
+    pub inline fn CreateApplicationGroup(self: *const IAzApplication, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) HRESULT {
         return self.vtable.CreateApplicationGroup(self, bstrGroupName, varReserved, ppGroup);
     }
-    pub fn DeleteApplicationGroup(self: *const IAzApplication, bstrGroupName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteApplicationGroup(self: *const IAzApplication, bstrGroupName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteApplicationGroup(self, bstrGroupName, varReserved);
     }
-    pub fn get_Roles(self: *const IAzApplication, ppRoleCollection: ?*?*IAzRoles) callconv(.@"inline") HRESULT {
+    pub inline fn get_Roles(self: *const IAzApplication, ppRoleCollection: ?*?*IAzRoles) HRESULT {
         return self.vtable.get_Roles(self, ppRoleCollection);
     }
-    pub fn OpenRole(self: *const IAzApplication, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) callconv(.@"inline") HRESULT {
+    pub inline fn OpenRole(self: *const IAzApplication, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) HRESULT {
         return self.vtable.OpenRole(self, bstrRoleName, varReserved, ppRole);
     }
-    pub fn CreateRole(self: *const IAzApplication, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRole(self: *const IAzApplication, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) HRESULT {
         return self.vtable.CreateRole(self, bstrRoleName, varReserved, ppRole);
     }
-    pub fn DeleteRole(self: *const IAzApplication, bstrRoleName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRole(self: *const IAzApplication, bstrRoleName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteRole(self, bstrRoleName, varReserved);
     }
-    pub fn InitializeClientContextFromToken(self: *const IAzApplication, ullTokenHandle: u64, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeClientContextFromToken(self: *const IAzApplication, ullTokenHandle: u64, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext) HRESULT {
         return self.vtable.InitializeClientContextFromToken(self, ullTokenHandle, varReserved, ppClientContext);
     }
-    pub fn AddPropertyItem(self: *const IAzApplication, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPropertyItem(self: *const IAzApplication, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn DeletePropertyItem(self: *const IAzApplication, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePropertyItem(self: *const IAzApplication, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn Submit(self: *const IAzApplication, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzApplication, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
-    pub fn InitializeClientContextFromName(self: *const IAzApplication, ClientName: ?BSTR, DomainName: ?BSTR, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeClientContextFromName(self: *const IAzApplication, ClientName: ?BSTR, DomainName: ?BSTR, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext) HRESULT {
         return self.vtable.InitializeClientContextFromName(self, ClientName, DomainName, varReserved, ppClientContext);
     }
-    pub fn get_DelegatedPolicyUsers(self: *const IAzApplication, pvarDelegatedPolicyUsers: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_DelegatedPolicyUsers(self: *const IAzApplication, pvarDelegatedPolicyUsers: ?*VARIANT) HRESULT {
         return self.vtable.get_DelegatedPolicyUsers(self, pvarDelegatedPolicyUsers);
     }
-    pub fn AddDelegatedPolicyUser(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddDelegatedPolicyUser(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddDelegatedPolicyUser(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn DeleteDelegatedPolicyUser(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteDelegatedPolicyUser(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteDelegatedPolicyUser(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn InitializeClientContextFromStringSid(self: *const IAzApplication, SidString: ?BSTR, lOptions: i32, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeClientContextFromStringSid(self: *const IAzApplication, SidString: ?BSTR, lOptions: i32, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext) HRESULT {
         return self.vtable.InitializeClientContextFromStringSid(self, SidString, lOptions, varReserved, ppClientContext);
     }
-    pub fn get_PolicyAdministratorsName(self: *const IAzApplication, pvarAdmins: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyAdministratorsName(self: *const IAzApplication, pvarAdmins: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyAdministratorsName(self, pvarAdmins);
     }
-    pub fn get_PolicyReadersName(self: *const IAzApplication, pvarReaders: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyReadersName(self: *const IAzApplication, pvarReaders: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyReadersName(self, pvarReaders);
     }
-    pub fn AddPolicyAdministratorName(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyAdministratorName(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyAdministratorName(self, bstrAdmin, varReserved);
     }
-    pub fn DeletePolicyAdministratorName(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyAdministratorName(self: *const IAzApplication, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyAdministratorName(self, bstrAdmin, varReserved);
     }
-    pub fn AddPolicyReaderName(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyReaderName(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyReaderName(self, bstrReader, varReserved);
     }
-    pub fn DeletePolicyReaderName(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyReaderName(self: *const IAzApplication, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyReaderName(self, bstrReader, varReserved);
     }
-    pub fn get_DelegatedPolicyUsersName(self: *const IAzApplication, pvarDelegatedPolicyUsers: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_DelegatedPolicyUsersName(self: *const IAzApplication, pvarDelegatedPolicyUsers: ?*VARIANT) HRESULT {
         return self.vtable.get_DelegatedPolicyUsersName(self, pvarDelegatedPolicyUsers);
     }
-    pub fn AddDelegatedPolicyUserName(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddDelegatedPolicyUserName(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddDelegatedPolicyUserName(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn DeleteDelegatedPolicyUserName(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteDelegatedPolicyUserName(self: *const IAzApplication, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteDelegatedPolicyUserName(self, bstrDelegatedPolicyUser, varReserved);
     }
 };
@@ -1527,14 +1527,14 @@ pub const IID_IAzApplication2 = &IID_IAzApplication2_Value;
 pub const IAzApplication2 = extern union {
     pub const VTable = extern struct {
         base: IAzApplication.VTable,
-        InitializeClientContextFromToken2: *const fn(
+        InitializeClientContextFromToken2: *const fn (
             self: *const IAzApplication2,
             ulTokenHandleLowPart: u32,
             ulTokenHandleHighPart: u32,
             varReserved: VARIANT,
             ppClientContext: ?*?*IAzClientContext2,
         ) callconv(.winapi) HRESULT,
-        InitializeClientContext2: *const fn(
+        InitializeClientContext2: *const fn (
             self: *const IAzApplication2,
             IdentifyingString: ?BSTR,
             varReserved: VARIANT,
@@ -1545,10 +1545,10 @@ pub const IAzApplication2 = extern union {
     IAzApplication: IAzApplication,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn InitializeClientContextFromToken2(self: *const IAzApplication2, ulTokenHandleLowPart: u32, ulTokenHandleHighPart: u32, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext2) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeClientContextFromToken2(self: *const IAzApplication2, ulTokenHandleLowPart: u32, ulTokenHandleHighPart: u32, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext2) HRESULT {
         return self.vtable.InitializeClientContextFromToken2(self, ulTokenHandleLowPart, ulTokenHandleHighPart, varReserved, ppClientContext);
     }
-    pub fn InitializeClientContext2(self: *const IAzApplication2, IdentifyingString: ?BSTR, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext2) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeClientContext2(self: *const IAzApplication2, IdentifyingString: ?BSTR, varReserved: VARIANT, ppClientContext: ?*?*IAzClientContext2) HRESULT {
         return self.vtable.InitializeClientContext2(self, IdentifyingString, varReserved, ppClientContext);
     }
 };
@@ -1559,70 +1559,70 @@ pub const IID_IAzApplication3 = &IID_IAzApplication3_Value;
 pub const IAzApplication3 = extern union {
     pub const VTable = extern struct {
         base: IAzApplication2.VTable,
-        ScopeExists: *const fn(
+        ScopeExists: *const fn (
             self: *const IAzApplication3,
             bstrScopeName: ?BSTR,
             pbExist: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        OpenScope2: *const fn(
+        OpenScope2: *const fn (
             self: *const IAzApplication3,
             bstrScopeName: ?BSTR,
             ppScope2: ?*?*IAzScope2,
         ) callconv(.winapi) HRESULT,
-        CreateScope2: *const fn(
+        CreateScope2: *const fn (
             self: *const IAzApplication3,
             bstrScopeName: ?BSTR,
             ppScope2: ?*?*IAzScope2,
         ) callconv(.winapi) HRESULT,
-        DeleteScope2: *const fn(
+        DeleteScope2: *const fn (
             self: *const IAzApplication3,
             bstrScopeName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleDefinitions: *const fn(
+        get_RoleDefinitions: *const fn (
             self: *const IAzApplication3,
             ppRoleDefinitions: ?*?*IAzRoleDefinitions,
         ) callconv(.winapi) HRESULT,
-        CreateRoleDefinition: *const fn(
+        CreateRoleDefinition: *const fn (
             self: *const IAzApplication3,
             bstrRoleDefinitionName: ?BSTR,
             ppRoleDefinitions: ?*?*IAzRoleDefinition,
         ) callconv(.winapi) HRESULT,
-        OpenRoleDefinition: *const fn(
+        OpenRoleDefinition: *const fn (
             self: *const IAzApplication3,
             bstrRoleDefinitionName: ?BSTR,
             ppRoleDefinitions: ?*?*IAzRoleDefinition,
         ) callconv(.winapi) HRESULT,
-        DeleteRoleDefinition: *const fn(
+        DeleteRoleDefinition: *const fn (
             self: *const IAzApplication3,
             bstrRoleDefinitionName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleAssignments: *const fn(
+        get_RoleAssignments: *const fn (
             self: *const IAzApplication3,
             ppRoleAssignments: ?*?*IAzRoleAssignments,
         ) callconv(.winapi) HRESULT,
-        CreateRoleAssignment: *const fn(
+        CreateRoleAssignment: *const fn (
             self: *const IAzApplication3,
             bstrRoleAssignmentName: ?BSTR,
             ppRoleAssignment: ?*?*IAzRoleAssignment,
         ) callconv(.winapi) HRESULT,
-        OpenRoleAssignment: *const fn(
+        OpenRoleAssignment: *const fn (
             self: *const IAzApplication3,
             bstrRoleAssignmentName: ?BSTR,
             ppRoleAssignment: ?*?*IAzRoleAssignment,
         ) callconv(.winapi) HRESULT,
-        DeleteRoleAssignment: *const fn(
+        DeleteRoleAssignment: *const fn (
             self: *const IAzApplication3,
             bstrRoleAssignmentName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRulesEnabled: *const fn(
+        get_BizRulesEnabled: *const fn (
             self: *const IAzApplication3,
             pbEnabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRulesEnabled: *const fn(
+        put_BizRulesEnabled: *const fn (
             self: *const IAzApplication3,
             bEnabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -1632,46 +1632,46 @@ pub const IAzApplication3 = extern union {
     IAzApplication: IAzApplication,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn ScopeExists(self: *const IAzApplication3, bstrScopeName: ?BSTR, pbExist: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn ScopeExists(self: *const IAzApplication3, bstrScopeName: ?BSTR, pbExist: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.ScopeExists(self, bstrScopeName, pbExist);
     }
-    pub fn OpenScope2(self: *const IAzApplication3, bstrScopeName: ?BSTR, ppScope2: ?*?*IAzScope2) callconv(.@"inline") HRESULT {
+    pub inline fn OpenScope2(self: *const IAzApplication3, bstrScopeName: ?BSTR, ppScope2: ?*?*IAzScope2) HRESULT {
         return self.vtable.OpenScope2(self, bstrScopeName, ppScope2);
     }
-    pub fn CreateScope2(self: *const IAzApplication3, bstrScopeName: ?BSTR, ppScope2: ?*?*IAzScope2) callconv(.@"inline") HRESULT {
+    pub inline fn CreateScope2(self: *const IAzApplication3, bstrScopeName: ?BSTR, ppScope2: ?*?*IAzScope2) HRESULT {
         return self.vtable.CreateScope2(self, bstrScopeName, ppScope2);
     }
-    pub fn DeleteScope2(self: *const IAzApplication3, bstrScopeName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteScope2(self: *const IAzApplication3, bstrScopeName: ?BSTR) HRESULT {
         return self.vtable.DeleteScope2(self, bstrScopeName);
     }
-    pub fn get_RoleDefinitions(self: *const IAzApplication3, ppRoleDefinitions: ?*?*IAzRoleDefinitions) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleDefinitions(self: *const IAzApplication3, ppRoleDefinitions: ?*?*IAzRoleDefinitions) HRESULT {
         return self.vtable.get_RoleDefinitions(self, ppRoleDefinitions);
     }
-    pub fn CreateRoleDefinition(self: *const IAzApplication3, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRoleDefinition(self: *const IAzApplication3, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) HRESULT {
         return self.vtable.CreateRoleDefinition(self, bstrRoleDefinitionName, ppRoleDefinitions);
     }
-    pub fn OpenRoleDefinition(self: *const IAzApplication3, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) callconv(.@"inline") HRESULT {
+    pub inline fn OpenRoleDefinition(self: *const IAzApplication3, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) HRESULT {
         return self.vtable.OpenRoleDefinition(self, bstrRoleDefinitionName, ppRoleDefinitions);
     }
-    pub fn DeleteRoleDefinition(self: *const IAzApplication3, bstrRoleDefinitionName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRoleDefinition(self: *const IAzApplication3, bstrRoleDefinitionName: ?BSTR) HRESULT {
         return self.vtable.DeleteRoleDefinition(self, bstrRoleDefinitionName);
     }
-    pub fn get_RoleAssignments(self: *const IAzApplication3, ppRoleAssignments: ?*?*IAzRoleAssignments) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleAssignments(self: *const IAzApplication3, ppRoleAssignments: ?*?*IAzRoleAssignments) HRESULT {
         return self.vtable.get_RoleAssignments(self, ppRoleAssignments);
     }
-    pub fn CreateRoleAssignment(self: *const IAzApplication3, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRoleAssignment(self: *const IAzApplication3, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) HRESULT {
         return self.vtable.CreateRoleAssignment(self, bstrRoleAssignmentName, ppRoleAssignment);
     }
-    pub fn OpenRoleAssignment(self: *const IAzApplication3, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) callconv(.@"inline") HRESULT {
+    pub inline fn OpenRoleAssignment(self: *const IAzApplication3, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) HRESULT {
         return self.vtable.OpenRoleAssignment(self, bstrRoleAssignmentName, ppRoleAssignment);
     }
-    pub fn DeleteRoleAssignment(self: *const IAzApplication3, bstrRoleAssignmentName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRoleAssignment(self: *const IAzApplication3, bstrRoleAssignmentName: ?BSTR) HRESULT {
         return self.vtable.DeleteRoleAssignment(self, bstrRoleAssignmentName);
     }
-    pub fn get_BizRulesEnabled(self: *const IAzApplication3, pbEnabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRulesEnabled(self: *const IAzApplication3, pbEnabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_BizRulesEnabled(self, pbEnabled);
     }
-    pub fn put_BizRulesEnabled(self: *const IAzApplication3, bEnabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRulesEnabled(self: *const IAzApplication3, bEnabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_BizRulesEnabled(self, bEnabled);
     }
 };
@@ -1683,166 +1683,166 @@ pub const IAzApplicationGroup = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzApplicationGroup,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const IAzApplicationGroup,
             bstrName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Type: *const fn(
+        get_Type: *const fn (
             self: *const IAzApplicationGroup,
             plProp: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Type: *const fn(
+        put_Type: *const fn (
             self: *const IAzApplicationGroup,
             lProp: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LdapQuery: *const fn(
+        get_LdapQuery: *const fn (
             self: *const IAzApplicationGroup,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LdapQuery: *const fn(
+        put_LdapQuery: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppMembers: *const fn(
+        get_AppMembers: *const fn (
             self: *const IAzApplicationGroup,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppNonMembers: *const fn(
+        get_AppNonMembers: *const fn (
             self: *const IAzApplicationGroup,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Members: *const fn(
+        get_Members: *const fn (
             self: *const IAzApplicationGroup,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NonMembers: *const fn(
+        get_NonMembers: *const fn (
             self: *const IAzApplicationGroup,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzApplicationGroup,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzApplicationGroup,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        AddAppMember: *const fn(
+        AddAppMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteAppMember: *const fn(
+        DeleteAppMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddAppNonMember: *const fn(
+        AddAppNonMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteAppNonMember: *const fn(
+        DeleteAppNonMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddMember: *const fn(
+        AddMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteMember: *const fn(
+        DeleteMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddNonMember: *const fn(
+        AddNonMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteNonMember: *const fn(
+        DeleteNonMember: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzApplicationGroup,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzApplicationGroup,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAzApplicationGroup,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPropertyItem: *const fn(
+        AddPropertyItem: *const fn (
             self: *const IAzApplicationGroup,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePropertyItem: *const fn(
+        DeletePropertyItem: *const fn (
             self: *const IAzApplicationGroup,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        Submit: *const fn (
             self: *const IAzApplicationGroup,
             lFlags: i32,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddMemberName: *const fn(
+        AddMemberName: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteMemberName: *const fn(
+        DeleteMemberName: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddNonMemberName: *const fn(
+        AddNonMemberName: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteNonMemberName: *const fn(
+        DeleteNonMemberName: *const fn (
             self: *const IAzApplicationGroup,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MembersName: *const fn(
+        get_MembersName: *const fn (
             self: *const IAzApplicationGroup,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NonMembersName: *const fn(
+        get_NonMembersName: *const fn (
             self: *const IAzApplicationGroup,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
@@ -1850,100 +1850,100 @@ pub const IAzApplicationGroup = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IAzApplicationGroup, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzApplicationGroup, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn put_Name(self: *const IAzApplicationGroup, bstrName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const IAzApplicationGroup, bstrName: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, bstrName);
     }
-    pub fn get_Type(self: *const IAzApplicationGroup, plProp: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Type(self: *const IAzApplicationGroup, plProp: ?*i32) HRESULT {
         return self.vtable.get_Type(self, plProp);
     }
-    pub fn put_Type(self: *const IAzApplicationGroup, lProp: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Type(self: *const IAzApplicationGroup, lProp: i32) HRESULT {
         return self.vtable.put_Type(self, lProp);
     }
-    pub fn get_LdapQuery(self: *const IAzApplicationGroup, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LdapQuery(self: *const IAzApplicationGroup, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_LdapQuery(self, pbstrProp);
     }
-    pub fn put_LdapQuery(self: *const IAzApplicationGroup, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LdapQuery(self: *const IAzApplicationGroup, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_LdapQuery(self, bstrProp);
     }
-    pub fn get_AppMembers(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppMembers(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_AppMembers(self, pvarProp);
     }
-    pub fn get_AppNonMembers(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppNonMembers(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_AppNonMembers(self, pvarProp);
     }
-    pub fn get_Members(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Members(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_Members(self, pvarProp);
     }
-    pub fn get_NonMembers(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_NonMembers(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_NonMembers(self, pvarProp);
     }
-    pub fn get_Description(self: *const IAzApplicationGroup, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzApplicationGroup, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzApplicationGroup, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzApplicationGroup, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn AddAppMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddAppMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddAppMember(self, bstrProp, varReserved);
     }
-    pub fn DeleteAppMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAppMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteAppMember(self, bstrProp, varReserved);
     }
-    pub fn AddAppNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddAppNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddAppNonMember(self, bstrProp, varReserved);
     }
-    pub fn DeleteAppNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAppNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteAppNonMember(self, bstrProp, varReserved);
     }
-    pub fn AddMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddMember(self, bstrProp, varReserved);
     }
-    pub fn DeleteMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteMember(self, bstrProp, varReserved);
     }
-    pub fn AddNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddNonMember(self, bstrProp, varReserved);
     }
-    pub fn DeleteNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteNonMember(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteNonMember(self, bstrProp, varReserved);
     }
-    pub fn get_Writable(self: *const IAzApplicationGroup, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzApplicationGroup, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzApplicationGroup, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzApplicationGroup, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzApplicationGroup, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzApplicationGroup, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn AddPropertyItem(self: *const IAzApplicationGroup, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPropertyItem(self: *const IAzApplicationGroup, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn DeletePropertyItem(self: *const IAzApplicationGroup, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePropertyItem(self: *const IAzApplicationGroup, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn Submit(self: *const IAzApplicationGroup, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzApplicationGroup, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
-    pub fn AddMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddMemberName(self, bstrProp, varReserved);
     }
-    pub fn DeleteMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteMemberName(self, bstrProp, varReserved);
     }
-    pub fn AddNonMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddNonMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddNonMemberName(self, bstrProp, varReserved);
     }
-    pub fn DeleteNonMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteNonMemberName(self: *const IAzApplicationGroup, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteNonMemberName(self, bstrProp, varReserved);
     }
-    pub fn get_MembersName(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_MembersName(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_MembersName(self, pvarProp);
     }
-    pub fn get_NonMembersName(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_NonMembersName(self: *const IAzApplicationGroup, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_NonMembersName(self, pvarProp);
     }
 };
@@ -1955,36 +1955,36 @@ pub const IAzApplicationGroup2 = extern union {
     pub const VTable = extern struct {
         base: IAzApplicationGroup.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRule: *const fn(
+        get_BizRule: *const fn (
             self: *const IAzApplicationGroup2,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRule: *const fn(
+        put_BizRule: *const fn (
             self: *const IAzApplicationGroup2,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRuleLanguage: *const fn(
+        get_BizRuleLanguage: *const fn (
             self: *const IAzApplicationGroup2,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRuleLanguage: *const fn(
+        put_BizRuleLanguage: *const fn (
             self: *const IAzApplicationGroup2,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRuleImportedPath: *const fn(
+        get_BizRuleImportedPath: *const fn (
             self: *const IAzApplicationGroup2,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRuleImportedPath: *const fn(
+        put_BizRuleImportedPath: *const fn (
             self: *const IAzApplicationGroup2,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        RoleAssignments: *const fn(
+        RoleAssignments: *const fn (
             self: *const IAzApplicationGroup2,
             bstrScopeName: ?BSTR,
             bRecursive: VARIANT_BOOL,
@@ -1995,25 +1995,25 @@ pub const IAzApplicationGroup2 = extern union {
     IAzApplicationGroup: IAzApplicationGroup,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_BizRule(self: *const IAzApplicationGroup2, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRule(self: *const IAzApplicationGroup2, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_BizRule(self, pbstrProp);
     }
-    pub fn put_BizRule(self: *const IAzApplicationGroup2, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRule(self: *const IAzApplicationGroup2, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_BizRule(self, bstrProp);
     }
-    pub fn get_BizRuleLanguage(self: *const IAzApplicationGroup2, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRuleLanguage(self: *const IAzApplicationGroup2, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_BizRuleLanguage(self, pbstrProp);
     }
-    pub fn put_BizRuleLanguage(self: *const IAzApplicationGroup2, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRuleLanguage(self: *const IAzApplicationGroup2, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_BizRuleLanguage(self, bstrProp);
     }
-    pub fn get_BizRuleImportedPath(self: *const IAzApplicationGroup2, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRuleImportedPath(self: *const IAzApplicationGroup2, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_BizRuleImportedPath(self, pbstrProp);
     }
-    pub fn put_BizRuleImportedPath(self: *const IAzApplicationGroup2, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRuleImportedPath(self: *const IAzApplicationGroup2, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_BizRuleImportedPath(self, bstrProp);
     }
-    pub fn RoleAssignments(self: *const IAzApplicationGroup2, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) callconv(.@"inline") HRESULT {
+    pub inline fn RoleAssignments(self: *const IAzApplicationGroup2, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) HRESULT {
         return self.vtable.RoleAssignments(self, bstrScopeName, bRecursive, ppRoleAssignments);
     }
 };
@@ -2024,18 +2024,18 @@ pub const IID_IAzApplicationGroups = &IID_IAzApplicationGroups_Value;
 pub const IAzApplicationGroups = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzApplicationGroups,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzApplicationGroups,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzApplicationGroups,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -2043,13 +2043,13 @@ pub const IAzApplicationGroups = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzApplicationGroups, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzApplicationGroups, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzApplicationGroups, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzApplicationGroups, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzApplicationGroups, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzApplicationGroups, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -2060,18 +2060,18 @@ pub const IID_IAzApplications = &IID_IAzApplications_Value;
 pub const IAzApplications = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzApplications,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzApplications,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzApplications,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -2079,13 +2079,13 @@ pub const IAzApplications = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzApplications, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzApplications, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzApplications, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzApplications, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzApplications, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzApplications, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -2097,263 +2097,263 @@ pub const IAzAuthorizationStore = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzAuthorizationStore,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzAuthorizationStore,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationData: *const fn(
+        get_ApplicationData: *const fn (
             self: *const IAzAuthorizationStore,
             pbstrApplicationData: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationData: *const fn(
+        put_ApplicationData: *const fn (
             self: *const IAzAuthorizationStore,
             bstrApplicationData: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DomainTimeout: *const fn(
+        get_DomainTimeout: *const fn (
             self: *const IAzAuthorizationStore,
             plProp: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_DomainTimeout: *const fn(
+        put_DomainTimeout: *const fn (
             self: *const IAzAuthorizationStore,
             lProp: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ScriptEngineTimeout: *const fn(
+        get_ScriptEngineTimeout: *const fn (
             self: *const IAzAuthorizationStore,
             plProp: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ScriptEngineTimeout: *const fn(
+        put_ScriptEngineTimeout: *const fn (
             self: *const IAzAuthorizationStore,
             lProp: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MaxScriptEngines: *const fn(
+        get_MaxScriptEngines: *const fn (
             self: *const IAzAuthorizationStore,
             plProp: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MaxScriptEngines: *const fn(
+        put_MaxScriptEngines: *const fn (
             self: *const IAzAuthorizationStore,
             lProp: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_GenerateAudits: *const fn(
+        get_GenerateAudits: *const fn (
             self: *const IAzAuthorizationStore,
             pbProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_GenerateAudits: *const fn(
+        put_GenerateAudits: *const fn (
             self: *const IAzAuthorizationStore,
             bProp: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzAuthorizationStore,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzAuthorizationStore,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAzAuthorizationStore,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPropertyItem: *const fn(
+        AddPropertyItem: *const fn (
             self: *const IAzAuthorizationStore,
             lPropId: AZ_PROP_CONSTANTS,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePropertyItem: *const fn(
+        DeletePropertyItem: *const fn (
             self: *const IAzAuthorizationStore,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyAdministrators: *const fn(
+        get_PolicyAdministrators: *const fn (
             self: *const IAzAuthorizationStore,
             pvarAdmins: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyReaders: *const fn(
+        get_PolicyReaders: *const fn (
             self: *const IAzAuthorizationStore,
             pvarReaders: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyAdministrator: *const fn(
+        AddPolicyAdministrator: *const fn (
             self: *const IAzAuthorizationStore,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyAdministrator: *const fn(
+        DeletePolicyAdministrator: *const fn (
             self: *const IAzAuthorizationStore,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyReader: *const fn(
+        AddPolicyReader: *const fn (
             self: *const IAzAuthorizationStore,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyReader: *const fn(
+        DeletePolicyReader: *const fn (
             self: *const IAzAuthorizationStore,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IAzAuthorizationStore,
             lFlags: AZ_PROP_CONSTANTS,
             bstrPolicyURL: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        UpdateCache: *const fn(
+        UpdateCache: *const fn (
             self: *const IAzAuthorizationStore,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IAzAuthorizationStore,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Applications: *const fn(
+        get_Applications: *const fn (
             self: *const IAzAuthorizationStore,
             ppAppCollection: ?*?*IAzApplications,
         ) callconv(.winapi) HRESULT,
-        OpenApplication: *const fn(
+        OpenApplication: *const fn (
             self: *const IAzAuthorizationStore,
             bstrApplicationName: ?BSTR,
             varReserved: VARIANT,
             ppApplication: ?*?*IAzApplication,
         ) callconv(.winapi) HRESULT,
-        CreateApplication: *const fn(
+        CreateApplication: *const fn (
             self: *const IAzAuthorizationStore,
             bstrApplicationName: ?BSTR,
             varReserved: VARIANT,
             ppApplication: ?*?*IAzApplication,
         ) callconv(.winapi) HRESULT,
-        DeleteApplication: *const fn(
+        DeleteApplication: *const fn (
             self: *const IAzAuthorizationStore,
             bstrApplicationName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationGroups: *const fn(
+        get_ApplicationGroups: *const fn (
             self: *const IAzAuthorizationStore,
             ppGroupCollection: ?*?*IAzApplicationGroups,
         ) callconv(.winapi) HRESULT,
-        CreateApplicationGroup: *const fn(
+        CreateApplicationGroup: *const fn (
             self: *const IAzAuthorizationStore,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
             ppGroup: ?*?*IAzApplicationGroup,
         ) callconv(.winapi) HRESULT,
-        OpenApplicationGroup: *const fn(
+        OpenApplicationGroup: *const fn (
             self: *const IAzAuthorizationStore,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
             ppGroup: ?*?*IAzApplicationGroup,
         ) callconv(.winapi) HRESULT,
-        DeleteApplicationGroup: *const fn(
+        DeleteApplicationGroup: *const fn (
             self: *const IAzAuthorizationStore,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        Submit: *const fn (
             self: *const IAzAuthorizationStore,
             lFlags: i32,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DelegatedPolicyUsers: *const fn(
+        get_DelegatedPolicyUsers: *const fn (
             self: *const IAzAuthorizationStore,
             pvarDelegatedPolicyUsers: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddDelegatedPolicyUser: *const fn(
+        AddDelegatedPolicyUser: *const fn (
             self: *const IAzAuthorizationStore,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteDelegatedPolicyUser: *const fn(
+        DeleteDelegatedPolicyUser: *const fn (
             self: *const IAzAuthorizationStore,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetMachine: *const fn(
+        get_TargetMachine: *const fn (
             self: *const IAzAuthorizationStore,
             pbstrTargetMachine: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplyStoreSacl: *const fn(
+        get_ApplyStoreSacl: *const fn (
             self: *const IAzAuthorizationStore,
             pbApplyStoreSacl: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplyStoreSacl: *const fn(
+        put_ApplyStoreSacl: *const fn (
             self: *const IAzAuthorizationStore,
             bApplyStoreSacl: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyAdministratorsName: *const fn(
+        get_PolicyAdministratorsName: *const fn (
             self: *const IAzAuthorizationStore,
             pvarAdmins: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyReadersName: *const fn(
+        get_PolicyReadersName: *const fn (
             self: *const IAzAuthorizationStore,
             pvarReaders: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyAdministratorName: *const fn(
+        AddPolicyAdministratorName: *const fn (
             self: *const IAzAuthorizationStore,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyAdministratorName: *const fn(
+        DeletePolicyAdministratorName: *const fn (
             self: *const IAzAuthorizationStore,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyReaderName: *const fn(
+        AddPolicyReaderName: *const fn (
             self: *const IAzAuthorizationStore,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyReaderName: *const fn(
+        DeletePolicyReaderName: *const fn (
             self: *const IAzAuthorizationStore,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DelegatedPolicyUsersName: *const fn(
+        get_DelegatedPolicyUsersName: *const fn (
             self: *const IAzAuthorizationStore,
             pvarDelegatedPolicyUsers: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddDelegatedPolicyUserName: *const fn(
+        AddDelegatedPolicyUserName: *const fn (
             self: *const IAzAuthorizationStore,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteDelegatedPolicyUserName: *const fn(
+        DeleteDelegatedPolicyUserName: *const fn (
             self: *const IAzAuthorizationStore,
             bstrDelegatedPolicyUser: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        CloseApplication: *const fn(
+        CloseApplication: *const fn (
             self: *const IAzAuthorizationStore,
             bstrApplicationName: ?BSTR,
             lFlag: i32,
@@ -2362,157 +2362,157 @@ pub const IAzAuthorizationStore = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Description(self: *const IAzAuthorizationStore, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzAuthorizationStore, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzAuthorizationStore, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzAuthorizationStore, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn get_ApplicationData(self: *const IAzAuthorizationStore, pbstrApplicationData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationData(self: *const IAzAuthorizationStore, pbstrApplicationData: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationData(self, pbstrApplicationData);
     }
-    pub fn put_ApplicationData(self: *const IAzAuthorizationStore, bstrApplicationData: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationData(self: *const IAzAuthorizationStore, bstrApplicationData: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationData(self, bstrApplicationData);
     }
-    pub fn get_DomainTimeout(self: *const IAzAuthorizationStore, plProp: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_DomainTimeout(self: *const IAzAuthorizationStore, plProp: ?*i32) HRESULT {
         return self.vtable.get_DomainTimeout(self, plProp);
     }
-    pub fn put_DomainTimeout(self: *const IAzAuthorizationStore, lProp: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_DomainTimeout(self: *const IAzAuthorizationStore, lProp: i32) HRESULT {
         return self.vtable.put_DomainTimeout(self, lProp);
     }
-    pub fn get_ScriptEngineTimeout(self: *const IAzAuthorizationStore, plProp: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ScriptEngineTimeout(self: *const IAzAuthorizationStore, plProp: ?*i32) HRESULT {
         return self.vtable.get_ScriptEngineTimeout(self, plProp);
     }
-    pub fn put_ScriptEngineTimeout(self: *const IAzAuthorizationStore, lProp: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_ScriptEngineTimeout(self: *const IAzAuthorizationStore, lProp: i32) HRESULT {
         return self.vtable.put_ScriptEngineTimeout(self, lProp);
     }
-    pub fn get_MaxScriptEngines(self: *const IAzAuthorizationStore, plProp: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MaxScriptEngines(self: *const IAzAuthorizationStore, plProp: ?*i32) HRESULT {
         return self.vtable.get_MaxScriptEngines(self, plProp);
     }
-    pub fn put_MaxScriptEngines(self: *const IAzAuthorizationStore, lProp: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_MaxScriptEngines(self: *const IAzAuthorizationStore, lProp: i32) HRESULT {
         return self.vtable.put_MaxScriptEngines(self, lProp);
     }
-    pub fn get_GenerateAudits(self: *const IAzAuthorizationStore, pbProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_GenerateAudits(self: *const IAzAuthorizationStore, pbProp: ?*BOOL) HRESULT {
         return self.vtable.get_GenerateAudits(self, pbProp);
     }
-    pub fn put_GenerateAudits(self: *const IAzAuthorizationStore, bProp: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_GenerateAudits(self: *const IAzAuthorizationStore, bProp: BOOL) HRESULT {
         return self.vtable.put_GenerateAudits(self, bProp);
     }
-    pub fn get_Writable(self: *const IAzAuthorizationStore, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzAuthorizationStore, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzAuthorizationStore, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzAuthorizationStore, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzAuthorizationStore, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzAuthorizationStore, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn AddPropertyItem(self: *const IAzAuthorizationStore, lPropId: AZ_PROP_CONSTANTS, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPropertyItem(self: *const IAzAuthorizationStore, lPropId: AZ_PROP_CONSTANTS, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn DeletePropertyItem(self: *const IAzAuthorizationStore, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePropertyItem(self: *const IAzAuthorizationStore, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn get_PolicyAdministrators(self: *const IAzAuthorizationStore, pvarAdmins: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyAdministrators(self: *const IAzAuthorizationStore, pvarAdmins: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyAdministrators(self, pvarAdmins);
     }
-    pub fn get_PolicyReaders(self: *const IAzAuthorizationStore, pvarReaders: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyReaders(self: *const IAzAuthorizationStore, pvarReaders: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyReaders(self, pvarReaders);
     }
-    pub fn AddPolicyAdministrator(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyAdministrator(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyAdministrator(self, bstrAdmin, varReserved);
     }
-    pub fn DeletePolicyAdministrator(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyAdministrator(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyAdministrator(self, bstrAdmin, varReserved);
     }
-    pub fn AddPolicyReader(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyReader(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyReader(self, bstrReader, varReserved);
     }
-    pub fn DeletePolicyReader(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyReader(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyReader(self, bstrReader, varReserved);
     }
-    pub fn Initialize(self: *const IAzAuthorizationStore, lFlags: AZ_PROP_CONSTANTS, bstrPolicyURL: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IAzAuthorizationStore, lFlags: AZ_PROP_CONSTANTS, bstrPolicyURL: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.Initialize(self, lFlags, bstrPolicyURL, varReserved);
     }
-    pub fn UpdateCache(self: *const IAzAuthorizationStore, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateCache(self: *const IAzAuthorizationStore, varReserved: VARIANT) HRESULT {
         return self.vtable.UpdateCache(self, varReserved);
     }
-    pub fn Delete(self: *const IAzAuthorizationStore, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IAzAuthorizationStore, varReserved: VARIANT) HRESULT {
         return self.vtable.Delete(self, varReserved);
     }
-    pub fn get_Applications(self: *const IAzAuthorizationStore, ppAppCollection: ?*?*IAzApplications) callconv(.@"inline") HRESULT {
+    pub inline fn get_Applications(self: *const IAzAuthorizationStore, ppAppCollection: ?*?*IAzApplications) HRESULT {
         return self.vtable.get_Applications(self, ppAppCollection);
     }
-    pub fn OpenApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication) callconv(.@"inline") HRESULT {
+    pub inline fn OpenApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication) HRESULT {
         return self.vtable.OpenApplication(self, bstrApplicationName, varReserved, ppApplication);
     }
-    pub fn CreateApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication) callconv(.@"inline") HRESULT {
+    pub inline fn CreateApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication) HRESULT {
         return self.vtable.CreateApplication(self, bstrApplicationName, varReserved, ppApplication);
     }
-    pub fn DeleteApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteApplication(self, bstrApplicationName, varReserved);
     }
-    pub fn get_ApplicationGroups(self: *const IAzAuthorizationStore, ppGroupCollection: ?*?*IAzApplicationGroups) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationGroups(self: *const IAzAuthorizationStore, ppGroupCollection: ?*?*IAzApplicationGroups) HRESULT {
         return self.vtable.get_ApplicationGroups(self, ppGroupCollection);
     }
-    pub fn CreateApplicationGroup(self: *const IAzAuthorizationStore, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) callconv(.@"inline") HRESULT {
+    pub inline fn CreateApplicationGroup(self: *const IAzAuthorizationStore, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) HRESULT {
         return self.vtable.CreateApplicationGroup(self, bstrGroupName, varReserved, ppGroup);
     }
-    pub fn OpenApplicationGroup(self: *const IAzAuthorizationStore, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) callconv(.@"inline") HRESULT {
+    pub inline fn OpenApplicationGroup(self: *const IAzAuthorizationStore, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) HRESULT {
         return self.vtable.OpenApplicationGroup(self, bstrGroupName, varReserved, ppGroup);
     }
-    pub fn DeleteApplicationGroup(self: *const IAzAuthorizationStore, bstrGroupName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteApplicationGroup(self: *const IAzAuthorizationStore, bstrGroupName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteApplicationGroup(self, bstrGroupName, varReserved);
     }
-    pub fn Submit(self: *const IAzAuthorizationStore, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzAuthorizationStore, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
-    pub fn get_DelegatedPolicyUsers(self: *const IAzAuthorizationStore, pvarDelegatedPolicyUsers: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_DelegatedPolicyUsers(self: *const IAzAuthorizationStore, pvarDelegatedPolicyUsers: ?*VARIANT) HRESULT {
         return self.vtable.get_DelegatedPolicyUsers(self, pvarDelegatedPolicyUsers);
     }
-    pub fn AddDelegatedPolicyUser(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddDelegatedPolicyUser(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddDelegatedPolicyUser(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn DeleteDelegatedPolicyUser(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteDelegatedPolicyUser(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteDelegatedPolicyUser(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn get_TargetMachine(self: *const IAzAuthorizationStore, pbstrTargetMachine: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetMachine(self: *const IAzAuthorizationStore, pbstrTargetMachine: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetMachine(self, pbstrTargetMachine);
     }
-    pub fn get_ApplyStoreSacl(self: *const IAzAuthorizationStore, pbApplyStoreSacl: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplyStoreSacl(self: *const IAzAuthorizationStore, pbApplyStoreSacl: ?*BOOL) HRESULT {
         return self.vtable.get_ApplyStoreSacl(self, pbApplyStoreSacl);
     }
-    pub fn put_ApplyStoreSacl(self: *const IAzAuthorizationStore, bApplyStoreSacl: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplyStoreSacl(self: *const IAzAuthorizationStore, bApplyStoreSacl: BOOL) HRESULT {
         return self.vtable.put_ApplyStoreSacl(self, bApplyStoreSacl);
     }
-    pub fn get_PolicyAdministratorsName(self: *const IAzAuthorizationStore, pvarAdmins: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyAdministratorsName(self: *const IAzAuthorizationStore, pvarAdmins: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyAdministratorsName(self, pvarAdmins);
     }
-    pub fn get_PolicyReadersName(self: *const IAzAuthorizationStore, pvarReaders: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyReadersName(self: *const IAzAuthorizationStore, pvarReaders: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyReadersName(self, pvarReaders);
     }
-    pub fn AddPolicyAdministratorName(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyAdministratorName(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyAdministratorName(self, bstrAdmin, varReserved);
     }
-    pub fn DeletePolicyAdministratorName(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyAdministratorName(self: *const IAzAuthorizationStore, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyAdministratorName(self, bstrAdmin, varReserved);
     }
-    pub fn AddPolicyReaderName(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyReaderName(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyReaderName(self, bstrReader, varReserved);
     }
-    pub fn DeletePolicyReaderName(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyReaderName(self: *const IAzAuthorizationStore, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyReaderName(self, bstrReader, varReserved);
     }
-    pub fn get_DelegatedPolicyUsersName(self: *const IAzAuthorizationStore, pvarDelegatedPolicyUsers: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_DelegatedPolicyUsersName(self: *const IAzAuthorizationStore, pvarDelegatedPolicyUsers: ?*VARIANT) HRESULT {
         return self.vtable.get_DelegatedPolicyUsersName(self, pvarDelegatedPolicyUsers);
     }
-    pub fn AddDelegatedPolicyUserName(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddDelegatedPolicyUserName(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddDelegatedPolicyUserName(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn DeleteDelegatedPolicyUserName(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteDelegatedPolicyUserName(self: *const IAzAuthorizationStore, bstrDelegatedPolicyUser: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteDelegatedPolicyUserName(self, bstrDelegatedPolicyUser, varReserved);
     }
-    pub fn CloseApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, lFlag: i32) callconv(.@"inline") HRESULT {
+    pub inline fn CloseApplication(self: *const IAzAuthorizationStore, bstrApplicationName: ?BSTR, lFlag: i32) HRESULT {
         return self.vtable.CloseApplication(self, bstrApplicationName, lFlag);
     }
 };
@@ -2523,13 +2523,13 @@ pub const IID_IAzAuthorizationStore2 = &IID_IAzAuthorizationStore2_Value;
 pub const IAzAuthorizationStore2 = extern union {
     pub const VTable = extern struct {
         base: IAzAuthorizationStore.VTable,
-        OpenApplication2: *const fn(
+        OpenApplication2: *const fn (
             self: *const IAzAuthorizationStore2,
             bstrApplicationName: ?BSTR,
             varReserved: VARIANT,
             ppApplication: ?*?*IAzApplication2,
         ) callconv(.winapi) HRESULT,
-        CreateApplication2: *const fn(
+        CreateApplication2: *const fn (
             self: *const IAzAuthorizationStore2,
             bstrApplicationName: ?BSTR,
             varReserved: VARIANT,
@@ -2540,10 +2540,10 @@ pub const IAzAuthorizationStore2 = extern union {
     IAzAuthorizationStore: IAzAuthorizationStore,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn OpenApplication2(self: *const IAzAuthorizationStore2, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication2) callconv(.@"inline") HRESULT {
+    pub inline fn OpenApplication2(self: *const IAzAuthorizationStore2, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication2) HRESULT {
         return self.vtable.OpenApplication2(self, bstrApplicationName, varReserved, ppApplication);
     }
-    pub fn CreateApplication2(self: *const IAzAuthorizationStore2, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication2) callconv(.@"inline") HRESULT {
+    pub inline fn CreateApplication2(self: *const IAzAuthorizationStore2, bstrApplicationName: ?BSTR, varReserved: VARIANT, ppApplication: ?*?*IAzApplication2) HRESULT {
         return self.vtable.CreateApplication2(self, bstrApplicationName, varReserved, ppApplication);
     }
 };
@@ -2554,24 +2554,24 @@ pub const IID_IAzAuthorizationStore3 = &IID_IAzAuthorizationStore3_Value;
 pub const IAzAuthorizationStore3 = extern union {
     pub const VTable = extern struct {
         base: IAzAuthorizationStore2.VTable,
-        IsUpdateNeeded: *const fn(
+        IsUpdateNeeded: *const fn (
             self: *const IAzAuthorizationStore3,
             pbIsUpdateNeeded: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        BizruleGroupSupported: *const fn(
+        BizruleGroupSupported: *const fn (
             self: *const IAzAuthorizationStore3,
             pbSupported: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        UpgradeStoresFunctionalLevel: *const fn(
+        UpgradeStoresFunctionalLevel: *const fn (
             self: *const IAzAuthorizationStore3,
             lFunctionalLevel: i32,
         ) callconv(.winapi) HRESULT,
-        IsFunctionalLevelUpgradeSupported: *const fn(
+        IsFunctionalLevelUpgradeSupported: *const fn (
             self: *const IAzAuthorizationStore3,
             lFunctionalLevel: i32,
             pbSupported: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetSchemaVersion: *const fn(
+        GetSchemaVersion: *const fn (
             self: *const IAzAuthorizationStore3,
             plMajorVersion: ?*i32,
             plMinorVersion: ?*i32,
@@ -2582,19 +2582,19 @@ pub const IAzAuthorizationStore3 = extern union {
     IAzAuthorizationStore: IAzAuthorizationStore,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn IsUpdateNeeded(self: *const IAzAuthorizationStore3, pbIsUpdateNeeded: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsUpdateNeeded(self: *const IAzAuthorizationStore3, pbIsUpdateNeeded: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsUpdateNeeded(self, pbIsUpdateNeeded);
     }
-    pub fn BizruleGroupSupported(self: *const IAzAuthorizationStore3, pbSupported: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn BizruleGroupSupported(self: *const IAzAuthorizationStore3, pbSupported: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.BizruleGroupSupported(self, pbSupported);
     }
-    pub fn UpgradeStoresFunctionalLevel(self: *const IAzAuthorizationStore3, lFunctionalLevel: i32) callconv(.@"inline") HRESULT {
+    pub inline fn UpgradeStoresFunctionalLevel(self: *const IAzAuthorizationStore3, lFunctionalLevel: i32) HRESULT {
         return self.vtable.UpgradeStoresFunctionalLevel(self, lFunctionalLevel);
     }
-    pub fn IsFunctionalLevelUpgradeSupported(self: *const IAzAuthorizationStore3, lFunctionalLevel: i32, pbSupported: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsFunctionalLevelUpgradeSupported(self: *const IAzAuthorizationStore3, lFunctionalLevel: i32, pbSupported: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsFunctionalLevelUpgradeSupported(self, lFunctionalLevel, pbSupported);
     }
-    pub fn GetSchemaVersion(self: *const IAzAuthorizationStore3, plMajorVersion: ?*i32, plMinorVersion: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSchemaVersion(self: *const IAzAuthorizationStore3, plMajorVersion: ?*i32, plMinorVersion: ?*i32) HRESULT {
         return self.vtable.GetSchemaVersion(self, plMajorVersion, plMinorVersion);
     }
 };
@@ -2606,21 +2606,21 @@ pub const IAzBizRuleContext = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BusinessRuleResult: *const fn(
+        put_BusinessRuleResult: *const fn (
             self: *const IAzBizRuleContext,
             bResult: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BusinessRuleString: *const fn(
+        put_BusinessRuleString: *const fn (
             self: *const IAzBizRuleContext,
             bstrBusinessRuleString: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BusinessRuleString: *const fn(
+        get_BusinessRuleString: *const fn (
             self: *const IAzBizRuleContext,
             pbstrBusinessRuleString: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetParameter: *const fn(
+        GetParameter: *const fn (
             self: *const IAzBizRuleContext,
             bstrParameterName: ?BSTR,
             pvarParameterValue: ?*VARIANT,
@@ -2629,16 +2629,16 @@ pub const IAzBizRuleContext = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn put_BusinessRuleResult(self: *const IAzBizRuleContext, bResult: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_BusinessRuleResult(self: *const IAzBizRuleContext, bResult: BOOL) HRESULT {
         return self.vtable.put_BusinessRuleResult(self, bResult);
     }
-    pub fn put_BusinessRuleString(self: *const IAzBizRuleContext, bstrBusinessRuleString: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BusinessRuleString(self: *const IAzBizRuleContext, bstrBusinessRuleString: ?BSTR) HRESULT {
         return self.vtable.put_BusinessRuleString(self, bstrBusinessRuleString);
     }
-    pub fn get_BusinessRuleString(self: *const IAzBizRuleContext, pbstrBusinessRuleString: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BusinessRuleString(self: *const IAzBizRuleContext, pbstrBusinessRuleString: ?*?BSTR) HRESULT {
         return self.vtable.get_BusinessRuleString(self, pbstrBusinessRuleString);
     }
-    pub fn GetParameter(self: *const IAzBizRuleContext, bstrParameterName: ?BSTR, pvarParameterValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetParameter(self: *const IAzBizRuleContext, bstrParameterName: ?BSTR, pvarParameterValue: ?*VARIANT) HRESULT {
         return self.vtable.GetParameter(self, bstrParameterName, pvarParameterValue);
     }
 };
@@ -2649,33 +2649,33 @@ pub const IID_IAzBizRuleInterfaces = &IID_IAzBizRuleInterfaces_Value;
 pub const IAzBizRuleInterfaces = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        AddInterface: *const fn(
+        AddInterface: *const fn (
             self: *const IAzBizRuleInterfaces,
             bstrInterfaceName: ?BSTR,
             lInterfaceFlag: i32,
             varInterface: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddInterfaces: *const fn(
+        AddInterfaces: *const fn (
             self: *const IAzBizRuleInterfaces,
             varInterfaceNames: VARIANT,
             varInterfaceFlags: VARIANT,
             varInterfaces: VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetInterfaceValue: *const fn(
+        GetInterfaceValue: *const fn (
             self: *const IAzBizRuleInterfaces,
             bstrInterfaceName: ?BSTR,
             lInterfaceFlag: ?*i32,
             varInterface: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IAzBizRuleInterfaces,
             bstrInterfaceName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        RemoveAll: *const fn(
+        RemoveAll: *const fn (
             self: *const IAzBizRuleInterfaces,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzBizRuleInterfaces,
             plCount: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -2683,22 +2683,22 @@ pub const IAzBizRuleInterfaces = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn AddInterface(self: *const IAzBizRuleInterfaces, bstrInterfaceName: ?BSTR, lInterfaceFlag: i32, varInterface: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddInterface(self: *const IAzBizRuleInterfaces, bstrInterfaceName: ?BSTR, lInterfaceFlag: i32, varInterface: VARIANT) HRESULT {
         return self.vtable.AddInterface(self, bstrInterfaceName, lInterfaceFlag, varInterface);
     }
-    pub fn AddInterfaces(self: *const IAzBizRuleInterfaces, varInterfaceNames: VARIANT, varInterfaceFlags: VARIANT, varInterfaces: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddInterfaces(self: *const IAzBizRuleInterfaces, varInterfaceNames: VARIANT, varInterfaceFlags: VARIANT, varInterfaces: VARIANT) HRESULT {
         return self.vtable.AddInterfaces(self, varInterfaceNames, varInterfaceFlags, varInterfaces);
     }
-    pub fn GetInterfaceValue(self: *const IAzBizRuleInterfaces, bstrInterfaceName: ?BSTR, lInterfaceFlag: ?*i32, varInterface: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetInterfaceValue(self: *const IAzBizRuleInterfaces, bstrInterfaceName: ?BSTR, lInterfaceFlag: ?*i32, varInterface: ?*VARIANT) HRESULT {
         return self.vtable.GetInterfaceValue(self, bstrInterfaceName, lInterfaceFlag, varInterface);
     }
-    pub fn Remove(self: *const IAzBizRuleInterfaces, bstrInterfaceName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IAzBizRuleInterfaces, bstrInterfaceName: ?BSTR) HRESULT {
         return self.vtable.Remove(self, bstrInterfaceName);
     }
-    pub fn RemoveAll(self: *const IAzBizRuleInterfaces) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAll(self: *const IAzBizRuleInterfaces) HRESULT {
         return self.vtable.RemoveAll(self);
     }
-    pub fn get_Count(self: *const IAzBizRuleInterfaces, plCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzBizRuleInterfaces, plCount: ?*u32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
 };
@@ -2709,30 +2709,30 @@ pub const IID_IAzBizRuleParameters = &IID_IAzBizRuleParameters_Value;
 pub const IAzBizRuleParameters = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        AddParameter: *const fn(
+        AddParameter: *const fn (
             self: *const IAzBizRuleParameters,
             bstrParameterName: ?BSTR,
             varParameterValue: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddParameters: *const fn(
+        AddParameters: *const fn (
             self: *const IAzBizRuleParameters,
             varParameterNames: VARIANT,
             varParameterValues: VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetParameterValue: *const fn(
+        GetParameterValue: *const fn (
             self: *const IAzBizRuleParameters,
             bstrParameterName: ?BSTR,
             pvarParameterValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IAzBizRuleParameters,
             varParameterName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        RemoveAll: *const fn(
+        RemoveAll: *const fn (
             self: *const IAzBizRuleParameters,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzBizRuleParameters,
             plCount: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -2740,22 +2740,22 @@ pub const IAzBizRuleParameters = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn AddParameter(self: *const IAzBizRuleParameters, bstrParameterName: ?BSTR, varParameterValue: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddParameter(self: *const IAzBizRuleParameters, bstrParameterName: ?BSTR, varParameterValue: VARIANT) HRESULT {
         return self.vtable.AddParameter(self, bstrParameterName, varParameterValue);
     }
-    pub fn AddParameters(self: *const IAzBizRuleParameters, varParameterNames: VARIANT, varParameterValues: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddParameters(self: *const IAzBizRuleParameters, varParameterNames: VARIANT, varParameterValues: VARIANT) HRESULT {
         return self.vtable.AddParameters(self, varParameterNames, varParameterValues);
     }
-    pub fn GetParameterValue(self: *const IAzBizRuleParameters, bstrParameterName: ?BSTR, pvarParameterValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetParameterValue(self: *const IAzBizRuleParameters, bstrParameterName: ?BSTR, pvarParameterValue: ?*VARIANT) HRESULT {
         return self.vtable.GetParameterValue(self, bstrParameterName, pvarParameterValue);
     }
-    pub fn Remove(self: *const IAzBizRuleParameters, varParameterName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IAzBizRuleParameters, varParameterName: ?BSTR) HRESULT {
         return self.vtable.Remove(self, varParameterName);
     }
-    pub fn RemoveAll(self: *const IAzBizRuleParameters) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAll(self: *const IAzBizRuleParameters) HRESULT {
         return self.vtable.RemoveAll(self);
     }
-    pub fn get_Count(self: *const IAzBizRuleParameters, plCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzBizRuleParameters, plCount: ?*u32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
 };
@@ -2766,7 +2766,7 @@ pub const IID_IAzClientContext = &IID_IAzClientContext_Value;
 pub const IAzClientContext = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        AccessCheck: *const fn(
+        AccessCheck: *const fn (
             self: *const IAzClientContext,
             bstrObjectName: ?BSTR,
             varScopeNames: VARIANT,
@@ -2778,63 +2778,63 @@ pub const IAzClientContext = extern union {
             varInterfaces: VARIANT,
             pvarResults: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetBusinessRuleString: *const fn(
+        GetBusinessRuleString: *const fn (
             self: *const IAzClientContext,
             pbstrBusinessRuleString: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserDn: *const fn(
+        get_UserDn: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserSamCompat: *const fn(
+        get_UserSamCompat: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserDisplay: *const fn(
+        get_UserDisplay: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserGuid: *const fn(
+        get_UserGuid: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserCanonical: *const fn(
+        get_UserCanonical: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserUpn: *const fn(
+        get_UserUpn: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserDnsSamCompat: *const fn(
+        get_UserDnsSamCompat: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzClientContext,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetRoles: *const fn(
+        GetRoles: *const fn (
             self: *const IAzClientContext,
             bstrScopeName: ?BSTR,
             pvarRoleNames: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleForAccessCheck: *const fn(
+        get_RoleForAccessCheck: *const fn (
             self: *const IAzClientContext,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RoleForAccessCheck: *const fn(
+        put_RoleForAccessCheck: *const fn (
             self: *const IAzClientContext,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -2842,43 +2842,43 @@ pub const IAzClientContext = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn AccessCheck(self: *const IAzClientContext, bstrObjectName: ?BSTR, varScopeNames: VARIANT, varOperations: VARIANT, varParameterNames: VARIANT, varParameterValues: VARIANT, varInterfaceNames: VARIANT, varInterfaceFlags: VARIANT, varInterfaces: VARIANT, pvarResults: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AccessCheck(self: *const IAzClientContext, bstrObjectName: ?BSTR, varScopeNames: VARIANT, varOperations: VARIANT, varParameterNames: VARIANT, varParameterValues: VARIANT, varInterfaceNames: VARIANT, varInterfaceFlags: VARIANT, varInterfaces: VARIANT, pvarResults: ?*VARIANT) HRESULT {
         return self.vtable.AccessCheck(self, bstrObjectName, varScopeNames, varOperations, varParameterNames, varParameterValues, varInterfaceNames, varInterfaceFlags, varInterfaces, pvarResults);
     }
-    pub fn GetBusinessRuleString(self: *const IAzClientContext, pbstrBusinessRuleString: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetBusinessRuleString(self: *const IAzClientContext, pbstrBusinessRuleString: ?*?BSTR) HRESULT {
         return self.vtable.GetBusinessRuleString(self, pbstrBusinessRuleString);
     }
-    pub fn get_UserDn(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserDn(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserDn(self, pbstrProp);
     }
-    pub fn get_UserSamCompat(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserSamCompat(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserSamCompat(self, pbstrProp);
     }
-    pub fn get_UserDisplay(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserDisplay(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserDisplay(self, pbstrProp);
     }
-    pub fn get_UserGuid(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserGuid(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserGuid(self, pbstrProp);
     }
-    pub fn get_UserCanonical(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserCanonical(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserCanonical(self, pbstrProp);
     }
-    pub fn get_UserUpn(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserUpn(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserUpn(self, pbstrProp);
     }
-    pub fn get_UserDnsSamCompat(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserDnsSamCompat(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_UserDnsSamCompat(self, pbstrProp);
     }
-    pub fn GetProperty(self: *const IAzClientContext, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzClientContext, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn GetRoles(self: *const IAzClientContext, bstrScopeName: ?BSTR, pvarRoleNames: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetRoles(self: *const IAzClientContext, bstrScopeName: ?BSTR, pvarRoleNames: ?*VARIANT) HRESULT {
         return self.vtable.GetRoles(self, bstrScopeName, pvarRoleNames);
     }
-    pub fn get_RoleForAccessCheck(self: *const IAzClientContext, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleForAccessCheck(self: *const IAzClientContext, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_RoleForAccessCheck(self, pbstrProp);
     }
-    pub fn put_RoleForAccessCheck(self: *const IAzClientContext, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RoleForAccessCheck(self: *const IAzClientContext, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_RoleForAccessCheck(self, bstrProp);
     }
 };
@@ -2889,33 +2889,33 @@ pub const IID_IAzClientContext2 = &IID_IAzClientContext2_Value;
 pub const IAzClientContext2 = extern union {
     pub const VTable = extern struct {
         base: IAzClientContext.VTable,
-        GetAssignedScopesPage: *const fn(
+        GetAssignedScopesPage: *const fn (
             self: *const IAzClientContext2,
             lOptions: i32,
             PageSize: i32,
             pvarCursor: ?*VARIANT,
             pvarScopeNames: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddRoles: *const fn(
+        AddRoles: *const fn (
             self: *const IAzClientContext2,
             varRoles: VARIANT,
             bstrScopeName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        AddApplicationGroups: *const fn(
+        AddApplicationGroups: *const fn (
             self: *const IAzClientContext2,
             varApplicationGroups: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddStringSids: *const fn(
+        AddStringSids: *const fn (
             self: *const IAzClientContext2,
             varStringSids: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LDAPQueryDN: *const fn(
+        put_LDAPQueryDN: *const fn (
             self: *const IAzClientContext2,
             bstrLDAPQueryDN: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LDAPQueryDN: *const fn(
+        get_LDAPQueryDN: *const fn (
             self: *const IAzClientContext2,
             pbstrLDAPQueryDN: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -2924,22 +2924,22 @@ pub const IAzClientContext2 = extern union {
     IAzClientContext: IAzClientContext,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetAssignedScopesPage(self: *const IAzClientContext2, lOptions: i32, PageSize: i32, pvarCursor: ?*VARIANT, pvarScopeNames: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetAssignedScopesPage(self: *const IAzClientContext2, lOptions: i32, PageSize: i32, pvarCursor: ?*VARIANT, pvarScopeNames: ?*VARIANT) HRESULT {
         return self.vtable.GetAssignedScopesPage(self, lOptions, PageSize, pvarCursor, pvarScopeNames);
     }
-    pub fn AddRoles(self: *const IAzClientContext2, varRoles: VARIANT, bstrScopeName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn AddRoles(self: *const IAzClientContext2, varRoles: VARIANT, bstrScopeName: ?BSTR) HRESULT {
         return self.vtable.AddRoles(self, varRoles, bstrScopeName);
     }
-    pub fn AddApplicationGroups(self: *const IAzClientContext2, varApplicationGroups: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddApplicationGroups(self: *const IAzClientContext2, varApplicationGroups: VARIANT) HRESULT {
         return self.vtable.AddApplicationGroups(self, varApplicationGroups);
     }
-    pub fn AddStringSids(self: *const IAzClientContext2, varStringSids: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddStringSids(self: *const IAzClientContext2, varStringSids: VARIANT) HRESULT {
         return self.vtable.AddStringSids(self, varStringSids);
     }
-    pub fn put_LDAPQueryDN(self: *const IAzClientContext2, bstrLDAPQueryDN: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LDAPQueryDN(self: *const IAzClientContext2, bstrLDAPQueryDN: ?BSTR) HRESULT {
         return self.vtable.put_LDAPQueryDN(self, bstrLDAPQueryDN);
     }
-    pub fn get_LDAPQueryDN(self: *const IAzClientContext2, pbstrLDAPQueryDN: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LDAPQueryDN(self: *const IAzClientContext2, pbstrLDAPQueryDN: ?*?BSTR) HRESULT {
         return self.vtable.get_LDAPQueryDN(self, pbstrLDAPQueryDN);
     }
 };
@@ -2950,47 +2950,47 @@ pub const IID_IAzClientContext3 = &IID_IAzClientContext3_Value;
 pub const IAzClientContext3 = extern union {
     pub const VTable = extern struct {
         base: IAzClientContext2.VTable,
-        AccessCheck2: *const fn(
+        AccessCheck2: *const fn (
             self: *const IAzClientContext3,
             bstrObjectName: ?BSTR,
             bstrScopeName: ?BSTR,
             lOperation: i32,
             plResult: ?*u32,
         ) callconv(.winapi) HRESULT,
-        IsInRoleAssignment: *const fn(
+        IsInRoleAssignment: *const fn (
             self: *const IAzClientContext3,
             bstrScopeName: ?BSTR,
             bstrRoleName: ?BSTR,
             pbIsInRole: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetOperations: *const fn(
+        GetOperations: *const fn (
             self: *const IAzClientContext3,
             bstrScopeName: ?BSTR,
             ppOperationCollection: ?*?*IAzOperations,
         ) callconv(.winapi) HRESULT,
-        GetTasks: *const fn(
+        GetTasks: *const fn (
             self: *const IAzClientContext3,
             bstrScopeName: ?BSTR,
             ppTaskCollection: ?*?*IAzTasks,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRuleParameters: *const fn(
+        get_BizRuleParameters: *const fn (
             self: *const IAzClientContext3,
             ppBizRuleParam: ?*?*IAzBizRuleParameters,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRuleInterfaces: *const fn(
+        get_BizRuleInterfaces: *const fn (
             self: *const IAzClientContext3,
             ppBizRuleInterfaces: ?*?*IAzBizRuleInterfaces,
         ) callconv(.winapi) HRESULT,
-        GetGroups: *const fn(
+        GetGroups: *const fn (
             self: *const IAzClientContext3,
             bstrScopeName: ?BSTR,
             ulOptions: AZ_PROP_CONSTANTS,
             pGroupArray: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Sids: *const fn(
+        get_Sids: *const fn (
             self: *const IAzClientContext3,
             pStringSidArray: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
@@ -3000,28 +3000,28 @@ pub const IAzClientContext3 = extern union {
     IAzClientContext: IAzClientContext,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn AccessCheck2(self: *const IAzClientContext3, bstrObjectName: ?BSTR, bstrScopeName: ?BSTR, lOperation: i32, plResult: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn AccessCheck2(self: *const IAzClientContext3, bstrObjectName: ?BSTR, bstrScopeName: ?BSTR, lOperation: i32, plResult: ?*u32) HRESULT {
         return self.vtable.AccessCheck2(self, bstrObjectName, bstrScopeName, lOperation, plResult);
     }
-    pub fn IsInRoleAssignment(self: *const IAzClientContext3, bstrScopeName: ?BSTR, bstrRoleName: ?BSTR, pbIsInRole: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsInRoleAssignment(self: *const IAzClientContext3, bstrScopeName: ?BSTR, bstrRoleName: ?BSTR, pbIsInRole: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsInRoleAssignment(self, bstrScopeName, bstrRoleName, pbIsInRole);
     }
-    pub fn GetOperations(self: *const IAzClientContext3, bstrScopeName: ?BSTR, ppOperationCollection: ?*?*IAzOperations) callconv(.@"inline") HRESULT {
+    pub inline fn GetOperations(self: *const IAzClientContext3, bstrScopeName: ?BSTR, ppOperationCollection: ?*?*IAzOperations) HRESULT {
         return self.vtable.GetOperations(self, bstrScopeName, ppOperationCollection);
     }
-    pub fn GetTasks(self: *const IAzClientContext3, bstrScopeName: ?BSTR, ppTaskCollection: ?*?*IAzTasks) callconv(.@"inline") HRESULT {
+    pub inline fn GetTasks(self: *const IAzClientContext3, bstrScopeName: ?BSTR, ppTaskCollection: ?*?*IAzTasks) HRESULT {
         return self.vtable.GetTasks(self, bstrScopeName, ppTaskCollection);
     }
-    pub fn get_BizRuleParameters(self: *const IAzClientContext3, ppBizRuleParam: ?*?*IAzBizRuleParameters) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRuleParameters(self: *const IAzClientContext3, ppBizRuleParam: ?*?*IAzBizRuleParameters) HRESULT {
         return self.vtable.get_BizRuleParameters(self, ppBizRuleParam);
     }
-    pub fn get_BizRuleInterfaces(self: *const IAzClientContext3, ppBizRuleInterfaces: ?*?*IAzBizRuleInterfaces) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRuleInterfaces(self: *const IAzClientContext3, ppBizRuleInterfaces: ?*?*IAzBizRuleInterfaces) HRESULT {
         return self.vtable.get_BizRuleInterfaces(self, ppBizRuleInterfaces);
     }
-    pub fn GetGroups(self: *const IAzClientContext3, bstrScopeName: ?BSTR, ulOptions: AZ_PROP_CONSTANTS, pGroupArray: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetGroups(self: *const IAzClientContext3, bstrScopeName: ?BSTR, ulOptions: AZ_PROP_CONSTANTS, pGroupArray: ?*VARIANT) HRESULT {
         return self.vtable.GetGroups(self, bstrScopeName, ulOptions, pGroupArray);
     }
-    pub fn get_Sids(self: *const IAzClientContext3, pStringSidArray: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Sids(self: *const IAzClientContext3, pStringSidArray: ?*VARIANT) HRESULT {
         return self.vtable.get_Sids(self, pStringSidArray);
     }
 };
@@ -3032,13 +3032,13 @@ pub const IID_IAzNameResolver = &IID_IAzNameResolver_Value;
 pub const IAzNameResolver = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        NameFromSid: *const fn(
+        NameFromSid: *const fn (
             self: *const IAzNameResolver,
             bstrSid: ?BSTR,
             pSidType: ?*i32,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        NamesFromSids: *const fn(
+        NamesFromSids: *const fn (
             self: *const IAzNameResolver,
             vSids: VARIANT,
             pvSidTypes: ?*VARIANT,
@@ -3048,10 +3048,10 @@ pub const IAzNameResolver = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn NameFromSid(self: *const IAzNameResolver, bstrSid: ?BSTR, pSidType: ?*i32, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn NameFromSid(self: *const IAzNameResolver, bstrSid: ?BSTR, pSidType: ?*i32, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.NameFromSid(self, bstrSid, pSidType, pbstrName);
     }
-    pub fn NamesFromSids(self: *const IAzNameResolver, vSids: VARIANT, pvSidTypes: ?*VARIANT, pvNames: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn NamesFromSids(self: *const IAzNameResolver, vSids: VARIANT, pvSidTypes: ?*VARIANT, pvNames: ?*VARIANT) HRESULT {
         return self.vtable.NamesFromSids(self, vSids, pvSidTypes, pvNames);
     }
 };
@@ -3062,7 +3062,7 @@ pub const IID_IAzObjectPicker = &IID_IAzObjectPicker_Value;
 pub const IAzObjectPicker = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        GetPrincipals: *const fn(
+        GetPrincipals: *const fn (
             self: *const IAzObjectPicker,
             hParentWnd: ?HWND,
             bstrTitle: ?BSTR,
@@ -3071,7 +3071,7 @@ pub const IAzObjectPicker = extern union {
             pvSids: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzObjectPicker,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -3079,10 +3079,10 @@ pub const IAzObjectPicker = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetPrincipals(self: *const IAzObjectPicker, hParentWnd: ?HWND, bstrTitle: ?BSTR, pvSidTypes: ?*VARIANT, pvNames: ?*VARIANT, pvSids: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrincipals(self: *const IAzObjectPicker, hParentWnd: ?HWND, bstrTitle: ?BSTR, pvSidTypes: ?*VARIANT, pvNames: ?*VARIANT, pvSids: ?*VARIANT) HRESULT {
         return self.vtable.GetPrincipals(self, hParentWnd, bstrTitle, pvSidTypes, pvNames, pvSids);
     }
-    pub fn get_Name(self: *const IAzObjectPicker, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzObjectPicker, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
 };
@@ -3094,63 +3094,63 @@ pub const IAzOperation = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzOperation,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const IAzOperation,
             bstrName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzOperation,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzOperation,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationData: *const fn(
+        get_ApplicationData: *const fn (
             self: *const IAzOperation,
             pbstrApplicationData: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationData: *const fn(
+        put_ApplicationData: *const fn (
             self: *const IAzOperation,
             bstrApplicationData: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OperationID: *const fn(
+        get_OperationID: *const fn (
             self: *const IAzOperation,
             plProp: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_OperationID: *const fn(
+        put_OperationID: *const fn (
             self: *const IAzOperation,
             lProp: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzOperation,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzOperation,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAzOperation,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        Submit: *const fn (
             self: *const IAzOperation,
             lFlags: i32,
             varReserved: VARIANT,
@@ -3159,40 +3159,40 @@ pub const IAzOperation = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IAzOperation, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzOperation, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn put_Name(self: *const IAzOperation, bstrName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const IAzOperation, bstrName: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, bstrName);
     }
-    pub fn get_Description(self: *const IAzOperation, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzOperation, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzOperation, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzOperation, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn get_ApplicationData(self: *const IAzOperation, pbstrApplicationData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationData(self: *const IAzOperation, pbstrApplicationData: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationData(self, pbstrApplicationData);
     }
-    pub fn put_ApplicationData(self: *const IAzOperation, bstrApplicationData: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationData(self: *const IAzOperation, bstrApplicationData: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationData(self, bstrApplicationData);
     }
-    pub fn get_OperationID(self: *const IAzOperation, plProp: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_OperationID(self: *const IAzOperation, plProp: ?*i32) HRESULT {
         return self.vtable.get_OperationID(self, plProp);
     }
-    pub fn put_OperationID(self: *const IAzOperation, lProp: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_OperationID(self: *const IAzOperation, lProp: i32) HRESULT {
         return self.vtable.put_OperationID(self, lProp);
     }
-    pub fn get_Writable(self: *const IAzOperation, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzOperation, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzOperation, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzOperation, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzOperation, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzOperation, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn Submit(self: *const IAzOperation, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzOperation, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
 };
@@ -3203,7 +3203,7 @@ pub const IID_IAzOperation2 = &IID_IAzOperation2_Value;
 pub const IAzOperation2 = extern union {
     pub const VTable = extern struct {
         base: IAzOperation.VTable,
-        RoleAssignments: *const fn(
+        RoleAssignments: *const fn (
             self: *const IAzOperation2,
             bstrScopeName: ?BSTR,
             bRecursive: VARIANT_BOOL,
@@ -3214,7 +3214,7 @@ pub const IAzOperation2 = extern union {
     IAzOperation: IAzOperation,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn RoleAssignments(self: *const IAzOperation2, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) callconv(.@"inline") HRESULT {
+    pub inline fn RoleAssignments(self: *const IAzOperation2, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) HRESULT {
         return self.vtable.RoleAssignments(self, bstrScopeName, bRecursive, ppRoleAssignments);
     }
 };
@@ -3225,18 +3225,18 @@ pub const IID_IAzOperations = &IID_IAzOperations_Value;
 pub const IAzOperations = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzOperations,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzOperations,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzOperations,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -3244,13 +3244,13 @@ pub const IAzOperations = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzOperations, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzOperations, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzOperations, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzOperations, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzOperations, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzOperations, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -3262,12 +3262,12 @@ pub const IAzPrincipalLocator = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NameResolver: *const fn(
+        get_NameResolver: *const fn (
             self: *const IAzPrincipalLocator,
             ppNameResolver: ?*?*IAzNameResolver,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ObjectPicker: *const fn(
+        get_ObjectPicker: *const fn (
             self: *const IAzPrincipalLocator,
             ppObjectPicker: ?*?*IAzObjectPicker,
         ) callconv(.winapi) HRESULT,
@@ -3275,10 +3275,10 @@ pub const IAzPrincipalLocator = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_NameResolver(self: *const IAzPrincipalLocator, ppNameResolver: ?*?*IAzNameResolver) callconv(.@"inline") HRESULT {
+    pub inline fn get_NameResolver(self: *const IAzPrincipalLocator, ppNameResolver: ?*?*IAzNameResolver) HRESULT {
         return self.vtable.get_NameResolver(self, ppNameResolver);
     }
-    pub fn get_ObjectPicker(self: *const IAzPrincipalLocator, ppObjectPicker: ?*?*IAzObjectPicker) callconv(.@"inline") HRESULT {
+    pub inline fn get_ObjectPicker(self: *const IAzPrincipalLocator, ppObjectPicker: ?*?*IAzObjectPicker) HRESULT {
         return self.vtable.get_ObjectPicker(self, ppObjectPicker);
     }
 };
@@ -3290,141 +3290,141 @@ pub const IAzRole = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzRole,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const IAzRole,
             bstrName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzRole,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzRole,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationData: *const fn(
+        get_ApplicationData: *const fn (
             self: *const IAzRole,
             pbstrApplicationData: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationData: *const fn(
+        put_ApplicationData: *const fn (
             self: *const IAzRole,
             bstrApplicationData: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        AddAppMember: *const fn(
+        AddAppMember: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteAppMember: *const fn(
+        DeleteAppMember: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddTask: *const fn(
+        AddTask: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteTask: *const fn(
+        DeleteTask: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddOperation: *const fn(
+        AddOperation: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteOperation: *const fn(
+        DeleteOperation: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddMember: *const fn(
+        AddMember: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteMember: *const fn(
+        DeleteMember: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzRole,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzRole,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
-            self: *const IAzRole,
-            lPropId: i32,
-            varProp: VARIANT,
-            varReserved: VARIANT,
-        ) callconv(.winapi) HRESULT,
-        // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppMembers: *const fn(
-            self: *const IAzRole,
-            pvarProp: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Members: *const fn(
-            self: *const IAzRole,
-            pvarProp: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Operations: *const fn(
-            self: *const IAzRole,
-            pvarProp: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Tasks: *const fn(
-            self: *const IAzRole,
-            pvarProp: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        AddPropertyItem: *const fn(
+        SetProperty: *const fn (
             self: *const IAzRole,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePropertyItem: *const fn(
+        // TODO: this function has a "SpecialName", should Zig do anything with this?
+        get_AppMembers: *const fn (
+            self: *const IAzRole,
+            pvarProp: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        // TODO: this function has a "SpecialName", should Zig do anything with this?
+        get_Members: *const fn (
+            self: *const IAzRole,
+            pvarProp: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        // TODO: this function has a "SpecialName", should Zig do anything with this?
+        get_Operations: *const fn (
+            self: *const IAzRole,
+            pvarProp: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        // TODO: this function has a "SpecialName", should Zig do anything with this?
+        get_Tasks: *const fn (
+            self: *const IAzRole,
+            pvarProp: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        AddPropertyItem: *const fn (
             self: *const IAzRole,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        DeletePropertyItem: *const fn (
+            self: *const IAzRole,
+            lPropId: i32,
+            varProp: VARIANT,
+            varReserved: VARIANT,
+        ) callconv(.winapi) HRESULT,
+        Submit: *const fn (
             self: *const IAzRole,
             lFlags: i32,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddMemberName: *const fn(
+        AddMemberName: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteMemberName: *const fn(
+        DeleteMemberName: *const fn (
             self: *const IAzRole,
             bstrProp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MembersName: *const fn(
+        get_MembersName: *const fn (
             self: *const IAzRole,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
@@ -3432,85 +3432,85 @@ pub const IAzRole = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IAzRole, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzRole, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn put_Name(self: *const IAzRole, bstrName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const IAzRole, bstrName: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, bstrName);
     }
-    pub fn get_Description(self: *const IAzRole, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzRole, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzRole, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzRole, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn get_ApplicationData(self: *const IAzRole, pbstrApplicationData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationData(self: *const IAzRole, pbstrApplicationData: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationData(self, pbstrApplicationData);
     }
-    pub fn put_ApplicationData(self: *const IAzRole, bstrApplicationData: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationData(self: *const IAzRole, bstrApplicationData: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationData(self, bstrApplicationData);
     }
-    pub fn AddAppMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddAppMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddAppMember(self, bstrProp, varReserved);
     }
-    pub fn DeleteAppMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAppMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteAppMember(self, bstrProp, varReserved);
     }
-    pub fn AddTask(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddTask(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddTask(self, bstrProp, varReserved);
     }
-    pub fn DeleteTask(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteTask(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteTask(self, bstrProp, varReserved);
     }
-    pub fn AddOperation(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddOperation(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddOperation(self, bstrProp, varReserved);
     }
-    pub fn DeleteOperation(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteOperation(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteOperation(self, bstrProp, varReserved);
     }
-    pub fn AddMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddMember(self, bstrProp, varReserved);
     }
-    pub fn DeleteMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteMember(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteMember(self, bstrProp, varReserved);
     }
-    pub fn get_Writable(self: *const IAzRole, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzRole, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzRole, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzRole, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzRole, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzRole, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn get_AppMembers(self: *const IAzRole, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppMembers(self: *const IAzRole, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_AppMembers(self, pvarProp);
     }
-    pub fn get_Members(self: *const IAzRole, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Members(self: *const IAzRole, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_Members(self, pvarProp);
     }
-    pub fn get_Operations(self: *const IAzRole, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Operations(self: *const IAzRole, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_Operations(self, pvarProp);
     }
-    pub fn get_Tasks(self: *const IAzRole, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Tasks(self: *const IAzRole, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_Tasks(self, pvarProp);
     }
-    pub fn AddPropertyItem(self: *const IAzRole, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPropertyItem(self: *const IAzRole, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn DeletePropertyItem(self: *const IAzRole, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePropertyItem(self: *const IAzRole, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn Submit(self: *const IAzRole, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzRole, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
-    pub fn AddMemberName(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddMemberName(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddMemberName(self, bstrProp, varReserved);
     }
-    pub fn DeleteMemberName(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteMemberName(self: *const IAzRole, bstrProp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteMemberName(self, bstrProp, varReserved);
     }
-    pub fn get_MembersName(self: *const IAzRole, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_MembersName(self: *const IAzRole, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_MembersName(self, pvarProp);
     }
 };
@@ -3521,21 +3521,21 @@ pub const IID_IAzRoleAssignment = &IID_IAzRoleAssignment_Value;
 pub const IAzRoleAssignment = extern union {
     pub const VTable = extern struct {
         base: IAzRole.VTable,
-        AddRoleDefinition: *const fn(
+        AddRoleDefinition: *const fn (
             self: *const IAzRoleAssignment,
             bstrRoleDefinition: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        DeleteRoleDefinition: *const fn(
+        DeleteRoleDefinition: *const fn (
             self: *const IAzRoleAssignment,
             bstrRoleDefinition: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleDefinitions: *const fn(
+        get_RoleDefinitions: *const fn (
             self: *const IAzRoleAssignment,
             ppRoleDefinitions: ?*?*IAzRoleDefinitions,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Scope: *const fn(
+        get_Scope: *const fn (
             self: *const IAzRoleAssignment,
             ppScope: ?*?*IAzScope,
         ) callconv(.winapi) HRESULT,
@@ -3544,16 +3544,16 @@ pub const IAzRoleAssignment = extern union {
     IAzRole: IAzRole,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn AddRoleDefinition(self: *const IAzRoleAssignment, bstrRoleDefinition: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn AddRoleDefinition(self: *const IAzRoleAssignment, bstrRoleDefinition: ?BSTR) HRESULT {
         return self.vtable.AddRoleDefinition(self, bstrRoleDefinition);
     }
-    pub fn DeleteRoleDefinition(self: *const IAzRoleAssignment, bstrRoleDefinition: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRoleDefinition(self: *const IAzRoleAssignment, bstrRoleDefinition: ?BSTR) HRESULT {
         return self.vtable.DeleteRoleDefinition(self, bstrRoleDefinition);
     }
-    pub fn get_RoleDefinitions(self: *const IAzRoleAssignment, ppRoleDefinitions: ?*?*IAzRoleDefinitions) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleDefinitions(self: *const IAzRoleAssignment, ppRoleDefinitions: ?*?*IAzRoleDefinitions) HRESULT {
         return self.vtable.get_RoleDefinitions(self, ppRoleDefinitions);
     }
-    pub fn get_Scope(self: *const IAzRoleAssignment, ppScope: ?*?*IAzScope) callconv(.@"inline") HRESULT {
+    pub inline fn get_Scope(self: *const IAzRoleAssignment, ppScope: ?*?*IAzScope) HRESULT {
         return self.vtable.get_Scope(self, ppScope);
     }
 };
@@ -3564,18 +3564,18 @@ pub const IID_IAzRoleAssignments = &IID_IAzRoleAssignments_Value;
 pub const IAzRoleAssignments = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzRoleAssignments,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzRoleAssignments,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzRoleAssignments,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -3583,13 +3583,13 @@ pub const IAzRoleAssignments = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzRoleAssignments, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzRoleAssignments, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzRoleAssignments, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzRoleAssignments, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzRoleAssignments, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzRoleAssignments, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -3600,22 +3600,22 @@ pub const IID_IAzRoleDefinition = &IID_IAzRoleDefinition_Value;
 pub const IAzRoleDefinition = extern union {
     pub const VTable = extern struct {
         base: IAzTask.VTable,
-        RoleAssignments: *const fn(
+        RoleAssignments: *const fn (
             self: *const IAzRoleDefinition,
             bstrScopeName: ?BSTR,
             bRecursive: VARIANT_BOOL,
             ppRoleAssignments: ?*?*IAzRoleAssignments,
         ) callconv(.winapi) HRESULT,
-        AddRoleDefinition: *const fn(
+        AddRoleDefinition: *const fn (
             self: *const IAzRoleDefinition,
             bstrRoleDefinition: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        DeleteRoleDefinition: *const fn(
+        DeleteRoleDefinition: *const fn (
             self: *const IAzRoleDefinition,
             bstrRoleDefinition: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleDefinitions: *const fn(
+        get_RoleDefinitions: *const fn (
             self: *const IAzRoleDefinition,
             ppRoleDefinitions: ?*?*IAzRoleDefinitions,
         ) callconv(.winapi) HRESULT,
@@ -3624,16 +3624,16 @@ pub const IAzRoleDefinition = extern union {
     IAzTask: IAzTask,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn RoleAssignments(self: *const IAzRoleDefinition, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) callconv(.@"inline") HRESULT {
+    pub inline fn RoleAssignments(self: *const IAzRoleDefinition, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) HRESULT {
         return self.vtable.RoleAssignments(self, bstrScopeName, bRecursive, ppRoleAssignments);
     }
-    pub fn AddRoleDefinition(self: *const IAzRoleDefinition, bstrRoleDefinition: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn AddRoleDefinition(self: *const IAzRoleDefinition, bstrRoleDefinition: ?BSTR) HRESULT {
         return self.vtable.AddRoleDefinition(self, bstrRoleDefinition);
     }
-    pub fn DeleteRoleDefinition(self: *const IAzRoleDefinition, bstrRoleDefinition: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRoleDefinition(self: *const IAzRoleDefinition, bstrRoleDefinition: ?BSTR) HRESULT {
         return self.vtable.DeleteRoleDefinition(self, bstrRoleDefinition);
     }
-    pub fn get_RoleDefinitions(self: *const IAzRoleDefinition, ppRoleDefinitions: ?*?*IAzRoleDefinitions) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleDefinitions(self: *const IAzRoleDefinition, ppRoleDefinitions: ?*?*IAzRoleDefinitions) HRESULT {
         return self.vtable.get_RoleDefinitions(self, ppRoleDefinitions);
     }
 };
@@ -3644,18 +3644,18 @@ pub const IID_IAzRoleDefinitions = &IID_IAzRoleDefinitions_Value;
 pub const IAzRoleDefinitions = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzRoleDefinitions,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzRoleDefinitions,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzRoleDefinitions,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -3663,13 +3663,13 @@ pub const IAzRoleDefinitions = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzRoleDefinitions, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzRoleDefinitions, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzRoleDefinitions, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzRoleDefinitions, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzRoleDefinitions, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzRoleDefinitions, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -3680,18 +3680,18 @@ pub const IID_IAzRoles = &IID_IAzRoles_Value;
 pub const IAzRoles = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzRoles,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzRoles,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzRoles,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -3699,13 +3699,13 @@ pub const IAzRoles = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzRoles, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzRoles, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzRoles, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzRoles, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzRoles, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzRoles, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -3717,201 +3717,201 @@ pub const IAzScope = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzScope,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const IAzScope,
             bstrName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzScope,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzScope,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationData: *const fn(
+        get_ApplicationData: *const fn (
             self: *const IAzScope,
             pbstrApplicationData: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationData: *const fn(
+        put_ApplicationData: *const fn (
             self: *const IAzScope,
             bstrApplicationData: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzScope,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzScope,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAzScope,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPropertyItem: *const fn(
+        AddPropertyItem: *const fn (
             self: *const IAzScope,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePropertyItem: *const fn(
+        DeletePropertyItem: *const fn (
             self: *const IAzScope,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyAdministrators: *const fn(
+        get_PolicyAdministrators: *const fn (
             self: *const IAzScope,
             pvarAdmins: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyReaders: *const fn(
+        get_PolicyReaders: *const fn (
             self: *const IAzScope,
             pvarReaders: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyAdministrator: *const fn(
+        AddPolicyAdministrator: *const fn (
             self: *const IAzScope,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyAdministrator: *const fn(
+        DeletePolicyAdministrator: *const fn (
             self: *const IAzScope,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyReader: *const fn(
+        AddPolicyReader: *const fn (
             self: *const IAzScope,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyReader: *const fn(
+        DeletePolicyReader: *const fn (
             self: *const IAzScope,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationGroups: *const fn(
+        get_ApplicationGroups: *const fn (
             self: *const IAzScope,
             ppGroupCollection: ?*?*IAzApplicationGroups,
         ) callconv(.winapi) HRESULT,
-        OpenApplicationGroup: *const fn(
+        OpenApplicationGroup: *const fn (
             self: *const IAzScope,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
             ppGroup: ?*?*IAzApplicationGroup,
         ) callconv(.winapi) HRESULT,
-        CreateApplicationGroup: *const fn(
+        CreateApplicationGroup: *const fn (
             self: *const IAzScope,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
             ppGroup: ?*?*IAzApplicationGroup,
         ) callconv(.winapi) HRESULT,
-        DeleteApplicationGroup: *const fn(
+        DeleteApplicationGroup: *const fn (
             self: *const IAzScope,
             bstrGroupName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Roles: *const fn(
+        get_Roles: *const fn (
             self: *const IAzScope,
             ppRoleCollection: ?*?*IAzRoles,
         ) callconv(.winapi) HRESULT,
-        OpenRole: *const fn(
+        OpenRole: *const fn (
             self: *const IAzScope,
             bstrRoleName: ?BSTR,
             varReserved: VARIANT,
             ppRole: ?*?*IAzRole,
         ) callconv(.winapi) HRESULT,
-        CreateRole: *const fn(
+        CreateRole: *const fn (
             self: *const IAzScope,
             bstrRoleName: ?BSTR,
             varReserved: VARIANT,
             ppRole: ?*?*IAzRole,
         ) callconv(.winapi) HRESULT,
-        DeleteRole: *const fn(
+        DeleteRole: *const fn (
             self: *const IAzScope,
             bstrRoleName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Tasks: *const fn(
+        get_Tasks: *const fn (
             self: *const IAzScope,
             ppTaskCollection: ?*?*IAzTasks,
         ) callconv(.winapi) HRESULT,
-        OpenTask: *const fn(
+        OpenTask: *const fn (
             self: *const IAzScope,
             bstrTaskName: ?BSTR,
             varReserved: VARIANT,
             ppTask: ?*?*IAzTask,
         ) callconv(.winapi) HRESULT,
-        CreateTask: *const fn(
+        CreateTask: *const fn (
             self: *const IAzScope,
             bstrTaskName: ?BSTR,
             varReserved: VARIANT,
             ppTask: ?*?*IAzTask,
         ) callconv(.winapi) HRESULT,
-        DeleteTask: *const fn(
+        DeleteTask: *const fn (
             self: *const IAzScope,
             bstrTaskName: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        Submit: *const fn (
             self: *const IAzScope,
             lFlags: i32,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CanBeDelegated: *const fn(
+        get_CanBeDelegated: *const fn (
             self: *const IAzScope,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizrulesWritable: *const fn(
+        get_BizrulesWritable: *const fn (
             self: *const IAzScope,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyAdministratorsName: *const fn(
+        get_PolicyAdministratorsName: *const fn (
             self: *const IAzScope,
             pvarAdmins: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PolicyReadersName: *const fn(
+        get_PolicyReadersName: *const fn (
             self: *const IAzScope,
             pvarReaders: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyAdministratorName: *const fn(
+        AddPolicyAdministratorName: *const fn (
             self: *const IAzScope,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyAdministratorName: *const fn(
+        DeletePolicyAdministratorName: *const fn (
             self: *const IAzScope,
             bstrAdmin: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPolicyReaderName: *const fn(
+        AddPolicyReaderName: *const fn (
             self: *const IAzScope,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePolicyReaderName: *const fn(
+        DeletePolicyReaderName: *const fn (
             self: *const IAzScope,
             bstrReader: ?BSTR,
             varReserved: VARIANT,
@@ -3920,118 +3920,118 @@ pub const IAzScope = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IAzScope, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzScope, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn put_Name(self: *const IAzScope, bstrName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const IAzScope, bstrName: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, bstrName);
     }
-    pub fn get_Description(self: *const IAzScope, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzScope, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzScope, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzScope, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn get_ApplicationData(self: *const IAzScope, pbstrApplicationData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationData(self: *const IAzScope, pbstrApplicationData: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationData(self, pbstrApplicationData);
     }
-    pub fn put_ApplicationData(self: *const IAzScope, bstrApplicationData: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationData(self: *const IAzScope, bstrApplicationData: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationData(self, bstrApplicationData);
     }
-    pub fn get_Writable(self: *const IAzScope, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzScope, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzScope, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzScope, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzScope, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzScope, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn AddPropertyItem(self: *const IAzScope, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPropertyItem(self: *const IAzScope, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn DeletePropertyItem(self: *const IAzScope, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePropertyItem(self: *const IAzScope, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn get_PolicyAdministrators(self: *const IAzScope, pvarAdmins: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyAdministrators(self: *const IAzScope, pvarAdmins: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyAdministrators(self, pvarAdmins);
     }
-    pub fn get_PolicyReaders(self: *const IAzScope, pvarReaders: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyReaders(self: *const IAzScope, pvarReaders: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyReaders(self, pvarReaders);
     }
-    pub fn AddPolicyAdministrator(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyAdministrator(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyAdministrator(self, bstrAdmin, varReserved);
     }
-    pub fn DeletePolicyAdministrator(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyAdministrator(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyAdministrator(self, bstrAdmin, varReserved);
     }
-    pub fn AddPolicyReader(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyReader(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyReader(self, bstrReader, varReserved);
     }
-    pub fn DeletePolicyReader(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyReader(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyReader(self, bstrReader, varReserved);
     }
-    pub fn get_ApplicationGroups(self: *const IAzScope, ppGroupCollection: ?*?*IAzApplicationGroups) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationGroups(self: *const IAzScope, ppGroupCollection: ?*?*IAzApplicationGroups) HRESULT {
         return self.vtable.get_ApplicationGroups(self, ppGroupCollection);
     }
-    pub fn OpenApplicationGroup(self: *const IAzScope, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) callconv(.@"inline") HRESULT {
+    pub inline fn OpenApplicationGroup(self: *const IAzScope, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) HRESULT {
         return self.vtable.OpenApplicationGroup(self, bstrGroupName, varReserved, ppGroup);
     }
-    pub fn CreateApplicationGroup(self: *const IAzScope, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) callconv(.@"inline") HRESULT {
+    pub inline fn CreateApplicationGroup(self: *const IAzScope, bstrGroupName: ?BSTR, varReserved: VARIANT, ppGroup: ?*?*IAzApplicationGroup) HRESULT {
         return self.vtable.CreateApplicationGroup(self, bstrGroupName, varReserved, ppGroup);
     }
-    pub fn DeleteApplicationGroup(self: *const IAzScope, bstrGroupName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteApplicationGroup(self: *const IAzScope, bstrGroupName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteApplicationGroup(self, bstrGroupName, varReserved);
     }
-    pub fn get_Roles(self: *const IAzScope, ppRoleCollection: ?*?*IAzRoles) callconv(.@"inline") HRESULT {
+    pub inline fn get_Roles(self: *const IAzScope, ppRoleCollection: ?*?*IAzRoles) HRESULT {
         return self.vtable.get_Roles(self, ppRoleCollection);
     }
-    pub fn OpenRole(self: *const IAzScope, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) callconv(.@"inline") HRESULT {
+    pub inline fn OpenRole(self: *const IAzScope, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) HRESULT {
         return self.vtable.OpenRole(self, bstrRoleName, varReserved, ppRole);
     }
-    pub fn CreateRole(self: *const IAzScope, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRole(self: *const IAzScope, bstrRoleName: ?BSTR, varReserved: VARIANT, ppRole: ?*?*IAzRole) HRESULT {
         return self.vtable.CreateRole(self, bstrRoleName, varReserved, ppRole);
     }
-    pub fn DeleteRole(self: *const IAzScope, bstrRoleName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRole(self: *const IAzScope, bstrRoleName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteRole(self, bstrRoleName, varReserved);
     }
-    pub fn get_Tasks(self: *const IAzScope, ppTaskCollection: ?*?*IAzTasks) callconv(.@"inline") HRESULT {
+    pub inline fn get_Tasks(self: *const IAzScope, ppTaskCollection: ?*?*IAzTasks) HRESULT {
         return self.vtable.get_Tasks(self, ppTaskCollection);
     }
-    pub fn OpenTask(self: *const IAzScope, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) callconv(.@"inline") HRESULT {
+    pub inline fn OpenTask(self: *const IAzScope, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) HRESULT {
         return self.vtable.OpenTask(self, bstrTaskName, varReserved, ppTask);
     }
-    pub fn CreateTask(self: *const IAzScope, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) callconv(.@"inline") HRESULT {
+    pub inline fn CreateTask(self: *const IAzScope, bstrTaskName: ?BSTR, varReserved: VARIANT, ppTask: ?*?*IAzTask) HRESULT {
         return self.vtable.CreateTask(self, bstrTaskName, varReserved, ppTask);
     }
-    pub fn DeleteTask(self: *const IAzScope, bstrTaskName: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteTask(self: *const IAzScope, bstrTaskName: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteTask(self, bstrTaskName, varReserved);
     }
-    pub fn Submit(self: *const IAzScope, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzScope, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
-    pub fn get_CanBeDelegated(self: *const IAzScope, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_CanBeDelegated(self: *const IAzScope, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_CanBeDelegated(self, pfProp);
     }
-    pub fn get_BizrulesWritable(self: *const IAzScope, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizrulesWritable(self: *const IAzScope, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_BizrulesWritable(self, pfProp);
     }
-    pub fn get_PolicyAdministratorsName(self: *const IAzScope, pvarAdmins: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyAdministratorsName(self: *const IAzScope, pvarAdmins: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyAdministratorsName(self, pvarAdmins);
     }
-    pub fn get_PolicyReadersName(self: *const IAzScope, pvarReaders: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_PolicyReadersName(self: *const IAzScope, pvarReaders: ?*VARIANT) HRESULT {
         return self.vtable.get_PolicyReadersName(self, pvarReaders);
     }
-    pub fn AddPolicyAdministratorName(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyAdministratorName(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyAdministratorName(self, bstrAdmin, varReserved);
     }
-    pub fn DeletePolicyAdministratorName(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyAdministratorName(self: *const IAzScope, bstrAdmin: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyAdministratorName(self, bstrAdmin, varReserved);
     }
-    pub fn AddPolicyReaderName(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPolicyReaderName(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPolicyReaderName(self, bstrReader, varReserved);
     }
-    pub fn DeletePolicyReaderName(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePolicyReaderName(self: *const IAzScope, bstrReader: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePolicyReaderName(self, bstrReader, varReserved);
     }
 };
@@ -4043,40 +4043,40 @@ pub const IAzScope2 = extern union {
     pub const VTable = extern struct {
         base: IAzScope.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleDefinitions: *const fn(
+        get_RoleDefinitions: *const fn (
             self: *const IAzScope2,
             ppRoleDefinitions: ?*?*IAzRoleDefinitions,
         ) callconv(.winapi) HRESULT,
-        CreateRoleDefinition: *const fn(
+        CreateRoleDefinition: *const fn (
             self: *const IAzScope2,
             bstrRoleDefinitionName: ?BSTR,
             ppRoleDefinitions: ?*?*IAzRoleDefinition,
         ) callconv(.winapi) HRESULT,
-        OpenRoleDefinition: *const fn(
+        OpenRoleDefinition: *const fn (
             self: *const IAzScope2,
             bstrRoleDefinitionName: ?BSTR,
             ppRoleDefinitions: ?*?*IAzRoleDefinition,
         ) callconv(.winapi) HRESULT,
-        DeleteRoleDefinition: *const fn(
+        DeleteRoleDefinition: *const fn (
             self: *const IAzScope2,
             bstrRoleDefinitionName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RoleAssignments: *const fn(
+        get_RoleAssignments: *const fn (
             self: *const IAzScope2,
             ppRoleAssignments: ?*?*IAzRoleAssignments,
         ) callconv(.winapi) HRESULT,
-        CreateRoleAssignment: *const fn(
+        CreateRoleAssignment: *const fn (
             self: *const IAzScope2,
             bstrRoleAssignmentName: ?BSTR,
             ppRoleAssignment: ?*?*IAzRoleAssignment,
         ) callconv(.winapi) HRESULT,
-        OpenRoleAssignment: *const fn(
+        OpenRoleAssignment: *const fn (
             self: *const IAzScope2,
             bstrRoleAssignmentName: ?BSTR,
             ppRoleAssignment: ?*?*IAzRoleAssignment,
         ) callconv(.winapi) HRESULT,
-        DeleteRoleAssignment: *const fn(
+        DeleteRoleAssignment: *const fn (
             self: *const IAzScope2,
             bstrRoleAssignmentName: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -4085,28 +4085,28 @@ pub const IAzScope2 = extern union {
     IAzScope: IAzScope,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_RoleDefinitions(self: *const IAzScope2, ppRoleDefinitions: ?*?*IAzRoleDefinitions) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleDefinitions(self: *const IAzScope2, ppRoleDefinitions: ?*?*IAzRoleDefinitions) HRESULT {
         return self.vtable.get_RoleDefinitions(self, ppRoleDefinitions);
     }
-    pub fn CreateRoleDefinition(self: *const IAzScope2, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRoleDefinition(self: *const IAzScope2, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) HRESULT {
         return self.vtable.CreateRoleDefinition(self, bstrRoleDefinitionName, ppRoleDefinitions);
     }
-    pub fn OpenRoleDefinition(self: *const IAzScope2, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) callconv(.@"inline") HRESULT {
+    pub inline fn OpenRoleDefinition(self: *const IAzScope2, bstrRoleDefinitionName: ?BSTR, ppRoleDefinitions: ?*?*IAzRoleDefinition) HRESULT {
         return self.vtable.OpenRoleDefinition(self, bstrRoleDefinitionName, ppRoleDefinitions);
     }
-    pub fn DeleteRoleDefinition(self: *const IAzScope2, bstrRoleDefinitionName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRoleDefinition(self: *const IAzScope2, bstrRoleDefinitionName: ?BSTR) HRESULT {
         return self.vtable.DeleteRoleDefinition(self, bstrRoleDefinitionName);
     }
-    pub fn get_RoleAssignments(self: *const IAzScope2, ppRoleAssignments: ?*?*IAzRoleAssignments) callconv(.@"inline") HRESULT {
+    pub inline fn get_RoleAssignments(self: *const IAzScope2, ppRoleAssignments: ?*?*IAzRoleAssignments) HRESULT {
         return self.vtable.get_RoleAssignments(self, ppRoleAssignments);
     }
-    pub fn CreateRoleAssignment(self: *const IAzScope2, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRoleAssignment(self: *const IAzScope2, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) HRESULT {
         return self.vtable.CreateRoleAssignment(self, bstrRoleAssignmentName, ppRoleAssignment);
     }
-    pub fn OpenRoleAssignment(self: *const IAzScope2, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) callconv(.@"inline") HRESULT {
+    pub inline fn OpenRoleAssignment(self: *const IAzScope2, bstrRoleAssignmentName: ?BSTR, ppRoleAssignment: ?*?*IAzRoleAssignment) HRESULT {
         return self.vtable.OpenRoleAssignment(self, bstrRoleAssignmentName, ppRoleAssignment);
     }
-    pub fn DeleteRoleAssignment(self: *const IAzScope2, bstrRoleAssignmentName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRoleAssignment(self: *const IAzScope2, bstrRoleAssignmentName: ?BSTR) HRESULT {
         return self.vtable.DeleteRoleAssignment(self, bstrRoleAssignmentName);
     }
 };
@@ -4117,18 +4117,18 @@ pub const IID_IAzScopes = &IID_IAzScopes_Value;
 pub const IAzScopes = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzScopes,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzScopes,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzScopes,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -4136,13 +4136,13 @@ pub const IAzScopes = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzScopes, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzScopes, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzScopes, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzScopes, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzScopes, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzScopes, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -4154,135 +4154,135 @@ pub const IAzTask = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IAzTask,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const IAzTask,
             bstrName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IAzTask,
             pbstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const IAzTask,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationData: *const fn(
+        get_ApplicationData: *const fn (
             self: *const IAzTask,
             pbstrApplicationData: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationData: *const fn(
+        put_ApplicationData: *const fn (
             self: *const IAzTask,
             bstrApplicationData: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRule: *const fn(
+        get_BizRule: *const fn (
             self: *const IAzTask,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRule: *const fn(
+        put_BizRule: *const fn (
             self: *const IAzTask,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRuleLanguage: *const fn(
+        get_BizRuleLanguage: *const fn (
             self: *const IAzTask,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRuleLanguage: *const fn(
+        put_BizRuleLanguage: *const fn (
             self: *const IAzTask,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BizRuleImportedPath: *const fn(
+        get_BizRuleImportedPath: *const fn (
             self: *const IAzTask,
             pbstrProp: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BizRuleImportedPath: *const fn(
+        put_BizRuleImportedPath: *const fn (
             self: *const IAzTask,
             bstrProp: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsRoleDefinition: *const fn(
+        get_IsRoleDefinition: *const fn (
             self: *const IAzTask,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IsRoleDefinition: *const fn(
+        put_IsRoleDefinition: *const fn (
             self: *const IAzTask,
             fProp: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Operations: *const fn(
+        get_Operations: *const fn (
             self: *const IAzTask,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Tasks: *const fn(
+        get_Tasks: *const fn (
             self: *const IAzTask,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddOperation: *const fn(
+        AddOperation: *const fn (
             self: *const IAzTask,
             bstrOp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteOperation: *const fn(
+        DeleteOperation: *const fn (
             self: *const IAzTask,
             bstrOp: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddTask: *const fn(
+        AddTask: *const fn (
             self: *const IAzTask,
             bstrTask: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteTask: *const fn(
+        DeleteTask: *const fn (
             self: *const IAzTask,
             bstrTask: ?BSTR,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Writable: *const fn(
+        get_Writable: *const fn (
             self: *const IAzTask,
             pfProp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAzTask,
             lPropId: i32,
             varReserved: VARIANT,
             pvarProp: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAzTask,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        AddPropertyItem: *const fn(
+        AddPropertyItem: *const fn (
             self: *const IAzTask,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeletePropertyItem: *const fn(
+        DeletePropertyItem: *const fn (
             self: *const IAzTask,
             lPropId: i32,
             varProp: VARIANT,
             varReserved: VARIANT,
         ) callconv(.winapi) HRESULT,
-        Submit: *const fn(
+        Submit: *const fn (
             self: *const IAzTask,
             lFlags: i32,
             varReserved: VARIANT,
@@ -4291,82 +4291,82 @@ pub const IAzTask = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IAzTask, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IAzTask, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn put_Name(self: *const IAzTask, bstrName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const IAzTask, bstrName: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, bstrName);
     }
-    pub fn get_Description(self: *const IAzTask, pbstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IAzTask, pbstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pbstrDescription);
     }
-    pub fn put_Description(self: *const IAzTask, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const IAzTask, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, bstrDescription);
     }
-    pub fn get_ApplicationData(self: *const IAzTask, pbstrApplicationData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationData(self: *const IAzTask, pbstrApplicationData: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationData(self, pbstrApplicationData);
     }
-    pub fn put_ApplicationData(self: *const IAzTask, bstrApplicationData: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationData(self: *const IAzTask, bstrApplicationData: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationData(self, bstrApplicationData);
     }
-    pub fn get_BizRule(self: *const IAzTask, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRule(self: *const IAzTask, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_BizRule(self, pbstrProp);
     }
-    pub fn put_BizRule(self: *const IAzTask, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRule(self: *const IAzTask, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_BizRule(self, bstrProp);
     }
-    pub fn get_BizRuleLanguage(self: *const IAzTask, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRuleLanguage(self: *const IAzTask, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_BizRuleLanguage(self, pbstrProp);
     }
-    pub fn put_BizRuleLanguage(self: *const IAzTask, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRuleLanguage(self: *const IAzTask, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_BizRuleLanguage(self, bstrProp);
     }
-    pub fn get_BizRuleImportedPath(self: *const IAzTask, pbstrProp: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BizRuleImportedPath(self: *const IAzTask, pbstrProp: ?*?BSTR) HRESULT {
         return self.vtable.get_BizRuleImportedPath(self, pbstrProp);
     }
-    pub fn put_BizRuleImportedPath(self: *const IAzTask, bstrProp: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_BizRuleImportedPath(self: *const IAzTask, bstrProp: ?BSTR) HRESULT {
         return self.vtable.put_BizRuleImportedPath(self, bstrProp);
     }
-    pub fn get_IsRoleDefinition(self: *const IAzTask, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsRoleDefinition(self: *const IAzTask, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_IsRoleDefinition(self, pfProp);
     }
-    pub fn put_IsRoleDefinition(self: *const IAzTask, fProp: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_IsRoleDefinition(self: *const IAzTask, fProp: BOOL) HRESULT {
         return self.vtable.put_IsRoleDefinition(self, fProp);
     }
-    pub fn get_Operations(self: *const IAzTask, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Operations(self: *const IAzTask, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_Operations(self, pvarProp);
     }
-    pub fn get_Tasks(self: *const IAzTask, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Tasks(self: *const IAzTask, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.get_Tasks(self, pvarProp);
     }
-    pub fn AddOperation(self: *const IAzTask, bstrOp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddOperation(self: *const IAzTask, bstrOp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddOperation(self, bstrOp, varReserved);
     }
-    pub fn DeleteOperation(self: *const IAzTask, bstrOp: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteOperation(self: *const IAzTask, bstrOp: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteOperation(self, bstrOp, varReserved);
     }
-    pub fn AddTask(self: *const IAzTask, bstrTask: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddTask(self: *const IAzTask, bstrTask: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.AddTask(self, bstrTask, varReserved);
     }
-    pub fn DeleteTask(self: *const IAzTask, bstrTask: ?BSTR, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteTask(self: *const IAzTask, bstrTask: ?BSTR, varReserved: VARIANT) HRESULT {
         return self.vtable.DeleteTask(self, bstrTask, varReserved);
     }
-    pub fn get_Writable(self: *const IAzTask, pfProp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Writable(self: *const IAzTask, pfProp: ?*BOOL) HRESULT {
         return self.vtable.get_Writable(self, pfProp);
     }
-    pub fn GetProperty(self: *const IAzTask, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAzTask, lPropId: i32, varReserved: VARIANT, pvarProp: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lPropId, varReserved, pvarProp);
     }
-    pub fn SetProperty(self: *const IAzTask, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAzTask, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.SetProperty(self, lPropId, varProp, varReserved);
     }
-    pub fn AddPropertyItem(self: *const IAzTask, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddPropertyItem(self: *const IAzTask, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.AddPropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn DeletePropertyItem(self: *const IAzTask, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePropertyItem(self: *const IAzTask, lPropId: i32, varProp: VARIANT, varReserved: VARIANT) HRESULT {
         return self.vtable.DeletePropertyItem(self, lPropId, varProp, varReserved);
     }
-    pub fn Submit(self: *const IAzTask, lFlags: i32, varReserved: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Submit(self: *const IAzTask, lFlags: i32, varReserved: VARIANT) HRESULT {
         return self.vtable.Submit(self, lFlags, varReserved);
     }
 };
@@ -4377,7 +4377,7 @@ pub const IID_IAzTask2 = &IID_IAzTask2_Value;
 pub const IAzTask2 = extern union {
     pub const VTable = extern struct {
         base: IAzTask.VTable,
-        RoleAssignments: *const fn(
+        RoleAssignments: *const fn (
             self: *const IAzTask2,
             bstrScopeName: ?BSTR,
             bRecursive: VARIANT_BOOL,
@@ -4388,7 +4388,7 @@ pub const IAzTask2 = extern union {
     IAzTask: IAzTask,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn RoleAssignments(self: *const IAzTask2, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) callconv(.@"inline") HRESULT {
+    pub inline fn RoleAssignments(self: *const IAzTask2, bstrScopeName: ?BSTR, bRecursive: VARIANT_BOOL, ppRoleAssignments: ?*?*IAzRoleAssignments) HRESULT {
         return self.vtable.RoleAssignments(self, bstrScopeName, bRecursive, ppRoleAssignments);
     }
 };
@@ -4399,18 +4399,18 @@ pub const IID_IAzTasks = &IID_IAzTasks_Value;
 pub const IAzTasks = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IAzTasks,
             Index: i32,
             pvarObtPtr: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IAzTasks,
             plCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IAzTasks,
             ppEnumPtr: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -4418,13 +4418,13 @@ pub const IAzTasks = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IAzTasks, Index: i32, pvarObtPtr: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IAzTasks, Index: i32, pvarObtPtr: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pvarObtPtr);
     }
-    pub fn get_Count(self: *const IAzTasks, plCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IAzTasks, plCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, plCount);
     }
-    pub fn get__NewEnum(self: *const IAzTasks, ppEnumPtr: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IAzTasks, ppEnumPtr: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppEnumPtr);
     }
 };
@@ -4469,7 +4469,7 @@ pub const OBJECTS_AND_SID = extern struct {
     pSid: ?*SID,
 };
 
-pub const PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS = *const fn(
+pub const PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS = *const fn (
     hAuthzClientContext: AUTHZ_CLIENT_CONTEXT_HANDLE,
     Args: ?*anyopaque,
     pSidAttrArray: ?*?*SID_AND_ATTRIBUTES,
@@ -4478,22 +4478,22 @@ pub const PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS = *const fn(
     pRestrictedSidCount: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_AUTHZ_DYNAMIC_ACCESS_CHECK = *const fn(
+pub const PFN_AUTHZ_DYNAMIC_ACCESS_CHECK = *const fn (
     hAuthzClientContext: AUTHZ_CLIENT_CONTEXT_HANDLE,
     pAce: ?*ACE_HEADER,
     pArgs: ?*anyopaque,
     pbAceApplicable: ?*BOOL,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY = *const fn(
+pub const PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY = *const fn (
     pCentralAccessPolicy: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_AUTHZ_FREE_DYNAMIC_GROUPS = *const fn(
+pub const PFN_AUTHZ_FREE_DYNAMIC_GROUPS = *const fn (
     pSidAttrArray: ?*SID_AND_ATTRIBUTES,
 ) callconv(.winapi) void;
 
-pub const PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY = *const fn(
+pub const PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY = *const fn (
     hAuthzClientContext: AUTHZ_CLIENT_CONTEXT_HANDLE,
     capid: ?PSID,
     pArgs: ?*anyopaque,
@@ -4620,41 +4620,37 @@ pub const TRUSTEE_W = extern struct {
     ptstrName: ?[*]u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (18)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const ACE_FLAGS = @import("../security.zig").ACE_FLAGS;
-const ACE_HEADER = @import("../security.zig").ACE_HEADER;
+
 const BOOL = i32;
 const BSTR = *u16;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const LUID = @import("../foundation.zig").LUID;
-const OBJECT_TYPE_LIST = @import("../security.zig").OBJECT_TYPE_LIST;
-const PSID = @import("../foundation.zig").PSID;
-const SID = @import("../security.zig").SID;
-const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
-const SYSTEM_AUDIT_OBJECT_ACE_FLAGS = @import("../security.zig").SYSTEM_AUDIT_OBJECT_ACE_FLAGS;
-const VARIANT = @import("../system/com.zig").VARIANT;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "FN_PROGRESS")) { _ = FN_PROGRESS; }
-    if (@hasDecl(@This(), "PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS")) { _ = PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS; }
-    if (@hasDecl(@This(), "PFN_AUTHZ_DYNAMIC_ACCESS_CHECK")) { _ = PFN_AUTHZ_DYNAMIC_ACCESS_CHECK; }
-    if (@hasDecl(@This(), "PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY")) { _ = PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY; }
-    if (@hasDecl(@This(), "PFN_AUTHZ_FREE_DYNAMIC_GROUPS")) { _ = PFN_AUTHZ_FREE_DYNAMIC_GROUPS; }
-    if (@hasDecl(@This(), "PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY")) { _ = PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY; }
+    if (@hasDecl(@This(), "FN_PROGRESS")) {
+        _ = FN_PROGRESS;
+    }
+    if (@hasDecl(@This(), "PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS")) {
+        _ = PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS;
+    }
+    if (@hasDecl(@This(), "PFN_AUTHZ_DYNAMIC_ACCESS_CHECK")) {
+        _ = PFN_AUTHZ_DYNAMIC_ACCESS_CHECK;
+    }
+    if (@hasDecl(@This(), "PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY")) {
+        _ = PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY;
+    }
+    if (@hasDecl(@This(), "PFN_AUTHZ_FREE_DYNAMIC_GROUPS")) {
+        _ = PFN_AUTHZ_FREE_DYNAMIC_GROUPS;
+    }
+    if (@hasDecl(@This(), "PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY")) {
+        _ = PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -4667,4 +4663,20 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (1)
 //--------------------------------------------------------------------------------
+
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LUID = @import("../foundation.zig").LUID;
+const PSID = @import("../foundation.zig").PSID;
+const ACE_FLAGS = @import("../security.zig").ACE_FLAGS;
+const ACE_HEADER = @import("../security.zig").ACE_HEADER;
+const OBJECT_TYPE_LIST = @import("../security.zig").OBJECT_TYPE_LIST;
+const SID = @import("../security.zig").SID;
+const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
+const SYSTEM_AUDIT_OBJECT_ACE_FLAGS = @import("../security.zig").SYSTEM_AUDIT_OBJECT_ACE_FLAGS;
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const VARIANT = @import("../system/com.zig").VARIANT;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const ui = @import("authorization/ui.zig");

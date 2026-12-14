@@ -2,6 +2,15 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (138)
 //--------------------------------------------------------------------------------
+const DECIMAL = @import("../foundation.zig").DECIMAL;
+const SecPkgContext_IssuerListInfoEx = @import("../security/authentication/identity.zig").SecPkgContext_IssuerListInfoEx;
+const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
+const NCRYPT_KEY_HANDLE = @import("../security/cryptography.zig").NCRYPT_KEY_HANDLE;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const IInspectable = @import("../system/win_rt.zig").IInspectable;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const WEBAUTHN_API_CURRENT_VERSION = @as(u32, 3);
 pub const WEBAUTHN_API_VERSION_1 = @as(u32, 1);
 pub const WEBAUTHN_API_VERSION_2 = @as(u32, 2);
@@ -16,7 +25,7 @@ pub const WEBAUTHN_ATTESTATION_CONVEYANCE_PREFERENCE_NONE = @as(u32, 1);
 pub const WEBAUTHN_ATTESTATION_DECODE_COMMON = @as(u32, 1);
 pub const WEBAUTHN_ATTESTATION_DECODE_NONE = @as(u32, 0);
 pub const WEBAUTHN_ATTESTATION_TYPE_NONE = "none";
-pub const WEBAUTHN_ATTESTATION_TYPE_PACKED = "packed";
+pub const WEBAUTHN_ATTESTATION_TYPE_PACKED = "bitpack";
 pub const WEBAUTHN_ATTESTATION_TYPE_TPM = "tpm";
 pub const WEBAUTHN_ATTESTATION_TYPE_U2F = "fido-u2f";
 pub const WEBAUTHN_ATTESTATION_VER_TPM_2_0 = "2.0";
@@ -150,11 +159,11 @@ pub const IID_IContentPrefetcherTaskTrigger = &IID_IContentPrefetcherTaskTrigger
 pub const IContentPrefetcherTaskTrigger = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        TriggerContentPrefetcherTask: *const fn(
+        TriggerContentPrefetcherTask: *const fn (
             self: *const IContentPrefetcherTaskTrigger,
             packageFullName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        IsRegisteredForContentPrefetch: *const fn(
+        IsRegisteredForContentPrefetch: *const fn (
             self: *const IContentPrefetcherTaskTrigger,
             packageFullName: ?[*:0]const u16,
             isRegistered: ?*u8,
@@ -163,10 +172,10 @@ pub const IContentPrefetcherTaskTrigger = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn TriggerContentPrefetcherTask(self: *const IContentPrefetcherTaskTrigger, packageFullName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn TriggerContentPrefetcherTask(self: *const IContentPrefetcherTaskTrigger, packageFullName: ?[*:0]const u16) HRESULT {
         return self.vtable.TriggerContentPrefetcherTask(self, packageFullName);
     }
-    pub fn IsRegisteredForContentPrefetch(self: *const IContentPrefetcherTaskTrigger, packageFullName: ?[*:0]const u16, isRegistered: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn IsRegisteredForContentPrefetch(self: *const IContentPrefetcherTaskTrigger, packageFullName: ?[*:0]const u16, isRegistered: ?*u8) HRESULT {
         return self.vtable.IsRegisteredForContentPrefetch(self, packageFullName, isRegistered);
     }
 };
@@ -340,23 +349,23 @@ pub const WEBAUTHN_X5C = extern struct {
     pbData: ?*u8,
 };
 
-pub const WS_ABANDON_MESSAGE_CALLBACK = *const fn(
+pub const WS_ABANDON_MESSAGE_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     message: ?*WS_MESSAGE,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_ABORT_CHANNEL_CALLBACK = *const fn(
+pub const WS_ABORT_CHANNEL_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_ABORT_LISTENER_CALLBACK = *const fn(
+pub const WS_ABORT_LISTENER_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_ACCEPT_CHANNEL_CALLBACK = *const fn(
+pub const WS_ACCEPT_CHANNEL_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     channelInstance: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
@@ -383,7 +392,7 @@ pub const WS_ANY_ATTRIBUTES = extern struct {
     attributeCount: u32,
 };
 
-pub const WS_ASYNC_CALLBACK = *const fn(
+pub const WS_ASYNC_CALLBACK = *const fn (
     errorCode: HRESULT,
     callbackModel: WS_CALLBACK_MODEL,
     callbackState: ?*anyopaque,
@@ -395,7 +404,7 @@ pub const WS_ASYNC_CONTEXT = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const WS_ASYNC_FUNCTION = *const fn() callconv(.winapi) void;
+pub const WS_ASYNC_FUNCTION = *const fn () callconv(.winapi) void;
 
 pub const WS_ASYNC_OPERATION = extern struct {
     function: ?WS_ASYNC_FUNCTION,
@@ -519,7 +528,7 @@ pub const WS_CERT_ENDPOINT_IDENTITY = extern struct {
     rawCertificateData: WS_BYTES,
 };
 
-pub const WS_CERT_ISSUER_LIST_NOTIFICATION_CALLBACK = *const fn(
+pub const WS_CERT_ISSUER_LIST_NOTIFICATION_CALLBACK = *const fn (
     certIssuerListNotificationCallbackState: ?*anyopaque,
     issuerList: ?*const SecPkgContext_IssuerListInfoEx,
     @"error": ?*WS_ERROR,
@@ -539,7 +548,7 @@ pub const WS_CERT_SIGNED_SAML_AUTHENTICATOR = extern struct {
     samlValidatorCallbackState: ?*anyopaque,
 };
 
-pub const WS_CERTIFICATE_VALIDATION_CALLBACK = *const fn(
+pub const WS_CERTIFICATE_VALIDATION_CALLBACK = *const fn (
     certContext: ?*const CERT_CONTEXT,
     state: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
@@ -763,13 +772,13 @@ pub const WS_CHARSET_UTF8 = WS_CHARSET.UTF8;
 pub const WS_CHARSET_UTF16LE = WS_CHARSET.UTF16LE;
 pub const WS_CHARSET_UTF16BE = WS_CHARSET.UTF16BE;
 
-pub const WS_CLOSE_CHANNEL_CALLBACK = *const fn(
+pub const WS_CLOSE_CHANNEL_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_CLOSE_LISTENER_CALLBACK = *const fn(
+pub const WS_CLOSE_LISTENER_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
@@ -787,7 +796,7 @@ pub const WS_COOKIE_MODE = enum(i32) {
 pub const WS_MANUAL_COOKIE_MODE = WS_COOKIE_MODE.MANUAL_COOKIE_MODE;
 pub const WS_AUTO_COOKIE_MODE = WS_COOKIE_MODE.AUTO_COOKIE_MODE;
 
-pub const WS_CREATE_CHANNEL_CALLBACK = *const fn(
+pub const WS_CREATE_CHANNEL_CALLBACK = *const fn (
     channelType: WS_CHANNEL_TYPE,
     /// parameter "channelParametersSize" is the size in bytes
     channelParameters: ?*const anyopaque,
@@ -796,7 +805,7 @@ pub const WS_CREATE_CHANNEL_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK = *const fn(
+pub const WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     /// parameter "channelParametersSize" is the size in bytes
     channelParameters: ?*const anyopaque,
@@ -805,7 +814,7 @@ pub const WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_CREATE_DECODER_CALLBACK = *const fn(
+pub const WS_CREATE_DECODER_CALLBACK = *const fn (
     createContext: ?*anyopaque,
     readCallback: ?WS_READ_CALLBACK,
     readContext: ?*anyopaque,
@@ -813,7 +822,7 @@ pub const WS_CREATE_DECODER_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_CREATE_ENCODER_CALLBACK = *const fn(
+pub const WS_CREATE_ENCODER_CALLBACK = *const fn (
     createContext: ?*anyopaque,
     writeCallback: ?WS_WRITE_CALLBACK,
     writeContext: ?*anyopaque,
@@ -821,7 +830,7 @@ pub const WS_CREATE_ENCODER_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_CREATE_LISTENER_CALLBACK = *const fn(
+pub const WS_CREATE_LISTENER_CALLBACK = *const fn (
     channelType: WS_CHANNEL_TYPE,
     /// parameter "listenerParametersSize" is the size in bytes
     listenerParameters: ?*const anyopaque,
@@ -906,7 +915,7 @@ pub const WS_DECIMAL_DESCRIPTION = extern struct {
     maxValue: DECIMAL,
 };
 
-pub const WS_DECODER_DECODE_CALLBACK = *const fn(
+pub const WS_DECODER_DECODE_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     /// parameter "maxLength" is the size in bytes
     buffer: ?*anyopaque,
@@ -916,13 +925,13 @@ pub const WS_DECODER_DECODE_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_DECODER_END_CALLBACK = *const fn(
+pub const WS_DECODER_END_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_DECODER_GET_CONTENT_TYPE_CALLBACK = *const fn(
+pub const WS_DECODER_GET_CONTENT_TYPE_CALLBACK = *const fn (
     decoderContext: ?*anyopaque,
     contentType: ?*const WS_STRING,
     contentEncoding: ?*const WS_STRING,
@@ -930,7 +939,7 @@ pub const WS_DECODER_GET_CONTENT_TYPE_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_DECODER_START_CALLBACK = *const fn(
+pub const WS_DECODER_START_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
@@ -972,7 +981,7 @@ pub const WS_DURATION = extern struct {
     ticks: u32,
 };
 
-pub const WS_DURATION_COMPARISON_CALLBACK = *const fn(
+pub const WS_DURATION_COMPARISON_CALLBACK = *const fn (
     duration1: ?*const WS_DURATION,
     duration2: ?*const WS_DURATION,
     result: ?*i32,
@@ -985,7 +994,7 @@ pub const WS_DURATION_DESCRIPTION = extern struct {
     comparer: ?WS_DURATION_COMPARISON_CALLBACK,
 };
 
-pub const WS_DYNAMIC_STRING_CALLBACK = *const fn(
+pub const WS_DYNAMIC_STRING_CALLBACK = *const fn (
     callbackState: ?*anyopaque,
     string: ?*const WS_XML_STRING,
     found: ?*BOOL,
@@ -1000,7 +1009,7 @@ pub const WS_ELEMENT_DESCRIPTION = extern struct {
     typeDescription: ?*anyopaque,
 };
 
-pub const WS_ENCODER_ENCODE_CALLBACK = *const fn(
+pub const WS_ENCODER_ENCODE_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     buffers: [*]const WS_BYTES,
     count: u32,
@@ -1008,13 +1017,13 @@ pub const WS_ENCODER_ENCODE_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_ENCODER_END_CALLBACK = *const fn(
+pub const WS_ENCODER_END_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_ENCODER_GET_CONTENT_TYPE_CALLBACK = *const fn(
+pub const WS_ENCODER_GET_CONTENT_TYPE_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     contentType: ?*const WS_STRING,
     newContentType: ?*WS_STRING,
@@ -1022,7 +1031,7 @@ pub const WS_ENCODER_GET_CONTENT_TYPE_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_ENCODER_START_CALLBACK = *const fn(
+pub const WS_ENCODER_START_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
@@ -1249,23 +1258,23 @@ pub const WS_FLOAT_DESCRIPTION = extern struct {
     maxValue: f32,
 };
 
-pub const WS_FREE_CHANNEL_CALLBACK = *const fn(
+pub const WS_FREE_CHANNEL_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const WS_FREE_DECODER_CALLBACK = *const fn(
+pub const WS_FREE_DECODER_CALLBACK = *const fn (
     decoderContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const WS_FREE_ENCODER_CALLBACK = *const fn(
+pub const WS_FREE_ENCODER_CALLBACK = *const fn (
     encoderContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const WS_FREE_LISTENER_CALLBACK = *const fn(
+pub const WS_FREE_LISTENER_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const WS_GET_CERT_CALLBACK = *const fn(
+pub const WS_GET_CERT_CALLBACK = *const fn (
     getCertCallbackState: ?*anyopaque,
     targetAddress: ?*const WS_ENDPOINT_ADDRESS,
     viaUri: ?*const WS_STRING,
@@ -1273,7 +1282,7 @@ pub const WS_GET_CERT_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_GET_CHANNEL_PROPERTY_CALLBACK = *const fn(
+pub const WS_GET_CHANNEL_PROPERTY_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     id: WS_CHANNEL_PROPERTY_ID,
     /// parameter "valueSize" is the size in bytes
@@ -1282,7 +1291,7 @@ pub const WS_GET_CHANNEL_PROPERTY_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_GET_LISTENER_PROPERTY_CALLBACK = *const fn(
+pub const WS_GET_LISTENER_PROPERTY_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     id: WS_LISTENER_PROPERTY_ID,
     /// parameter "valueSize" is the size in bytes
@@ -1411,7 +1420,7 @@ pub const WS_HTTP_PROXY_SETTING_MODE_AUTO = WS_HTTP_PROXY_SETTING_MODE.AUTO;
 pub const WS_HTTP_PROXY_SETTING_MODE_NONE = WS_HTTP_PROXY_SETTING_MODE.NONE;
 pub const WS_HTTP_PROXY_SETTING_MODE_CUSTOM = WS_HTTP_PROXY_SETTING_MODE.CUSTOM;
 
-pub const WS_HTTP_REDIRECT_CALLBACK = *const fn(
+pub const WS_HTTP_REDIRECT_CALLBACK = *const fn (
     state: ?*anyopaque,
     originalUrl: ?*const WS_STRING,
     newUrl: ?*const WS_STRING,
@@ -1557,7 +1566,7 @@ pub const WS_IP_VERSION_4 = WS_IP_VERSION.@"4";
 pub const WS_IP_VERSION_6 = WS_IP_VERSION.@"6";
 pub const WS_IP_VERSION_AUTO = WS_IP_VERSION.AUTO;
 
-pub const WS_IS_DEFAULT_VALUE_CALLBACK = *const fn(
+pub const WS_IS_DEFAULT_VALUE_CALLBACK = *const fn (
     descriptionData: ?*const anyopaque,
     /// parameter "valueSize" is the size in bytes
     value: ?*const anyopaque,
@@ -1683,7 +1692,7 @@ pub const WS_MESSAGE_DESCRIPTION = extern struct {
     bodyElementDescription: ?*WS_ELEMENT_DESCRIPTION,
 };
 
-pub const WS_MESSAGE_DONE_CALLBACK = *const fn(
+pub const WS_MESSAGE_DONE_CALLBACK = *const fn (
     doneCallbackState: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -1900,21 +1909,21 @@ pub const WS_OPAQUE_WINDOWS_INTEGRATED_AUTH_CREDENTIAL = extern struct {
     opaqueAuthIdentity: ?*anyopaque,
 };
 
-pub const WS_OPEN_CHANNEL_CALLBACK = *const fn(
+pub const WS_OPEN_CHANNEL_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     endpointAddress: ?*const WS_ENDPOINT_ADDRESS,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_OPEN_LISTENER_CALLBACK = *const fn(
+pub const WS_OPEN_LISTENER_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     url: ?*const WS_STRING,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_OPERATION_CANCEL_CALLBACK = *const fn(
+pub const WS_OPERATION_CANCEL_CALLBACK = *const fn (
     reason: WS_SERVICE_CANCEL_REASON,
     state: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -1956,7 +1965,7 @@ pub const WS_OPERATION_DESCRIPTION = extern struct {
     style: WS_OPERATION_STYLE,
 };
 
-pub const WS_OPERATION_FREE_STATE_CALLBACK = *const fn(
+pub const WS_OPERATION_FREE_STATE_CALLBACK = *const fn (
     state: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -2044,7 +2053,7 @@ pub const WS_PROTECTION_LEVEL_NONE = WS_PROTECTION_LEVEL.NONE;
 pub const WS_PROTECTION_LEVEL_SIGN = WS_PROTECTION_LEVEL.SIGN;
 pub const WS_PROTECTION_LEVEL_SIGN_AND_ENCRYPT = WS_PROTECTION_LEVEL.SIGN_AND_ENCRYPT;
 
-pub const WS_PROXY_MESSAGE_CALLBACK = *const fn(
+pub const WS_PROXY_MESSAGE_CALLBACK = *const fn (
     message: ?*WS_MESSAGE,
     heap: ?*WS_HEAP,
     state: ?*anyopaque,
@@ -2079,7 +2088,7 @@ pub const WS_PROXY_PROPERTY_MAX_PENDING_CALLS = WS_PROXY_PROPERTY_ID.PROPERTY_MA
 pub const WS_PROXY_PROPERTY_MAX_CLOSE_TIMEOUT = WS_PROXY_PROPERTY_ID.PROPERTY_MAX_CLOSE_TIMEOUT;
 pub const WS_PROXY_FAULT_LANG_ID = WS_PROXY_PROPERTY_ID.FAULT_LANG_ID;
 
-pub const WS_PULL_BYTES_CALLBACK = *const fn(
+pub const WS_PULL_BYTES_CALLBACK = *const fn (
     callbackState: ?*anyopaque,
     /// parameter "maxSize" is the size in bytes
     bytes: ?*anyopaque,
@@ -2089,7 +2098,7 @@ pub const WS_PULL_BYTES_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_PUSH_BYTES_CALLBACK = *const fn(
+pub const WS_PUSH_BYTES_CALLBACK = *const fn (
     callbackState: ?*anyopaque,
     writeCallback: ?WS_WRITE_CALLBACK,
     writeCallbackState: ?*anyopaque,
@@ -2102,7 +2111,7 @@ pub const WS_RAW_SYMMETRIC_SECURITY_KEY_HANDLE = extern struct {
     rawKeyBytes: WS_BYTES,
 };
 
-pub const WS_READ_CALLBACK = *const fn(
+pub const WS_READ_CALLBACK = *const fn (
     callbackState: ?*anyopaque,
     /// parameter "maxSize" is the size in bytes
     bytes: ?*anyopaque,
@@ -2112,14 +2121,14 @@ pub const WS_READ_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_READ_MESSAGE_END_CALLBACK = *const fn(
+pub const WS_READ_MESSAGE_END_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     message: ?*WS_MESSAGE,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_READ_MESSAGE_START_CALLBACK = *const fn(
+pub const WS_READ_MESSAGE_START_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     message: ?*WS_MESSAGE,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
@@ -2139,7 +2148,7 @@ pub const WS_READ_OPTIONAL_POINTER = WS_READ_OPTION.OPTIONAL_POINTER;
 pub const WS_READ_NILLABLE_POINTER = WS_READ_OPTION.NILLABLE_POINTER;
 pub const WS_READ_NILLABLE_VALUE = WS_READ_OPTION.NILLABLE_VALUE;
 
-pub const WS_READ_TYPE_CALLBACK = *const fn(
+pub const WS_READ_TYPE_CALLBACK = *const fn (
     reader: ?*WS_XML_READER,
     typeMapping: WS_TYPE_MAPPING,
     descriptionData: ?*const anyopaque,
@@ -2217,12 +2226,12 @@ pub const WS_REQUEST_SECURITY_TOKEN_PROPERTY_SERVICE_REQUEST_PARAMETERS = WS_REQ
 pub const WS_REQUEST_SECURITY_TOKEN_PROPERTY_MESSAGE_PROPERTIES = WS_REQUEST_SECURITY_TOKEN_PROPERTY_ID.MESSAGE_PROPERTIES;
 pub const WS_REQUEST_SECURITY_TOKEN_PROPERTY_BEARER_KEY_TYPE_VERSION = WS_REQUEST_SECURITY_TOKEN_PROPERTY_ID.BEARER_KEY_TYPE_VERSION;
 
-pub const WS_RESET_CHANNEL_CALLBACK = *const fn(
+pub const WS_RESET_CHANNEL_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_RESET_LISTENER_CALLBACK = *const fn(
+pub const WS_RESET_LISTENER_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
@@ -2315,9 +2324,7 @@ pub const WS_SECURITY_ALGORITHM_PROPERTY = extern struct {
     valueSize: u32,
 };
 
-pub const WS_SECURITY_ALGORITHM_PROPERTY_ID = enum(i32) {
-    _
-};
+pub const WS_SECURITY_ALGORITHM_PROPERTY_ID = enum(i32) { _ };
 
 pub const WS_SECURITY_ALGORITHM_SUITE = extern struct {
     canonicalizationAlgorithm: WS_SECURITY_ALGORITHM_ID,
@@ -2698,7 +2705,7 @@ pub const WS_SECURITY_TOKEN_REFERENCE_MODE_CERT_THUMBPRINT = WS_SECURITY_TOKEN_R
 pub const WS_SECURITY_TOKEN_REFERENCE_MODE_SECURITY_CONTEXT_ID = WS_SECURITY_TOKEN_REFERENCE_MODE.SECURITY_CONTEXT_ID;
 pub const WS_SECURITY_TOKEN_REFERENCE_MODE_SAML_ASSERTION_ID = WS_SECURITY_TOKEN_REFERENCE_MODE.SAML_ASSERTION_ID;
 
-pub const WS_SERVICE_ACCEPT_CHANNEL_CALLBACK = *const fn(
+pub const WS_SERVICE_ACCEPT_CHANNEL_CALLBACK = *const fn (
     context: ?*const WS_OPERATION_CONTEXT,
     channelState: ?*?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
@@ -2712,7 +2719,7 @@ pub const WS_SERVICE_CANCEL_REASON = enum(i32) {
 pub const WS_SERVICE_HOST_ABORT = WS_SERVICE_CANCEL_REASON.HOST_ABORT;
 pub const WS_SERVICE_CHANNEL_FAULTED = WS_SERVICE_CANCEL_REASON.CHANNEL_FAULTED;
 
-pub const WS_SERVICE_CLOSE_CHANNEL_CALLBACK = *const fn(
+pub const WS_SERVICE_CLOSE_CHANNEL_CALLBACK = *const fn (
     context: ?*const WS_OPERATION_CONTEXT,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
 ) callconv(.winapi) HRESULT;
@@ -2799,7 +2806,7 @@ pub const WS_SERVICE_HOST_STATE_CLOSING = WS_SERVICE_HOST_STATE.CLOSING;
 pub const WS_SERVICE_HOST_STATE_CLOSED = WS_SERVICE_HOST_STATE.CLOSED;
 pub const WS_SERVICE_HOST_STATE_FAULTED = WS_SERVICE_HOST_STATE.FAULTED;
 
-pub const WS_SERVICE_MESSAGE_RECEIVE_CALLBACK = *const fn(
+pub const WS_SERVICE_MESSAGE_RECEIVE_CALLBACK = *const fn (
     context: ?*const WS_OPERATION_CONTEXT,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
@@ -2865,7 +2872,7 @@ pub const WS_SERVICE_PROXY_STATE_CLOSING = WS_SERVICE_PROXY_STATE.CLOSING;
 pub const WS_SERVICE_PROXY_STATE_CLOSED = WS_SERVICE_PROXY_STATE.CLOSED;
 pub const WS_SERVICE_PROXY_STATE_FAULTED = WS_SERVICE_PROXY_STATE.FAULTED;
 
-pub const WS_SERVICE_SECURITY_CALLBACK = *const fn(
+pub const WS_SERVICE_SECURITY_CALLBACK = *const fn (
     context: ?*const WS_OPERATION_CONTEXT,
     authorized: ?*BOOL,
     @"error": ?*WS_ERROR,
@@ -2876,7 +2883,7 @@ pub const WS_SERVICE_SECURITY_IDENTITIES = extern struct {
     serviceIdentityCount: u32,
 };
 
-pub const WS_SERVICE_STUB_CALLBACK = *const fn(
+pub const WS_SERVICE_STUB_CALLBACK = *const fn (
     context: ?*const WS_OPERATION_CONTEXT,
     frame: ?*anyopaque,
     callback: ?*const anyopaque,
@@ -2884,7 +2891,7 @@ pub const WS_SERVICE_STUB_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_SET_CHANNEL_PROPERTY_CALLBACK = *const fn(
+pub const WS_SET_CHANNEL_PROPERTY_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     id: WS_CHANNEL_PROPERTY_ID,
     /// parameter "valueSize" is the size in bytes
@@ -2893,7 +2900,7 @@ pub const WS_SET_CHANNEL_PROPERTY_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_SET_LISTENER_PROPERTY_CALLBACK = *const fn(
+pub const WS_SET_LISTENER_PROPERTY_CALLBACK = *const fn (
     listenerInstance: ?*anyopaque,
     id: WS_LISTENER_PROPERTY_ID,
     /// parameter "valueSize" is the size in bytes
@@ -2902,7 +2909,7 @@ pub const WS_SET_LISTENER_PROPERTY_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK = *const fn(
+pub const WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
@@ -3709,7 +3716,7 @@ pub const WS_UTF8_ARRAY_DESCRIPTION = extern struct {
     maxByteCount: u32,
 };
 
-pub const WS_VALIDATE_PASSWORD_CALLBACK = *const fn(
+pub const WS_VALIDATE_PASSWORD_CALLBACK = *const fn (
     passwordValidatorCallbackState: ?*anyopaque,
     username: ?*const WS_STRING,
     password: ?*const WS_STRING,
@@ -3717,7 +3724,7 @@ pub const WS_VALIDATE_PASSWORD_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_VALIDATE_SAML_CALLBACK = *const fn(
+pub const WS_VALIDATE_SAML_CALLBACK = *const fn (
     samlValidatorCallbackState: ?*anyopaque,
     samlAssertion: ?*WS_XML_BUFFER,
     @"error": ?*WS_ERROR,
@@ -3784,7 +3791,7 @@ pub const WS_WINDOWS_INTEGRATED_AUTH_PACKAGE_KERBEROS = WS_WINDOWS_INTEGRATED_AU
 pub const WS_WINDOWS_INTEGRATED_AUTH_PACKAGE_NTLM = WS_WINDOWS_INTEGRATED_AUTH_PACKAGE.NTLM;
 pub const WS_WINDOWS_INTEGRATED_AUTH_PACKAGE_SPNEGO = WS_WINDOWS_INTEGRATED_AUTH_PACKAGE.SPNEGO;
 
-pub const WS_WRITE_CALLBACK = *const fn(
+pub const WS_WRITE_CALLBACK = *const fn (
     callbackState: ?*anyopaque,
     buffers: [*]const WS_BYTES,
     count: u32,
@@ -3792,14 +3799,14 @@ pub const WS_WRITE_CALLBACK = *const fn(
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_WRITE_MESSAGE_END_CALLBACK = *const fn(
+pub const WS_WRITE_MESSAGE_END_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     message: ?*WS_MESSAGE,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
     @"error": ?*WS_ERROR,
 ) callconv(.winapi) HRESULT;
 
-pub const WS_WRITE_MESSAGE_START_CALLBACK = *const fn(
+pub const WS_WRITE_MESSAGE_START_CALLBACK = *const fn (
     channelInstance: ?*anyopaque,
     message: ?*WS_MESSAGE,
     asyncContext: ?*const WS_ASYNC_CONTEXT,
@@ -3817,7 +3824,7 @@ pub const WS_WRITE_REQUIRED_POINTER = WS_WRITE_OPTION.REQUIRED_POINTER;
 pub const WS_WRITE_NILLABLE_VALUE = WS_WRITE_OPTION.NILLABLE_VALUE;
 pub const WS_WRITE_NILLABLE_POINTER = WS_WRITE_OPTION.NILLABLE_POINTER;
 
-pub const WS_WRITE_TYPE_CALLBACK = *const fn(
+pub const WS_WRITE_TYPE_CALLBACK = *const fn (
     writer: ?*WS_XML_WRITER,
     typeMapping: WS_TYPE_MAPPING,
     descriptionData: ?*const anyopaque,
@@ -3862,9 +3869,7 @@ pub const WS_XML_BUFFER_PROPERTY = extern struct {
     valueSize: u32,
 };
 
-pub const WS_XML_BUFFER_PROPERTY_ID = enum(i32) {
-    _
-};
+pub const WS_XML_BUFFER_PROPERTY_ID = enum(i32) { _ };
 
 pub const WS_XML_CANONICALIZATION_ALGORITHM = enum(i32) {
     EXCLUSIVE_XML_CANONICALIZATION_ALGORITHM = 0,
@@ -4342,87 +4347,199 @@ pub const WS_XML_WRITER_TEXT_ENCODING = extern struct {
     charSet: WS_CHARSET,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (9)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
-const DECIMAL = @import("../foundation.zig").DECIMAL;
-const HRESULT = @import("../zig.zig").HRESULT;
-const IInspectable = @import("../system/win_rt.zig").IInspectable;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const NCRYPT_KEY_HANDLE = @import("../security/cryptography.zig").NCRYPT_KEY_HANDLE;
-const SecPkgContext_IssuerListInfoEx = @import("../security/authentication/identity.zig").SecPkgContext_IssuerListInfoEx;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "WS_ABANDON_MESSAGE_CALLBACK")) { _ = WS_ABANDON_MESSAGE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ABORT_CHANNEL_CALLBACK")) { _ = WS_ABORT_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ABORT_LISTENER_CALLBACK")) { _ = WS_ABORT_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ACCEPT_CHANNEL_CALLBACK")) { _ = WS_ACCEPT_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ASYNC_CALLBACK")) { _ = WS_ASYNC_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CERT_ISSUER_LIST_NOTIFICATION_CALLBACK")) { _ = WS_CERT_ISSUER_LIST_NOTIFICATION_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CERTIFICATE_VALIDATION_CALLBACK")) { _ = WS_CERTIFICATE_VALIDATION_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CLOSE_CHANNEL_CALLBACK")) { _ = WS_CLOSE_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CLOSE_LISTENER_CALLBACK")) { _ = WS_CLOSE_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CREATE_CHANNEL_CALLBACK")) { _ = WS_CREATE_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK")) { _ = WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CREATE_DECODER_CALLBACK")) { _ = WS_CREATE_DECODER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CREATE_ENCODER_CALLBACK")) { _ = WS_CREATE_ENCODER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_CREATE_LISTENER_CALLBACK")) { _ = WS_CREATE_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_DECODER_DECODE_CALLBACK")) { _ = WS_DECODER_DECODE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_DECODER_END_CALLBACK")) { _ = WS_DECODER_END_CALLBACK; }
-    if (@hasDecl(@This(), "WS_DECODER_GET_CONTENT_TYPE_CALLBACK")) { _ = WS_DECODER_GET_CONTENT_TYPE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_DECODER_START_CALLBACK")) { _ = WS_DECODER_START_CALLBACK; }
-    if (@hasDecl(@This(), "WS_DURATION_COMPARISON_CALLBACK")) { _ = WS_DURATION_COMPARISON_CALLBACK; }
-    if (@hasDecl(@This(), "WS_DYNAMIC_STRING_CALLBACK")) { _ = WS_DYNAMIC_STRING_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ENCODER_ENCODE_CALLBACK")) { _ = WS_ENCODER_ENCODE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ENCODER_END_CALLBACK")) { _ = WS_ENCODER_END_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ENCODER_GET_CONTENT_TYPE_CALLBACK")) { _ = WS_ENCODER_GET_CONTENT_TYPE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_ENCODER_START_CALLBACK")) { _ = WS_ENCODER_START_CALLBACK; }
-    if (@hasDecl(@This(), "WS_FREE_CHANNEL_CALLBACK")) { _ = WS_FREE_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_FREE_DECODER_CALLBACK")) { _ = WS_FREE_DECODER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_FREE_ENCODER_CALLBACK")) { _ = WS_FREE_ENCODER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_FREE_LISTENER_CALLBACK")) { _ = WS_FREE_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_GET_CERT_CALLBACK")) { _ = WS_GET_CERT_CALLBACK; }
-    if (@hasDecl(@This(), "WS_GET_CHANNEL_PROPERTY_CALLBACK")) { _ = WS_GET_CHANNEL_PROPERTY_CALLBACK; }
-    if (@hasDecl(@This(), "WS_GET_LISTENER_PROPERTY_CALLBACK")) { _ = WS_GET_LISTENER_PROPERTY_CALLBACK; }
-    if (@hasDecl(@This(), "WS_HTTP_REDIRECT_CALLBACK")) { _ = WS_HTTP_REDIRECT_CALLBACK; }
-    if (@hasDecl(@This(), "WS_IS_DEFAULT_VALUE_CALLBACK")) { _ = WS_IS_DEFAULT_VALUE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_MESSAGE_DONE_CALLBACK")) { _ = WS_MESSAGE_DONE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_OPEN_CHANNEL_CALLBACK")) { _ = WS_OPEN_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_OPEN_LISTENER_CALLBACK")) { _ = WS_OPEN_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_OPERATION_CANCEL_CALLBACK")) { _ = WS_OPERATION_CANCEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_OPERATION_FREE_STATE_CALLBACK")) { _ = WS_OPERATION_FREE_STATE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_PROXY_MESSAGE_CALLBACK")) { _ = WS_PROXY_MESSAGE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_PULL_BYTES_CALLBACK")) { _ = WS_PULL_BYTES_CALLBACK; }
-    if (@hasDecl(@This(), "WS_PUSH_BYTES_CALLBACK")) { _ = WS_PUSH_BYTES_CALLBACK; }
-    if (@hasDecl(@This(), "WS_READ_CALLBACK")) { _ = WS_READ_CALLBACK; }
-    if (@hasDecl(@This(), "WS_READ_MESSAGE_END_CALLBACK")) { _ = WS_READ_MESSAGE_END_CALLBACK; }
-    if (@hasDecl(@This(), "WS_READ_MESSAGE_START_CALLBACK")) { _ = WS_READ_MESSAGE_START_CALLBACK; }
-    if (@hasDecl(@This(), "WS_READ_TYPE_CALLBACK")) { _ = WS_READ_TYPE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_RESET_CHANNEL_CALLBACK")) { _ = WS_RESET_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_RESET_LISTENER_CALLBACK")) { _ = WS_RESET_LISTENER_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SERVICE_ACCEPT_CHANNEL_CALLBACK")) { _ = WS_SERVICE_ACCEPT_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SERVICE_CLOSE_CHANNEL_CALLBACK")) { _ = WS_SERVICE_CLOSE_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SERVICE_MESSAGE_RECEIVE_CALLBACK")) { _ = WS_SERVICE_MESSAGE_RECEIVE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SERVICE_SECURITY_CALLBACK")) { _ = WS_SERVICE_SECURITY_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SERVICE_STUB_CALLBACK")) { _ = WS_SERVICE_STUB_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SET_CHANNEL_PROPERTY_CALLBACK")) { _ = WS_SET_CHANNEL_PROPERTY_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SET_LISTENER_PROPERTY_CALLBACK")) { _ = WS_SET_LISTENER_PROPERTY_CALLBACK; }
-    if (@hasDecl(@This(), "WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK")) { _ = WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK; }
-    if (@hasDecl(@This(), "WS_VALIDATE_PASSWORD_CALLBACK")) { _ = WS_VALIDATE_PASSWORD_CALLBACK; }
-    if (@hasDecl(@This(), "WS_VALIDATE_SAML_CALLBACK")) { _ = WS_VALIDATE_SAML_CALLBACK; }
-    if (@hasDecl(@This(), "WS_WRITE_CALLBACK")) { _ = WS_WRITE_CALLBACK; }
-    if (@hasDecl(@This(), "WS_WRITE_MESSAGE_END_CALLBACK")) { _ = WS_WRITE_MESSAGE_END_CALLBACK; }
-    if (@hasDecl(@This(), "WS_WRITE_MESSAGE_START_CALLBACK")) { _ = WS_WRITE_MESSAGE_START_CALLBACK; }
-    if (@hasDecl(@This(), "WS_WRITE_TYPE_CALLBACK")) { _ = WS_WRITE_TYPE_CALLBACK; }
+    if (@hasDecl(@This(), "WS_ABANDON_MESSAGE_CALLBACK")) {
+        _ = WS_ABANDON_MESSAGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ABORT_CHANNEL_CALLBACK")) {
+        _ = WS_ABORT_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ABORT_LISTENER_CALLBACK")) {
+        _ = WS_ABORT_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ACCEPT_CHANNEL_CALLBACK")) {
+        _ = WS_ACCEPT_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ASYNC_CALLBACK")) {
+        _ = WS_ASYNC_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CERT_ISSUER_LIST_NOTIFICATION_CALLBACK")) {
+        _ = WS_CERT_ISSUER_LIST_NOTIFICATION_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CERTIFICATE_VALIDATION_CALLBACK")) {
+        _ = WS_CERTIFICATE_VALIDATION_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CLOSE_CHANNEL_CALLBACK")) {
+        _ = WS_CLOSE_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CLOSE_LISTENER_CALLBACK")) {
+        _ = WS_CLOSE_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CREATE_CHANNEL_CALLBACK")) {
+        _ = WS_CREATE_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK")) {
+        _ = WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CREATE_DECODER_CALLBACK")) {
+        _ = WS_CREATE_DECODER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CREATE_ENCODER_CALLBACK")) {
+        _ = WS_CREATE_ENCODER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_CREATE_LISTENER_CALLBACK")) {
+        _ = WS_CREATE_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_DECODER_DECODE_CALLBACK")) {
+        _ = WS_DECODER_DECODE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_DECODER_END_CALLBACK")) {
+        _ = WS_DECODER_END_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_DECODER_GET_CONTENT_TYPE_CALLBACK")) {
+        _ = WS_DECODER_GET_CONTENT_TYPE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_DECODER_START_CALLBACK")) {
+        _ = WS_DECODER_START_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_DURATION_COMPARISON_CALLBACK")) {
+        _ = WS_DURATION_COMPARISON_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_DYNAMIC_STRING_CALLBACK")) {
+        _ = WS_DYNAMIC_STRING_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ENCODER_ENCODE_CALLBACK")) {
+        _ = WS_ENCODER_ENCODE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ENCODER_END_CALLBACK")) {
+        _ = WS_ENCODER_END_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ENCODER_GET_CONTENT_TYPE_CALLBACK")) {
+        _ = WS_ENCODER_GET_CONTENT_TYPE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_ENCODER_START_CALLBACK")) {
+        _ = WS_ENCODER_START_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_FREE_CHANNEL_CALLBACK")) {
+        _ = WS_FREE_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_FREE_DECODER_CALLBACK")) {
+        _ = WS_FREE_DECODER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_FREE_ENCODER_CALLBACK")) {
+        _ = WS_FREE_ENCODER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_FREE_LISTENER_CALLBACK")) {
+        _ = WS_FREE_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_GET_CERT_CALLBACK")) {
+        _ = WS_GET_CERT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_GET_CHANNEL_PROPERTY_CALLBACK")) {
+        _ = WS_GET_CHANNEL_PROPERTY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_GET_LISTENER_PROPERTY_CALLBACK")) {
+        _ = WS_GET_LISTENER_PROPERTY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_HTTP_REDIRECT_CALLBACK")) {
+        _ = WS_HTTP_REDIRECT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_IS_DEFAULT_VALUE_CALLBACK")) {
+        _ = WS_IS_DEFAULT_VALUE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_MESSAGE_DONE_CALLBACK")) {
+        _ = WS_MESSAGE_DONE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_OPEN_CHANNEL_CALLBACK")) {
+        _ = WS_OPEN_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_OPEN_LISTENER_CALLBACK")) {
+        _ = WS_OPEN_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_OPERATION_CANCEL_CALLBACK")) {
+        _ = WS_OPERATION_CANCEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_OPERATION_FREE_STATE_CALLBACK")) {
+        _ = WS_OPERATION_FREE_STATE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_PROXY_MESSAGE_CALLBACK")) {
+        _ = WS_PROXY_MESSAGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_PULL_BYTES_CALLBACK")) {
+        _ = WS_PULL_BYTES_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_PUSH_BYTES_CALLBACK")) {
+        _ = WS_PUSH_BYTES_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_READ_CALLBACK")) {
+        _ = WS_READ_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_READ_MESSAGE_END_CALLBACK")) {
+        _ = WS_READ_MESSAGE_END_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_READ_MESSAGE_START_CALLBACK")) {
+        _ = WS_READ_MESSAGE_START_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_READ_TYPE_CALLBACK")) {
+        _ = WS_READ_TYPE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_RESET_CHANNEL_CALLBACK")) {
+        _ = WS_RESET_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_RESET_LISTENER_CALLBACK")) {
+        _ = WS_RESET_LISTENER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SERVICE_ACCEPT_CHANNEL_CALLBACK")) {
+        _ = WS_SERVICE_ACCEPT_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SERVICE_CLOSE_CHANNEL_CALLBACK")) {
+        _ = WS_SERVICE_CLOSE_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SERVICE_MESSAGE_RECEIVE_CALLBACK")) {
+        _ = WS_SERVICE_MESSAGE_RECEIVE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SERVICE_SECURITY_CALLBACK")) {
+        _ = WS_SERVICE_SECURITY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SERVICE_STUB_CALLBACK")) {
+        _ = WS_SERVICE_STUB_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SET_CHANNEL_PROPERTY_CALLBACK")) {
+        _ = WS_SET_CHANNEL_PROPERTY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SET_LISTENER_PROPERTY_CALLBACK")) {
+        _ = WS_SET_LISTENER_PROPERTY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK")) {
+        _ = WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_VALIDATE_PASSWORD_CALLBACK")) {
+        _ = WS_VALIDATE_PASSWORD_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_VALIDATE_SAML_CALLBACK")) {
+        _ = WS_VALIDATE_SAML_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_WRITE_CALLBACK")) {
+        _ = WS_WRITE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_WRITE_MESSAGE_END_CALLBACK")) {
+        _ = WS_WRITE_MESSAGE_END_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_WRITE_MESSAGE_START_CALLBACK")) {
+        _ = WS_WRITE_MESSAGE_START_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WS_WRITE_TYPE_CALLBACK")) {
+        _ = WS_WRITE_TYPE_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

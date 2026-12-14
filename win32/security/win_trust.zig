@@ -2,6 +2,29 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (159)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const CERT_CHAIN_CONTEXT = @import("../security/cryptography.zig").CERT_CHAIN_CONTEXT;
+const CERT_CHAIN_ELEMENT = @import("../security/cryptography.zig").CERT_CHAIN_ELEMENT;
+const CERT_CHAIN_PARA = @import("../security/cryptography.zig").CERT_CHAIN_PARA;
+const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
+const CERT_STRONG_SIGN_PARA = @import("../security/cryptography.zig").CERT_STRONG_SIGN_PARA;
+const CERT_USAGE_MATCH = @import("../security/cryptography.zig").CERT_USAGE_MATCH;
+const CMSG_SIGNER_INFO = @import("../security/cryptography.zig").CMSG_SIGNER_INFO;
+const CRYPT_ALGORITHM_IDENTIFIER = @import("../security/cryptography.zig").CRYPT_ALGORITHM_IDENTIFIER;
+const CRYPT_ATTRIBUTE_TYPE_VALUE = @import("../security/cryptography.zig").CRYPT_ATTRIBUTE_TYPE_VALUE;
+const CRYPT_BIT_BLOB = @import("../security/cryptography.zig").CRYPT_BIT_BLOB;
+const CRYPT_INTEGER_BLOB = @import("../security/cryptography.zig").CRYPT_INTEGER_BLOB;
+const CTL_CONTEXT = @import("../security/cryptography.zig").CTL_CONTEXT;
+const HCERTCHAINENGINE = @import("../security/cryptography.zig").HCERTCHAINENGINE;
+const HCERTSTORE = @import("../security/cryptography.zig").HCERTSTORE;
+const SIP_DISPATCH_INFO = @import("../security/cryptography/sip.zig").SIP_DISPATCH_INFO;
+const SIP_INDIRECT_DATA = @import("../security/cryptography/sip.zig").SIP_INDIRECT_DATA;
+const SIP_SUBJECTINFO = @import("../security/cryptography/sip.zig").SIP_SUBJECTINFO;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const CAT_MEMBERINFO2_OBJID = "1.3.6.1.4.1.311.12.2.3";
 pub const CAT_MEMBERINFO2_STRUCT = @import("../zig.zig").typedConst([*:0]const u8, @as(i32, 2223));
 pub const CAT_MEMBERINFO_OBJID = "1.3.6.1.4.1.311.12.2.2";
@@ -385,62 +408,62 @@ pub const INTENT_TO_SEAL_ATTRIBUTE = extern struct {
     seal: BOOLEAN,
 };
 
-pub const PFN_ALLOCANDFILLDEFUSAGE = *const fn(
+pub const PFN_ALLOCANDFILLDEFUSAGE = *const fn (
     pszUsageOID: ?[*:0]const u8,
     psDefUsage: ?*CRYPT_PROVIDER_DEFUSAGE,
 ) callconv(.winapi) BOOL;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_CPD_ADD_CERT = *const fn() callconv(.winapi) void;
+pub const PFN_CPD_ADD_CERT = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_CPD_ADD_PRIVDATA = *const fn() callconv(.winapi) void;
+pub const PFN_CPD_ADD_PRIVDATA = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_CPD_ADD_SGNR = *const fn() callconv(.winapi) void;
+pub const PFN_CPD_ADD_SGNR = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_CPD_ADD_STORE = *const fn() callconv(.winapi) void;
+pub const PFN_CPD_ADD_STORE = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_CPD_MEM_ALLOC = *const fn() callconv(.winapi) void;
+pub const PFN_CPD_MEM_ALLOC = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_CPD_MEM_FREE = *const fn() callconv(.winapi) void;
+pub const PFN_CPD_MEM_FREE = *const fn () callconv(.winapi) void;
 
-pub const PFN_FREEDEFUSAGE = *const fn(
+pub const PFN_FREEDEFUSAGE = *const fn (
     pszUsageOID: ?[*:0]const u8,
     psDefUsage: ?*CRYPT_PROVIDER_DEFUSAGE,
 ) callconv(.winapi) BOOL;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_CERTCHKPOLICY_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_CERTCHKPOLICY_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_CERTTRUST_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_CERTTRUST_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_CLEANUP_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_CLEANUP_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_FINALPOLICY_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_FINALPOLICY_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_INIT_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_INIT_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_OBJTRUST_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_OBJTRUST_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_SIGTRUST_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_SIGTRUST_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVIDER_TESTFINALPOLICY_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVIDER_TESTFINALPOLICY_CALL = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_PROVUI_CALL = *const fn() callconv(.winapi) void;
+pub const PFN_PROVUI_CALL = *const fn () callconv(.winapi) void;
 
-pub const PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK = *const fn(
+pub const PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK = *const fn (
     pProvData: ?*CRYPT_PROVIDER_DATA,
     dwStepError: u32,
     dwRegPolicySettings: u32,
@@ -627,7 +650,7 @@ pub const WINTRUST_DATA = extern struct {
     pSignatureSettings: ?*WINTRUST_SIGNATURE_SETTINGS,
 };
 
-pub const WINTRUST_DATA_PROVIDER_FLAGS = packed struct(u32) {
+pub const WINTRUST_DATA_PROVIDER_FLAGS = bitpack struct(u32) {
     USE_IE4_TRUST_FLAG: u1 = 0,
     NO_IE4_CHAIN_FLAG: u1 = 0,
     NO_POLICY_USAGE_FLAG: u1 = 0,
@@ -741,7 +764,7 @@ pub const WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION = enum(u32) {
 pub const DWACTION_ALLOCANDFILL = WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION.ALLOCANDFILL;
 pub const DWACTION_FREE = WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION.FREE;
 
-pub const WINTRUST_POLICY_FLAGS = packed struct(u32) {
+pub const WINTRUST_POLICY_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -846,44 +869,26 @@ pub const WTD_GENERIC_CHAIN_POLICY_SIGNER_INFO = extern struct {
     rgpCounterSigner: ?*?*WTD_GENERIC_CHAIN_POLICY_SIGNER_INFO,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (24)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const CERT_CHAIN_CONTEXT = @import("../security/cryptography.zig").CERT_CHAIN_CONTEXT;
-const CERT_CHAIN_ELEMENT = @import("../security/cryptography.zig").CERT_CHAIN_ELEMENT;
-const CERT_CHAIN_PARA = @import("../security/cryptography.zig").CERT_CHAIN_PARA;
-const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
-const CERT_STRONG_SIGN_PARA = @import("../security/cryptography.zig").CERT_STRONG_SIGN_PARA;
-const CERT_USAGE_MATCH = @import("../security/cryptography.zig").CERT_USAGE_MATCH;
-const CMSG_SIGNER_INFO = @import("../security/cryptography.zig").CMSG_SIGNER_INFO;
-const CRYPT_ALGORITHM_IDENTIFIER = @import("../security/cryptography.zig").CRYPT_ALGORITHM_IDENTIFIER;
-const CRYPT_ATTRIBUTE_TYPE_VALUE = @import("../security/cryptography.zig").CRYPT_ATTRIBUTE_TYPE_VALUE;
-const CRYPT_BIT_BLOB = @import("../security/cryptography.zig").CRYPT_BIT_BLOB;
-const CRYPT_INTEGER_BLOB = @import("../security/cryptography.zig").CRYPT_INTEGER_BLOB;
-const CTL_CONTEXT = @import("../security/cryptography.zig").CTL_CONTEXT;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HCERTCHAINENGINE = @import("../security/cryptography.zig").HCERTCHAINENGINE;
-const HCERTSTORE = @import("../security/cryptography.zig").HCERTSTORE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const SIP_DISPATCH_INFO = @import("../security/cryptography/sip.zig").SIP_DISPATCH_INFO;
-const SIP_INDIRECT_DATA = @import("../security/cryptography/sip.zig").SIP_INDIRECT_DATA;
-const SIP_SUBJECTINFO = @import("../security/cryptography/sip.zig").SIP_SUBJECTINFO;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PFN_ALLOCANDFILLDEFUSAGE")) { _ = PFN_ALLOCANDFILLDEFUSAGE; }
-    if (@hasDecl(@This(), "PFN_FREEDEFUSAGE")) { _ = PFN_FREEDEFUSAGE; }
-    if (@hasDecl(@This(), "PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK")) { _ = PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK; }
+    if (@hasDecl(@This(), "PFN_ALLOCANDFILLDEFUSAGE")) {
+        _ = PFN_ALLOCANDFILLDEFUSAGE;
+    }
+    if (@hasDecl(@This(), "PFN_FREEDEFUSAGE")) {
+        _ = PFN_FREEDEFUSAGE;
+    }
+    if (@hasDecl(@This(), "PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK")) {
+        _ = PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

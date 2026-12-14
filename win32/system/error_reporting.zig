@@ -2,6 +2,15 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (45)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const CONTEXT = @import("../system/diagnostics/debug.zig").CONTEXT;
+const EXCEPTION_POINTERS = @import("../system/diagnostics/debug.zig").EXCEPTION_POINTERS;
+const EXCEPTION_RECORD = @import("../system/diagnostics/debug.zig").EXCEPTION_RECORD;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const APPCRASH_EVENT = "APPCRASH";
 pub const PACKAGED_APPCRASH_EVENT = "MoAppCrash";
 pub const WER_DUMP_AUXILIARY = @as(u32, 2);
@@ -84,20 +93,20 @@ pub const HREPORT = isize;
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const HREPORTSTORE = isize;
 
-pub const pfn_ADDEREXCLUDEDAPPLICATIONA = *const fn(
+pub const pfn_ADDEREXCLUDEDAPPLICATIONA = *const fn (
     param0: ?[*:0]const u8,
 ) callconv(.winapi) EFaultRepRetVal;
 
-pub const pfn_ADDEREXCLUDEDAPPLICATIONW = *const fn(
+pub const pfn_ADDEREXCLUDEDAPPLICATIONW = *const fn (
     param0: ?[*:0]const u16,
 ) callconv(.winapi) EFaultRepRetVal;
 
-pub const pfn_REPORTFAULT = *const fn(
+pub const pfn_REPORTFAULT = *const fn (
     param0: ?*EXCEPTION_POINTERS,
     param1: u32,
 ) callconv(.winapi) EFaultRepRetVal;
 
-pub const PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH = *const fn(
+pub const PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH = *const fn (
     pContext: ?*anyopaque,
     pExceptionInformation: ?*const WER_RUNTIME_EXCEPTION_INFORMATION,
     pbIsCustomDebugger: ?*BOOL,
@@ -106,7 +115,7 @@ pub const PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH = *const fn(
     pbIsDebuggerAutolaunch: ?*BOOL,
 ) callconv(.winapi) HRESULT;
 
-pub const PFN_WER_RUNTIME_EXCEPTION_EVENT = *const fn(
+pub const PFN_WER_RUNTIME_EXCEPTION_EVENT = *const fn (
     pContext: ?*anyopaque,
     pExceptionInformation: ?*const WER_RUNTIME_EXCEPTION_INFORMATION,
     pbOwnershipClaimed: ?*BOOL,
@@ -115,7 +124,7 @@ pub const PFN_WER_RUNTIME_EXCEPTION_EVENT = *const fn(
     pdwSignatureCount: ?*u32,
 ) callconv(.winapi) HRESULT;
 
-pub const PFN_WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE = *const fn(
+pub const PFN_WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE = *const fn (
     pContext: ?*anyopaque,
     pExceptionInformation: ?*const WER_RUNTIME_EXCEPTION_INFORMATION,
     dwIndex: u32,
@@ -220,7 +229,7 @@ pub const WER_EXCEPTION_INFORMATION = extern struct {
     bClientPointers: BOOL,
 };
 
-pub const WER_FAULT_REPORTING = packed struct(u32) {
+pub const WER_FAULT_REPORTING = bitpack struct(u32) {
     FLAG_NOHEAP: u1 = 0,
     FLAG_QUEUE: u1 = 0,
     FLAG_DISABLE_THREAD_SUSPENSION: u1 = 0,
@@ -260,7 +269,7 @@ pub const WER_FAULT_REPORTING_FLAG_QUEUE = WER_FAULT_REPORTING{ .FLAG_QUEUE = 1 
 pub const WER_FAULT_REPORTING_FLAG_QUEUE_UPLOAD = WER_FAULT_REPORTING{ .FLAG_QUEUE_UPLOAD = 1 };
 pub const WER_FAULT_REPORTING_ALWAYS_SHOW_UI = WER_FAULT_REPORTING{ .ALWAYS_SHOW_UI = 1 };
 
-pub const WER_FILE = packed struct(u32) {
+pub const WER_FILE = bitpack struct(u32) {
     DELETE_WHEN_DONE: u1 = 0,
     ANONYMOUS_DATA: u1 = 0,
     _2: u1 = 0,
@@ -489,7 +498,7 @@ pub const WER_RUNTIME_EXCEPTION_INFORMATION = extern struct {
     dwReserved: u32,
 };
 
-pub const WER_SUBMIT_FLAGS = packed struct(u32) {
+pub const WER_SUBMIT_FLAGS = bitpack struct(u32) {
     HONOR_RECOVERY: u1 = 0,
     HONOR_RESTART: u1 = 0,
     QUEUE: u1 = 0,
@@ -567,32 +576,34 @@ pub const WerReportUploadedCab = WER_SUBMIT_RESULT.ReportUploadedCab;
 pub const WerStorageLocationNotFound = WER_SUBMIT_RESULT.StorageLocationNotFound;
 pub const WerSubmitResultMax = WER_SUBMIT_RESULT.SubmitResultMax;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (9)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const CONTEXT = @import("../system/diagnostics/debug.zig").CONTEXT;
-const EXCEPTION_POINTERS = @import("../system/diagnostics/debug.zig").EXCEPTION_POINTERS;
-const EXCEPTION_RECORD = @import("../system/diagnostics/debug.zig").EXCEPTION_RECORD;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "pfn_ADDEREXCLUDEDAPPLICATIONA")) { _ = pfn_ADDEREXCLUDEDAPPLICATIONA; }
-    if (@hasDecl(@This(), "pfn_ADDEREXCLUDEDAPPLICATIONW")) { _ = pfn_ADDEREXCLUDEDAPPLICATIONW; }
-    if (@hasDecl(@This(), "pfn_REPORTFAULT")) { _ = pfn_REPORTFAULT; }
-    if (@hasDecl(@This(), "PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH")) { _ = PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH; }
-    if (@hasDecl(@This(), "PFN_WER_RUNTIME_EXCEPTION_EVENT")) { _ = PFN_WER_RUNTIME_EXCEPTION_EVENT; }
-    if (@hasDecl(@This(), "PFN_WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE")) { _ = PFN_WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE; }
+    if (@hasDecl(@This(), "pfn_ADDEREXCLUDEDAPPLICATIONA")) {
+        _ = pfn_ADDEREXCLUDEDAPPLICATIONA;
+    }
+    if (@hasDecl(@This(), "pfn_ADDEREXCLUDEDAPPLICATIONW")) {
+        _ = pfn_ADDEREXCLUDEDAPPLICATIONW;
+    }
+    if (@hasDecl(@This(), "pfn_REPORTFAULT")) {
+        _ = pfn_REPORTFAULT;
+    }
+    if (@hasDecl(@This(), "PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH")) {
+        _ = PFN_WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH;
+    }
+    if (@hasDecl(@This(), "PFN_WER_RUNTIME_EXCEPTION_EVENT")) {
+        _ = PFN_WER_RUNTIME_EXCEPTION_EVENT;
+    }
+    if (@hasDecl(@This(), "PFN_WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE")) {
+        _ = PFN_WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

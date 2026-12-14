@@ -2,6 +2,14 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (6)
 //--------------------------------------------------------------------------------
+const D3D12_CPU_DESCRIPTOR_HANDLE = @import("../../graphics/direct3d12.zig").D3D12_CPU_DESCRIPTOR_HANDLE;
+const D3D12_GPU_DESCRIPTOR_HANDLE = @import("../../graphics/direct3d12.zig").D3D12_GPU_DESCRIPTOR_HANDLE;
+const ID3D12CommandList = @import("../../graphics/direct3d12.zig").ID3D12CommandList;
+const ID3D12Resource = @import("../../graphics/direct3d12.zig").ID3D12Resource;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const DML_MINIMUM_BUFFER_TENSOR_ALIGNMENT = @as(u32, 16);
 pub const DML_PERSISTENT_BUFFER_ALIGNMENT = @as(u32, 256);
 pub const DML_TARGET_VERSION = @as(u32, 16384);
@@ -318,7 +326,7 @@ pub const DML_CONVOLUTION_OPERATOR_DESC = extern struct {
     FusedActivation: ?*const DML_OPERATOR_DESC,
 };
 
-pub const DML_CREATE_DEVICE_FLAGS = packed struct(u32) {
+pub const DML_CREATE_DEVICE_FLAGS = bitpack struct(u32) {
     DEBUG: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -352,7 +360,7 @@ pub const DML_CREATE_DEVICE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DML_CREATE_DEVICE_FLAG_NONE = DML_CREATE_DEVICE_FLAGS{ };
+pub const DML_CREATE_DEVICE_FLAG_NONE = DML_CREATE_DEVICE_FLAGS{};
 pub const DML_CREATE_DEVICE_FLAG_DEBUG = DML_CREATE_DEVICE_FLAGS{ .DEBUG = 1 };
 
 pub const DML_CUMULATIVE_PRODUCT_OPERATOR_DESC = extern struct {
@@ -788,7 +796,7 @@ pub const DML_ELEMENT_WISE_THRESHOLD_OPERATOR_DESC = extern struct {
     Min: f32,
 };
 
-pub const DML_EXECUTION_FLAGS = packed struct(u32) {
+pub const DML_EXECUTION_FLAGS = bitpack struct(u32) {
     ALLOW_HALF_PRECISION_COMPUTATION: u1 = 0,
     DISABLE_META_COMMANDS: u1 = 0,
     DESCRIPTORS_VOLATILE: u1 = 0,
@@ -822,7 +830,7 @@ pub const DML_EXECUTION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DML_EXECUTION_FLAG_NONE = DML_EXECUTION_FLAGS{ };
+pub const DML_EXECUTION_FLAG_NONE = DML_EXECUTION_FLAGS{};
 pub const DML_EXECUTION_FLAG_ALLOW_HALF_PRECISION_COMPUTATION = DML_EXECUTION_FLAGS{ .ALLOW_HALF_PRECISION_COMPUTATION = 1 };
 pub const DML_EXECUTION_FLAG_DISABLE_META_COMMANDS = DML_EXECUTION_FLAGS{ .DISABLE_META_COMMANDS = 1 };
 pub const DML_EXECUTION_FLAG_DESCRIPTORS_VOLATILE = DML_EXECUTION_FLAGS{ .DESCRIPTORS_VOLATILE = 1 };
@@ -1826,7 +1834,7 @@ pub const DML_TENSOR_DESC = extern struct {
     Desc: ?*const anyopaque,
 };
 
-pub const DML_TENSOR_FLAGS = packed struct(u32) {
+pub const DML_TENSOR_FLAGS = bitpack struct(u32) {
     OWNED_BY_DML: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1860,7 +1868,7 @@ pub const DML_TENSOR_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DML_TENSOR_FLAG_NONE = DML_TENSOR_FLAGS{ };
+pub const DML_TENSOR_FLAG_NONE = DML_TENSOR_FLAGS{};
 pub const DML_TENSOR_FLAG_OWNED_BY_DML = DML_TENSOR_FLAGS{ .OWNED_BY_DML = 1 };
 
 pub const DML_TENSOR_TYPE = enum(i32) {
@@ -1914,25 +1922,25 @@ pub const IID_IDMLBindingTable = &IID_IDMLBindingTable_Value;
 pub const IDMLBindingTable = extern union {
     pub const VTable = extern struct {
         base: IDMLDeviceChild.VTable,
-        BindInputs: *const fn(
+        BindInputs: *const fn (
             self: *const IDMLBindingTable,
             bindingCount: u32,
             bindings: ?[*]const DML_BINDING_DESC,
         ) callconv(.winapi) void,
-        BindOutputs: *const fn(
+        BindOutputs: *const fn (
             self: *const IDMLBindingTable,
             bindingCount: u32,
             bindings: ?[*]const DML_BINDING_DESC,
         ) callconv(.winapi) void,
-        BindTemporaryResource: *const fn(
+        BindTemporaryResource: *const fn (
             self: *const IDMLBindingTable,
             binding: ?*const DML_BINDING_DESC,
         ) callconv(.winapi) void,
-        BindPersistentResource: *const fn(
+        BindPersistentResource: *const fn (
             self: *const IDMLBindingTable,
             binding: ?*const DML_BINDING_DESC,
         ) callconv(.winapi) void,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IDMLBindingTable,
             desc: ?*const DML_BINDING_TABLE_DESC,
         ) callconv(.winapi) HRESULT,
@@ -1941,19 +1949,19 @@ pub const IDMLBindingTable = extern union {
     IDMLDeviceChild: IDMLDeviceChild,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn BindInputs(self: *const IDMLBindingTable, bindingCount: u32, bindings: ?[*]const DML_BINDING_DESC) callconv(.@"inline") void {
+    pub inline fn BindInputs(self: *const IDMLBindingTable, bindingCount: u32, bindings: ?[*]const DML_BINDING_DESC) void {
         return self.vtable.BindInputs(self, bindingCount, bindings);
     }
-    pub fn BindOutputs(self: *const IDMLBindingTable, bindingCount: u32, bindings: ?[*]const DML_BINDING_DESC) callconv(.@"inline") void {
+    pub inline fn BindOutputs(self: *const IDMLBindingTable, bindingCount: u32, bindings: ?[*]const DML_BINDING_DESC) void {
         return self.vtable.BindOutputs(self, bindingCount, bindings);
     }
-    pub fn BindTemporaryResource(self: *const IDMLBindingTable, binding: ?*const DML_BINDING_DESC) callconv(.@"inline") void {
+    pub inline fn BindTemporaryResource(self: *const IDMLBindingTable, binding: ?*const DML_BINDING_DESC) void {
         return self.vtable.BindTemporaryResource(self, binding);
     }
-    pub fn BindPersistentResource(self: *const IDMLBindingTable, binding: ?*const DML_BINDING_DESC) callconv(.@"inline") void {
+    pub inline fn BindPersistentResource(self: *const IDMLBindingTable, binding: ?*const DML_BINDING_DESC) void {
         return self.vtable.BindPersistentResource(self, binding);
     }
-    pub fn Reset(self: *const IDMLBindingTable, desc: ?*const DML_BINDING_TABLE_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IDMLBindingTable, desc: ?*const DML_BINDING_TABLE_DESC) HRESULT {
         return self.vtable.Reset(self, desc);
     }
 };
@@ -1963,7 +1971,7 @@ pub const IID_IDMLCommandRecorder = &IID_IDMLCommandRecorder_Value;
 pub const IDMLCommandRecorder = extern union {
     pub const VTable = extern struct {
         base: IDMLDeviceChild.VTable,
-        RecordDispatch: *const fn(
+        RecordDispatch: *const fn (
             self: *const IDMLCommandRecorder,
             commandList: ?*ID3D12CommandList,
             dispatchable: ?*IDMLDispatchable,
@@ -1974,7 +1982,7 @@ pub const IDMLCommandRecorder = extern union {
     IDMLDeviceChild: IDMLDeviceChild,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn RecordDispatch(self: *const IDMLCommandRecorder, commandList: ?*ID3D12CommandList, dispatchable: ?*IDMLDispatchable, bindings: ?*IDMLBindingTable) callconv(.@"inline") void {
+    pub inline fn RecordDispatch(self: *const IDMLCommandRecorder, commandList: ?*ID3D12CommandList, dispatchable: ?*IDMLDispatchable, bindings: ?*IDMLBindingTable) void {
         return self.vtable.RecordDispatch(self, commandList, dispatchable, bindings);
     }
 };
@@ -1998,14 +2006,14 @@ pub const IID_IDMLDebugDevice = &IID_IDMLDebugDevice_Value;
 pub const IDMLDebugDevice = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetMuteDebugOutput: *const fn(
+        SetMuteDebugOutput: *const fn (
             self: *const IDMLDebugDevice,
             mute: BOOL,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetMuteDebugOutput(self: *const IDMLDebugDevice, mute: BOOL) callconv(.@"inline") void {
+    pub inline fn SetMuteDebugOutput(self: *const IDMLDebugDevice, mute: BOOL) void {
         return self.vtable.SetMuteDebugOutput(self, mute);
     }
 };
@@ -2015,7 +2023,7 @@ pub const IID_IDMLDevice = &IID_IDMLDevice_Value;
 pub const IDMLDevice = extern union {
     pub const VTable = extern struct {
         base: IDMLObject.VTable,
-        CheckFeatureSupport: *const fn(
+        CheckFeatureSupport: *const fn (
             self: *const IDMLDevice,
             feature: DML_FEATURE,
             featureQueryDataSize: u32,
@@ -2025,51 +2033,51 @@ pub const IDMLDevice = extern union {
             /// parameter "featureSupportDataSize" is the size in bytes
             featureSupportData: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        CreateOperator: *const fn(
+        CreateOperator: *const fn (
             self: *const IDMLDevice,
             desc: ?*const DML_OPERATOR_DESC,
             riid: ?*const Guid,
             ppv: ?**anyopaque,
         ) callconv(.winapi) HRESULT,
-        CompileOperator: *const fn(
+        CompileOperator: *const fn (
             self: *const IDMLDevice,
             op: ?*IDMLOperator,
             flags: DML_EXECUTION_FLAGS,
             riid: ?*const Guid,
             ppv: ?**anyopaque,
         ) callconv(.winapi) HRESULT,
-        CreateOperatorInitializer: *const fn(
+        CreateOperatorInitializer: *const fn (
             self: *const IDMLDevice,
             operatorCount: u32,
             operators: ?[*]?*IDMLCompiledOperator,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        CreateCommandRecorder: *const fn(
+        CreateCommandRecorder: *const fn (
             self: *const IDMLDevice,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        CreateBindingTable: *const fn(
+        CreateBindingTable: *const fn (
             self: *const IDMLDevice,
             desc: ?*const DML_BINDING_TABLE_DESC,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        Evict: *const fn(
+        Evict: *const fn (
             self: *const IDMLDevice,
             count: u32,
             ppObjects: [*]?*IDMLPageable,
         ) callconv(.winapi) HRESULT,
-        MakeResident: *const fn(
+        MakeResident: *const fn (
             self: *const IDMLDevice,
             count: u32,
             ppObjects: [*]?*IDMLPageable,
         ) callconv(.winapi) HRESULT,
-        GetDeviceRemovedReason: *const fn(
+        GetDeviceRemovedReason: *const fn (
             self: *const IDMLDevice,
         ) callconv(.winapi) HRESULT,
-        GetParentDevice: *const fn(
+        GetParentDevice: *const fn (
             self: *const IDMLDevice,
             riid: ?*const Guid,
             ppv: **anyopaque,
@@ -2078,34 +2086,34 @@ pub const IDMLDevice = extern union {
     vtable: *const VTable,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn CheckFeatureSupport(self: *const IDMLDevice, feature: DML_FEATURE, featureQueryDataSize: u32, featureQueryData: ?*const anyopaque, featureSupportDataSize: u32, featureSupportData: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CheckFeatureSupport(self: *const IDMLDevice, feature: DML_FEATURE, featureQueryDataSize: u32, featureQueryData: ?*const anyopaque, featureSupportDataSize: u32, featureSupportData: ?*anyopaque) HRESULT {
         return self.vtable.CheckFeatureSupport(self, feature, featureQueryDataSize, featureQueryData, featureSupportDataSize, featureSupportData);
     }
-    pub fn CreateOperator(self: *const IDMLDevice, desc: ?*const DML_OPERATOR_DESC, riid: ?*const Guid, ppv: ?**anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateOperator(self: *const IDMLDevice, desc: ?*const DML_OPERATOR_DESC, riid: ?*const Guid, ppv: ?**anyopaque) HRESULT {
         return self.vtable.CreateOperator(self, desc, riid, ppv);
     }
-    pub fn CompileOperator(self: *const IDMLDevice, op: ?*IDMLOperator, flags: DML_EXECUTION_FLAGS, riid: ?*const Guid, ppv: ?**anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CompileOperator(self: *const IDMLDevice, op: ?*IDMLOperator, flags: DML_EXECUTION_FLAGS, riid: ?*const Guid, ppv: ?**anyopaque) HRESULT {
         return self.vtable.CompileOperator(self, op, flags, riid, ppv);
     }
-    pub fn CreateOperatorInitializer(self: *const IDMLDevice, operatorCount: u32, operators: ?[*]?*IDMLCompiledOperator, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateOperatorInitializer(self: *const IDMLDevice, operatorCount: u32, operators: ?[*]?*IDMLCompiledOperator, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.CreateOperatorInitializer(self, operatorCount, operators, riid, ppv);
     }
-    pub fn CreateCommandRecorder(self: *const IDMLDevice, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateCommandRecorder(self: *const IDMLDevice, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.CreateCommandRecorder(self, riid, ppv);
     }
-    pub fn CreateBindingTable(self: *const IDMLDevice, desc: ?*const DML_BINDING_TABLE_DESC, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateBindingTable(self: *const IDMLDevice, desc: ?*const DML_BINDING_TABLE_DESC, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.CreateBindingTable(self, desc, riid, ppv);
     }
-    pub fn Evict(self: *const IDMLDevice, count: u32, ppObjects: [*]?*IDMLPageable) callconv(.@"inline") HRESULT {
+    pub inline fn Evict(self: *const IDMLDevice, count: u32, ppObjects: [*]?*IDMLPageable) HRESULT {
         return self.vtable.Evict(self, count, ppObjects);
     }
-    pub fn MakeResident(self: *const IDMLDevice, count: u32, ppObjects: [*]?*IDMLPageable) callconv(.@"inline") HRESULT {
+    pub inline fn MakeResident(self: *const IDMLDevice, count: u32, ppObjects: [*]?*IDMLPageable) HRESULT {
         return self.vtable.MakeResident(self, count, ppObjects);
     }
-    pub fn GetDeviceRemovedReason(self: *const IDMLDevice) callconv(.@"inline") HRESULT {
+    pub inline fn GetDeviceRemovedReason(self: *const IDMLDevice) HRESULT {
         return self.vtable.GetDeviceRemovedReason(self);
     }
-    pub fn GetParentDevice(self: *const IDMLDevice, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetParentDevice(self: *const IDMLDevice, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetParentDevice(self, riid, ppv);
     }
 };
@@ -2115,7 +2123,7 @@ pub const IID_IDMLDevice1 = &IID_IDMLDevice1_Value;
 pub const IDMLDevice1 = extern union {
     pub const VTable = extern struct {
         base: IDMLDevice.VTable,
-        CompileGraph: *const fn(
+        CompileGraph: *const fn (
             self: *const IDMLDevice1,
             desc: ?*const DML_GRAPH_DESC,
             flags: DML_EXECUTION_FLAGS,
@@ -2127,7 +2135,7 @@ pub const IDMLDevice1 = extern union {
     IDMLDevice: IDMLDevice,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn CompileGraph(self: *const IDMLDevice1, desc: ?*const DML_GRAPH_DESC, flags: DML_EXECUTION_FLAGS, riid: ?*const Guid, ppv: ?**anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CompileGraph(self: *const IDMLDevice1, desc: ?*const DML_GRAPH_DESC, flags: DML_EXECUTION_FLAGS, riid: ?*const Guid, ppv: ?**anyopaque) HRESULT {
         return self.vtable.CompileGraph(self, desc, flags, riid, ppv);
     }
 };
@@ -2137,7 +2145,7 @@ pub const IID_IDMLDeviceChild = &IID_IDMLDeviceChild_Value;
 pub const IDMLDeviceChild = extern union {
     pub const VTable = extern struct {
         base: IDMLObject.VTable,
-        GetDevice: *const fn(
+        GetDevice: *const fn (
             self: *const IDMLDeviceChild,
             riid: ?*const Guid,
             ppv: **anyopaque,
@@ -2146,7 +2154,7 @@ pub const IDMLDeviceChild = extern union {
     vtable: *const VTable,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn GetDevice(self: *const IDMLDeviceChild, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDevice(self: *const IDMLDeviceChild, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetDevice(self, riid, ppv);
     }
 };
@@ -2156,7 +2164,7 @@ pub const IID_IDMLDispatchable = &IID_IDMLDispatchable_Value;
 pub const IDMLDispatchable = extern union {
     pub const VTable = extern struct {
         base: IDMLPageable.VTable,
-        GetBindingProperties: *const fn(
+        GetBindingProperties: *const fn (
             self: *const IDMLDispatchable,
             __return_ptr: *DML_BINDING_PROPERTIES,
         ) callconv(.winapi) *DML_BINDING_PROPERTIES,
@@ -2166,7 +2174,7 @@ pub const IDMLDispatchable = extern union {
     IDMLDeviceChild: IDMLDeviceChild,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn GetBindingProperties(self: *const IDMLDispatchable) callconv(.@"inline") DML_BINDING_PROPERTIES {
+    pub inline fn GetBindingProperties(self: *const IDMLDispatchable) DML_BINDING_PROPERTIES {
         var __result: DML_BINDING_PROPERTIES = undefined;
         _ = self.vtable.GetBindingProperties(self, &__result);
         return __result;
@@ -2178,42 +2186,42 @@ pub const IID_IDMLObject = &IID_IDMLObject_Value;
 pub const IDMLObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPrivateData: *const fn(
+        GetPrivateData: *const fn (
             self: *const IDMLObject,
             guid: ?*const Guid,
             dataSize: ?*u32,
             /// parameter "dataSize" is the size in bytes
             data: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        SetPrivateData: *const fn(
+        SetPrivateData: *const fn (
             self: *const IDMLObject,
             guid: ?*const Guid,
             dataSize: u32,
             /// parameter "dataSize" is the size in bytes
             data: ?*const anyopaque,
         ) callconv(.winapi) HRESULT,
-        SetPrivateDataInterface: *const fn(
+        SetPrivateDataInterface: *const fn (
             self: *const IDMLObject,
             guid: ?*const Guid,
             data: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        SetName: *const fn(
+        SetName: *const fn (
             self: *const IDMLObject,
             name: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPrivateData(self: *const IDMLObject, guid: ?*const Guid, dataSize: ?*u32, data: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrivateData(self: *const IDMLObject, guid: ?*const Guid, dataSize: ?*u32, data: ?*anyopaque) HRESULT {
         return self.vtable.GetPrivateData(self, guid, dataSize, data);
     }
-    pub fn SetPrivateData(self: *const IDMLObject, guid: ?*const Guid, dataSize: u32, data: ?*const anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrivateData(self: *const IDMLObject, guid: ?*const Guid, dataSize: u32, data: ?*const anyopaque) HRESULT {
         return self.vtable.SetPrivateData(self, guid, dataSize, data);
     }
-    pub fn SetPrivateDataInterface(self: *const IDMLObject, guid: ?*const Guid, data: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrivateDataInterface(self: *const IDMLObject, guid: ?*const Guid, data: ?*IUnknown) HRESULT {
         return self.vtable.SetPrivateDataInterface(self, guid, data);
     }
-    pub fn SetName(self: *const IDMLObject, name: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetName(self: *const IDMLObject, name: ?[*:0]const u16) HRESULT {
         return self.vtable.SetName(self, name);
     }
 };
@@ -2235,7 +2243,7 @@ pub const IID_IDMLOperatorInitializer = &IID_IDMLOperatorInitializer_Value;
 pub const IDMLOperatorInitializer = extern union {
     pub const VTable = extern struct {
         base: IDMLDispatchable.VTable,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IDMLOperatorInitializer,
             operatorCount: u32,
             operators: ?[*]?*IDMLCompiledOperator,
@@ -2247,7 +2255,7 @@ pub const IDMLOperatorInitializer = extern union {
     IDMLDeviceChild: IDMLDeviceChild,
     IDMLObject: IDMLObject,
     IUnknown: IUnknown,
-    pub fn Reset(self: *const IDMLOperatorInitializer, operatorCount: u32, operators: ?[*]?*IDMLCompiledOperator) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IDMLOperatorInitializer, operatorCount: u32, operators: ?[*]?*IDMLCompiledOperator) HRESULT {
         return self.vtable.Reset(self, operatorCount, operators);
     }
 };
@@ -2264,23 +2272,14 @@ pub const IDMLPageable = extern union {
     IUnknown: IUnknown,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (8)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
-const D3D12_CPU_DESCRIPTOR_HANDLE = @import("../../graphics/direct3d12.zig").D3D12_CPU_DESCRIPTOR_HANDLE;
-const D3D12_GPU_DESCRIPTOR_HANDLE = @import("../../graphics/direct3d12.zig").D3D12_GPU_DESCRIPTOR_HANDLE;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const ID3D12CommandList = @import("../../graphics/direct3d12.zig").ID3D12CommandList;
-const ID3D12Resource = @import("../../graphics/direct3d12.zig").ID3D12Resource;
-const IUnknown = @import("../../system/com.zig").IUnknown;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

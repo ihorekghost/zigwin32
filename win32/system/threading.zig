@@ -2,6 +2,13 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (45)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const UNICODE_STRING = @import("../foundation.zig").UNICODE_STRING;
+const LIST_ENTRY = @import("../system/kernel.zig").LIST_ENTRY;
+const IMAGE_FILE_MACHINE = @import("../system/system_information.zig").IMAGE_FILE_MACHINE;
+const RTL_UMS_SCHEDULER_REASON = @import("../system/system_services.zig").RTL_UMS_SCHEDULER_REASON;
+
 pub const CONDITION_VARIABLE_LOCKMODE_SHARED = @as(u32, 1);
 pub const CREATE_MUTEX_INITIAL_OWNER = @as(u32, 1);
 pub const CREATE_WAITABLE_TIMER_HIGH_RESOLUTION = @as(u32, 2);
@@ -75,7 +82,7 @@ pub const AVRT_PRIORITY_CRITICAL = AVRT_PRIORITY.CRITICAL;
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const BoundaryDescriptorHandle = isize;
 
-pub const CREATE_EVENT = packed struct(u32) {
+pub const CREATE_EVENT = bitpack struct(u32) {
     MANUAL_RESET: u1 = 0,
     INITIAL_SET: u1 = 0,
     _2: u1 = 0,
@@ -139,17 +146,17 @@ pub const IO_COUNTERS = extern struct {
     OtherTransferCount: u64,
 };
 
-pub const LPFIBER_START_ROUTINE = *const fn(
+pub const LPFIBER_START_ROUTINE = *const fn (
     lpFiberParameter: ?*anyopaque,
 ) callconv(.winapi) void;
 
 pub const LPPROC_THREAD_ATTRIBUTE_LIST = *anyopaque;
 
-pub const LPTHREAD_START_ROUTINE = *const fn(
+pub const LPTHREAD_START_ROUTINE = *const fn (
     lpThreadParameter: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const MACHINE_ATTRIBUTES = packed struct(u32) {
+pub const MACHINE_ATTRIBUTES = bitpack struct(u32) {
     UserEnabled: u1 = 0,
     KernelEnabled: u1 = 0,
     Wow64Container: u1 = 0,
@@ -236,11 +243,11 @@ pub const PEB_LDR_DATA = extern struct {
     InMemoryOrderModuleList: LIST_ENTRY,
 };
 
-pub const PFLS_CALLBACK_FUNCTION = *const fn(
+pub const PFLS_CALLBACK_FUNCTION = *const fn (
     lpFlsData: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PINIT_ONCE_FN = *const fn(
+pub const PINIT_ONCE_FN = *const fn (
     InitOnce: ?*RTL_RUN_ONCE,
     Parameter: ?*anyopaque,
     Context: ?*?*anyopaque,
@@ -253,8 +260,7 @@ pub const POWER_REQUEST_CONTEXT_FLAGS = enum(u32) {
 pub const POWER_REQUEST_CONTEXT_DETAILED_STRING = POWER_REQUEST_CONTEXT_FLAGS.DETAILED_STRING;
 pub const POWER_REQUEST_CONTEXT_SIMPLE_STRING = POWER_REQUEST_CONTEXT_FLAGS.SIMPLE_STRING;
 
-pub const PPS_POST_PROCESS_INIT_ROUTINE = *const fn(
-) callconv(.winapi) void;
+pub const PPS_POST_PROCESS_INIT_ROUTINE = *const fn () callconv(.winapi) void;
 
 pub const PROC_THREAD_ATTRIBUTE_NUM = enum(u32) {
     ParentProcess = 0,
@@ -299,7 +305,7 @@ pub const ProcThreadAttributeMachineType = PROC_THREAD_ATTRIBUTE_NUM.MachineType
 pub const ProcThreadAttributeComponentFilter = PROC_THREAD_ATTRIBUTE_NUM.ComponentFilter;
 pub const ProcThreadAttributeEnableOptionalXStateFeatures = PROC_THREAD_ATTRIBUTE_NUM.EnableOptionalXStateFeatures;
 
-pub const PROCESS_ACCESS_RIGHTS = packed struct(u32) {
+pub const PROCESS_ACCESS_RIGHTS = bitpack struct(u32) {
     TERMINATE: u1 = 0,
     CREATE_THREAD: u1 = 0,
     SET_SESSIONID: u1 = 0,
@@ -397,7 +403,7 @@ pub const PROCESS_BASIC_INFORMATION = extern struct {
     Reserved3: ?*anyopaque,
 };
 
-pub const PROCESS_CREATION_FLAGS = packed struct(u32) {
+pub const PROCESS_CREATION_FLAGS = bitpack struct(u32) {
     DEBUG_PROCESS: u1 = 0,
     DEBUG_ONLY_THIS_PROCESS: u1 = 0,
     CREATE_SUSPENDED: u1 = 0,
@@ -463,7 +469,7 @@ pub const PROFILE_KERNEL = PROCESS_CREATION_FLAGS{ .PROFILE_KERNEL = 1 };
 pub const PROFILE_SERVER = PROCESS_CREATION_FLAGS{ .PROFILE_SERVER = 1 };
 pub const CREATE_IGNORE_SYSTEM_DEFAULT = PROCESS_CREATION_FLAGS{ .CREATE_IGNORE_SYSTEM_DEFAULT = 1 };
 
-pub const PROCESS_DEP_FLAGS = packed struct(u32) {
+pub const PROCESS_DEP_FLAGS = bitpack struct(u32) {
     ENABLE: u1 = 0,
     DISABLE_ATL_THUNK_EMULATION: u1 = 0,
     _2: u1 = 0,
@@ -499,7 +505,7 @@ pub const PROCESS_DEP_FLAGS = packed struct(u32) {
 };
 pub const PROCESS_DEP_ENABLE = PROCESS_DEP_FLAGS{ .ENABLE = 1 };
 pub const PROCESS_DEP_DISABLE_ATL_THUNK_EMULATION = PROCESS_DEP_FLAGS{ .DISABLE_ATL_THUNK_EMULATION = 1 };
-pub const PROCESS_DEP_NONE = PROCESS_DEP_FLAGS{ };
+pub const PROCESS_DEP_NONE = PROCESS_DEP_FLAGS{};
 
 pub const PROCESS_DYNAMIC_EH_CONTINUATION_TARGET = extern struct {
     TargetAddress: usize,
@@ -734,13 +740,13 @@ pub const PF_ARM_V8_CRYPTO_INSTRUCTIONS_AVAILABLE = PROCESSOR_FEATURE_ID.ARM_V8_
 pub const PF_ARM_V8_CRC32_INSTRUCTIONS_AVAILABLE = PROCESSOR_FEATURE_ID.ARM_V8_CRC32_INSTRUCTIONS_AVAILABLE;
 pub const PF_ARM_V81_ATOMIC_INSTRUCTIONS_AVAILABLE = PROCESSOR_FEATURE_ID.ARM_V81_ATOMIC_INSTRUCTIONS_AVAILABLE;
 
-pub const PRTL_UMS_SCHEDULER_ENTRY_POINT = *const fn(
+pub const PRTL_UMS_SCHEDULER_ENTRY_POINT = *const fn (
     Reason: RTL_UMS_SCHEDULER_REASON,
     ActivationPayload: usize,
     SchedulerParam: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PTIMERAPCROUTINE = *const fn(
+pub const PTIMERAPCROUTINE = *const fn (
     lpArgToCompletionRoutine: ?*anyopaque,
     dwTimerLowValue: u32,
     dwTimerHighValue: u32,
@@ -749,7 +755,7 @@ pub const PTIMERAPCROUTINE = *const fn(
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const PTP_CALLBACK_INSTANCE = isize;
 
-pub const PTP_CLEANUP_GROUP_CANCEL_CALLBACK = *const fn(
+pub const PTP_CLEANUP_GROUP_CANCEL_CALLBACK = *const fn (
     ObjectContext: ?*anyopaque,
     CleanupContext: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -760,7 +766,7 @@ pub const PTP_IO = isize;
 // TODO: this type has a FreeFunc 'CloseThreadpool', what can Zig do with this information?
 pub const PTP_POOL = isize;
 
-pub const PTP_SIMPLE_CALLBACK = *const fn(
+pub const PTP_SIMPLE_CALLBACK = *const fn (
     Instance: PTP_CALLBACK_INSTANCE,
     Context: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -768,7 +774,7 @@ pub const PTP_SIMPLE_CALLBACK = *const fn(
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const PTP_TIMER = isize;
 
-pub const PTP_TIMER_CALLBACK = *const fn(
+pub const PTP_TIMER_CALLBACK = *const fn (
     Instance: PTP_CALLBACK_INSTANCE,
     Context: ?*anyopaque,
     Timer: PTP_TIMER,
@@ -777,14 +783,14 @@ pub const PTP_TIMER_CALLBACK = *const fn(
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const PTP_WAIT = isize;
 
-pub const PTP_WAIT_CALLBACK = *const fn(
+pub const PTP_WAIT_CALLBACK = *const fn (
     Instance: PTP_CALLBACK_INSTANCE,
     Context: ?*anyopaque,
     Wait: PTP_WAIT,
     WaitResult: u32,
 ) callconv(.winapi) void;
 
-pub const PTP_WIN32_IO_CALLBACK = *const fn(
+pub const PTP_WIN32_IO_CALLBACK = *const fn (
     Instance: PTP_CALLBACK_INSTANCE,
     Context: ?*anyopaque,
     Overlapped: ?*anyopaque,
@@ -796,7 +802,7 @@ pub const PTP_WIN32_IO_CALLBACK = *const fn(
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const PTP_WORK = isize;
 
-pub const PTP_WORK_CALLBACK = *const fn(
+pub const PTP_WORK_CALLBACK = *const fn (
     Instance: PTP_CALLBACK_INSTANCE,
     Context: ?*anyopaque,
     Work: PTP_WORK,
@@ -942,7 +948,7 @@ pub const STARTUPINFOW = extern struct {
     hStdError: ?HANDLE,
 };
 
-pub const STARTUPINFOW_FLAGS = packed struct(u32) {
+pub const STARTUPINFOW_FLAGS = bitpack struct(u32) {
     USESHOWWINDOW: u1 = 0,
     USESIZE: u1 = 0,
     USEPOSITION: u1 = 0,
@@ -991,7 +997,7 @@ pub const STARTF_USESHOWWINDOW = STARTUPINFOW_FLAGS{ .USESHOWWINDOW = 1 };
 pub const STARTF_USESIZE = STARTUPINFOW_FLAGS{ .USESIZE = 1 };
 pub const STARTF_USESTDHANDLES = STARTUPINFOW_FLAGS{ .USESTDHANDLES = 1 };
 
-pub const SYNCHRONIZATION_ACCESS_RIGHTS = packed struct(u32) {
+pub const SYNCHRONIZATION_ACCESS_RIGHTS = bitpack struct(u32) {
     MUTEX_MODIFY_STATE: u1 = 0,
     EVENT_MODIFY_STATE: u1 = 0,
     _2: u1 = 0,
@@ -1074,7 +1080,7 @@ pub const SYNCHRONIZATION_WRITE_DAC = SYNCHRONIZATION_ACCESS_RIGHTS{ .SYNCHRONIZ
 pub const SYNCHRONIZATION_WRITE_OWNER = SYNCHRONIZATION_ACCESS_RIGHTS{ .SYNCHRONIZATION_WRITE_OWNER = 1 };
 pub const SYNCHRONIZATION_SYNCHRONIZE = SYNCHRONIZATION_ACCESS_RIGHTS{ .SYNCHRONIZATION_SYNCHRONIZE = 1 };
 
-pub const THREAD_ACCESS_RIGHTS = packed struct(u32) {
+pub const THREAD_ACCESS_RIGHTS = bitpack struct(u32) {
     TERMINATE: u1 = 0,
     SUSPEND_RESUME: u1 = 0,
     _2: u1 = 0,
@@ -1155,7 +1161,7 @@ pub const THREAD_STANDARD_RIGHTS_REQUIRED = THREAD_ACCESS_RIGHTS{
     .WRITE_OWNER = 1,
 };
 
-pub const THREAD_CREATION_FLAGS = packed struct(u32) {
+pub const THREAD_CREATION_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     THREAD_CREATE_SUSPENDED: u1 = 0,
@@ -1189,7 +1195,7 @@ pub const THREAD_CREATION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const THREAD_CREATE_RUN_IMMEDIATELY = THREAD_CREATION_FLAGS{ };
+pub const THREAD_CREATE_RUN_IMMEDIATELY = THREAD_CREATION_FLAGS{};
 pub const THREAD_CREATE_SUSPENDED = THREAD_CREATION_FLAGS{ .THREAD_CREATE_SUSPENDED = 1 };
 pub const STACK_SIZE_PARAM_IS_A_RESERVATION = THREAD_CREATION_FLAGS{ .STACK_SIZE_PARAM_IS_A_RESERVATION = 1 };
 
@@ -1302,12 +1308,12 @@ pub const UMS_SYSTEM_THREAD_INFORMATION = extern struct {
     },
 };
 
-pub const WAITORTIMERCALLBACK = *const fn(
+pub const WAITORTIMERCALLBACK = *const fn (
     param0: ?*anyopaque,
     param1: BOOLEAN,
 ) callconv(.winapi) void;
 
-pub const WORKER_THREAD_FLAGS = packed struct(u32) {
+pub const WORKER_THREAD_FLAGS = bitpack struct(u32) {
     EXECUTEINIOTHREAD: u1 = 0,
     _1: u1 = 0,
     EXECUTEINWAITTHREAD: u1 = 0,
@@ -1341,7 +1347,7 @@ pub const WORKER_THREAD_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WT_EXECUTEDEFAULT = WORKER_THREAD_FLAGS{ };
+pub const WT_EXECUTEDEFAULT = WORKER_THREAD_FLAGS{};
 pub const WT_EXECUTEINIOTHREAD = WORKER_THREAD_FLAGS{ .EXECUTEINIOTHREAD = 1 };
 pub const WT_EXECUTEINPERSISTENTTHREAD = WORKER_THREAD_FLAGS{ .EXECUTEINPERSISTENTTHREAD = 1 };
 pub const WT_EXECUTEINWAITTHREAD = WORKER_THREAD_FLAGS{ .EXECUTEINWAITTHREAD = 1 };
@@ -1350,39 +1356,58 @@ pub const WT_EXECUTEONLYONCE = WORKER_THREAD_FLAGS{ .EXECUTEONLYONCE = 1 };
 pub const WT_TRANSFER_IMPERSONATION = WORKER_THREAD_FLAGS{ .TRANSFER_IMPERSONATION = 1 };
 pub const WT_EXECUTEINTIMERTHREAD = WORKER_THREAD_FLAGS{ .EXECUTEINTIMERTHREAD = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (8)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
 const BOOLEAN = u8;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const IMAGE_FILE_MACHINE = @import("../system/system_information.zig").IMAGE_FILE_MACHINE;
-const LIST_ENTRY = @import("../system/kernel.zig").LIST_ENTRY;
-const RTL_UMS_SCHEDULER_REASON = @import("../system/system_services.zig").RTL_UMS_SCHEDULER_REASON;
-const UNICODE_STRING = @import("../foundation.zig").UNICODE_STRING;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "LPFIBER_START_ROUTINE")) { _ = LPFIBER_START_ROUTINE; }
-    if (@hasDecl(@This(), "LPTHREAD_START_ROUTINE")) { _ = LPTHREAD_START_ROUTINE; }
-    if (@hasDecl(@This(), "PFLS_CALLBACK_FUNCTION")) { _ = PFLS_CALLBACK_FUNCTION; }
-    if (@hasDecl(@This(), "PINIT_ONCE_FN")) { _ = PINIT_ONCE_FN; }
-    if (@hasDecl(@This(), "PPS_POST_PROCESS_INIT_ROUTINE")) { _ = PPS_POST_PROCESS_INIT_ROUTINE; }
-    if (@hasDecl(@This(), "PRTL_UMS_SCHEDULER_ENTRY_POINT")) { _ = PRTL_UMS_SCHEDULER_ENTRY_POINT; }
-    if (@hasDecl(@This(), "PTIMERAPCROUTINE")) { _ = PTIMERAPCROUTINE; }
-    if (@hasDecl(@This(), "PTP_CLEANUP_GROUP_CANCEL_CALLBACK")) { _ = PTP_CLEANUP_GROUP_CANCEL_CALLBACK; }
-    if (@hasDecl(@This(), "PTP_SIMPLE_CALLBACK")) { _ = PTP_SIMPLE_CALLBACK; }
-    if (@hasDecl(@This(), "PTP_TIMER_CALLBACK")) { _ = PTP_TIMER_CALLBACK; }
-    if (@hasDecl(@This(), "PTP_WAIT_CALLBACK")) { _ = PTP_WAIT_CALLBACK; }
-    if (@hasDecl(@This(), "PTP_WIN32_IO_CALLBACK")) { _ = PTP_WIN32_IO_CALLBACK; }
-    if (@hasDecl(@This(), "PTP_WORK_CALLBACK")) { _ = PTP_WORK_CALLBACK; }
-    if (@hasDecl(@This(), "WAITORTIMERCALLBACK")) { _ = WAITORTIMERCALLBACK; }
+    if (@hasDecl(@This(), "LPFIBER_START_ROUTINE")) {
+        _ = LPFIBER_START_ROUTINE;
+    }
+    if (@hasDecl(@This(), "LPTHREAD_START_ROUTINE")) {
+        _ = LPTHREAD_START_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PFLS_CALLBACK_FUNCTION")) {
+        _ = PFLS_CALLBACK_FUNCTION;
+    }
+    if (@hasDecl(@This(), "PINIT_ONCE_FN")) {
+        _ = PINIT_ONCE_FN;
+    }
+    if (@hasDecl(@This(), "PPS_POST_PROCESS_INIT_ROUTINE")) {
+        _ = PPS_POST_PROCESS_INIT_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PRTL_UMS_SCHEDULER_ENTRY_POINT")) {
+        _ = PRTL_UMS_SCHEDULER_ENTRY_POINT;
+    }
+    if (@hasDecl(@This(), "PTIMERAPCROUTINE")) {
+        _ = PTIMERAPCROUTINE;
+    }
+    if (@hasDecl(@This(), "PTP_CLEANUP_GROUP_CANCEL_CALLBACK")) {
+        _ = PTP_CLEANUP_GROUP_CANCEL_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTP_SIMPLE_CALLBACK")) {
+        _ = PTP_SIMPLE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTP_TIMER_CALLBACK")) {
+        _ = PTP_TIMER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTP_WAIT_CALLBACK")) {
+        _ = PTP_WAIT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTP_WIN32_IO_CALLBACK")) {
+        _ = PTP_WIN32_IO_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTP_WORK_CALLBACK")) {
+        _ = PTP_WORK_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WAITORTIMERCALLBACK")) {
+        _ = WAITORTIMERCALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

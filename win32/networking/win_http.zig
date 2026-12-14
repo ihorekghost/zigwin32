@@ -2,6 +2,11 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (471)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const SOCKADDR_STORAGE = @import("../networking/win_sock.zig").SOCKADDR_STORAGE;
+const Guid = @import("../zig.zig").Guid;
+
 pub const API_GET_PROXY_FOR_URL = @as(u32, 6);
 pub const API_QUERY_DATA_AVAILABLE = @as(u32, 2);
 pub const API_READ_DATA = @as(u32, 3);
@@ -550,8 +555,6 @@ pub const WINHTTP_CONNECTION_GROUP = extern struct {
     guidGroup: Guid,
 };
 
-
-
 pub const WINHTTP_CREDS = extern struct {
     lpszUserName: ?[*:0]u8,
     lpszPassword: ?[*:0]u8,
@@ -630,9 +633,7 @@ pub const WINHTTP_INTERNET_SCHEME_HTTPS = WINHTTP_INTERNET_SCHEME.HTTPS;
 pub const WINHTTP_INTERNET_SCHEME_FTP = WINHTTP_INTERNET_SCHEME.FTP;
 pub const WINHTTP_INTERNET_SCHEME_SOCKS = WINHTTP_INTERNET_SCHEME.SOCKS;
 
-
-
-pub const WINHTTP_OPEN_REQUEST_FLAGS = packed struct(u32) {
+pub const WINHTTP_OPEN_REQUEST_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     ESCAPE_PERCENT: u1 = 0,
@@ -768,8 +769,6 @@ pub const WinHttpProxyTlsHandshakeServerLeg2Size = WINHTTP_REQUEST_STAT_ENTRY.Pr
 pub const WinHttpRequestStatLast = WINHTTP_REQUEST_STAT_ENTRY.RequestStatLast;
 pub const WinHttpRequestStatMax = WINHTTP_REQUEST_STAT_ENTRY.RequestStatMax;
 
-
-
 pub const WINHTTP_REQUEST_TIME_ENTRY = enum(i32) {
     ProxyDetectionStart = 0,
     ProxyDetectionEnd = 1,
@@ -849,10 +848,6 @@ pub const WinHttpProxyTlsHandshakeClientLeg3End = WINHTTP_REQUEST_TIME_ENTRY.Pro
 pub const WinHttpRequestTimeLast = WINHTTP_REQUEST_TIME_ENTRY.RequestTimeLast;
 pub const WinHttpRequestTimeMax = WINHTTP_REQUEST_TIME_ENTRY.RequestTimeMax;
 
-
-
-
-
 pub const WINHTTP_SECURE_DNS_SETTING = enum(i32) {
     Default = 0,
     ForcePlaintext = 1,
@@ -866,7 +861,7 @@ pub const WinHttpSecureDnsSettingRequireEncryption = WINHTTP_SECURE_DNS_SETTING.
 pub const WinHttpSecureDnsSettingTryEncryptionWithFallback = WINHTTP_SECURE_DNS_SETTING.TryEncryptionWithFallback;
 pub const WinHttpSecureDnsSettingMax = WINHTTP_SECURE_DNS_SETTING.Max;
 
-pub const WINHTTP_STATUS_CALLBACK = *const fn(
+pub const WINHTTP_STATUS_CALLBACK = *const fn (
     hInternet: ?*anyopaque,
     dwContext: usize,
     dwInternetStatus: u32,
@@ -935,7 +930,7 @@ pub const WINHTTP_WEB_SOCKET_STATUS = extern struct {
     eBufferType: WINHTTP_WEB_SOCKET_BUFFER_TYPE,
 };
 
-pub const WINHTTP_CONNECTION_INFO = switch(@import("../zig.zig").arch) {
+pub const WINHTTP_CONNECTION_INFO = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         LocalAddress: SOCKADDR_STORAGE,
@@ -947,7 +942,7 @@ pub const WINHTTP_CONNECTION_INFO = switch(@import("../zig.zig").arch) {
         RemoteAddress: SOCKADDR_STORAGE align(4),
     },
 };
-pub const WINHTTP_MATCH_CONNECTION_GUID = switch(@import("../zig.zig").arch) {
+pub const WINHTTP_MATCH_CONNECTION_GUID = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ConnectionGuid: Guid,
         ullFlags: u64,
@@ -957,7 +952,7 @@ pub const WINHTTP_MATCH_CONNECTION_GUID = switch(@import("../zig.zig").arch) {
         ullFlags: u64 align(4),
     },
 };
-pub const WINHTTP_REQUEST_STATS = switch(@import("../zig.zig").arch) {
+pub const WINHTTP_REQUEST_STATS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ullFlags: u64,
         ulIndex: u32,
@@ -971,7 +966,7 @@ pub const WINHTTP_REQUEST_STATS = switch(@import("../zig.zig").arch) {
         rgullStats: [32]u64 align(4),
     },
 };
-pub const WINHTTP_REQUEST_TIMES = switch(@import("../zig.zig").arch) {
+pub const WINHTTP_REQUEST_TIMES = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cTimes: u32,
         rgullTimes: [64]u64,
@@ -981,7 +976,7 @@ pub const WINHTTP_REQUEST_TIMES = switch(@import("../zig.zig").arch) {
         rgullTimes: [64]u64 align(4),
     },
 };
-pub const WINHTTP_RESOLVER_CACHE_CONFIG = switch(@import("../zig.zig").arch) {
+pub const WINHTTP_RESOLVER_CACHE_CONFIG = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ulMaxResolverCacheEntries: u32,
         ulMaxCacheEntryAge: u32,
@@ -1003,19 +998,16 @@ pub const WINHTTP_RESOLVER_CACHE_CONFIG = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const SOCKADDR_STORAGE = @import("../networking/win_sock.zig").SOCKADDR_STORAGE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "WINHTTP_STATUS_CALLBACK")) { _ = WINHTTP_STATUS_CALLBACK; }
+    if (@hasDecl(@This(), "WINHTTP_STATUS_CALLBACK")) {
+        _ = WINHTTP_STATUS_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

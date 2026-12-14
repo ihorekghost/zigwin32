@@ -2,6 +2,16 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (1137)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const LUID = @import("../foundation.zig").LUID;
+const BLOB = @import("../system/com.zig").BLOB;
+const OVERLAPPED = @import("../system/io.zig").OVERLAPPED;
+const COMPARTMENT_ID = @import("../system/kernel.zig").COMPARTMENT_ID;
+const PROCESSOR_NUMBER = @import("../system/kernel.zig").PROCESSOR_NUMBER;
+const Guid = @import("../zig.zig").Guid;
+
 pub const _BIG_ENDIAN = @as(u32, 4321);
 pub const _LITTLE_ENDIAN = @as(u32, 1234);
 pub const _PDP_ENDIAN = @as(u32, 3412);
@@ -1645,7 +1655,7 @@ pub const HOSTENT = extern struct {
 
 // TODO: this type has a FreeFunc 'WSACloseEvent', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HWSAEVENT = *opaque{};
+pub const HWSAEVENT = *opaque {};
 
 pub const ICMP4_TIME_EXCEED_CODE = enum(i32) {
     TRANSIT = 0,
@@ -2198,11 +2208,11 @@ pub const LM_IRPARMS = extern struct {
     nRXPackets: u8,
 };
 
-pub const LPBLOCKINGCALLBACK = *const fn(
+pub const LPBLOCKINGCALLBACK = *const fn (
     dwContext: usize,
 ) callconv(.winapi) BOOL;
 
-pub const LPCONDITIONPROC = *const fn(
+pub const LPCONDITIONPROC = *const fn (
     lpCallerId: ?*WSABUF,
     lpCallerData: ?*WSABUF,
     lpSQOS: ?*QOS,
@@ -2213,7 +2223,7 @@ pub const LPCONDITIONPROC = *const fn(
     dwCallbackData: usize,
 ) callconv(.winapi) i32;
 
-pub const LPFN_ACCEPTEX = *const fn(
+pub const LPFN_ACCEPTEX = *const fn (
     sListenSocket: ?SOCKET,
     sAcceptSocket: ?SOCKET,
     lpOutputBuffer: ?*anyopaque,
@@ -2224,7 +2234,7 @@ pub const LPFN_ACCEPTEX = *const fn(
     lpOverlapped: ?*OVERLAPPED,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_CONNECTEX = *const fn(
+pub const LPFN_CONNECTEX = *const fn (
     s: ?SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
@@ -2236,14 +2246,14 @@ pub const LPFN_CONNECTEX = *const fn(
     lpOverlapped: ?*OVERLAPPED,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_DISCONNECTEX = *const fn(
+pub const LPFN_DISCONNECTEX = *const fn (
     s: ?SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     dwFlags: u32,
     dwReserved: u32,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_GETACCEPTEXSOCKADDRS = *const fn(
+pub const LPFN_GETACCEPTEXSOCKADDRS = *const fn (
     lpOutputBuffer: ?*anyopaque,
     dwReceiveDataLength: u32,
     dwLocalAddressLength: u32,
@@ -2254,19 +2264,18 @@ pub const LPFN_GETACCEPTEXSOCKADDRS = *const fn(
     RemoteSockaddrLength: ?*i32,
 ) callconv(.winapi) void;
 
-pub const LPFN_NSPAPI = *const fn(
-) callconv(.winapi) u32;
+pub const LPFN_NSPAPI = *const fn () callconv(.winapi) u32;
 
-pub const LPFN_RIOCLOSECOMPLETIONQUEUE = *const fn(
+pub const LPFN_RIOCLOSECOMPLETIONQUEUE = *const fn (
     CQ: ?*RIO_CQ_t,
 ) callconv(.winapi) void;
 
-pub const LPFN_RIOCREATECOMPLETIONQUEUE = *const fn(
+pub const LPFN_RIOCREATECOMPLETIONQUEUE = *const fn (
     QueueSize: u32,
     NotificationCompletion: ?*RIO_NOTIFICATION_COMPLETION,
 ) callconv(.winapi) ?*RIO_CQ_t;
 
-pub const LPFN_RIOCREATEREQUESTQUEUE = *const fn(
+pub const LPFN_RIOCREATEREQUESTQUEUE = *const fn (
     Socket: ?SOCKET,
     MaxOutstandingReceive: u32,
     MaxReceiveDataBuffers: u32,
@@ -2277,21 +2286,21 @@ pub const LPFN_RIOCREATEREQUESTQUEUE = *const fn(
     SocketContext: ?*anyopaque,
 ) callconv(.winapi) ?*RIO_RQ_t;
 
-pub const LPFN_RIODEQUEUECOMPLETION = *const fn(
+pub const LPFN_RIODEQUEUECOMPLETION = *const fn (
     CQ: ?*RIO_CQ_t,
     Array: [*]RIORESULT,
     ArraySize: u32,
 ) callconv(.winapi) u32;
 
-pub const LPFN_RIODEREGISTERBUFFER = *const fn(
+pub const LPFN_RIODEREGISTERBUFFER = *const fn (
     BufferId: ?*RIO_BUFFERID_t,
 ) callconv(.winapi) void;
 
-pub const LPFN_RIONOTIFY = *const fn(
+pub const LPFN_RIONOTIFY = *const fn (
     CQ: ?*RIO_CQ_t,
 ) callconv(.winapi) i32;
 
-pub const LPFN_RIORECEIVE = *const fn(
+pub const LPFN_RIORECEIVE = *const fn (
     SocketQueue: ?*RIO_RQ_t,
     pData: [*]RIO_BUF,
     DataBufferCount: u32,
@@ -2299,7 +2308,7 @@ pub const LPFN_RIORECEIVE = *const fn(
     RequestContext: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_RIORECEIVEEX = *const fn(
+pub const LPFN_RIORECEIVEEX = *const fn (
     SocketQueue: ?*RIO_RQ_t,
     pData: [*]RIO_BUF,
     DataBufferCount: u32,
@@ -2311,23 +2320,23 @@ pub const LPFN_RIORECEIVEEX = *const fn(
     RequestContext: ?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const LPFN_RIOREGISTERBUFFER = *const fn(
+pub const LPFN_RIOREGISTERBUFFER = *const fn (
     DataBuffer: ?[*]u8,
     DataLength: u32,
 ) callconv(.winapi) ?*RIO_BUFFERID_t;
 
-pub const LPFN_RIORESIZECOMPLETIONQUEUE = *const fn(
+pub const LPFN_RIORESIZECOMPLETIONQUEUE = *const fn (
     CQ: ?*RIO_CQ_t,
     QueueSize: u32,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_RIORESIZEREQUESTQUEUE = *const fn(
+pub const LPFN_RIORESIZEREQUESTQUEUE = *const fn (
     RQ: ?*RIO_RQ_t,
     MaxOutstandingReceive: u32,
     MaxOutstandingSend: u32,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_RIOSEND = *const fn(
+pub const LPFN_RIOSEND = *const fn (
     SocketQueue: ?*RIO_RQ_t,
     pData: [*]RIO_BUF,
     DataBufferCount: u32,
@@ -2335,7 +2344,7 @@ pub const LPFN_RIOSEND = *const fn(
     RequestContext: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_RIOSENDEX = *const fn(
+pub const LPFN_RIOSENDEX = *const fn (
     SocketQueue: ?*RIO_RQ_t,
     pData: [*]RIO_BUF,
     DataBufferCount: u32,
@@ -2347,7 +2356,7 @@ pub const LPFN_RIOSENDEX = *const fn(
     RequestContext: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_TRANSMITFILE = *const fn(
+pub const LPFN_TRANSMITFILE = *const fn (
     hSocket: ?SOCKET,
     hFile: ?HANDLE,
     nNumberOfBytesToWrite: u32,
@@ -2357,7 +2366,7 @@ pub const LPFN_TRANSMITFILE = *const fn(
     dwReserved: u32,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_TRANSMITPACKETS = *const fn(
+pub const LPFN_TRANSMITPACKETS = *const fn (
     hSocket: ?SOCKET,
     lpPacketArray: ?*TRANSMIT_PACKETS_ELEMENT,
     nElementCount: u32,
@@ -2366,13 +2375,13 @@ pub const LPFN_TRANSMITPACKETS = *const fn(
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const LPFN_WSAPOLL = *const fn(
+pub const LPFN_WSAPOLL = *const fn (
     fdarray: ?*WSAPOLLFD,
     nfds: u32,
     timeout: i32,
 ) callconv(.winapi) i32;
 
-pub const LPFN_WSARECVMSG = *const fn(
+pub const LPFN_WSARECVMSG = *const fn (
     s: ?SOCKET,
     lpMsg: ?*WSAMSG,
     lpdwNumberOfBytesRecvd: ?*u32,
@@ -2380,7 +2389,7 @@ pub const LPFN_WSARECVMSG = *const fn(
     lpCompletionRoutine: ?LPWSAOVERLAPPED_COMPLETION_ROUTINE,
 ) callconv(.winapi) i32;
 
-pub const LPFN_WSASENDMSG = *const fn(
+pub const LPFN_WSASENDMSG = *const fn (
     s: ?SOCKET,
     lpMsg: ?*WSAMSG,
     dwFlags: u32,
@@ -2389,28 +2398,28 @@ pub const LPFN_WSASENDMSG = *const fn(
     lpCompletionRoutine: ?LPWSAOVERLAPPED_COMPLETION_ROUTINE,
 ) callconv(.winapi) i32;
 
-pub const LPLOOKUPSERVICE_COMPLETION_ROUTINE = *const fn(
+pub const LPLOOKUPSERVICE_COMPLETION_ROUTINE = *const fn (
     dwError: u32,
     dwBytes: u32,
     lpOverlapped: ?*OVERLAPPED,
 ) callconv(.winapi) void;
 
-pub const LPNSPCLEANUP = *const fn(
+pub const LPNSPCLEANUP = *const fn (
     lpProviderId: ?*Guid,
 ) callconv(.winapi) i32;
 
-pub const LPNSPGETSERVICECLASSINFO = *const fn(
+pub const LPNSPGETSERVICECLASSINFO = *const fn (
     lpProviderId: ?*Guid,
     lpdwBufSize: ?*u32,
     lpServiceClassInfo: ?*WSASERVICECLASSINFOW,
 ) callconv(.winapi) i32;
 
-pub const LPNSPINSTALLSERVICECLASS = *const fn(
+pub const LPNSPINSTALLSERVICECLASS = *const fn (
     lpProviderId: ?*Guid,
     lpServiceClassInfo: ?*WSASERVICECLASSINFOW,
 ) callconv(.winapi) i32;
 
-pub const LPNSPIOCTL = *const fn(
+pub const LPNSPIOCTL = *const fn (
     hLookup: ?HANDLE,
     dwControlCode: u32,
     /// parameter "cbInBuffer" is the size in bytes
@@ -2424,7 +2433,7 @@ pub const LPNSPIOCTL = *const fn(
     lpThreadId: ?*WSATHREADID,
 ) callconv(.winapi) i32;
 
-pub const LPNSPLOOKUPSERVICEBEGIN = *const fn(
+pub const LPNSPLOOKUPSERVICEBEGIN = *const fn (
     lpProviderId: ?*Guid,
     lpqsRestrictions: ?*WSAQUERYSETW,
     lpServiceClassInfo: ?*WSASERVICECLASSINFOW,
@@ -2432,11 +2441,11 @@ pub const LPNSPLOOKUPSERVICEBEGIN = *const fn(
     lphLookup: ?*?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const LPNSPLOOKUPSERVICEEND = *const fn(
+pub const LPNSPLOOKUPSERVICEEND = *const fn (
     hLookup: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const LPNSPLOOKUPSERVICENEXT = *const fn(
+pub const LPNSPLOOKUPSERVICENEXT = *const fn (
     hLookup: ?HANDLE,
     dwControlFlags: u32,
     lpdwBufferLength: ?*u32,
@@ -2444,12 +2453,12 @@ pub const LPNSPLOOKUPSERVICENEXT = *const fn(
     lpqsResults: ?*WSAQUERYSETW,
 ) callconv(.winapi) i32;
 
-pub const LPNSPREMOVESERVICECLASS = *const fn(
+pub const LPNSPREMOVESERVICECLASS = *const fn (
     lpProviderId: ?*Guid,
     lpServiceClassId: ?*Guid,
 ) callconv(.winapi) i32;
 
-pub const LPNSPSETSERVICE = *const fn(
+pub const LPNSPSETSERVICE = *const fn (
     lpProviderId: ?*Guid,
     lpServiceClassInfo: ?*WSASERVICECLASSINFOW,
     lpqsRegInfo: ?*WSAQUERYSETW,
@@ -2457,22 +2466,22 @@ pub const LPNSPSETSERVICE = *const fn(
     dwControlFlags: u32,
 ) callconv(.winapi) i32;
 
-pub const LPNSPSTARTUP = *const fn(
+pub const LPNSPSTARTUP = *const fn (
     lpProviderId: ?*Guid,
     lpnspRoutines: ?*NSP_ROUTINE,
 ) callconv(.winapi) i32;
 
-pub const LPNSPV2CLEANUP = *const fn(
+pub const LPNSPV2CLEANUP = *const fn (
     lpProviderId: ?*Guid,
     pvClientSessionArg: ?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const LPNSPV2CLIENTSESSIONRUNDOWN = *const fn(
+pub const LPNSPV2CLIENTSESSIONRUNDOWN = *const fn (
     lpProviderId: ?*Guid,
     pvClientSessionArg: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const LPNSPV2LOOKUPSERVICEBEGIN = *const fn(
+pub const LPNSPV2LOOKUPSERVICEBEGIN = *const fn (
     lpProviderId: ?*Guid,
     lpqsRestrictions: ?*WSAQUERYSET2W,
     dwControlFlags: u32,
@@ -2480,11 +2489,11 @@ pub const LPNSPV2LOOKUPSERVICEBEGIN = *const fn(
     lphLookup: ?*?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const LPNSPV2LOOKUPSERVICEEND = *const fn(
+pub const LPNSPV2LOOKUPSERVICEEND = *const fn (
     hLookup: ?HANDLE,
 ) callconv(.winapi) i32;
 
-pub const LPNSPV2LOOKUPSERVICENEXTEX = *const fn(
+pub const LPNSPV2LOOKUPSERVICENEXTEX = *const fn (
     hAsyncCall: ?HANDLE,
     hLookup: ?HANDLE,
     dwControlFlags: u32,
@@ -2492,7 +2501,7 @@ pub const LPNSPV2LOOKUPSERVICENEXTEX = *const fn(
     lpqsResults: ?*WSAQUERYSET2W,
 ) callconv(.winapi) void;
 
-pub const LPNSPV2SETSERVICEEX = *const fn(
+pub const LPNSPV2SETSERVICEEX = *const fn (
     hAsyncCall: ?HANDLE,
     lpProviderId: ?*Guid,
     lpqsRegInfo: ?*WSAQUERYSET2W,
@@ -2501,32 +2510,32 @@ pub const LPNSPV2SETSERVICEEX = *const fn(
     lpvClientSessionArg: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const LPNSPV2STARTUP = *const fn(
+pub const LPNSPV2STARTUP = *const fn (
     lpProviderId: ?*Guid,
     ppvClientSessionArg: ?*?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const LPSERVICE_CALLBACK_PROC = *const fn(
+pub const LPSERVICE_CALLBACK_PROC = *const fn (
     lParam: LPARAM,
     hAsyncTaskHandle: ?HANDLE,
 ) callconv(.winapi) void;
 
-pub const LPWPUCLOSEEVENT = *const fn(
+pub const LPWPUCLOSEEVENT = *const fn (
     hEvent: ?HANDLE,
     lpErrno: ?*i32,
 ) callconv(.winapi) BOOL;
 
-pub const LPWPUCLOSESOCKETHANDLE = *const fn(
+pub const LPWPUCLOSESOCKETHANDLE = *const fn (
     s: ?SOCKET,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUCLOSETHREAD = *const fn(
+pub const LPWPUCLOSETHREAD = *const fn (
     lpThreadId: ?*WSATHREADID,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUCOMPLETEOVERLAPPEDREQUEST = *const fn(
+pub const LPWPUCOMPLETEOVERLAPPEDREQUEST = *const fn (
     s: ?SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     dwError: u32,
@@ -2534,98 +2543,98 @@ pub const LPWPUCOMPLETEOVERLAPPEDREQUEST = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUCREATEEVENT = *const fn(
+pub const LPWPUCREATEEVENT = *const fn (
     lpErrno: ?*i32,
 ) callconv(.winapi) ?HANDLE;
 
-pub const LPWPUCREATESOCKETHANDLE = *const fn(
+pub const LPWPUCREATESOCKETHANDLE = *const fn (
     dwCatalogEntryId: u32,
     dwContext: usize,
     lpErrno: ?*i32,
 ) callconv(.winapi) ?SOCKET;
 
-pub const LPWPUFDISSET = *const fn(
+pub const LPWPUFDISSET = *const fn (
     s: ?SOCKET,
     fdset: ?*FD_SET,
 ) callconv(.winapi) i32;
 
-pub const LPWPUGETPROVIDERPATH = *const fn(
+pub const LPWPUGETPROVIDERPATH = *const fn (
     lpProviderId: ?*Guid,
     lpszProviderDllPath: [*:0]u16,
     lpProviderDllPathLen: ?*i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUMODIFYIFSHANDLE = *const fn(
+pub const LPWPUMODIFYIFSHANDLE = *const fn (
     dwCatalogEntryId: u32,
     ProposedHandle: ?SOCKET,
     lpErrno: ?*i32,
 ) callconv(.winapi) ?SOCKET;
 
-pub const LPWPUOPENCURRENTTHREAD = *const fn(
+pub const LPWPUOPENCURRENTTHREAD = *const fn (
     lpThreadId: ?*WSATHREADID,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUPOSTMESSAGE = *const fn(
+pub const LPWPUPOSTMESSAGE = *const fn (
     hWnd: ?HWND,
     Msg: u32,
     wParam: WPARAM,
     lParam: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const LPWPUQUERYBLOCKINGCALLBACK = *const fn(
+pub const LPWPUQUERYBLOCKINGCALLBACK = *const fn (
     dwCatalogEntryId: u32,
     lplpfnCallback: ?*?LPBLOCKINGCALLBACK,
     lpdwContext: ?*usize,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUQUERYSOCKETHANDLECONTEXT = *const fn(
+pub const LPWPUQUERYSOCKETHANDLECONTEXT = *const fn (
     s: ?SOCKET,
     lpContext: ?*usize,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPUQUEUEAPC = *const fn(
+pub const LPWPUQUEUEAPC = *const fn (
     lpThreadId: ?*WSATHREADID,
     lpfnUserApc: ?LPWSAUSERAPC,
     dwContext: usize,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWPURESETEVENT = *const fn(
+pub const LPWPURESETEVENT = *const fn (
     hEvent: ?HANDLE,
     lpErrno: ?*i32,
 ) callconv(.winapi) BOOL;
 
-pub const LPWPUSETEVENT = *const fn(
+pub const LPWPUSETEVENT = *const fn (
     hEvent: ?HANDLE,
     lpErrno: ?*i32,
 ) callconv(.winapi) BOOL;
 
-pub const LPWSAOVERLAPPED_COMPLETION_ROUTINE = *const fn(
+pub const LPWSAOVERLAPPED_COMPLETION_ROUTINE = *const fn (
     dwError: u32,
     cbTransferred: u32,
     lpOverlapped: ?*OVERLAPPED,
     dwFlags: u32,
 ) callconv(.winapi) void;
 
-pub const LPWSAUSERAPC = *const fn(
+pub const LPWSAUSERAPC = *const fn (
     dwContext: usize,
 ) callconv(.winapi) void;
 
-pub const LPWSCDEINSTALLPROVIDER = *const fn(
+pub const LPWSCDEINSTALLPROVIDER = *const fn (
     lpProviderId: ?*Guid,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSCENABLENSPROVIDER = *const fn(
+pub const LPWSCENABLENSPROVIDER = *const fn (
     lpProviderId: ?*Guid,
     fEnable: BOOL,
 ) callconv(.winapi) i32;
 
-pub const LPWSCENUMPROTOCOLS = *const fn(
+pub const LPWSCENUMPROTOCOLS = *const fn (
     lpiProtocols: ?*i32,
     /// parameter "lpdwBufferLength" is the size in bytes
     lpProtocolBuffer: ?*WSAPROTOCOL_INFOW,
@@ -2633,14 +2642,14 @@ pub const LPWSCENUMPROTOCOLS = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSCGETPROVIDERPATH = *const fn(
+pub const LPWSCGETPROVIDERPATH = *const fn (
     lpProviderId: ?*Guid,
     lpszProviderDllPath: [*:0]u16,
     lpProviderDllPathLen: ?*i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSCINSTALLNAMESPACE = *const fn(
+pub const LPWSCINSTALLNAMESPACE = *const fn (
     lpszIdentifier: ?[*:0]u16,
     lpszPathName: ?[*:0]u16,
     dwNameSpace: u32,
@@ -2648,7 +2657,7 @@ pub const LPWSCINSTALLNAMESPACE = *const fn(
     lpProviderId: ?*Guid,
 ) callconv(.winapi) i32;
 
-pub const LPWSCINSTALLPROVIDER = *const fn(
+pub const LPWSCINSTALLPROVIDER = *const fn (
     lpProviderId: ?*Guid,
     lpszProviderDllPath: ?[*:0]const u16,
     lpProtocolInfoList: [*]const WSAPROTOCOL_INFOW,
@@ -2656,11 +2665,11 @@ pub const LPWSCINSTALLPROVIDER = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSCUNINSTALLNAMESPACE = *const fn(
+pub const LPWSCUNINSTALLNAMESPACE = *const fn (
     lpProviderId: ?*Guid,
 ) callconv(.winapi) i32;
 
-pub const LPWSCUPDATEPROVIDER = *const fn(
+pub const LPWSCUPDATEPROVIDER = *const fn (
     lpProviderId: ?*Guid,
     lpszProviderDllPath: ?[*:0]const u16,
     lpProtocolInfoList: [*]const WSAPROTOCOL_INFOW,
@@ -2668,17 +2677,17 @@ pub const LPWSCUPDATEPROVIDER = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSCWRITENAMESPACEORDER = *const fn(
+pub const LPWSCWRITENAMESPACEORDER = *const fn (
     lpProviderId: ?*Guid,
     dwNumberOfEntries: u32,
 ) callconv(.winapi) i32;
 
-pub const LPWSCWRITEPROVIDERORDER = *const fn(
+pub const LPWSCWRITEPROVIDERORDER = *const fn (
     lpwdCatalogEntryId: ?*u32,
     dwNumberOfEntries: u32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPACCEPT = *const fn(
+pub const LPWSPACCEPT = *const fn (
     s: ?SOCKET,
     /// parameter "addrlen" is the size in bytes
     addr: ?*SOCKADDR,
@@ -2688,7 +2697,7 @@ pub const LPWSPACCEPT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) ?SOCKET;
 
-pub const LPWSPADDRESSTOSTRING = *const fn(
+pub const LPWSPADDRESSTOSTRING = *const fn (
     /// parameter "dwAddressLength" is the size in bytes
     lpsaAddress: ?*SOCKADDR,
     dwAddressLength: u32,
@@ -2698,7 +2707,7 @@ pub const LPWSPADDRESSTOSTRING = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPASYNCSELECT = *const fn(
+pub const LPWSPASYNCSELECT = *const fn (
     s: ?SOCKET,
     hWnd: ?HWND,
     wMsg: u32,
@@ -2706,7 +2715,7 @@ pub const LPWSPASYNCSELECT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPBIND = *const fn(
+pub const LPWSPBIND = *const fn (
     s: ?SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
@@ -2714,20 +2723,20 @@ pub const LPWSPBIND = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPCANCELBLOCKINGCALL = *const fn(
+pub const LPWSPCANCELBLOCKINGCALL = *const fn (
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPCLEANUP = *const fn(
+pub const LPWSPCLEANUP = *const fn (
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPCLOSESOCKET = *const fn(
+pub const LPWSPCLOSESOCKET = *const fn (
     s: ?SOCKET,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPCONNECT = *const fn(
+pub const LPWSPCONNECT = *const fn (
     s: ?SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
@@ -2739,28 +2748,28 @@ pub const LPWSPCONNECT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPDUPLICATESOCKET = *const fn(
+pub const LPWSPDUPLICATESOCKET = *const fn (
     s: ?SOCKET,
     dwProcessId: u32,
     lpProtocolInfo: ?*WSAPROTOCOL_INFOW,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPENUMNETWORKEVENTS = *const fn(
+pub const LPWSPENUMNETWORKEVENTS = *const fn (
     s: ?SOCKET,
     hEventObject: ?HANDLE,
     lpNetworkEvents: ?*WSANETWORKEVENTS,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPEVENTSELECT = *const fn(
+pub const LPWSPEVENTSELECT = *const fn (
     s: ?SOCKET,
     hEventObject: ?HANDLE,
     lNetworkEvents: i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPGETOVERLAPPEDRESULT = *const fn(
+pub const LPWSPGETOVERLAPPEDRESULT = *const fn (
     s: ?SOCKET,
     lpOverlapped: ?*OVERLAPPED,
     lpcbTransfer: ?*u32,
@@ -2769,7 +2778,7 @@ pub const LPWSPGETOVERLAPPEDRESULT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) BOOL;
 
-pub const LPWSPGETPEERNAME = *const fn(
+pub const LPWSPGETPEERNAME = *const fn (
     s: ?SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*SOCKADDR,
@@ -2777,14 +2786,14 @@ pub const LPWSPGETPEERNAME = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPGETQOSBYNAME = *const fn(
+pub const LPWSPGETQOSBYNAME = *const fn (
     s: ?SOCKET,
     lpQOSName: ?*WSABUF,
     lpQOS: ?*QOS,
     lpErrno: ?*i32,
 ) callconv(.winapi) BOOL;
 
-pub const LPWSPGETSOCKNAME = *const fn(
+pub const LPWSPGETSOCKNAME = *const fn (
     s: ?SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*SOCKADDR,
@@ -2792,7 +2801,7 @@ pub const LPWSPGETSOCKNAME = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPGETSOCKOPT = *const fn(
+pub const LPWSPGETSOCKOPT = *const fn (
     s: ?SOCKET,
     level: i32,
     optname: i32,
@@ -2802,7 +2811,7 @@ pub const LPWSPGETSOCKOPT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPIOCTL = *const fn(
+pub const LPWSPIOCTL = *const fn (
     s: ?SOCKET,
     dwIoControlCode: u32,
     /// parameter "cbInBuffer" is the size in bytes
@@ -2818,7 +2827,7 @@ pub const LPWSPIOCTL = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPJOINLEAF = *const fn(
+pub const LPWSPJOINLEAF = *const fn (
     s: ?SOCKET,
     /// parameter "namelen" is the size in bytes
     name: ?*const SOCKADDR,
@@ -2831,13 +2840,13 @@ pub const LPWSPJOINLEAF = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) ?SOCKET;
 
-pub const LPWSPLISTEN = *const fn(
+pub const LPWSPLISTEN = *const fn (
     s: ?SOCKET,
     backlog: i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPRECV = *const fn(
+pub const LPWSPRECV = *const fn (
     s: ?SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
@@ -2849,13 +2858,13 @@ pub const LPWSPRECV = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPRECVDISCONNECT = *const fn(
+pub const LPWSPRECVDISCONNECT = *const fn (
     s: ?SOCKET,
     lpInboundDisconnectData: ?*WSABUF,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPRECVFROM = *const fn(
+pub const LPWSPRECVFROM = *const fn (
     s: ?SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
@@ -2870,7 +2879,7 @@ pub const LPWSPRECVFROM = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSELECT = *const fn(
+pub const LPWSPSELECT = *const fn (
     nfds: i32,
     readfds: ?*FD_SET,
     writefds: ?*FD_SET,
@@ -2879,7 +2888,7 @@ pub const LPWSPSELECT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSEND = *const fn(
+pub const LPWSPSEND = *const fn (
     s: ?SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
@@ -2891,13 +2900,13 @@ pub const LPWSPSEND = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSENDDISCONNECT = *const fn(
+pub const LPWSPSENDDISCONNECT = *const fn (
     s: ?SOCKET,
     lpOutboundDisconnectData: ?*WSABUF,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSENDTO = *const fn(
+pub const LPWSPSENDTO = *const fn (
     s: ?SOCKET,
     lpBuffers: [*]WSABUF,
     dwBufferCount: u32,
@@ -2912,7 +2921,7 @@ pub const LPWSPSENDTO = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSETSOCKOPT = *const fn(
+pub const LPWSPSETSOCKOPT = *const fn (
     s: ?SOCKET,
     level: i32,
     optname: i32,
@@ -2922,13 +2931,13 @@ pub const LPWSPSETSOCKOPT = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSHUTDOWN = *const fn(
+pub const LPWSPSHUTDOWN = *const fn (
     s: ?SOCKET,
     how: i32,
     lpErrno: ?*i32,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSOCKET = *const fn(
+pub const LPWSPSOCKET = *const fn (
     af: i32,
     type: i32,
     protocol: i32,
@@ -2938,7 +2947,7 @@ pub const LPWSPSOCKET = *const fn(
     lpErrno: ?*i32,
 ) callconv(.winapi) ?SOCKET;
 
-pub const LPWSPSTARTUP = *const fn(
+pub const LPWSPSTARTUP = *const fn (
     wVersionRequested: u16,
     lpWSPData: ?*WSPDATA,
     lpProtocolInfo: ?*WSAPROTOCOL_INFOW,
@@ -2946,7 +2955,7 @@ pub const LPWSPSTARTUP = *const fn(
     lpProcTable: ?*WSPPROC_TABLE,
 ) callconv(.winapi) i32;
 
-pub const LPWSPSTRINGTOADDRESS = *const fn(
+pub const LPWSPSTRINGTOADDRESS = *const fn (
     AddressString: ?[*:0]u16,
     AddressFamily: i32,
     lpProtocolInfo: ?*WSAPROTOCOL_INFOW,
@@ -3964,7 +3973,7 @@ pub const ScopeLevelOrganization = SCOPE_LEVEL.Organization;
 pub const ScopeLevelGlobal = SCOPE_LEVEL.Global;
 pub const ScopeLevelCount = SCOPE_LEVEL.Count;
 
-pub const SEND_RECV_FLAGS = packed struct(i32) {
+pub const SEND_RECV_FLAGS = bitpack struct(i32) {
     OOB: u1 = 0,
     PEEK: u1 = 0,
     DONTROUTE: u1 = 0,
@@ -4003,8 +4012,6 @@ pub const MSG_PEEK = SEND_RECV_FLAGS{ .PEEK = 1 };
 pub const MSG_DONTROUTE = SEND_RECV_FLAGS{ .DONTROUTE = 1 };
 pub const MSG_WAITALL = SEND_RECV_FLAGS{ .WAITALL = 1 };
 pub const MSG_PUSH_IMMEDIATE = SEND_RECV_FLAGS{ .PUSH_IMMEDIATE = 1 };
-
-
 
 pub const SERVICE_ADDRESS = extern struct {
     dwAddressType: u32,
@@ -4248,7 +4255,7 @@ pub const SOCKADDR_VNS = extern struct {
 };
 
 // TODO: this type has a FreeFunc 'closesocket', what can Zig do with this information?
-pub const SOCKET = if (@import("builtin").zig_version.order(.{ .major = 0, .minor = 16, .patch = 0 }) != .lt) *opaque{} else @import("std").os.windows.ws2_32.SOCKET;
+pub const SOCKET = if (@import("builtin").zig_version.order(.{ .major = 0, .minor = 16, .patch = 0 }) != .lt) *opaque {} else @import("std").os.windows.ws2_32.SOCKET;
 
 pub const SOCKET_ADDRESS = extern struct {
     lpSockaddr: ?*SOCKADDR,
@@ -4902,8 +4909,6 @@ pub const NSP_NOTIFY_EVENT = WSACOMPLETIONTYPE.EVENT;
 pub const NSP_NOTIFY_PORT = WSACOMPLETIONTYPE.PORT;
 pub const NSP_NOTIFY_APC = WSACOMPLETIONTYPE.APC;
 
-
-
 pub const WSAECOMPARATOR = enum(i32) {
     EQUAL = 0,
     NOTLESS = 1,
@@ -5219,7 +5224,7 @@ pub const WSPUPCALLTABLE = extern struct {
     lpWPUCloseThread: ?LPWPUCLOSETHREAD,
 };
 
-pub const SERVENT = switch(@import("../zig.zig").arch) {
+pub const SERVENT = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         s_name: ?[*:0]u8,
         s_aliases: ?*?*i8,
@@ -5233,7 +5238,7 @@ pub const SERVENT = switch(@import("../zig.zig").arch) {
         s_proto: ?[*:0]u8,
     },
 };
-pub const WSADATA = switch(@import("../zig.zig").arch) {
+pub const WSADATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         wVersion: u16,
         wHighVersion: u16,
@@ -5257,129 +5262,327 @@ pub const WSADATA = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (13)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const BLOB = @import("../system/com.zig").BLOB;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const COMPARTMENT_ID = @import("../system/kernel.zig").COMPARTMENT_ID;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HWND = @import("../foundation.zig").HWND;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+
 const LPARAM = isize;
-const LUID = @import("../foundation.zig").LUID;
-const OVERLAPPED = @import("../system/io.zig").OVERLAPPED;
-const PROCESSOR_NUMBER = @import("../system/kernel.zig").PROCESSOR_NUMBER;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "LPBLOCKINGCALLBACK")) { _ = LPBLOCKINGCALLBACK; }
-    if (@hasDecl(@This(), "LPCONDITIONPROC")) { _ = LPCONDITIONPROC; }
-    if (@hasDecl(@This(), "LPFN_ACCEPTEX")) { _ = LPFN_ACCEPTEX; }
-    if (@hasDecl(@This(), "LPFN_CONNECTEX")) { _ = LPFN_CONNECTEX; }
-    if (@hasDecl(@This(), "LPFN_DISCONNECTEX")) { _ = LPFN_DISCONNECTEX; }
-    if (@hasDecl(@This(), "LPFN_GETACCEPTEXSOCKADDRS")) { _ = LPFN_GETACCEPTEXSOCKADDRS; }
-    if (@hasDecl(@This(), "LPFN_NSPAPI")) { _ = LPFN_NSPAPI; }
-    if (@hasDecl(@This(), "LPFN_RIOCLOSECOMPLETIONQUEUE")) { _ = LPFN_RIOCLOSECOMPLETIONQUEUE; }
-    if (@hasDecl(@This(), "LPFN_RIOCREATECOMPLETIONQUEUE")) { _ = LPFN_RIOCREATECOMPLETIONQUEUE; }
-    if (@hasDecl(@This(), "LPFN_RIOCREATEREQUESTQUEUE")) { _ = LPFN_RIOCREATEREQUESTQUEUE; }
-    if (@hasDecl(@This(), "LPFN_RIODEQUEUECOMPLETION")) { _ = LPFN_RIODEQUEUECOMPLETION; }
-    if (@hasDecl(@This(), "LPFN_RIODEREGISTERBUFFER")) { _ = LPFN_RIODEREGISTERBUFFER; }
-    if (@hasDecl(@This(), "LPFN_RIONOTIFY")) { _ = LPFN_RIONOTIFY; }
-    if (@hasDecl(@This(), "LPFN_RIORECEIVE")) { _ = LPFN_RIORECEIVE; }
-    if (@hasDecl(@This(), "LPFN_RIORECEIVEEX")) { _ = LPFN_RIORECEIVEEX; }
-    if (@hasDecl(@This(), "LPFN_RIOREGISTERBUFFER")) { _ = LPFN_RIOREGISTERBUFFER; }
-    if (@hasDecl(@This(), "LPFN_RIORESIZECOMPLETIONQUEUE")) { _ = LPFN_RIORESIZECOMPLETIONQUEUE; }
-    if (@hasDecl(@This(), "LPFN_RIORESIZEREQUESTQUEUE")) { _ = LPFN_RIORESIZEREQUESTQUEUE; }
-    if (@hasDecl(@This(), "LPFN_RIOSEND")) { _ = LPFN_RIOSEND; }
-    if (@hasDecl(@This(), "LPFN_RIOSENDEX")) { _ = LPFN_RIOSENDEX; }
-    if (@hasDecl(@This(), "LPFN_TRANSMITFILE")) { _ = LPFN_TRANSMITFILE; }
-    if (@hasDecl(@This(), "LPFN_TRANSMITPACKETS")) { _ = LPFN_TRANSMITPACKETS; }
-    if (@hasDecl(@This(), "LPFN_WSAPOLL")) { _ = LPFN_WSAPOLL; }
-    if (@hasDecl(@This(), "LPFN_WSARECVMSG")) { _ = LPFN_WSARECVMSG; }
-    if (@hasDecl(@This(), "LPFN_WSASENDMSG")) { _ = LPFN_WSASENDMSG; }
-    if (@hasDecl(@This(), "LPLOOKUPSERVICE_COMPLETION_ROUTINE")) { _ = LPLOOKUPSERVICE_COMPLETION_ROUTINE; }
-    if (@hasDecl(@This(), "LPNSPCLEANUP")) { _ = LPNSPCLEANUP; }
-    if (@hasDecl(@This(), "LPNSPGETSERVICECLASSINFO")) { _ = LPNSPGETSERVICECLASSINFO; }
-    if (@hasDecl(@This(), "LPNSPINSTALLSERVICECLASS")) { _ = LPNSPINSTALLSERVICECLASS; }
-    if (@hasDecl(@This(), "LPNSPIOCTL")) { _ = LPNSPIOCTL; }
-    if (@hasDecl(@This(), "LPNSPLOOKUPSERVICEBEGIN")) { _ = LPNSPLOOKUPSERVICEBEGIN; }
-    if (@hasDecl(@This(), "LPNSPLOOKUPSERVICEEND")) { _ = LPNSPLOOKUPSERVICEEND; }
-    if (@hasDecl(@This(), "LPNSPLOOKUPSERVICENEXT")) { _ = LPNSPLOOKUPSERVICENEXT; }
-    if (@hasDecl(@This(), "LPNSPREMOVESERVICECLASS")) { _ = LPNSPREMOVESERVICECLASS; }
-    if (@hasDecl(@This(), "LPNSPSETSERVICE")) { _ = LPNSPSETSERVICE; }
-    if (@hasDecl(@This(), "LPNSPSTARTUP")) { _ = LPNSPSTARTUP; }
-    if (@hasDecl(@This(), "LPNSPV2CLEANUP")) { _ = LPNSPV2CLEANUP; }
-    if (@hasDecl(@This(), "LPNSPV2CLIENTSESSIONRUNDOWN")) { _ = LPNSPV2CLIENTSESSIONRUNDOWN; }
-    if (@hasDecl(@This(), "LPNSPV2LOOKUPSERVICEBEGIN")) { _ = LPNSPV2LOOKUPSERVICEBEGIN; }
-    if (@hasDecl(@This(), "LPNSPV2LOOKUPSERVICEEND")) { _ = LPNSPV2LOOKUPSERVICEEND; }
-    if (@hasDecl(@This(), "LPNSPV2LOOKUPSERVICENEXTEX")) { _ = LPNSPV2LOOKUPSERVICENEXTEX; }
-    if (@hasDecl(@This(), "LPNSPV2SETSERVICEEX")) { _ = LPNSPV2SETSERVICEEX; }
-    if (@hasDecl(@This(), "LPNSPV2STARTUP")) { _ = LPNSPV2STARTUP; }
-    if (@hasDecl(@This(), "LPSERVICE_CALLBACK_PROC")) { _ = LPSERVICE_CALLBACK_PROC; }
-    if (@hasDecl(@This(), "LPWPUCLOSEEVENT")) { _ = LPWPUCLOSEEVENT; }
-    if (@hasDecl(@This(), "LPWPUCLOSESOCKETHANDLE")) { _ = LPWPUCLOSESOCKETHANDLE; }
-    if (@hasDecl(@This(), "LPWPUCLOSETHREAD")) { _ = LPWPUCLOSETHREAD; }
-    if (@hasDecl(@This(), "LPWPUCOMPLETEOVERLAPPEDREQUEST")) { _ = LPWPUCOMPLETEOVERLAPPEDREQUEST; }
-    if (@hasDecl(@This(), "LPWPUCREATEEVENT")) { _ = LPWPUCREATEEVENT; }
-    if (@hasDecl(@This(), "LPWPUCREATESOCKETHANDLE")) { _ = LPWPUCREATESOCKETHANDLE; }
-    if (@hasDecl(@This(), "LPWPUFDISSET")) { _ = LPWPUFDISSET; }
-    if (@hasDecl(@This(), "LPWPUGETPROVIDERPATH")) { _ = LPWPUGETPROVIDERPATH; }
-    if (@hasDecl(@This(), "LPWPUMODIFYIFSHANDLE")) { _ = LPWPUMODIFYIFSHANDLE; }
-    if (@hasDecl(@This(), "LPWPUOPENCURRENTTHREAD")) { _ = LPWPUOPENCURRENTTHREAD; }
-    if (@hasDecl(@This(), "LPWPUPOSTMESSAGE")) { _ = LPWPUPOSTMESSAGE; }
-    if (@hasDecl(@This(), "LPWPUQUERYBLOCKINGCALLBACK")) { _ = LPWPUQUERYBLOCKINGCALLBACK; }
-    if (@hasDecl(@This(), "LPWPUQUERYSOCKETHANDLECONTEXT")) { _ = LPWPUQUERYSOCKETHANDLECONTEXT; }
-    if (@hasDecl(@This(), "LPWPUQUEUEAPC")) { _ = LPWPUQUEUEAPC; }
-    if (@hasDecl(@This(), "LPWPURESETEVENT")) { _ = LPWPURESETEVENT; }
-    if (@hasDecl(@This(), "LPWPUSETEVENT")) { _ = LPWPUSETEVENT; }
-    if (@hasDecl(@This(), "LPWSAOVERLAPPED_COMPLETION_ROUTINE")) { _ = LPWSAOVERLAPPED_COMPLETION_ROUTINE; }
-    if (@hasDecl(@This(), "LPWSAUSERAPC")) { _ = LPWSAUSERAPC; }
-    if (@hasDecl(@This(), "LPWSCDEINSTALLPROVIDER")) { _ = LPWSCDEINSTALLPROVIDER; }
-    if (@hasDecl(@This(), "LPWSCENABLENSPROVIDER")) { _ = LPWSCENABLENSPROVIDER; }
-    if (@hasDecl(@This(), "LPWSCENUMPROTOCOLS")) { _ = LPWSCENUMPROTOCOLS; }
-    if (@hasDecl(@This(), "LPWSCGETPROVIDERPATH")) { _ = LPWSCGETPROVIDERPATH; }
-    if (@hasDecl(@This(), "LPWSCINSTALLNAMESPACE")) { _ = LPWSCINSTALLNAMESPACE; }
-    if (@hasDecl(@This(), "LPWSCINSTALLPROVIDER")) { _ = LPWSCINSTALLPROVIDER; }
-    if (@hasDecl(@This(), "LPWSCUNINSTALLNAMESPACE")) { _ = LPWSCUNINSTALLNAMESPACE; }
-    if (@hasDecl(@This(), "LPWSCUPDATEPROVIDER")) { _ = LPWSCUPDATEPROVIDER; }
-    if (@hasDecl(@This(), "LPWSCWRITENAMESPACEORDER")) { _ = LPWSCWRITENAMESPACEORDER; }
-    if (@hasDecl(@This(), "LPWSCWRITEPROVIDERORDER")) { _ = LPWSCWRITEPROVIDERORDER; }
-    if (@hasDecl(@This(), "LPWSPACCEPT")) { _ = LPWSPACCEPT; }
-    if (@hasDecl(@This(), "LPWSPADDRESSTOSTRING")) { _ = LPWSPADDRESSTOSTRING; }
-    if (@hasDecl(@This(), "LPWSPASYNCSELECT")) { _ = LPWSPASYNCSELECT; }
-    if (@hasDecl(@This(), "LPWSPBIND")) { _ = LPWSPBIND; }
-    if (@hasDecl(@This(), "LPWSPCANCELBLOCKINGCALL")) { _ = LPWSPCANCELBLOCKINGCALL; }
-    if (@hasDecl(@This(), "LPWSPCLEANUP")) { _ = LPWSPCLEANUP; }
-    if (@hasDecl(@This(), "LPWSPCLOSESOCKET")) { _ = LPWSPCLOSESOCKET; }
-    if (@hasDecl(@This(), "LPWSPCONNECT")) { _ = LPWSPCONNECT; }
-    if (@hasDecl(@This(), "LPWSPDUPLICATESOCKET")) { _ = LPWSPDUPLICATESOCKET; }
-    if (@hasDecl(@This(), "LPWSPENUMNETWORKEVENTS")) { _ = LPWSPENUMNETWORKEVENTS; }
-    if (@hasDecl(@This(), "LPWSPEVENTSELECT")) { _ = LPWSPEVENTSELECT; }
-    if (@hasDecl(@This(), "LPWSPGETOVERLAPPEDRESULT")) { _ = LPWSPGETOVERLAPPEDRESULT; }
-    if (@hasDecl(@This(), "LPWSPGETPEERNAME")) { _ = LPWSPGETPEERNAME; }
-    if (@hasDecl(@This(), "LPWSPGETQOSBYNAME")) { _ = LPWSPGETQOSBYNAME; }
-    if (@hasDecl(@This(), "LPWSPGETSOCKNAME")) { _ = LPWSPGETSOCKNAME; }
-    if (@hasDecl(@This(), "LPWSPGETSOCKOPT")) { _ = LPWSPGETSOCKOPT; }
-    if (@hasDecl(@This(), "LPWSPIOCTL")) { _ = LPWSPIOCTL; }
-    if (@hasDecl(@This(), "LPWSPJOINLEAF")) { _ = LPWSPJOINLEAF; }
-    if (@hasDecl(@This(), "LPWSPLISTEN")) { _ = LPWSPLISTEN; }
-    if (@hasDecl(@This(), "LPWSPRECV")) { _ = LPWSPRECV; }
-    if (@hasDecl(@This(), "LPWSPRECVDISCONNECT")) { _ = LPWSPRECVDISCONNECT; }
-    if (@hasDecl(@This(), "LPWSPRECVFROM")) { _ = LPWSPRECVFROM; }
-    if (@hasDecl(@This(), "LPWSPSELECT")) { _ = LPWSPSELECT; }
-    if (@hasDecl(@This(), "LPWSPSEND")) { _ = LPWSPSEND; }
-    if (@hasDecl(@This(), "LPWSPSENDDISCONNECT")) { _ = LPWSPSENDDISCONNECT; }
-    if (@hasDecl(@This(), "LPWSPSENDTO")) { _ = LPWSPSENDTO; }
-    if (@hasDecl(@This(), "LPWSPSETSOCKOPT")) { _ = LPWSPSETSOCKOPT; }
-    if (@hasDecl(@This(), "LPWSPSHUTDOWN")) { _ = LPWSPSHUTDOWN; }
-    if (@hasDecl(@This(), "LPWSPSOCKET")) { _ = LPWSPSOCKET; }
-    if (@hasDecl(@This(), "LPWSPSTARTUP")) { _ = LPWSPSTARTUP; }
-    if (@hasDecl(@This(), "LPWSPSTRINGTOADDRESS")) { _ = LPWSPSTRINGTOADDRESS; }
+    if (@hasDecl(@This(), "LPBLOCKINGCALLBACK")) {
+        _ = LPBLOCKINGCALLBACK;
+    }
+    if (@hasDecl(@This(), "LPCONDITIONPROC")) {
+        _ = LPCONDITIONPROC;
+    }
+    if (@hasDecl(@This(), "LPFN_ACCEPTEX")) {
+        _ = LPFN_ACCEPTEX;
+    }
+    if (@hasDecl(@This(), "LPFN_CONNECTEX")) {
+        _ = LPFN_CONNECTEX;
+    }
+    if (@hasDecl(@This(), "LPFN_DISCONNECTEX")) {
+        _ = LPFN_DISCONNECTEX;
+    }
+    if (@hasDecl(@This(), "LPFN_GETACCEPTEXSOCKADDRS")) {
+        _ = LPFN_GETACCEPTEXSOCKADDRS;
+    }
+    if (@hasDecl(@This(), "LPFN_NSPAPI")) {
+        _ = LPFN_NSPAPI;
+    }
+    if (@hasDecl(@This(), "LPFN_RIOCLOSECOMPLETIONQUEUE")) {
+        _ = LPFN_RIOCLOSECOMPLETIONQUEUE;
+    }
+    if (@hasDecl(@This(), "LPFN_RIOCREATECOMPLETIONQUEUE")) {
+        _ = LPFN_RIOCREATECOMPLETIONQUEUE;
+    }
+    if (@hasDecl(@This(), "LPFN_RIOCREATEREQUESTQUEUE")) {
+        _ = LPFN_RIOCREATEREQUESTQUEUE;
+    }
+    if (@hasDecl(@This(), "LPFN_RIODEQUEUECOMPLETION")) {
+        _ = LPFN_RIODEQUEUECOMPLETION;
+    }
+    if (@hasDecl(@This(), "LPFN_RIODEREGISTERBUFFER")) {
+        _ = LPFN_RIODEREGISTERBUFFER;
+    }
+    if (@hasDecl(@This(), "LPFN_RIONOTIFY")) {
+        _ = LPFN_RIONOTIFY;
+    }
+    if (@hasDecl(@This(), "LPFN_RIORECEIVE")) {
+        _ = LPFN_RIORECEIVE;
+    }
+    if (@hasDecl(@This(), "LPFN_RIORECEIVEEX")) {
+        _ = LPFN_RIORECEIVEEX;
+    }
+    if (@hasDecl(@This(), "LPFN_RIOREGISTERBUFFER")) {
+        _ = LPFN_RIOREGISTERBUFFER;
+    }
+    if (@hasDecl(@This(), "LPFN_RIORESIZECOMPLETIONQUEUE")) {
+        _ = LPFN_RIORESIZECOMPLETIONQUEUE;
+    }
+    if (@hasDecl(@This(), "LPFN_RIORESIZEREQUESTQUEUE")) {
+        _ = LPFN_RIORESIZEREQUESTQUEUE;
+    }
+    if (@hasDecl(@This(), "LPFN_RIOSEND")) {
+        _ = LPFN_RIOSEND;
+    }
+    if (@hasDecl(@This(), "LPFN_RIOSENDEX")) {
+        _ = LPFN_RIOSENDEX;
+    }
+    if (@hasDecl(@This(), "LPFN_TRANSMITFILE")) {
+        _ = LPFN_TRANSMITFILE;
+    }
+    if (@hasDecl(@This(), "LPFN_TRANSMITPACKETS")) {
+        _ = LPFN_TRANSMITPACKETS;
+    }
+    if (@hasDecl(@This(), "LPFN_WSAPOLL")) {
+        _ = LPFN_WSAPOLL;
+    }
+    if (@hasDecl(@This(), "LPFN_WSARECVMSG")) {
+        _ = LPFN_WSARECVMSG;
+    }
+    if (@hasDecl(@This(), "LPFN_WSASENDMSG")) {
+        _ = LPFN_WSASENDMSG;
+    }
+    if (@hasDecl(@This(), "LPLOOKUPSERVICE_COMPLETION_ROUTINE")) {
+        _ = LPLOOKUPSERVICE_COMPLETION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "LPNSPCLEANUP")) {
+        _ = LPNSPCLEANUP;
+    }
+    if (@hasDecl(@This(), "LPNSPGETSERVICECLASSINFO")) {
+        _ = LPNSPGETSERVICECLASSINFO;
+    }
+    if (@hasDecl(@This(), "LPNSPINSTALLSERVICECLASS")) {
+        _ = LPNSPINSTALLSERVICECLASS;
+    }
+    if (@hasDecl(@This(), "LPNSPIOCTL")) {
+        _ = LPNSPIOCTL;
+    }
+    if (@hasDecl(@This(), "LPNSPLOOKUPSERVICEBEGIN")) {
+        _ = LPNSPLOOKUPSERVICEBEGIN;
+    }
+    if (@hasDecl(@This(), "LPNSPLOOKUPSERVICEEND")) {
+        _ = LPNSPLOOKUPSERVICEEND;
+    }
+    if (@hasDecl(@This(), "LPNSPLOOKUPSERVICENEXT")) {
+        _ = LPNSPLOOKUPSERVICENEXT;
+    }
+    if (@hasDecl(@This(), "LPNSPREMOVESERVICECLASS")) {
+        _ = LPNSPREMOVESERVICECLASS;
+    }
+    if (@hasDecl(@This(), "LPNSPSETSERVICE")) {
+        _ = LPNSPSETSERVICE;
+    }
+    if (@hasDecl(@This(), "LPNSPSTARTUP")) {
+        _ = LPNSPSTARTUP;
+    }
+    if (@hasDecl(@This(), "LPNSPV2CLEANUP")) {
+        _ = LPNSPV2CLEANUP;
+    }
+    if (@hasDecl(@This(), "LPNSPV2CLIENTSESSIONRUNDOWN")) {
+        _ = LPNSPV2CLIENTSESSIONRUNDOWN;
+    }
+    if (@hasDecl(@This(), "LPNSPV2LOOKUPSERVICEBEGIN")) {
+        _ = LPNSPV2LOOKUPSERVICEBEGIN;
+    }
+    if (@hasDecl(@This(), "LPNSPV2LOOKUPSERVICEEND")) {
+        _ = LPNSPV2LOOKUPSERVICEEND;
+    }
+    if (@hasDecl(@This(), "LPNSPV2LOOKUPSERVICENEXTEX")) {
+        _ = LPNSPV2LOOKUPSERVICENEXTEX;
+    }
+    if (@hasDecl(@This(), "LPNSPV2SETSERVICEEX")) {
+        _ = LPNSPV2SETSERVICEEX;
+    }
+    if (@hasDecl(@This(), "LPNSPV2STARTUP")) {
+        _ = LPNSPV2STARTUP;
+    }
+    if (@hasDecl(@This(), "LPSERVICE_CALLBACK_PROC")) {
+        _ = LPSERVICE_CALLBACK_PROC;
+    }
+    if (@hasDecl(@This(), "LPWPUCLOSEEVENT")) {
+        _ = LPWPUCLOSEEVENT;
+    }
+    if (@hasDecl(@This(), "LPWPUCLOSESOCKETHANDLE")) {
+        _ = LPWPUCLOSESOCKETHANDLE;
+    }
+    if (@hasDecl(@This(), "LPWPUCLOSETHREAD")) {
+        _ = LPWPUCLOSETHREAD;
+    }
+    if (@hasDecl(@This(), "LPWPUCOMPLETEOVERLAPPEDREQUEST")) {
+        _ = LPWPUCOMPLETEOVERLAPPEDREQUEST;
+    }
+    if (@hasDecl(@This(), "LPWPUCREATEEVENT")) {
+        _ = LPWPUCREATEEVENT;
+    }
+    if (@hasDecl(@This(), "LPWPUCREATESOCKETHANDLE")) {
+        _ = LPWPUCREATESOCKETHANDLE;
+    }
+    if (@hasDecl(@This(), "LPWPUFDISSET")) {
+        _ = LPWPUFDISSET;
+    }
+    if (@hasDecl(@This(), "LPWPUGETPROVIDERPATH")) {
+        _ = LPWPUGETPROVIDERPATH;
+    }
+    if (@hasDecl(@This(), "LPWPUMODIFYIFSHANDLE")) {
+        _ = LPWPUMODIFYIFSHANDLE;
+    }
+    if (@hasDecl(@This(), "LPWPUOPENCURRENTTHREAD")) {
+        _ = LPWPUOPENCURRENTTHREAD;
+    }
+    if (@hasDecl(@This(), "LPWPUPOSTMESSAGE")) {
+        _ = LPWPUPOSTMESSAGE;
+    }
+    if (@hasDecl(@This(), "LPWPUQUERYBLOCKINGCALLBACK")) {
+        _ = LPWPUQUERYBLOCKINGCALLBACK;
+    }
+    if (@hasDecl(@This(), "LPWPUQUERYSOCKETHANDLECONTEXT")) {
+        _ = LPWPUQUERYSOCKETHANDLECONTEXT;
+    }
+    if (@hasDecl(@This(), "LPWPUQUEUEAPC")) {
+        _ = LPWPUQUEUEAPC;
+    }
+    if (@hasDecl(@This(), "LPWPURESETEVENT")) {
+        _ = LPWPURESETEVENT;
+    }
+    if (@hasDecl(@This(), "LPWPUSETEVENT")) {
+        _ = LPWPUSETEVENT;
+    }
+    if (@hasDecl(@This(), "LPWSAOVERLAPPED_COMPLETION_ROUTINE")) {
+        _ = LPWSAOVERLAPPED_COMPLETION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "LPWSAUSERAPC")) {
+        _ = LPWSAUSERAPC;
+    }
+    if (@hasDecl(@This(), "LPWSCDEINSTALLPROVIDER")) {
+        _ = LPWSCDEINSTALLPROVIDER;
+    }
+    if (@hasDecl(@This(), "LPWSCENABLENSPROVIDER")) {
+        _ = LPWSCENABLENSPROVIDER;
+    }
+    if (@hasDecl(@This(), "LPWSCENUMPROTOCOLS")) {
+        _ = LPWSCENUMPROTOCOLS;
+    }
+    if (@hasDecl(@This(), "LPWSCGETPROVIDERPATH")) {
+        _ = LPWSCGETPROVIDERPATH;
+    }
+    if (@hasDecl(@This(), "LPWSCINSTALLNAMESPACE")) {
+        _ = LPWSCINSTALLNAMESPACE;
+    }
+    if (@hasDecl(@This(), "LPWSCINSTALLPROVIDER")) {
+        _ = LPWSCINSTALLPROVIDER;
+    }
+    if (@hasDecl(@This(), "LPWSCUNINSTALLNAMESPACE")) {
+        _ = LPWSCUNINSTALLNAMESPACE;
+    }
+    if (@hasDecl(@This(), "LPWSCUPDATEPROVIDER")) {
+        _ = LPWSCUPDATEPROVIDER;
+    }
+    if (@hasDecl(@This(), "LPWSCWRITENAMESPACEORDER")) {
+        _ = LPWSCWRITENAMESPACEORDER;
+    }
+    if (@hasDecl(@This(), "LPWSCWRITEPROVIDERORDER")) {
+        _ = LPWSCWRITEPROVIDERORDER;
+    }
+    if (@hasDecl(@This(), "LPWSPACCEPT")) {
+        _ = LPWSPACCEPT;
+    }
+    if (@hasDecl(@This(), "LPWSPADDRESSTOSTRING")) {
+        _ = LPWSPADDRESSTOSTRING;
+    }
+    if (@hasDecl(@This(), "LPWSPASYNCSELECT")) {
+        _ = LPWSPASYNCSELECT;
+    }
+    if (@hasDecl(@This(), "LPWSPBIND")) {
+        _ = LPWSPBIND;
+    }
+    if (@hasDecl(@This(), "LPWSPCANCELBLOCKINGCALL")) {
+        _ = LPWSPCANCELBLOCKINGCALL;
+    }
+    if (@hasDecl(@This(), "LPWSPCLEANUP")) {
+        _ = LPWSPCLEANUP;
+    }
+    if (@hasDecl(@This(), "LPWSPCLOSESOCKET")) {
+        _ = LPWSPCLOSESOCKET;
+    }
+    if (@hasDecl(@This(), "LPWSPCONNECT")) {
+        _ = LPWSPCONNECT;
+    }
+    if (@hasDecl(@This(), "LPWSPDUPLICATESOCKET")) {
+        _ = LPWSPDUPLICATESOCKET;
+    }
+    if (@hasDecl(@This(), "LPWSPENUMNETWORKEVENTS")) {
+        _ = LPWSPENUMNETWORKEVENTS;
+    }
+    if (@hasDecl(@This(), "LPWSPEVENTSELECT")) {
+        _ = LPWSPEVENTSELECT;
+    }
+    if (@hasDecl(@This(), "LPWSPGETOVERLAPPEDRESULT")) {
+        _ = LPWSPGETOVERLAPPEDRESULT;
+    }
+    if (@hasDecl(@This(), "LPWSPGETPEERNAME")) {
+        _ = LPWSPGETPEERNAME;
+    }
+    if (@hasDecl(@This(), "LPWSPGETQOSBYNAME")) {
+        _ = LPWSPGETQOSBYNAME;
+    }
+    if (@hasDecl(@This(), "LPWSPGETSOCKNAME")) {
+        _ = LPWSPGETSOCKNAME;
+    }
+    if (@hasDecl(@This(), "LPWSPGETSOCKOPT")) {
+        _ = LPWSPGETSOCKOPT;
+    }
+    if (@hasDecl(@This(), "LPWSPIOCTL")) {
+        _ = LPWSPIOCTL;
+    }
+    if (@hasDecl(@This(), "LPWSPJOINLEAF")) {
+        _ = LPWSPJOINLEAF;
+    }
+    if (@hasDecl(@This(), "LPWSPLISTEN")) {
+        _ = LPWSPLISTEN;
+    }
+    if (@hasDecl(@This(), "LPWSPRECV")) {
+        _ = LPWSPRECV;
+    }
+    if (@hasDecl(@This(), "LPWSPRECVDISCONNECT")) {
+        _ = LPWSPRECVDISCONNECT;
+    }
+    if (@hasDecl(@This(), "LPWSPRECVFROM")) {
+        _ = LPWSPRECVFROM;
+    }
+    if (@hasDecl(@This(), "LPWSPSELECT")) {
+        _ = LPWSPSELECT;
+    }
+    if (@hasDecl(@This(), "LPWSPSEND")) {
+        _ = LPWSPSEND;
+    }
+    if (@hasDecl(@This(), "LPWSPSENDDISCONNECT")) {
+        _ = LPWSPSENDDISCONNECT;
+    }
+    if (@hasDecl(@This(), "LPWSPSENDTO")) {
+        _ = LPWSPSENDTO;
+    }
+    if (@hasDecl(@This(), "LPWSPSETSOCKOPT")) {
+        _ = LPWSPSETSOCKOPT;
+    }
+    if (@hasDecl(@This(), "LPWSPSHUTDOWN")) {
+        _ = LPWSPSHUTDOWN;
+    }
+    if (@hasDecl(@This(), "LPWSPSOCKET")) {
+        _ = LPWSPSOCKET;
+    }
+    if (@hasDecl(@This(), "LPWSPSTARTUP")) {
+        _ = LPWSPSTARTUP;
+    }
+    if (@hasDecl(@This(), "LPWSPSTRINGTOADDRESS")) {
+        _ = LPWSPSTRINGTOADDRESS;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

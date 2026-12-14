@@ -2,6 +2,15 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (4)
 //--------------------------------------------------------------------------------
+const HWND = @import("../foundation.zig").HWND;
+const SID = @import("../security.zig").SID;
+const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const VARIANT = @import("../system/com.zig").VARIANT;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const NETCON_MAX_NAME_LEN = @as(u32, 256);
 pub const NETISO_GEID_FOR_NEUTRAL_AWARE = @as(u32, 2);
 pub const NETISO_GEID_FOR_WDAG = @as(u32, 1);
@@ -24,7 +33,7 @@ pub const FW_DYNAMIC_KEYWORD_ADDRESS_DATA0 = extern struct {
     originType: FW_DYNAMIC_KEYWORD_ORIGIN_TYPE,
 };
 
-pub const FW_DYNAMIC_KEYWORD_ADDRESS_ENUM_FLAGS = packed struct(u32) {
+pub const FW_DYNAMIC_KEYWORD_ADDRESS_ENUM_FLAGS = bitpack struct(u32) {
     AUTO_RESOLVE: u1 = 0,
     NON_AUTO_RESOLVE: u1 = 0,
     _2: u1 = 0,
@@ -65,7 +74,7 @@ pub const FW_DYNAMIC_KEYWORD_ADDRESS_ENUM_FLAGS_ALL = FW_DYNAMIC_KEYWORD_ADDRESS
     .NON_AUTO_RESOLVE = 1,
 };
 
-pub const FW_DYNAMIC_KEYWORD_ADDRESS_FLAGS = packed struct(u32) {
+pub const FW_DYNAMIC_KEYWORD_ADDRESS_FLAGS = bitpack struct(u32) {
     E: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -123,68 +132,68 @@ pub const IDynamicPortMapping = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExternalIPAddress: *const fn(
+        get_ExternalIPAddress: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteHost: *const fn(
+        get_RemoteHost: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExternalPort: *const fn(
+        get_ExternalPort: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Protocol: *const fn(
+        get_Protocol: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InternalPort: *const fn(
+        get_InternalPort: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InternalClient: *const fn(
+        get_InternalClient: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LeaseDuration: *const fn(
+        get_LeaseDuration: *const fn (
             self: *const IDynamicPortMapping,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
-        RenewLease: *const fn(
+        RenewLease: *const fn (
             self: *const IDynamicPortMapping,
             lLeaseDurationDesired: i32,
             pLeaseDurationReturned: ?*i32,
         ) callconv(.winapi) HRESULT,
-        EditInternalClient: *const fn(
+        EditInternalClient: *const fn (
             self: *const IDynamicPortMapping,
             bstrInternalClient: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Enable: *const fn(
+        Enable: *const fn (
             self: *const IDynamicPortMapping,
             vb: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        EditDescription: *const fn(
+        EditDescription: *const fn (
             self: *const IDynamicPortMapping,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        EditInternalPort: *const fn(
+        EditInternalPort: *const fn (
             self: *const IDynamicPortMapping,
             lInternalPort: i32,
         ) callconv(.winapi) HRESULT,
@@ -192,46 +201,46 @@ pub const IDynamicPortMapping = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ExternalIPAddress(self: *const IDynamicPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExternalIPAddress(self: *const IDynamicPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_ExternalIPAddress(self, pVal);
     }
-    pub fn get_RemoteHost(self: *const IDynamicPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteHost(self: *const IDynamicPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteHost(self, pVal);
     }
-    pub fn get_ExternalPort(self: *const IDynamicPortMapping, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExternalPort(self: *const IDynamicPortMapping, pVal: ?*i32) HRESULT {
         return self.vtable.get_ExternalPort(self, pVal);
     }
-    pub fn get_Protocol(self: *const IDynamicPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Protocol(self: *const IDynamicPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_Protocol(self, pVal);
     }
-    pub fn get_InternalPort(self: *const IDynamicPortMapping, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_InternalPort(self: *const IDynamicPortMapping, pVal: ?*i32) HRESULT {
         return self.vtable.get_InternalPort(self, pVal);
     }
-    pub fn get_InternalClient(self: *const IDynamicPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InternalClient(self: *const IDynamicPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_InternalClient(self, pVal);
     }
-    pub fn get_Enabled(self: *const IDynamicPortMapping, pVal: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const IDynamicPortMapping, pVal: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, pVal);
     }
-    pub fn get_Description(self: *const IDynamicPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IDynamicPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pVal);
     }
-    pub fn get_LeaseDuration(self: *const IDynamicPortMapping, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_LeaseDuration(self: *const IDynamicPortMapping, pVal: ?*i32) HRESULT {
         return self.vtable.get_LeaseDuration(self, pVal);
     }
-    pub fn RenewLease(self: *const IDynamicPortMapping, lLeaseDurationDesired: i32, pLeaseDurationReturned: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn RenewLease(self: *const IDynamicPortMapping, lLeaseDurationDesired: i32, pLeaseDurationReturned: ?*i32) HRESULT {
         return self.vtable.RenewLease(self, lLeaseDurationDesired, pLeaseDurationReturned);
     }
-    pub fn EditInternalClient(self: *const IDynamicPortMapping, bstrInternalClient: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn EditInternalClient(self: *const IDynamicPortMapping, bstrInternalClient: ?BSTR) HRESULT {
         return self.vtable.EditInternalClient(self, bstrInternalClient);
     }
-    pub fn Enable(self: *const IDynamicPortMapping, vb: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Enable(self: *const IDynamicPortMapping, vb: VARIANT_BOOL) HRESULT {
         return self.vtable.Enable(self, vb);
     }
-    pub fn EditDescription(self: *const IDynamicPortMapping, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn EditDescription(self: *const IDynamicPortMapping, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.EditDescription(self, bstrDescription);
     }
-    pub fn EditInternalPort(self: *const IDynamicPortMapping, lInternalPort: i32) callconv(.@"inline") HRESULT {
+    pub inline fn EditInternalPort(self: *const IDynamicPortMapping, lInternalPort: i32) HRESULT {
         return self.vtable.EditInternalPort(self, lInternalPort);
     }
 };
@@ -242,11 +251,11 @@ pub const IDynamicPortMappingCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IDynamicPortMappingCollection,
             pVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IDynamicPortMappingCollection,
             bstrRemoteHost: ?BSTR,
             lExternalPort: i32,
@@ -254,17 +263,17 @@ pub const IDynamicPortMappingCollection = extern union {
             ppDPM: ?*?*IDynamicPortMapping,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IDynamicPortMappingCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IDynamicPortMappingCollection,
             bstrRemoteHost: ?BSTR,
             lExternalPort: i32,
             bstrProtocol: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const IDynamicPortMappingCollection,
             bstrRemoteHost: ?BSTR,
             lExternalPort: i32,
@@ -280,19 +289,19 @@ pub const IDynamicPortMappingCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const IDynamicPortMappingCollection, pVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IDynamicPortMappingCollection, pVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pVal);
     }
-    pub fn get_Item(self: *const IDynamicPortMappingCollection, bstrRemoteHost: ?BSTR, lExternalPort: i32, bstrProtocol: ?BSTR, ppDPM: ?*?*IDynamicPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IDynamicPortMappingCollection, bstrRemoteHost: ?BSTR, lExternalPort: i32, bstrProtocol: ?BSTR, ppDPM: ?*?*IDynamicPortMapping) HRESULT {
         return self.vtable.get_Item(self, bstrRemoteHost, lExternalPort, bstrProtocol, ppDPM);
     }
-    pub fn get_Count(self: *const IDynamicPortMappingCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IDynamicPortMappingCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
-    pub fn Remove(self: *const IDynamicPortMappingCollection, bstrRemoteHost: ?BSTR, lExternalPort: i32, bstrProtocol: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IDynamicPortMappingCollection, bstrRemoteHost: ?BSTR, lExternalPort: i32, bstrProtocol: ?BSTR) HRESULT {
         return self.vtable.Remove(self, bstrRemoteHost, lExternalPort, bstrProtocol);
     }
-    pub fn Add(self: *const IDynamicPortMappingCollection, bstrRemoteHost: ?BSTR, lExternalPort: i32, bstrProtocol: ?BSTR, lInternalPort: i32, bstrInternalClient: ?BSTR, bEnabled: VARIANT_BOOL, bstrDescription: ?BSTR, lLeaseDuration: i32, ppDPM: ?*?*IDynamicPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const IDynamicPortMappingCollection, bstrRemoteHost: ?BSTR, lExternalPort: i32, bstrProtocol: ?BSTR, lInternalPort: i32, bstrInternalClient: ?BSTR, bEnabled: VARIANT_BOOL, bstrDescription: ?BSTR, lLeaseDuration: i32, ppDPM: ?*?*IDynamicPortMapping) HRESULT {
         return self.vtable.Add(self, bstrRemoteHost, lExternalPort, bstrProtocol, lInternalPort, bstrInternalClient, bEnabled, bstrDescription, lLeaseDuration, ppDPM);
     }
 };
@@ -302,36 +311,36 @@ pub const IID_IEnumNetConnection = &IID_IEnumNetConnection_Value;
 pub const IEnumNetConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetConnection,
             celt: u32,
             rgelt: [*]?*INetConnection,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetConnection,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetConnection,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetConnection,
             ppenum: ?*?*IEnumNetConnection,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetConnection, celt: u32, rgelt: [*]?*INetConnection, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetConnection, celt: u32, rgelt: [*]?*INetConnection, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetConnection, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetConnection, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetConnection) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetConnection, ppenum: ?*?*IEnumNetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetConnection, ppenum: ?*?*IEnumNetConnection) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -342,36 +351,36 @@ pub const IID_IEnumNetSharingEveryConnection = &IID_IEnumNetSharingEveryConnecti
 pub const IEnumNetSharingEveryConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetSharingEveryConnection,
             celt: u32,
             rgVar: [*]VARIANT,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetSharingEveryConnection,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetSharingEveryConnection,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetSharingEveryConnection,
             ppenum: ?*?*IEnumNetSharingEveryConnection,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetSharingEveryConnection, celt: u32, rgVar: [*]VARIANT, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetSharingEveryConnection, celt: u32, rgVar: [*]VARIANT, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgVar, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetSharingEveryConnection, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetSharingEveryConnection, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetSharingEveryConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetSharingEveryConnection) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetSharingEveryConnection, ppenum: ?*?*IEnumNetSharingEveryConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetSharingEveryConnection, ppenum: ?*?*IEnumNetSharingEveryConnection) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -382,36 +391,36 @@ pub const IID_IEnumNetSharingPortMapping = &IID_IEnumNetSharingPortMapping_Value
 pub const IEnumNetSharingPortMapping = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetSharingPortMapping,
             celt: u32,
             rgVar: [*]VARIANT,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetSharingPortMapping,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetSharingPortMapping,
             ppenum: ?*?*IEnumNetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetSharingPortMapping, celt: u32, rgVar: [*]VARIANT, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetSharingPortMapping, celt: u32, rgVar: [*]VARIANT, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgVar, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetSharingPortMapping, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetSharingPortMapping, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetSharingPortMapping) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetSharingPortMapping, ppenum: ?*?*IEnumNetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetSharingPortMapping, ppenum: ?*?*IEnumNetSharingPortMapping) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -422,36 +431,36 @@ pub const IID_IEnumNetSharingPrivateConnection = &IID_IEnumNetSharingPrivateConn
 pub const IEnumNetSharingPrivateConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetSharingPrivateConnection,
             celt: u32,
             rgVar: [*]VARIANT,
             pCeltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetSharingPrivateConnection,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetSharingPrivateConnection,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetSharingPrivateConnection,
             ppenum: ?*?*IEnumNetSharingPrivateConnection,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetSharingPrivateConnection, celt: u32, rgVar: [*]VARIANT, pCeltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetSharingPrivateConnection, celt: u32, rgVar: [*]VARIANT, pCeltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgVar, pCeltFetched);
     }
-    pub fn Skip(self: *const IEnumNetSharingPrivateConnection, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetSharingPrivateConnection, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetSharingPrivateConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetSharingPrivateConnection) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetSharingPrivateConnection, ppenum: ?*?*IEnumNetSharingPrivateConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetSharingPrivateConnection, ppenum: ?*?*IEnumNetSharingPrivateConnection) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -462,36 +471,36 @@ pub const IID_IEnumNetSharingPublicConnection = &IID_IEnumNetSharingPublicConnec
 pub const IEnumNetSharingPublicConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetSharingPublicConnection,
             celt: u32,
             rgVar: [*]VARIANT,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetSharingPublicConnection,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetSharingPublicConnection,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetSharingPublicConnection,
             ppenum: ?*?*IEnumNetSharingPublicConnection,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetSharingPublicConnection, celt: u32, rgVar: [*]VARIANT, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetSharingPublicConnection, celt: u32, rgVar: [*]VARIANT, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgVar, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetSharingPublicConnection, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetSharingPublicConnection, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetSharingPublicConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetSharingPublicConnection) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetSharingPublicConnection, ppenum: ?*?*IEnumNetSharingPublicConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetSharingPublicConnection, ppenum: ?*?*IEnumNetSharingPublicConnection) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -503,12 +512,12 @@ pub const INATEventManager = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ExternalIPAddressCallback: *const fn(
+        put_ExternalIPAddressCallback: *const fn (
             self: *const INATEventManager,
             pUnk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_NumberOfEntriesCallback: *const fn(
+        put_NumberOfEntriesCallback: *const fn (
             self: *const INATEventManager,
             pUnk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -516,10 +525,10 @@ pub const INATEventManager = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn put_ExternalIPAddressCallback(self: *const INATEventManager, pUnk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn put_ExternalIPAddressCallback(self: *const INATEventManager, pUnk: ?*IUnknown) HRESULT {
         return self.vtable.put_ExternalIPAddressCallback(self, pUnk);
     }
-    pub fn put_NumberOfEntriesCallback(self: *const INATEventManager, pUnk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn put_NumberOfEntriesCallback(self: *const INATEventManager, pUnk: ?*IUnknown) HRESULT {
         return self.vtable.put_NumberOfEntriesCallback(self, pUnk);
     }
 };
@@ -530,14 +539,14 @@ pub const IID_INATExternalIPAddressCallback = &IID_INATExternalIPAddressCallback
 pub const INATExternalIPAddressCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NewExternalIPAddress: *const fn(
+        NewExternalIPAddress: *const fn (
             self: *const INATExternalIPAddressCallback,
             bstrNewExternalIPAddress: ?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NewExternalIPAddress(self: *const INATExternalIPAddressCallback, bstrNewExternalIPAddress: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn NewExternalIPAddress(self: *const INATExternalIPAddressCallback, bstrNewExternalIPAddress: ?BSTR) HRESULT {
         return self.vtable.NewExternalIPAddress(self, bstrNewExternalIPAddress);
     }
 };
@@ -548,14 +557,14 @@ pub const IID_INATNumberOfEntriesCallback = &IID_INATNumberOfEntriesCallback_Val
 pub const INATNumberOfEntriesCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NewNumberOfEntries: *const fn(
+        NewNumberOfEntries: *const fn (
             self: *const INATNumberOfEntriesCallback,
             lNewNumberOfEntries: i32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NewNumberOfEntries(self: *const INATNumberOfEntriesCallback, lNewNumberOfEntries: i32) callconv(.@"inline") HRESULT {
+    pub inline fn NewNumberOfEntries(self: *const INATNumberOfEntriesCallback, lNewNumberOfEntries: i32) HRESULT {
         return self.vtable.NewNumberOfEntries(self, lNewNumberOfEntries);
     }
 };
@@ -622,54 +631,54 @@ pub const IID_INetConnection = &IID_INetConnection_Value;
 pub const INetConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const INetConnection,
         ) callconv(.winapi) HRESULT,
-        Disconnect: *const fn(
+        Disconnect: *const fn (
             self: *const INetConnection,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const INetConnection,
         ) callconv(.winapi) HRESULT,
-        Duplicate: *const fn(
+        Duplicate: *const fn (
             self: *const INetConnection,
             pszwDuplicateName: ?[*:0]const u16,
             ppCon: ?*?*INetConnection,
         ) callconv(.winapi) HRESULT,
-        GetProperties: *const fn(
+        GetProperties: *const fn (
             self: *const INetConnection,
             ppProps: ?*?*NETCON_PROPERTIES,
         ) callconv(.winapi) HRESULT,
-        GetUiObjectClassId: *const fn(
+        GetUiObjectClassId: *const fn (
             self: *const INetConnection,
             pclsid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        Rename: *const fn(
+        Rename: *const fn (
             self: *const INetConnection,
             pszwNewName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Connect(self: *const INetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const INetConnection) HRESULT {
         return self.vtable.Connect(self);
     }
-    pub fn Disconnect(self: *const INetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Disconnect(self: *const INetConnection) HRESULT {
         return self.vtable.Disconnect(self);
     }
-    pub fn Delete(self: *const INetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const INetConnection) HRESULT {
         return self.vtable.Delete(self);
     }
-    pub fn Duplicate(self: *const INetConnection, pszwDuplicateName: ?[*:0]const u16, ppCon: ?*?*INetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Duplicate(self: *const INetConnection, pszwDuplicateName: ?[*:0]const u16, ppCon: ?*?*INetConnection) HRESULT {
         return self.vtable.Duplicate(self, pszwDuplicateName, ppCon);
     }
-    pub fn GetProperties(self: *const INetConnection, ppProps: ?*?*NETCON_PROPERTIES) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperties(self: *const INetConnection, ppProps: ?*?*NETCON_PROPERTIES) HRESULT {
         return self.vtable.GetProperties(self, ppProps);
     }
-    pub fn GetUiObjectClassId(self: *const INetConnection, pclsid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetUiObjectClassId(self: *const INetConnection, pclsid: ?*Guid) HRESULT {
         return self.vtable.GetUiObjectClassId(self, pclsid);
     }
-    pub fn Rename(self: *const INetConnection, pszwNewName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Rename(self: *const INetConnection, pszwNewName: ?[*:0]const u16) HRESULT {
         return self.vtable.Rename(self, pszwNewName);
     }
 };
@@ -679,16 +688,16 @@ pub const IID_INetConnectionConnectUi = &IID_INetConnectionConnectUi_Value;
 pub const INetConnectionConnectUi = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetConnection: *const fn(
+        SetConnection: *const fn (
             self: *const INetConnectionConnectUi,
             pCon: ?*INetConnection,
         ) callconv(.winapi) HRESULT,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const INetConnectionConnectUi,
             hwndParent: ?HWND,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        Disconnect: *const fn(
+        Disconnect: *const fn (
             self: *const INetConnectionConnectUi,
             hwndParent: ?HWND,
             dwFlags: u32,
@@ -696,13 +705,13 @@ pub const INetConnectionConnectUi = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetConnection(self: *const INetConnectionConnectUi, pCon: ?*INetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn SetConnection(self: *const INetConnectionConnectUi, pCon: ?*INetConnection) HRESULT {
         return self.vtable.SetConnection(self, pCon);
     }
-    pub fn Connect(self: *const INetConnectionConnectUi, hwndParent: ?HWND, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const INetConnectionConnectUi, hwndParent: ?HWND, dwFlags: u32) HRESULT {
         return self.vtable.Connect(self, hwndParent, dwFlags);
     }
-    pub fn Disconnect(self: *const INetConnectionConnectUi, hwndParent: ?HWND, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Disconnect(self: *const INetConnectionConnectUi, hwndParent: ?HWND, dwFlags: u32) HRESULT {
         return self.vtable.Disconnect(self, hwndParent, dwFlags);
     }
 };
@@ -712,7 +721,7 @@ pub const IID_INetConnectionManager = &IID_INetConnectionManager_Value;
 pub const INetConnectionManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EnumConnections: *const fn(
+        EnumConnections: *const fn (
             self: *const INetConnectionManager,
             Flags: NETCONMGR_ENUM_FLAGS,
             ppEnum: ?*?*IEnumNetConnection,
@@ -720,7 +729,7 @@ pub const INetConnectionManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EnumConnections(self: *const INetConnectionManager, Flags: NETCONMGR_ENUM_FLAGS, ppEnum: ?*?*IEnumNetConnection) callconv(.@"inline") HRESULT {
+    pub inline fn EnumConnections(self: *const INetConnectionManager, Flags: NETCONMGR_ENUM_FLAGS, ppEnum: ?*?*IEnumNetConnection) HRESULT {
         return self.vtable.EnumConnections(self, Flags, ppEnum);
     }
 };
@@ -732,32 +741,32 @@ pub const INetConnectionProps = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Guid: *const fn(
+        get_Guid: *const fn (
             self: *const INetConnectionProps,
             pbstrGuid: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const INetConnectionProps,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DeviceName: *const fn(
+        get_DeviceName: *const fn (
             self: *const INetConnectionProps,
             pbstrDeviceName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Status: *const fn(
+        get_Status: *const fn (
             self: *const INetConnectionProps,
             pStatus: ?*NETCON_STATUS,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MediaType: *const fn(
+        get_MediaType: *const fn (
             self: *const INetConnectionProps,
             pMediaType: ?*NETCON_MEDIATYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Characteristics: *const fn(
+        get_Characteristics: *const fn (
             self: *const INetConnectionProps,
             pdwFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -765,22 +774,22 @@ pub const INetConnectionProps = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Guid(self: *const INetConnectionProps, pbstrGuid: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Guid(self: *const INetConnectionProps, pbstrGuid: ?*?BSTR) HRESULT {
         return self.vtable.get_Guid(self, pbstrGuid);
     }
-    pub fn get_Name(self: *const INetConnectionProps, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const INetConnectionProps, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn get_DeviceName(self: *const INetConnectionProps, pbstrDeviceName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DeviceName(self: *const INetConnectionProps, pbstrDeviceName: ?*?BSTR) HRESULT {
         return self.vtable.get_DeviceName(self, pbstrDeviceName);
     }
-    pub fn get_Status(self: *const INetConnectionProps, pStatus: ?*NETCON_STATUS) callconv(.@"inline") HRESULT {
+    pub inline fn get_Status(self: *const INetConnectionProps, pStatus: ?*NETCON_STATUS) HRESULT {
         return self.vtable.get_Status(self, pStatus);
     }
-    pub fn get_MediaType(self: *const INetConnectionProps, pMediaType: ?*NETCON_MEDIATYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_MediaType(self: *const INetConnectionProps, pMediaType: ?*NETCON_MEDIATYPE) HRESULT {
         return self.vtable.get_MediaType(self, pMediaType);
     }
-    pub fn get_Characteristics(self: *const INetConnectionProps, pdwFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Characteristics(self: *const INetConnectionProps, pdwFlags: ?*u32) HRESULT {
         return self.vtable.get_Characteristics(self, pdwFlags);
     }
 };
@@ -792,62 +801,62 @@ pub const INetFwAuthorizedApplication = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const INetFwAuthorizedApplication,
             name: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const INetFwAuthorizedApplication,
             name: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProcessImageFileName: *const fn(
+        get_ProcessImageFileName: *const fn (
             self: *const INetFwAuthorizedApplication,
             imageFileName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ProcessImageFileName: *const fn(
+        put_ProcessImageFileName: *const fn (
             self: *const INetFwAuthorizedApplication,
             imageFileName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IpVersion: *const fn(
+        get_IpVersion: *const fn (
             self: *const INetFwAuthorizedApplication,
             ipVersion: ?*NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IpVersion: *const fn(
+        put_IpVersion: *const fn (
             self: *const INetFwAuthorizedApplication,
             ipVersion: NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Scope: *const fn(
+        get_Scope: *const fn (
             self: *const INetFwAuthorizedApplication,
             scope: ?*NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Scope: *const fn(
+        put_Scope: *const fn (
             self: *const INetFwAuthorizedApplication,
             scope: NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteAddresses: *const fn(
+        get_RemoteAddresses: *const fn (
             self: *const INetFwAuthorizedApplication,
             remoteAddrs: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteAddresses: *const fn(
+        put_RemoteAddresses: *const fn (
             self: *const INetFwAuthorizedApplication,
             remoteAddrs: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const INetFwAuthorizedApplication,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Enabled: *const fn(
+        put_Enabled: *const fn (
             self: *const INetFwAuthorizedApplication,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -855,40 +864,40 @@ pub const INetFwAuthorizedApplication = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const INetFwAuthorizedApplication, name: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const INetFwAuthorizedApplication, name: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, name);
     }
-    pub fn put_Name(self: *const INetFwAuthorizedApplication, name: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const INetFwAuthorizedApplication, name: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, name);
     }
-    pub fn get_ProcessImageFileName(self: *const INetFwAuthorizedApplication, imageFileName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProcessImageFileName(self: *const INetFwAuthorizedApplication, imageFileName: ?*?BSTR) HRESULT {
         return self.vtable.get_ProcessImageFileName(self, imageFileName);
     }
-    pub fn put_ProcessImageFileName(self: *const INetFwAuthorizedApplication, imageFileName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ProcessImageFileName(self: *const INetFwAuthorizedApplication, imageFileName: ?BSTR) HRESULT {
         return self.vtable.put_ProcessImageFileName(self, imageFileName);
     }
-    pub fn get_IpVersion(self: *const INetFwAuthorizedApplication, ipVersion: ?*NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn get_IpVersion(self: *const INetFwAuthorizedApplication, ipVersion: ?*NET_FW_IP_VERSION) HRESULT {
         return self.vtable.get_IpVersion(self, ipVersion);
     }
-    pub fn put_IpVersion(self: *const INetFwAuthorizedApplication, ipVersion: NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn put_IpVersion(self: *const INetFwAuthorizedApplication, ipVersion: NET_FW_IP_VERSION) HRESULT {
         return self.vtable.put_IpVersion(self, ipVersion);
     }
-    pub fn get_Scope(self: *const INetFwAuthorizedApplication, scope: ?*NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Scope(self: *const INetFwAuthorizedApplication, scope: ?*NET_FW_SCOPE) HRESULT {
         return self.vtable.get_Scope(self, scope);
     }
-    pub fn put_Scope(self: *const INetFwAuthorizedApplication, scope: NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn put_Scope(self: *const INetFwAuthorizedApplication, scope: NET_FW_SCOPE) HRESULT {
         return self.vtable.put_Scope(self, scope);
     }
-    pub fn get_RemoteAddresses(self: *const INetFwAuthorizedApplication, remoteAddrs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteAddresses(self: *const INetFwAuthorizedApplication, remoteAddrs: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn put_RemoteAddresses(self: *const INetFwAuthorizedApplication, remoteAddrs: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteAddresses(self: *const INetFwAuthorizedApplication, remoteAddrs: ?BSTR) HRESULT {
         return self.vtable.put_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn get_Enabled(self: *const INetFwAuthorizedApplication, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const INetFwAuthorizedApplication, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, enabled);
     }
-    pub fn put_Enabled(self: *const INetFwAuthorizedApplication, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Enabled(self: *const INetFwAuthorizedApplication, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Enabled(self, enabled);
     }
 };
@@ -900,25 +909,25 @@ pub const INetFwAuthorizedApplications = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetFwAuthorizedApplications,
             count: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const INetFwAuthorizedApplications,
             app: ?*INetFwAuthorizedApplication,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const INetFwAuthorizedApplications,
             imageFileName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const INetFwAuthorizedApplications,
             imageFileName: ?BSTR,
             app: ?*?*INetFwAuthorizedApplication,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetFwAuthorizedApplications,
             newEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -926,19 +935,19 @@ pub const INetFwAuthorizedApplications = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const INetFwAuthorizedApplications, count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetFwAuthorizedApplications, count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, count);
     }
-    pub fn Add(self: *const INetFwAuthorizedApplications, app: ?*INetFwAuthorizedApplication) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const INetFwAuthorizedApplications, app: ?*INetFwAuthorizedApplication) HRESULT {
         return self.vtable.Add(self, app);
     }
-    pub fn Remove(self: *const INetFwAuthorizedApplications, imageFileName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const INetFwAuthorizedApplications, imageFileName: ?BSTR) HRESULT {
         return self.vtable.Remove(self, imageFileName);
     }
-    pub fn Item(self: *const INetFwAuthorizedApplications, imageFileName: ?BSTR, app: ?*?*INetFwAuthorizedApplication) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const INetFwAuthorizedApplications, imageFileName: ?BSTR, app: ?*?*INetFwAuthorizedApplication) HRESULT {
         return self.vtable.Item(self, imageFileName, app);
     }
-    pub fn get__NewEnum(self: *const INetFwAuthorizedApplications, newEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetFwAuthorizedApplications, newEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, newEnum);
     }
 };
@@ -950,102 +959,102 @@ pub const INetFwIcmpSettings = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowOutboundDestinationUnreachable: *const fn(
+        get_AllowOutboundDestinationUnreachable: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowOutboundDestinationUnreachable: *const fn(
+        put_AllowOutboundDestinationUnreachable: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowRedirect: *const fn(
+        get_AllowRedirect: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowRedirect: *const fn(
+        put_AllowRedirect: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowInboundEchoRequest: *const fn(
+        get_AllowInboundEchoRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowInboundEchoRequest: *const fn(
+        put_AllowInboundEchoRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowOutboundTimeExceeded: *const fn(
+        get_AllowOutboundTimeExceeded: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowOutboundTimeExceeded: *const fn(
+        put_AllowOutboundTimeExceeded: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowOutboundParameterProblem: *const fn(
+        get_AllowOutboundParameterProblem: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowOutboundParameterProblem: *const fn(
+        put_AllowOutboundParameterProblem: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowOutboundSourceQuench: *const fn(
+        get_AllowOutboundSourceQuench: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowOutboundSourceQuench: *const fn(
+        put_AllowOutboundSourceQuench: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowInboundRouterRequest: *const fn(
+        get_AllowInboundRouterRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowInboundRouterRequest: *const fn(
+        put_AllowInboundRouterRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowInboundTimestampRequest: *const fn(
+        get_AllowInboundTimestampRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowInboundTimestampRequest: *const fn(
+        put_AllowInboundTimestampRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowInboundMaskRequest: *const fn(
+        get_AllowInboundMaskRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowInboundMaskRequest: *const fn(
+        put_AllowInboundMaskRequest: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowOutboundPacketTooBig: *const fn(
+        get_AllowOutboundPacketTooBig: *const fn (
             self: *const INetFwIcmpSettings,
             allow: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowOutboundPacketTooBig: *const fn(
+        put_AllowOutboundPacketTooBig: *const fn (
             self: *const INetFwIcmpSettings,
             allow: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -1053,64 +1062,64 @@ pub const INetFwIcmpSettings = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_AllowOutboundDestinationUnreachable(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowOutboundDestinationUnreachable(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowOutboundDestinationUnreachable(self, allow);
     }
-    pub fn put_AllowOutboundDestinationUnreachable(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowOutboundDestinationUnreachable(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowOutboundDestinationUnreachable(self, allow);
     }
-    pub fn get_AllowRedirect(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowRedirect(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowRedirect(self, allow);
     }
-    pub fn put_AllowRedirect(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowRedirect(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowRedirect(self, allow);
     }
-    pub fn get_AllowInboundEchoRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowInboundEchoRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowInboundEchoRequest(self, allow);
     }
-    pub fn put_AllowInboundEchoRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowInboundEchoRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowInboundEchoRequest(self, allow);
     }
-    pub fn get_AllowOutboundTimeExceeded(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowOutboundTimeExceeded(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowOutboundTimeExceeded(self, allow);
     }
-    pub fn put_AllowOutboundTimeExceeded(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowOutboundTimeExceeded(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowOutboundTimeExceeded(self, allow);
     }
-    pub fn get_AllowOutboundParameterProblem(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowOutboundParameterProblem(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowOutboundParameterProblem(self, allow);
     }
-    pub fn put_AllowOutboundParameterProblem(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowOutboundParameterProblem(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowOutboundParameterProblem(self, allow);
     }
-    pub fn get_AllowOutboundSourceQuench(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowOutboundSourceQuench(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowOutboundSourceQuench(self, allow);
     }
-    pub fn put_AllowOutboundSourceQuench(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowOutboundSourceQuench(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowOutboundSourceQuench(self, allow);
     }
-    pub fn get_AllowInboundRouterRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowInboundRouterRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowInboundRouterRequest(self, allow);
     }
-    pub fn put_AllowInboundRouterRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowInboundRouterRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowInboundRouterRequest(self, allow);
     }
-    pub fn get_AllowInboundTimestampRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowInboundTimestampRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowInboundTimestampRequest(self, allow);
     }
-    pub fn put_AllowInboundTimestampRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowInboundTimestampRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowInboundTimestampRequest(self, allow);
     }
-    pub fn get_AllowInboundMaskRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowInboundMaskRequest(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowInboundMaskRequest(self, allow);
     }
-    pub fn put_AllowInboundMaskRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowInboundMaskRequest(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowInboundMaskRequest(self, allow);
     }
-    pub fn get_AllowOutboundPacketTooBig(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowOutboundPacketTooBig(self: *const INetFwIcmpSettings, allow: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AllowOutboundPacketTooBig(self, allow);
     }
-    pub fn put_AllowOutboundPacketTooBig(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowOutboundPacketTooBig(self: *const INetFwIcmpSettings, allow: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AllowOutboundPacketTooBig(self, allow);
     }
 };
@@ -1122,19 +1131,19 @@ pub const INetFwMgr = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalPolicy: *const fn(
+        get_LocalPolicy: *const fn (
             self: *const INetFwMgr,
             localPolicy: ?*?*INetFwPolicy,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CurrentProfileType: *const fn(
+        get_CurrentProfileType: *const fn (
             self: *const INetFwMgr,
             profileType: ?*NET_FW_PROFILE_TYPE,
         ) callconv(.winapi) HRESULT,
-        RestoreDefaults: *const fn(
+        RestoreDefaults: *const fn (
             self: *const INetFwMgr,
         ) callconv(.winapi) HRESULT,
-        IsPortAllowed: *const fn(
+        IsPortAllowed: *const fn (
             self: *const INetFwMgr,
             imageFileName: ?BSTR,
             ipVersion: NET_FW_IP_VERSION,
@@ -1144,7 +1153,7 @@ pub const INetFwMgr = extern union {
             allowed: ?*VARIANT,
             restricted: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        IsIcmpTypeAllowed: *const fn(
+        IsIcmpTypeAllowed: *const fn (
             self: *const INetFwMgr,
             ipVersion: NET_FW_IP_VERSION,
             localAddress: ?BSTR,
@@ -1156,19 +1165,19 @@ pub const INetFwMgr = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_LocalPolicy(self: *const INetFwMgr, localPolicy: ?*?*INetFwPolicy) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalPolicy(self: *const INetFwMgr, localPolicy: ?*?*INetFwPolicy) HRESULT {
         return self.vtable.get_LocalPolicy(self, localPolicy);
     }
-    pub fn get_CurrentProfileType(self: *const INetFwMgr, profileType: ?*NET_FW_PROFILE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_CurrentProfileType(self: *const INetFwMgr, profileType: ?*NET_FW_PROFILE_TYPE) HRESULT {
         return self.vtable.get_CurrentProfileType(self, profileType);
     }
-    pub fn RestoreDefaults(self: *const INetFwMgr) callconv(.@"inline") HRESULT {
+    pub inline fn RestoreDefaults(self: *const INetFwMgr) HRESULT {
         return self.vtable.RestoreDefaults(self);
     }
-    pub fn IsPortAllowed(self: *const INetFwMgr, imageFileName: ?BSTR, ipVersion: NET_FW_IP_VERSION, portNumber: i32, localAddress: ?BSTR, ipProtocol: NET_FW_IP_PROTOCOL, allowed: ?*VARIANT, restricted: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn IsPortAllowed(self: *const INetFwMgr, imageFileName: ?BSTR, ipVersion: NET_FW_IP_VERSION, portNumber: i32, localAddress: ?BSTR, ipProtocol: NET_FW_IP_PROTOCOL, allowed: ?*VARIANT, restricted: ?*VARIANT) HRESULT {
         return self.vtable.IsPortAllowed(self, imageFileName, ipVersion, portNumber, localAddress, ipProtocol, allowed, restricted);
     }
-    pub fn IsIcmpTypeAllowed(self: *const INetFwMgr, ipVersion: NET_FW_IP_VERSION, localAddress: ?BSTR, @"type": u8, allowed: ?*VARIANT, restricted: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn IsIcmpTypeAllowed(self: *const INetFwMgr, ipVersion: NET_FW_IP_VERSION, localAddress: ?BSTR, @"type": u8, allowed: ?*VARIANT, restricted: ?*VARIANT) HRESULT {
         return self.vtable.IsIcmpTypeAllowed(self, ipVersion, localAddress, @"type", allowed, restricted);
     }
 };
@@ -1180,77 +1189,77 @@ pub const INetFwOpenPort = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const INetFwOpenPort,
             name: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const INetFwOpenPort,
             name: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IpVersion: *const fn(
+        get_IpVersion: *const fn (
             self: *const INetFwOpenPort,
             ipVersion: ?*NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IpVersion: *const fn(
+        put_IpVersion: *const fn (
             self: *const INetFwOpenPort,
             ipVersion: NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Protocol: *const fn(
+        get_Protocol: *const fn (
             self: *const INetFwOpenPort,
             ipProtocol: ?*NET_FW_IP_PROTOCOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Protocol: *const fn(
+        put_Protocol: *const fn (
             self: *const INetFwOpenPort,
             ipProtocol: NET_FW_IP_PROTOCOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Port: *const fn(
+        get_Port: *const fn (
             self: *const INetFwOpenPort,
             portNumber: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Port: *const fn(
+        put_Port: *const fn (
             self: *const INetFwOpenPort,
             portNumber: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Scope: *const fn(
+        get_Scope: *const fn (
             self: *const INetFwOpenPort,
             scope: ?*NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Scope: *const fn(
+        put_Scope: *const fn (
             self: *const INetFwOpenPort,
             scope: NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteAddresses: *const fn(
+        get_RemoteAddresses: *const fn (
             self: *const INetFwOpenPort,
             remoteAddrs: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteAddresses: *const fn(
+        put_RemoteAddresses: *const fn (
             self: *const INetFwOpenPort,
             remoteAddrs: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const INetFwOpenPort,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Enabled: *const fn(
+        put_Enabled: *const fn (
             self: *const INetFwOpenPort,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BuiltIn: *const fn(
+        get_BuiltIn: *const fn (
             self: *const INetFwOpenPort,
             builtIn: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -1258,49 +1267,49 @@ pub const INetFwOpenPort = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const INetFwOpenPort, name: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const INetFwOpenPort, name: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, name);
     }
-    pub fn put_Name(self: *const INetFwOpenPort, name: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const INetFwOpenPort, name: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, name);
     }
-    pub fn get_IpVersion(self: *const INetFwOpenPort, ipVersion: ?*NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn get_IpVersion(self: *const INetFwOpenPort, ipVersion: ?*NET_FW_IP_VERSION) HRESULT {
         return self.vtable.get_IpVersion(self, ipVersion);
     }
-    pub fn put_IpVersion(self: *const INetFwOpenPort, ipVersion: NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn put_IpVersion(self: *const INetFwOpenPort, ipVersion: NET_FW_IP_VERSION) HRESULT {
         return self.vtable.put_IpVersion(self, ipVersion);
     }
-    pub fn get_Protocol(self: *const INetFwOpenPort, ipProtocol: ?*NET_FW_IP_PROTOCOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Protocol(self: *const INetFwOpenPort, ipProtocol: ?*NET_FW_IP_PROTOCOL) HRESULT {
         return self.vtable.get_Protocol(self, ipProtocol);
     }
-    pub fn put_Protocol(self: *const INetFwOpenPort, ipProtocol: NET_FW_IP_PROTOCOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Protocol(self: *const INetFwOpenPort, ipProtocol: NET_FW_IP_PROTOCOL) HRESULT {
         return self.vtable.put_Protocol(self, ipProtocol);
     }
-    pub fn get_Port(self: *const INetFwOpenPort, portNumber: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Port(self: *const INetFwOpenPort, portNumber: ?*i32) HRESULT {
         return self.vtable.get_Port(self, portNumber);
     }
-    pub fn put_Port(self: *const INetFwOpenPort, portNumber: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Port(self: *const INetFwOpenPort, portNumber: i32) HRESULT {
         return self.vtable.put_Port(self, portNumber);
     }
-    pub fn get_Scope(self: *const INetFwOpenPort, scope: ?*NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Scope(self: *const INetFwOpenPort, scope: ?*NET_FW_SCOPE) HRESULT {
         return self.vtable.get_Scope(self, scope);
     }
-    pub fn put_Scope(self: *const INetFwOpenPort, scope: NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn put_Scope(self: *const INetFwOpenPort, scope: NET_FW_SCOPE) HRESULT {
         return self.vtable.put_Scope(self, scope);
     }
-    pub fn get_RemoteAddresses(self: *const INetFwOpenPort, remoteAddrs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteAddresses(self: *const INetFwOpenPort, remoteAddrs: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn put_RemoteAddresses(self: *const INetFwOpenPort, remoteAddrs: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteAddresses(self: *const INetFwOpenPort, remoteAddrs: ?BSTR) HRESULT {
         return self.vtable.put_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn get_Enabled(self: *const INetFwOpenPort, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const INetFwOpenPort, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, enabled);
     }
-    pub fn put_Enabled(self: *const INetFwOpenPort, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Enabled(self: *const INetFwOpenPort, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Enabled(self, enabled);
     }
-    pub fn get_BuiltIn(self: *const INetFwOpenPort, builtIn: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_BuiltIn(self: *const INetFwOpenPort, builtIn: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_BuiltIn(self, builtIn);
     }
 };
@@ -1312,27 +1321,27 @@ pub const INetFwOpenPorts = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetFwOpenPorts,
             count: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const INetFwOpenPorts,
             port: ?*INetFwOpenPort,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const INetFwOpenPorts,
             portNumber: i32,
             ipProtocol: NET_FW_IP_PROTOCOL,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const INetFwOpenPorts,
             portNumber: i32,
             ipProtocol: NET_FW_IP_PROTOCOL,
             openPort: ?*?*INetFwOpenPort,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetFwOpenPorts,
             newEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -1340,19 +1349,19 @@ pub const INetFwOpenPorts = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const INetFwOpenPorts, count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetFwOpenPorts, count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, count);
     }
-    pub fn Add(self: *const INetFwOpenPorts, port: ?*INetFwOpenPort) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const INetFwOpenPorts, port: ?*INetFwOpenPort) HRESULT {
         return self.vtable.Add(self, port);
     }
-    pub fn Remove(self: *const INetFwOpenPorts, portNumber: i32, ipProtocol: NET_FW_IP_PROTOCOL) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const INetFwOpenPorts, portNumber: i32, ipProtocol: NET_FW_IP_PROTOCOL) HRESULT {
         return self.vtable.Remove(self, portNumber, ipProtocol);
     }
-    pub fn Item(self: *const INetFwOpenPorts, portNumber: i32, ipProtocol: NET_FW_IP_PROTOCOL, openPort: ?*?*INetFwOpenPort) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const INetFwOpenPorts, portNumber: i32, ipProtocol: NET_FW_IP_PROTOCOL, openPort: ?*?*INetFwOpenPort) HRESULT {
         return self.vtable.Item(self, portNumber, ipProtocol, openPort);
     }
-    pub fn get__NewEnum(self: *const INetFwOpenPorts, newEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetFwOpenPorts, newEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, newEnum);
     }
 };
@@ -1364,11 +1373,11 @@ pub const INetFwPolicy = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CurrentProfile: *const fn(
+        get_CurrentProfile: *const fn (
             self: *const INetFwPolicy,
             profile: ?*?*INetFwProfile,
         ) callconv(.winapi) HRESULT,
-        GetProfileByType: *const fn(
+        GetProfileByType: *const fn (
             self: *const INetFwPolicy,
             profileType: NET_FW_PROFILE_TYPE,
             profile: ?*?*INetFwProfile,
@@ -1377,10 +1386,10 @@ pub const INetFwPolicy = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_CurrentProfile(self: *const INetFwPolicy, profile: ?*?*INetFwProfile) callconv(.@"inline") HRESULT {
+    pub inline fn get_CurrentProfile(self: *const INetFwPolicy, profile: ?*?*INetFwProfile) HRESULT {
         return self.vtable.get_CurrentProfile(self, profile);
     }
-    pub fn GetProfileByType(self: *const INetFwPolicy, profileType: NET_FW_PROFILE_TYPE, profile: ?*?*INetFwProfile) callconv(.@"inline") HRESULT {
+    pub inline fn GetProfileByType(self: *const INetFwPolicy, profileType: NET_FW_PROFILE_TYPE, profile: ?*?*INetFwProfile) HRESULT {
         return self.vtable.GetProfileByType(self, profileType, profile);
     }
 };
@@ -1392,112 +1401,112 @@ pub const INetFwPolicy2 = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CurrentProfileTypes: *const fn(
+        get_CurrentProfileTypes: *const fn (
             self: *const INetFwPolicy2,
             profileTypesBitmask: ?*i32,
         ) callconv(.winapi) HRESULT,
-        get_FirewallEnabled: *const fn(
+        get_FirewallEnabled: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        put_FirewallEnabled: *const fn(
+        put_FirewallEnabled: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        get_ExcludedInterfaces: *const fn(
+        get_ExcludedInterfaces: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             interfaces: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        put_ExcludedInterfaces: *const fn(
+        put_ExcludedInterfaces: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             interfaces: VARIANT,
         ) callconv(.winapi) HRESULT,
-        get_BlockAllInboundTraffic: *const fn(
+        get_BlockAllInboundTraffic: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             Block: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        put_BlockAllInboundTraffic: *const fn(
+        put_BlockAllInboundTraffic: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             Block: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        get_NotificationsDisabled: *const fn(
+        get_NotificationsDisabled: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             disabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        put_NotificationsDisabled: *const fn(
+        put_NotificationsDisabled: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             disabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        get_UnicastResponsesToMulticastBroadcastDisabled: *const fn(
+        get_UnicastResponsesToMulticastBroadcastDisabled: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             disabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        put_UnicastResponsesToMulticastBroadcastDisabled: *const fn(
+        put_UnicastResponsesToMulticastBroadcastDisabled: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             disabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Rules: *const fn(
+        get_Rules: *const fn (
             self: *const INetFwPolicy2,
             rules: ?*?*INetFwRules,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ServiceRestriction: *const fn(
+        get_ServiceRestriction: *const fn (
             self: *const INetFwPolicy2,
             ServiceRestriction: ?*?*INetFwServiceRestriction,
         ) callconv(.winapi) HRESULT,
-        EnableRuleGroup: *const fn(
+        EnableRuleGroup: *const fn (
             self: *const INetFwPolicy2,
             profileTypesBitmask: i32,
             group: ?BSTR,
             enable: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        IsRuleGroupEnabled: *const fn(
+        IsRuleGroupEnabled: *const fn (
             self: *const INetFwPolicy2,
             profileTypesBitmask: i32,
             group: ?BSTR,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        RestoreLocalFirewallDefaults: *const fn(
+        RestoreLocalFirewallDefaults: *const fn (
             self: *const INetFwPolicy2,
         ) callconv(.winapi) HRESULT,
-        get_DefaultInboundAction: *const fn(
-            self: *const INetFwPolicy2,
-            profileType: NET_FW_PROFILE_TYPE2,
-            action: ?*NET_FW_ACTION,
-        ) callconv(.winapi) HRESULT,
-        put_DefaultInboundAction: *const fn(
-            self: *const INetFwPolicy2,
-            profileType: NET_FW_PROFILE_TYPE2,
-            action: NET_FW_ACTION,
-        ) callconv(.winapi) HRESULT,
-        get_DefaultOutboundAction: *const fn(
+        get_DefaultInboundAction: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             action: ?*NET_FW_ACTION,
         ) callconv(.winapi) HRESULT,
-        put_DefaultOutboundAction: *const fn(
+        put_DefaultInboundAction: *const fn (
             self: *const INetFwPolicy2,
             profileType: NET_FW_PROFILE_TYPE2,
             action: NET_FW_ACTION,
         ) callconv(.winapi) HRESULT,
-        get_IsRuleGroupCurrentlyEnabled: *const fn(
+        get_DefaultOutboundAction: *const fn (
+            self: *const INetFwPolicy2,
+            profileType: NET_FW_PROFILE_TYPE2,
+            action: ?*NET_FW_ACTION,
+        ) callconv(.winapi) HRESULT,
+        put_DefaultOutboundAction: *const fn (
+            self: *const INetFwPolicy2,
+            profileType: NET_FW_PROFILE_TYPE2,
+            action: NET_FW_ACTION,
+        ) callconv(.winapi) HRESULT,
+        get_IsRuleGroupCurrentlyEnabled: *const fn (
             self: *const INetFwPolicy2,
             group: ?BSTR,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalPolicyModifyState: *const fn(
+        get_LocalPolicyModifyState: *const fn (
             self: *const INetFwPolicy2,
             modifyState: ?*NET_FW_MODIFY_STATE,
         ) callconv(.winapi) HRESULT,
@@ -1505,70 +1514,70 @@ pub const INetFwPolicy2 = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_CurrentProfileTypes(self: *const INetFwPolicy2, profileTypesBitmask: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_CurrentProfileTypes(self: *const INetFwPolicy2, profileTypesBitmask: ?*i32) HRESULT {
         return self.vtable.get_CurrentProfileTypes(self, profileTypesBitmask);
     }
-    pub fn get_FirewallEnabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_FirewallEnabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_FirewallEnabled(self, profileType, enabled);
     }
-    pub fn put_FirewallEnabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_FirewallEnabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_FirewallEnabled(self, profileType, enabled);
     }
-    pub fn get_ExcludedInterfaces(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, interfaces: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExcludedInterfaces(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, interfaces: ?*VARIANT) HRESULT {
         return self.vtable.get_ExcludedInterfaces(self, profileType, interfaces);
     }
-    pub fn put_ExcludedInterfaces(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, interfaces: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_ExcludedInterfaces(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, interfaces: VARIANT) HRESULT {
         return self.vtable.put_ExcludedInterfaces(self, profileType, interfaces);
     }
-    pub fn get_BlockAllInboundTraffic(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, Block: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_BlockAllInboundTraffic(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, Block: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_BlockAllInboundTraffic(self, profileType, Block);
     }
-    pub fn put_BlockAllInboundTraffic(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, Block: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_BlockAllInboundTraffic(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, Block: VARIANT_BOOL) HRESULT {
         return self.vtable.put_BlockAllInboundTraffic(self, profileType, Block);
     }
-    pub fn get_NotificationsDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_NotificationsDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_NotificationsDisabled(self, profileType, disabled);
     }
-    pub fn put_NotificationsDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_NotificationsDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_NotificationsDisabled(self, profileType, disabled);
     }
-    pub fn get_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_UnicastResponsesToMulticastBroadcastDisabled(self, profileType, disabled);
     }
-    pub fn put_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, disabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_UnicastResponsesToMulticastBroadcastDisabled(self, profileType, disabled);
     }
-    pub fn get_Rules(self: *const INetFwPolicy2, rules: ?*?*INetFwRules) callconv(.@"inline") HRESULT {
+    pub inline fn get_Rules(self: *const INetFwPolicy2, rules: ?*?*INetFwRules) HRESULT {
         return self.vtable.get_Rules(self, rules);
     }
-    pub fn get_ServiceRestriction(self: *const INetFwPolicy2, ServiceRestriction: ?*?*INetFwServiceRestriction) callconv(.@"inline") HRESULT {
+    pub inline fn get_ServiceRestriction(self: *const INetFwPolicy2, ServiceRestriction: ?*?*INetFwServiceRestriction) HRESULT {
         return self.vtable.get_ServiceRestriction(self, ServiceRestriction);
     }
-    pub fn EnableRuleGroup(self: *const INetFwPolicy2, profileTypesBitmask: i32, group: ?BSTR, enable: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn EnableRuleGroup(self: *const INetFwPolicy2, profileTypesBitmask: i32, group: ?BSTR, enable: VARIANT_BOOL) HRESULT {
         return self.vtable.EnableRuleGroup(self, profileTypesBitmask, group, enable);
     }
-    pub fn IsRuleGroupEnabled(self: *const INetFwPolicy2, profileTypesBitmask: i32, group: ?BSTR, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsRuleGroupEnabled(self: *const INetFwPolicy2, profileTypesBitmask: i32, group: ?BSTR, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsRuleGroupEnabled(self, profileTypesBitmask, group, enabled);
     }
-    pub fn RestoreLocalFirewallDefaults(self: *const INetFwPolicy2) callconv(.@"inline") HRESULT {
+    pub inline fn RestoreLocalFirewallDefaults(self: *const INetFwPolicy2) HRESULT {
         return self.vtable.RestoreLocalFirewallDefaults(self);
     }
-    pub fn get_DefaultInboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: ?*NET_FW_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn get_DefaultInboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: ?*NET_FW_ACTION) HRESULT {
         return self.vtable.get_DefaultInboundAction(self, profileType, action);
     }
-    pub fn put_DefaultInboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: NET_FW_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn put_DefaultInboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: NET_FW_ACTION) HRESULT {
         return self.vtable.put_DefaultInboundAction(self, profileType, action);
     }
-    pub fn get_DefaultOutboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: ?*NET_FW_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn get_DefaultOutboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: ?*NET_FW_ACTION) HRESULT {
         return self.vtable.get_DefaultOutboundAction(self, profileType, action);
     }
-    pub fn put_DefaultOutboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: NET_FW_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn put_DefaultOutboundAction(self: *const INetFwPolicy2, profileType: NET_FW_PROFILE_TYPE2, action: NET_FW_ACTION) HRESULT {
         return self.vtable.put_DefaultOutboundAction(self, profileType, action);
     }
-    pub fn get_IsRuleGroupCurrentlyEnabled(self: *const INetFwPolicy2, group: ?BSTR, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsRuleGroupCurrentlyEnabled(self: *const INetFwPolicy2, group: ?BSTR, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsRuleGroupCurrentlyEnabled(self, group, enabled);
     }
-    pub fn get_LocalPolicyModifyState(self: *const INetFwPolicy2, modifyState: ?*NET_FW_MODIFY_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalPolicyModifyState(self: *const INetFwPolicy2, modifyState: ?*NET_FW_MODIFY_STATE) HRESULT {
         return self.vtable.get_LocalPolicyModifyState(self, modifyState);
     }
 };
@@ -1580,27 +1589,27 @@ pub const INetFwProduct = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RuleCategories: *const fn(
+        get_RuleCategories: *const fn (
             self: *const INetFwProduct,
             ruleCategories: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RuleCategories: *const fn(
+        put_RuleCategories: *const fn (
             self: *const INetFwProduct,
             ruleCategories: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisplayName: *const fn(
+        get_DisplayName: *const fn (
             self: *const INetFwProduct,
             displayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_DisplayName: *const fn(
+        put_DisplayName: *const fn (
             self: *const INetFwProduct,
             displayName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PathToSignedProductExe: *const fn(
+        get_PathToSignedProductExe: *const fn (
             self: *const INetFwProduct,
             path: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -1608,19 +1617,19 @@ pub const INetFwProduct = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_RuleCategories(self: *const INetFwProduct, ruleCategories: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_RuleCategories(self: *const INetFwProduct, ruleCategories: ?*VARIANT) HRESULT {
         return self.vtable.get_RuleCategories(self, ruleCategories);
     }
-    pub fn put_RuleCategories(self: *const INetFwProduct, ruleCategories: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_RuleCategories(self: *const INetFwProduct, ruleCategories: VARIANT) HRESULT {
         return self.vtable.put_RuleCategories(self, ruleCategories);
     }
-    pub fn get_DisplayName(self: *const INetFwProduct, displayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisplayName(self: *const INetFwProduct, displayName: ?*?BSTR) HRESULT {
         return self.vtable.get_DisplayName(self, displayName);
     }
-    pub fn put_DisplayName(self: *const INetFwProduct, displayName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_DisplayName(self: *const INetFwProduct, displayName: ?BSTR) HRESULT {
         return self.vtable.put_DisplayName(self, displayName);
     }
-    pub fn get_PathToSignedProductExe(self: *const INetFwProduct, path: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_PathToSignedProductExe(self: *const INetFwProduct, path: ?*?BSTR) HRESULT {
         return self.vtable.get_PathToSignedProductExe(self, path);
     }
 };
@@ -1632,22 +1641,22 @@ pub const INetFwProducts = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetFwProducts,
             count: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Register: *const fn(
+        Register: *const fn (
             self: *const INetFwProducts,
             product: ?*INetFwProduct,
             registration: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const INetFwProducts,
             index: i32,
             product: ?*?*INetFwProduct,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetFwProducts,
             newEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -1655,16 +1664,16 @@ pub const INetFwProducts = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const INetFwProducts, count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetFwProducts, count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, count);
     }
-    pub fn Register(self: *const INetFwProducts, product: ?*INetFwProduct, registration: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Register(self: *const INetFwProducts, product: ?*INetFwProduct, registration: ?*?*IUnknown) HRESULT {
         return self.vtable.Register(self, product, registration);
     }
-    pub fn Item(self: *const INetFwProducts, index: i32, product: ?*?*INetFwProduct) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const INetFwProducts, index: i32, product: ?*?*INetFwProduct) HRESULT {
         return self.vtable.Item(self, index, product);
     }
-    pub fn get__NewEnum(self: *const INetFwProducts, newEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetFwProducts, newEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, newEnum);
     }
 };
@@ -1676,72 +1685,72 @@ pub const INetFwProfile = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Type: *const fn(
+        get_Type: *const fn (
             self: *const INetFwProfile,
             type: ?*NET_FW_PROFILE_TYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_FirewallEnabled: *const fn(
+        get_FirewallEnabled: *const fn (
             self: *const INetFwProfile,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_FirewallEnabled: *const fn(
+        put_FirewallEnabled: *const fn (
             self: *const INetFwProfile,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExceptionsNotAllowed: *const fn(
+        get_ExceptionsNotAllowed: *const fn (
             self: *const INetFwProfile,
             notAllowed: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ExceptionsNotAllowed: *const fn(
+        put_ExceptionsNotAllowed: *const fn (
             self: *const INetFwProfile,
             notAllowed: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NotificationsDisabled: *const fn(
+        get_NotificationsDisabled: *const fn (
             self: *const INetFwProfile,
             disabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_NotificationsDisabled: *const fn(
+        put_NotificationsDisabled: *const fn (
             self: *const INetFwProfile,
             disabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UnicastResponsesToMulticastBroadcastDisabled: *const fn(
+        get_UnicastResponsesToMulticastBroadcastDisabled: *const fn (
             self: *const INetFwProfile,
             disabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_UnicastResponsesToMulticastBroadcastDisabled: *const fn(
+        put_UnicastResponsesToMulticastBroadcastDisabled: *const fn (
             self: *const INetFwProfile,
             disabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteAdminSettings: *const fn(
+        get_RemoteAdminSettings: *const fn (
             self: *const INetFwProfile,
             remoteAdminSettings: ?*?*INetFwRemoteAdminSettings,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IcmpSettings: *const fn(
+        get_IcmpSettings: *const fn (
             self: *const INetFwProfile,
             icmpSettings: ?*?*INetFwIcmpSettings,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_GloballyOpenPorts: *const fn(
+        get_GloballyOpenPorts: *const fn (
             self: *const INetFwProfile,
             openPorts: ?*?*INetFwOpenPorts,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Services: *const fn(
+        get_Services: *const fn (
             self: *const INetFwProfile,
             services: ?*?*INetFwServices,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AuthorizedApplications: *const fn(
+        get_AuthorizedApplications: *const fn (
             self: *const INetFwProfile,
             apps: ?*?*INetFwAuthorizedApplications,
         ) callconv(.winapi) HRESULT,
@@ -1749,46 +1758,46 @@ pub const INetFwProfile = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Type(self: *const INetFwProfile, @"type": ?*NET_FW_PROFILE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Type(self: *const INetFwProfile, @"type": ?*NET_FW_PROFILE_TYPE) HRESULT {
         return self.vtable.get_Type(self, @"type");
     }
-    pub fn get_FirewallEnabled(self: *const INetFwProfile, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_FirewallEnabled(self: *const INetFwProfile, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_FirewallEnabled(self, enabled);
     }
-    pub fn put_FirewallEnabled(self: *const INetFwProfile, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_FirewallEnabled(self: *const INetFwProfile, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_FirewallEnabled(self, enabled);
     }
-    pub fn get_ExceptionsNotAllowed(self: *const INetFwProfile, notAllowed: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExceptionsNotAllowed(self: *const INetFwProfile, notAllowed: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_ExceptionsNotAllowed(self, notAllowed);
     }
-    pub fn put_ExceptionsNotAllowed(self: *const INetFwProfile, notAllowed: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_ExceptionsNotAllowed(self: *const INetFwProfile, notAllowed: VARIANT_BOOL) HRESULT {
         return self.vtable.put_ExceptionsNotAllowed(self, notAllowed);
     }
-    pub fn get_NotificationsDisabled(self: *const INetFwProfile, disabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_NotificationsDisabled(self: *const INetFwProfile, disabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_NotificationsDisabled(self, disabled);
     }
-    pub fn put_NotificationsDisabled(self: *const INetFwProfile, disabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_NotificationsDisabled(self: *const INetFwProfile, disabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_NotificationsDisabled(self, disabled);
     }
-    pub fn get_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwProfile, disabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwProfile, disabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_UnicastResponsesToMulticastBroadcastDisabled(self, disabled);
     }
-    pub fn put_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwProfile, disabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_UnicastResponsesToMulticastBroadcastDisabled(self: *const INetFwProfile, disabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_UnicastResponsesToMulticastBroadcastDisabled(self, disabled);
     }
-    pub fn get_RemoteAdminSettings(self: *const INetFwProfile, remoteAdminSettings: ?*?*INetFwRemoteAdminSettings) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteAdminSettings(self: *const INetFwProfile, remoteAdminSettings: ?*?*INetFwRemoteAdminSettings) HRESULT {
         return self.vtable.get_RemoteAdminSettings(self, remoteAdminSettings);
     }
-    pub fn get_IcmpSettings(self: *const INetFwProfile, icmpSettings: ?*?*INetFwIcmpSettings) callconv(.@"inline") HRESULT {
+    pub inline fn get_IcmpSettings(self: *const INetFwProfile, icmpSettings: ?*?*INetFwIcmpSettings) HRESULT {
         return self.vtable.get_IcmpSettings(self, icmpSettings);
     }
-    pub fn get_GloballyOpenPorts(self: *const INetFwProfile, openPorts: ?*?*INetFwOpenPorts) callconv(.@"inline") HRESULT {
+    pub inline fn get_GloballyOpenPorts(self: *const INetFwProfile, openPorts: ?*?*INetFwOpenPorts) HRESULT {
         return self.vtable.get_GloballyOpenPorts(self, openPorts);
     }
-    pub fn get_Services(self: *const INetFwProfile, services: ?*?*INetFwServices) callconv(.@"inline") HRESULT {
+    pub inline fn get_Services(self: *const INetFwProfile, services: ?*?*INetFwServices) HRESULT {
         return self.vtable.get_Services(self, services);
     }
-    pub fn get_AuthorizedApplications(self: *const INetFwProfile, apps: ?*?*INetFwAuthorizedApplications) callconv(.@"inline") HRESULT {
+    pub inline fn get_AuthorizedApplications(self: *const INetFwProfile, apps: ?*?*INetFwAuthorizedApplications) HRESULT {
         return self.vtable.get_AuthorizedApplications(self, apps);
     }
 };
@@ -1800,42 +1809,42 @@ pub const INetFwRemoteAdminSettings = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IpVersion: *const fn(
+        get_IpVersion: *const fn (
             self: *const INetFwRemoteAdminSettings,
             ipVersion: ?*NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IpVersion: *const fn(
+        put_IpVersion: *const fn (
             self: *const INetFwRemoteAdminSettings,
             ipVersion: NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Scope: *const fn(
+        get_Scope: *const fn (
             self: *const INetFwRemoteAdminSettings,
             scope: ?*NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Scope: *const fn(
+        put_Scope: *const fn (
             self: *const INetFwRemoteAdminSettings,
             scope: NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteAddresses: *const fn(
+        get_RemoteAddresses: *const fn (
             self: *const INetFwRemoteAdminSettings,
             remoteAddrs: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteAddresses: *const fn(
+        put_RemoteAddresses: *const fn (
             self: *const INetFwRemoteAdminSettings,
             remoteAddrs: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const INetFwRemoteAdminSettings,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Enabled: *const fn(
+        put_Enabled: *const fn (
             self: *const INetFwRemoteAdminSettings,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -1843,28 +1852,28 @@ pub const INetFwRemoteAdminSettings = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_IpVersion(self: *const INetFwRemoteAdminSettings, ipVersion: ?*NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn get_IpVersion(self: *const INetFwRemoteAdminSettings, ipVersion: ?*NET_FW_IP_VERSION) HRESULT {
         return self.vtable.get_IpVersion(self, ipVersion);
     }
-    pub fn put_IpVersion(self: *const INetFwRemoteAdminSettings, ipVersion: NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn put_IpVersion(self: *const INetFwRemoteAdminSettings, ipVersion: NET_FW_IP_VERSION) HRESULT {
         return self.vtable.put_IpVersion(self, ipVersion);
     }
-    pub fn get_Scope(self: *const INetFwRemoteAdminSettings, scope: ?*NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Scope(self: *const INetFwRemoteAdminSettings, scope: ?*NET_FW_SCOPE) HRESULT {
         return self.vtable.get_Scope(self, scope);
     }
-    pub fn put_Scope(self: *const INetFwRemoteAdminSettings, scope: NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn put_Scope(self: *const INetFwRemoteAdminSettings, scope: NET_FW_SCOPE) HRESULT {
         return self.vtable.put_Scope(self, scope);
     }
-    pub fn get_RemoteAddresses(self: *const INetFwRemoteAdminSettings, remoteAddrs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteAddresses(self: *const INetFwRemoteAdminSettings, remoteAddrs: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn put_RemoteAddresses(self: *const INetFwRemoteAdminSettings, remoteAddrs: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteAddresses(self: *const INetFwRemoteAdminSettings, remoteAddrs: ?BSTR) HRESULT {
         return self.vtable.put_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn get_Enabled(self: *const INetFwRemoteAdminSettings, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const INetFwRemoteAdminSettings, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, enabled);
     }
-    pub fn put_Enabled(self: *const INetFwRemoteAdminSettings, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Enabled(self: *const INetFwRemoteAdminSettings, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Enabled(self, enabled);
     }
 };
@@ -1876,182 +1885,182 @@ pub const INetFwRule = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const INetFwRule,
             name: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Name: *const fn(
+        put_Name: *const fn (
             self: *const INetFwRule,
             name: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const INetFwRule,
             desc: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Description: *const fn(
+        put_Description: *const fn (
             self: *const INetFwRule,
             desc: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationName: *const fn(
+        get_ApplicationName: *const fn (
             self: *const INetFwRule,
             imageFileName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ApplicationName: *const fn(
+        put_ApplicationName: *const fn (
             self: *const INetFwRule,
             imageFileName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ServiceName: *const fn(
+        get_ServiceName: *const fn (
             self: *const INetFwRule,
             serviceName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ServiceName: *const fn(
+        put_ServiceName: *const fn (
             self: *const INetFwRule,
             serviceName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Protocol: *const fn(
+        get_Protocol: *const fn (
             self: *const INetFwRule,
             protocol: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Protocol: *const fn(
+        put_Protocol: *const fn (
             self: *const INetFwRule,
             protocol: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalPorts: *const fn(
+        get_LocalPorts: *const fn (
             self: *const INetFwRule,
             portNumbers: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LocalPorts: *const fn(
+        put_LocalPorts: *const fn (
             self: *const INetFwRule,
             portNumbers: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemotePorts: *const fn(
+        get_RemotePorts: *const fn (
             self: *const INetFwRule,
             portNumbers: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemotePorts: *const fn(
+        put_RemotePorts: *const fn (
             self: *const INetFwRule,
             portNumbers: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalAddresses: *const fn(
+        get_LocalAddresses: *const fn (
             self: *const INetFwRule,
             localAddrs: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LocalAddresses: *const fn(
+        put_LocalAddresses: *const fn (
             self: *const INetFwRule,
             localAddrs: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteAddresses: *const fn(
+        get_RemoteAddresses: *const fn (
             self: *const INetFwRule,
             remoteAddrs: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteAddresses: *const fn(
+        put_RemoteAddresses: *const fn (
             self: *const INetFwRule,
             remoteAddrs: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IcmpTypesAndCodes: *const fn(
+        get_IcmpTypesAndCodes: *const fn (
             self: *const INetFwRule,
             icmpTypesAndCodes: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IcmpTypesAndCodes: *const fn(
+        put_IcmpTypesAndCodes: *const fn (
             self: *const INetFwRule,
             icmpTypesAndCodes: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Direction: *const fn(
+        get_Direction: *const fn (
             self: *const INetFwRule,
             dir: ?*NET_FW_RULE_DIRECTION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Direction: *const fn(
+        put_Direction: *const fn (
             self: *const INetFwRule,
             dir: NET_FW_RULE_DIRECTION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Interfaces: *const fn(
+        get_Interfaces: *const fn (
             self: *const INetFwRule,
             interfaces: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Interfaces: *const fn(
+        put_Interfaces: *const fn (
             self: *const INetFwRule,
             interfaces: VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InterfaceTypes: *const fn(
+        get_InterfaceTypes: *const fn (
             self: *const INetFwRule,
             interfaceTypes: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_InterfaceTypes: *const fn(
+        put_InterfaceTypes: *const fn (
             self: *const INetFwRule,
             interfaceTypes: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const INetFwRule,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Enabled: *const fn(
+        put_Enabled: *const fn (
             self: *const INetFwRule,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Grouping: *const fn(
+        get_Grouping: *const fn (
             self: *const INetFwRule,
             context: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Grouping: *const fn(
+        put_Grouping: *const fn (
             self: *const INetFwRule,
             context: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Profiles: *const fn(
+        get_Profiles: *const fn (
             self: *const INetFwRule,
             profileTypesBitmask: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Profiles: *const fn(
+        put_Profiles: *const fn (
             self: *const INetFwRule,
             profileTypesBitmask: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EdgeTraversal: *const fn(
+        get_EdgeTraversal: *const fn (
             self: *const INetFwRule,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_EdgeTraversal: *const fn(
+        put_EdgeTraversal: *const fn (
             self: *const INetFwRule,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Action: *const fn(
+        get_Action: *const fn (
             self: *const INetFwRule,
             action: ?*NET_FW_ACTION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Action: *const fn(
+        put_Action: *const fn (
             self: *const INetFwRule,
             action: NET_FW_ACTION,
         ) callconv(.winapi) HRESULT,
@@ -2059,112 +2068,112 @@ pub const INetFwRule = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const INetFwRule, name: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const INetFwRule, name: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, name);
     }
-    pub fn put_Name(self: *const INetFwRule, name: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Name(self: *const INetFwRule, name: ?BSTR) HRESULT {
         return self.vtable.put_Name(self, name);
     }
-    pub fn get_Description(self: *const INetFwRule, desc: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const INetFwRule, desc: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, desc);
     }
-    pub fn put_Description(self: *const INetFwRule, desc: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Description(self: *const INetFwRule, desc: ?BSTR) HRESULT {
         return self.vtable.put_Description(self, desc);
     }
-    pub fn get_ApplicationName(self: *const INetFwRule, imageFileName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationName(self: *const INetFwRule, imageFileName: ?*?BSTR) HRESULT {
         return self.vtable.get_ApplicationName(self, imageFileName);
     }
-    pub fn put_ApplicationName(self: *const INetFwRule, imageFileName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ApplicationName(self: *const INetFwRule, imageFileName: ?BSTR) HRESULT {
         return self.vtable.put_ApplicationName(self, imageFileName);
     }
-    pub fn get_ServiceName(self: *const INetFwRule, serviceName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ServiceName(self: *const INetFwRule, serviceName: ?*?BSTR) HRESULT {
         return self.vtable.get_ServiceName(self, serviceName);
     }
-    pub fn put_ServiceName(self: *const INetFwRule, serviceName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ServiceName(self: *const INetFwRule, serviceName: ?BSTR) HRESULT {
         return self.vtable.put_ServiceName(self, serviceName);
     }
-    pub fn get_Protocol(self: *const INetFwRule, protocol: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Protocol(self: *const INetFwRule, protocol: ?*i32) HRESULT {
         return self.vtable.get_Protocol(self, protocol);
     }
-    pub fn put_Protocol(self: *const INetFwRule, protocol: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Protocol(self: *const INetFwRule, protocol: i32) HRESULT {
         return self.vtable.put_Protocol(self, protocol);
     }
-    pub fn get_LocalPorts(self: *const INetFwRule, portNumbers: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalPorts(self: *const INetFwRule, portNumbers: ?*?BSTR) HRESULT {
         return self.vtable.get_LocalPorts(self, portNumbers);
     }
-    pub fn put_LocalPorts(self: *const INetFwRule, portNumbers: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LocalPorts(self: *const INetFwRule, portNumbers: ?BSTR) HRESULT {
         return self.vtable.put_LocalPorts(self, portNumbers);
     }
-    pub fn get_RemotePorts(self: *const INetFwRule, portNumbers: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemotePorts(self: *const INetFwRule, portNumbers: ?*?BSTR) HRESULT {
         return self.vtable.get_RemotePorts(self, portNumbers);
     }
-    pub fn put_RemotePorts(self: *const INetFwRule, portNumbers: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemotePorts(self: *const INetFwRule, portNumbers: ?BSTR) HRESULT {
         return self.vtable.put_RemotePorts(self, portNumbers);
     }
-    pub fn get_LocalAddresses(self: *const INetFwRule, localAddrs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalAddresses(self: *const INetFwRule, localAddrs: ?*?BSTR) HRESULT {
         return self.vtable.get_LocalAddresses(self, localAddrs);
     }
-    pub fn put_LocalAddresses(self: *const INetFwRule, localAddrs: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LocalAddresses(self: *const INetFwRule, localAddrs: ?BSTR) HRESULT {
         return self.vtable.put_LocalAddresses(self, localAddrs);
     }
-    pub fn get_RemoteAddresses(self: *const INetFwRule, remoteAddrs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteAddresses(self: *const INetFwRule, remoteAddrs: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn put_RemoteAddresses(self: *const INetFwRule, remoteAddrs: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteAddresses(self: *const INetFwRule, remoteAddrs: ?BSTR) HRESULT {
         return self.vtable.put_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn get_IcmpTypesAndCodes(self: *const INetFwRule, icmpTypesAndCodes: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_IcmpTypesAndCodes(self: *const INetFwRule, icmpTypesAndCodes: ?*?BSTR) HRESULT {
         return self.vtable.get_IcmpTypesAndCodes(self, icmpTypesAndCodes);
     }
-    pub fn put_IcmpTypesAndCodes(self: *const INetFwRule, icmpTypesAndCodes: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_IcmpTypesAndCodes(self: *const INetFwRule, icmpTypesAndCodes: ?BSTR) HRESULT {
         return self.vtable.put_IcmpTypesAndCodes(self, icmpTypesAndCodes);
     }
-    pub fn get_Direction(self: *const INetFwRule, dir: ?*NET_FW_RULE_DIRECTION) callconv(.@"inline") HRESULT {
+    pub inline fn get_Direction(self: *const INetFwRule, dir: ?*NET_FW_RULE_DIRECTION) HRESULT {
         return self.vtable.get_Direction(self, dir);
     }
-    pub fn put_Direction(self: *const INetFwRule, dir: NET_FW_RULE_DIRECTION) callconv(.@"inline") HRESULT {
+    pub inline fn put_Direction(self: *const INetFwRule, dir: NET_FW_RULE_DIRECTION) HRESULT {
         return self.vtable.put_Direction(self, dir);
     }
-    pub fn get_Interfaces(self: *const INetFwRule, interfaces: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Interfaces(self: *const INetFwRule, interfaces: ?*VARIANT) HRESULT {
         return self.vtable.get_Interfaces(self, interfaces);
     }
-    pub fn put_Interfaces(self: *const INetFwRule, interfaces: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_Interfaces(self: *const INetFwRule, interfaces: VARIANT) HRESULT {
         return self.vtable.put_Interfaces(self, interfaces);
     }
-    pub fn get_InterfaceTypes(self: *const INetFwRule, interfaceTypes: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InterfaceTypes(self: *const INetFwRule, interfaceTypes: ?*?BSTR) HRESULT {
         return self.vtable.get_InterfaceTypes(self, interfaceTypes);
     }
-    pub fn put_InterfaceTypes(self: *const INetFwRule, interfaceTypes: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_InterfaceTypes(self: *const INetFwRule, interfaceTypes: ?BSTR) HRESULT {
         return self.vtable.put_InterfaceTypes(self, interfaceTypes);
     }
-    pub fn get_Enabled(self: *const INetFwRule, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const INetFwRule, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, enabled);
     }
-    pub fn put_Enabled(self: *const INetFwRule, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Enabled(self: *const INetFwRule, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Enabled(self, enabled);
     }
-    pub fn get_Grouping(self: *const INetFwRule, context: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Grouping(self: *const INetFwRule, context: ?*?BSTR) HRESULT {
         return self.vtable.get_Grouping(self, context);
     }
-    pub fn put_Grouping(self: *const INetFwRule, context: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Grouping(self: *const INetFwRule, context: ?BSTR) HRESULT {
         return self.vtable.put_Grouping(self, context);
     }
-    pub fn get_Profiles(self: *const INetFwRule, profileTypesBitmask: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Profiles(self: *const INetFwRule, profileTypesBitmask: ?*i32) HRESULT {
         return self.vtable.get_Profiles(self, profileTypesBitmask);
     }
-    pub fn put_Profiles(self: *const INetFwRule, profileTypesBitmask: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Profiles(self: *const INetFwRule, profileTypesBitmask: i32) HRESULT {
         return self.vtable.put_Profiles(self, profileTypesBitmask);
     }
-    pub fn get_EdgeTraversal(self: *const INetFwRule, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_EdgeTraversal(self: *const INetFwRule, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_EdgeTraversal(self, enabled);
     }
-    pub fn put_EdgeTraversal(self: *const INetFwRule, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_EdgeTraversal(self: *const INetFwRule, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_EdgeTraversal(self, enabled);
     }
-    pub fn get_Action(self: *const INetFwRule, action: ?*NET_FW_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn get_Action(self: *const INetFwRule, action: ?*NET_FW_ACTION) HRESULT {
         return self.vtable.get_Action(self, action);
     }
-    pub fn put_Action(self: *const INetFwRule, action: NET_FW_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn put_Action(self: *const INetFwRule, action: NET_FW_ACTION) HRESULT {
         return self.vtable.put_Action(self, action);
     }
 };
@@ -2176,12 +2185,12 @@ pub const INetFwRule2 = extern union {
     pub const VTable = extern struct {
         base: INetFwRule.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EdgeTraversalOptions: *const fn(
+        get_EdgeTraversalOptions: *const fn (
             self: *const INetFwRule2,
             lOptions: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_EdgeTraversalOptions: *const fn(
+        put_EdgeTraversalOptions: *const fn (
             self: *const INetFwRule2,
             lOptions: i32,
         ) callconv(.winapi) HRESULT,
@@ -2190,10 +2199,10 @@ pub const INetFwRule2 = extern union {
     INetFwRule: INetFwRule,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_EdgeTraversalOptions(self: *const INetFwRule2, lOptions: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_EdgeTraversalOptions(self: *const INetFwRule2, lOptions: ?*i32) HRESULT {
         return self.vtable.get_EdgeTraversalOptions(self, lOptions);
     }
-    pub fn put_EdgeTraversalOptions(self: *const INetFwRule2, lOptions: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_EdgeTraversalOptions(self: *const INetFwRule2, lOptions: i32) HRESULT {
         return self.vtable.put_EdgeTraversalOptions(self, lOptions);
     }
 };
@@ -2205,62 +2214,62 @@ pub const INetFwRule3 = extern union {
     pub const VTable = extern struct {
         base: INetFwRule2.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalAppPackageId: *const fn(
+        get_LocalAppPackageId: *const fn (
             self: *const INetFwRule3,
             wszPackageId: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LocalAppPackageId: *const fn(
+        put_LocalAppPackageId: *const fn (
             self: *const INetFwRule3,
             wszPackageId: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalUserOwner: *const fn(
+        get_LocalUserOwner: *const fn (
             self: *const INetFwRule3,
             wszUserOwner: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LocalUserOwner: *const fn(
+        put_LocalUserOwner: *const fn (
             self: *const INetFwRule3,
             wszUserOwner: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalUserAuthorizedList: *const fn(
+        get_LocalUserAuthorizedList: *const fn (
             self: *const INetFwRule3,
             wszUserAuthList: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_LocalUserAuthorizedList: *const fn(
+        put_LocalUserAuthorizedList: *const fn (
             self: *const INetFwRule3,
             wszUserAuthList: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteUserAuthorizedList: *const fn(
+        get_RemoteUserAuthorizedList: *const fn (
             self: *const INetFwRule3,
             wszUserAuthList: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteUserAuthorizedList: *const fn(
+        put_RemoteUserAuthorizedList: *const fn (
             self: *const INetFwRule3,
             wszUserAuthList: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteMachineAuthorizedList: *const fn(
+        get_RemoteMachineAuthorizedList: *const fn (
             self: *const INetFwRule3,
             wszUserAuthList: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteMachineAuthorizedList: *const fn(
+        put_RemoteMachineAuthorizedList: *const fn (
             self: *const INetFwRule3,
             wszUserAuthList: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SecureFlags: *const fn(
+        get_SecureFlags: *const fn (
             self: *const INetFwRule3,
             lOptions: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_SecureFlags: *const fn(
+        put_SecureFlags: *const fn (
             self: *const INetFwRule3,
             lOptions: i32,
         ) callconv(.winapi) HRESULT,
@@ -2270,40 +2279,40 @@ pub const INetFwRule3 = extern union {
     INetFwRule: INetFwRule,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_LocalAppPackageId(self: *const INetFwRule3, wszPackageId: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalAppPackageId(self: *const INetFwRule3, wszPackageId: ?*?BSTR) HRESULT {
         return self.vtable.get_LocalAppPackageId(self, wszPackageId);
     }
-    pub fn put_LocalAppPackageId(self: *const INetFwRule3, wszPackageId: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LocalAppPackageId(self: *const INetFwRule3, wszPackageId: ?BSTR) HRESULT {
         return self.vtable.put_LocalAppPackageId(self, wszPackageId);
     }
-    pub fn get_LocalUserOwner(self: *const INetFwRule3, wszUserOwner: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalUserOwner(self: *const INetFwRule3, wszUserOwner: ?*?BSTR) HRESULT {
         return self.vtable.get_LocalUserOwner(self, wszUserOwner);
     }
-    pub fn put_LocalUserOwner(self: *const INetFwRule3, wszUserOwner: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LocalUserOwner(self: *const INetFwRule3, wszUserOwner: ?BSTR) HRESULT {
         return self.vtable.put_LocalUserOwner(self, wszUserOwner);
     }
-    pub fn get_LocalUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?*?BSTR) HRESULT {
         return self.vtable.get_LocalUserAuthorizedList(self, wszUserAuthList);
     }
-    pub fn put_LocalUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_LocalUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?BSTR) HRESULT {
         return self.vtable.put_LocalUserAuthorizedList(self, wszUserAuthList);
     }
-    pub fn get_RemoteUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteUserAuthorizedList(self, wszUserAuthList);
     }
-    pub fn put_RemoteUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteUserAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?BSTR) HRESULT {
         return self.vtable.put_RemoteUserAuthorizedList(self, wszUserAuthList);
     }
-    pub fn get_RemoteMachineAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteMachineAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteMachineAuthorizedList(self, wszUserAuthList);
     }
-    pub fn put_RemoteMachineAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteMachineAuthorizedList(self: *const INetFwRule3, wszUserAuthList: ?BSTR) HRESULT {
         return self.vtable.put_RemoteMachineAuthorizedList(self, wszUserAuthList);
     }
-    pub fn get_SecureFlags(self: *const INetFwRule3, lOptions: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_SecureFlags(self: *const INetFwRule3, lOptions: ?*i32) HRESULT {
         return self.vtable.get_SecureFlags(self, lOptions);
     }
-    pub fn put_SecureFlags(self: *const INetFwRule3, lOptions: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_SecureFlags(self: *const INetFwRule3, lOptions: i32) HRESULT {
         return self.vtable.put_SecureFlags(self, lOptions);
     }
 };
@@ -2315,25 +2324,25 @@ pub const INetFwRules = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetFwRules,
             count: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const INetFwRules,
             rule: ?*INetFwRule,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const INetFwRules,
             name: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const INetFwRules,
             name: ?BSTR,
             rule: ?*?*INetFwRule,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetFwRules,
             newEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -2341,19 +2350,19 @@ pub const INetFwRules = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const INetFwRules, count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetFwRules, count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, count);
     }
-    pub fn Add(self: *const INetFwRules, rule: ?*INetFwRule) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const INetFwRules, rule: ?*INetFwRule) HRESULT {
         return self.vtable.Add(self, rule);
     }
-    pub fn Remove(self: *const INetFwRules, name: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const INetFwRules, name: ?BSTR) HRESULT {
         return self.vtable.Remove(self, name);
     }
-    pub fn Item(self: *const INetFwRules, name: ?BSTR, rule: ?*?*INetFwRule) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const INetFwRules, name: ?BSTR, rule: ?*?*INetFwRule) HRESULT {
         return self.vtable.Item(self, name, rule);
     }
-    pub fn get__NewEnum(self: *const INetFwRules, newEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetFwRules, newEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, newEnum);
     }
 };
@@ -2365,62 +2374,62 @@ pub const INetFwService = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const INetFwService,
             name: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Type: *const fn(
+        get_Type: *const fn (
             self: *const INetFwService,
             type: ?*NET_FW_SERVICE_TYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Customized: *const fn(
+        get_Customized: *const fn (
             self: *const INetFwService,
             customized: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IpVersion: *const fn(
+        get_IpVersion: *const fn (
             self: *const INetFwService,
             ipVersion: ?*NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IpVersion: *const fn(
+        put_IpVersion: *const fn (
             self: *const INetFwService,
             ipVersion: NET_FW_IP_VERSION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Scope: *const fn(
+        get_Scope: *const fn (
             self: *const INetFwService,
             scope: ?*NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Scope: *const fn(
+        put_Scope: *const fn (
             self: *const INetFwService,
             scope: NET_FW_SCOPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RemoteAddresses: *const fn(
+        get_RemoteAddresses: *const fn (
             self: *const INetFwService,
             remoteAddrs: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RemoteAddresses: *const fn(
+        put_RemoteAddresses: *const fn (
             self: *const INetFwService,
             remoteAddrs: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const INetFwService,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Enabled: *const fn(
+        put_Enabled: *const fn (
             self: *const INetFwService,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_GloballyOpenPorts: *const fn(
+        get_GloballyOpenPorts: *const fn (
             self: *const INetFwService,
             openPorts: ?*?*INetFwOpenPorts,
         ) callconv(.winapi) HRESULT,
@@ -2428,40 +2437,40 @@ pub const INetFwService = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const INetFwService, name: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const INetFwService, name: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, name);
     }
-    pub fn get_Type(self: *const INetFwService, @"type": ?*NET_FW_SERVICE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Type(self: *const INetFwService, @"type": ?*NET_FW_SERVICE_TYPE) HRESULT {
         return self.vtable.get_Type(self, @"type");
     }
-    pub fn get_Customized(self: *const INetFwService, customized: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Customized(self: *const INetFwService, customized: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Customized(self, customized);
     }
-    pub fn get_IpVersion(self: *const INetFwService, ipVersion: ?*NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn get_IpVersion(self: *const INetFwService, ipVersion: ?*NET_FW_IP_VERSION) HRESULT {
         return self.vtable.get_IpVersion(self, ipVersion);
     }
-    pub fn put_IpVersion(self: *const INetFwService, ipVersion: NET_FW_IP_VERSION) callconv(.@"inline") HRESULT {
+    pub inline fn put_IpVersion(self: *const INetFwService, ipVersion: NET_FW_IP_VERSION) HRESULT {
         return self.vtable.put_IpVersion(self, ipVersion);
     }
-    pub fn get_Scope(self: *const INetFwService, scope: ?*NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Scope(self: *const INetFwService, scope: ?*NET_FW_SCOPE) HRESULT {
         return self.vtable.get_Scope(self, scope);
     }
-    pub fn put_Scope(self: *const INetFwService, scope: NET_FW_SCOPE) callconv(.@"inline") HRESULT {
+    pub inline fn put_Scope(self: *const INetFwService, scope: NET_FW_SCOPE) HRESULT {
         return self.vtable.put_Scope(self, scope);
     }
-    pub fn get_RemoteAddresses(self: *const INetFwService, remoteAddrs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RemoteAddresses(self: *const INetFwService, remoteAddrs: ?*?BSTR) HRESULT {
         return self.vtable.get_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn put_RemoteAddresses(self: *const INetFwService, remoteAddrs: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RemoteAddresses(self: *const INetFwService, remoteAddrs: ?BSTR) HRESULT {
         return self.vtable.put_RemoteAddresses(self, remoteAddrs);
     }
-    pub fn get_Enabled(self: *const INetFwService, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const INetFwService, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, enabled);
     }
-    pub fn put_Enabled(self: *const INetFwService, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Enabled(self: *const INetFwService, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Enabled(self, enabled);
     }
-    pub fn get_GloballyOpenPorts(self: *const INetFwService, openPorts: ?*?*INetFwOpenPorts) callconv(.@"inline") HRESULT {
+    pub inline fn get_GloballyOpenPorts(self: *const INetFwService, openPorts: ?*?*INetFwOpenPorts) HRESULT {
         return self.vtable.get_GloballyOpenPorts(self, openPorts);
     }
 };
@@ -2472,21 +2481,21 @@ pub const IID_INetFwServiceRestriction = &IID_INetFwServiceRestriction_Value;
 pub const INetFwServiceRestriction = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        RestrictService: *const fn(
+        RestrictService: *const fn (
             self: *const INetFwServiceRestriction,
             serviceName: ?BSTR,
             appName: ?BSTR,
             restrictService: VARIANT_BOOL,
             serviceSidRestricted: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        ServiceRestricted: *const fn(
+        ServiceRestricted: *const fn (
             self: *const INetFwServiceRestriction,
             serviceName: ?BSTR,
             appName: ?BSTR,
             serviceRestricted: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Rules: *const fn(
+        get_Rules: *const fn (
             self: *const INetFwServiceRestriction,
             rules: ?*?*INetFwRules,
         ) callconv(.winapi) HRESULT,
@@ -2494,13 +2503,13 @@ pub const INetFwServiceRestriction = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn RestrictService(self: *const INetFwServiceRestriction, serviceName: ?BSTR, appName: ?BSTR, restrictService: VARIANT_BOOL, serviceSidRestricted: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn RestrictService(self: *const INetFwServiceRestriction, serviceName: ?BSTR, appName: ?BSTR, restrictService: VARIANT_BOOL, serviceSidRestricted: VARIANT_BOOL) HRESULT {
         return self.vtable.RestrictService(self, serviceName, appName, restrictService, serviceSidRestricted);
     }
-    pub fn ServiceRestricted(self: *const INetFwServiceRestriction, serviceName: ?BSTR, appName: ?BSTR, serviceRestricted: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn ServiceRestricted(self: *const INetFwServiceRestriction, serviceName: ?BSTR, appName: ?BSTR, serviceRestricted: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.ServiceRestricted(self, serviceName, appName, serviceRestricted);
     }
-    pub fn get_Rules(self: *const INetFwServiceRestriction, rules: ?*?*INetFwRules) callconv(.@"inline") HRESULT {
+    pub inline fn get_Rules(self: *const INetFwServiceRestriction, rules: ?*?*INetFwRules) HRESULT {
         return self.vtable.get_Rules(self, rules);
     }
 };
@@ -2512,17 +2521,17 @@ pub const INetFwServices = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetFwServices,
             count: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const INetFwServices,
             svcType: NET_FW_SERVICE_TYPE,
             service: ?*?*INetFwService,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetFwServices,
             newEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -2530,13 +2539,13 @@ pub const INetFwServices = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const INetFwServices, count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetFwServices, count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, count);
     }
-    pub fn Item(self: *const INetFwServices, svcType: NET_FW_SERVICE_TYPE, service: ?*?*INetFwService) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const INetFwServices, svcType: NET_FW_SERVICE_TYPE, service: ?*?*INetFwService) HRESULT {
         return self.vtable.Item(self, svcType, service);
     }
-    pub fn get__NewEnum(self: *const INetFwServices, newEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetFwServices, newEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, newEnum);
     }
 };
@@ -2548,39 +2557,39 @@ pub const INetSharingConfiguration = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SharingEnabled: *const fn(
+        get_SharingEnabled: *const fn (
             self: *const INetSharingConfiguration,
             pbEnabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SharingConnectionType: *const fn(
+        get_SharingConnectionType: *const fn (
             self: *const INetSharingConfiguration,
             pType: ?*SHARINGCONNECTIONTYPE,
         ) callconv(.winapi) HRESULT,
-        DisableSharing: *const fn(
+        DisableSharing: *const fn (
             self: *const INetSharingConfiguration,
         ) callconv(.winapi) HRESULT,
-        EnableSharing: *const fn(
+        EnableSharing: *const fn (
             self: *const INetSharingConfiguration,
             Type: SHARINGCONNECTIONTYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InternetFirewallEnabled: *const fn(
+        get_InternetFirewallEnabled: *const fn (
             self: *const INetSharingConfiguration,
             pbEnabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        DisableInternetFirewall: *const fn(
+        DisableInternetFirewall: *const fn (
             self: *const INetSharingConfiguration,
         ) callconv(.winapi) HRESULT,
-        EnableInternetFirewall: *const fn(
+        EnableInternetFirewall: *const fn (
             self: *const INetSharingConfiguration,
         ) callconv(.winapi) HRESULT,
-        get_EnumPortMappings: *const fn(
+        get_EnumPortMappings: *const fn (
             self: *const INetSharingConfiguration,
             Flags: SHARINGCONNECTION_ENUM_FLAGS,
             ppColl: ?*?*INetSharingPortMappingCollection,
         ) callconv(.winapi) HRESULT,
-        AddPortMapping: *const fn(
+        AddPortMapping: *const fn (
             self: *const INetSharingConfiguration,
             bstrName: ?BSTR,
             ucIPProtocol: u8,
@@ -2591,7 +2600,7 @@ pub const INetSharingConfiguration = extern union {
             eTargetType: ICS_TARGETTYPE,
             ppMapping: ?*?*INetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
-        RemovePortMapping: *const fn(
+        RemovePortMapping: *const fn (
             self: *const INetSharingConfiguration,
             pMapping: ?*INetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
@@ -2599,34 +2608,34 @@ pub const INetSharingConfiguration = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_SharingEnabled(self: *const INetSharingConfiguration, pbEnabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SharingEnabled(self: *const INetSharingConfiguration, pbEnabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_SharingEnabled(self, pbEnabled);
     }
-    pub fn get_SharingConnectionType(self: *const INetSharingConfiguration, pType: ?*SHARINGCONNECTIONTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_SharingConnectionType(self: *const INetSharingConfiguration, pType: ?*SHARINGCONNECTIONTYPE) HRESULT {
         return self.vtable.get_SharingConnectionType(self, pType);
     }
-    pub fn DisableSharing(self: *const INetSharingConfiguration) callconv(.@"inline") HRESULT {
+    pub inline fn DisableSharing(self: *const INetSharingConfiguration) HRESULT {
         return self.vtable.DisableSharing(self);
     }
-    pub fn EnableSharing(self: *const INetSharingConfiguration, Type: SHARINGCONNECTIONTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn EnableSharing(self: *const INetSharingConfiguration, Type: SHARINGCONNECTIONTYPE) HRESULT {
         return self.vtable.EnableSharing(self, Type);
     }
-    pub fn get_InternetFirewallEnabled(self: *const INetSharingConfiguration, pbEnabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_InternetFirewallEnabled(self: *const INetSharingConfiguration, pbEnabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_InternetFirewallEnabled(self, pbEnabled);
     }
-    pub fn DisableInternetFirewall(self: *const INetSharingConfiguration) callconv(.@"inline") HRESULT {
+    pub inline fn DisableInternetFirewall(self: *const INetSharingConfiguration) HRESULT {
         return self.vtable.DisableInternetFirewall(self);
     }
-    pub fn EnableInternetFirewall(self: *const INetSharingConfiguration) callconv(.@"inline") HRESULT {
+    pub inline fn EnableInternetFirewall(self: *const INetSharingConfiguration) HRESULT {
         return self.vtable.EnableInternetFirewall(self);
     }
-    pub fn get_EnumPortMappings(self: *const INetSharingConfiguration, Flags: SHARINGCONNECTION_ENUM_FLAGS, ppColl: ?*?*INetSharingPortMappingCollection) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnumPortMappings(self: *const INetSharingConfiguration, Flags: SHARINGCONNECTION_ENUM_FLAGS, ppColl: ?*?*INetSharingPortMappingCollection) HRESULT {
         return self.vtable.get_EnumPortMappings(self, Flags, ppColl);
     }
-    pub fn AddPortMapping(self: *const INetSharingConfiguration, bstrName: ?BSTR, ucIPProtocol: u8, usExternalPort: u16, usInternalPort: u16, dwOptions: u32, bstrTargetNameOrIPAddress: ?BSTR, eTargetType: ICS_TARGETTYPE, ppMapping: ?*?*INetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn AddPortMapping(self: *const INetSharingConfiguration, bstrName: ?BSTR, ucIPProtocol: u8, usExternalPort: u16, usInternalPort: u16, dwOptions: u32, bstrTargetNameOrIPAddress: ?BSTR, eTargetType: ICS_TARGETTYPE, ppMapping: ?*?*INetSharingPortMapping) HRESULT {
         return self.vtable.AddPortMapping(self, bstrName, ucIPProtocol, usExternalPort, usInternalPort, dwOptions, bstrTargetNameOrIPAddress, eTargetType, ppMapping);
     }
-    pub fn RemovePortMapping(self: *const INetSharingConfiguration, pMapping: ?*INetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn RemovePortMapping(self: *const INetSharingConfiguration, pMapping: ?*INetSharingPortMapping) HRESULT {
         return self.vtable.RemovePortMapping(self, pMapping);
     }
 };
@@ -2638,12 +2647,12 @@ pub const INetSharingEveryConnectionCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetSharingEveryConnectionCollection,
             pVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetSharingEveryConnectionCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -2651,10 +2660,10 @@ pub const INetSharingEveryConnectionCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const INetSharingEveryConnectionCollection, pVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetSharingEveryConnectionCollection, pVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pVal);
     }
-    pub fn get_Count(self: *const INetSharingEveryConnectionCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetSharingEveryConnectionCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
 };
@@ -2666,31 +2675,31 @@ pub const INetSharingManager = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SharingInstalled: *const fn(
+        get_SharingInstalled: *const fn (
             self: *const INetSharingManager,
             pbInstalled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        get_EnumPublicConnections: *const fn(
+        get_EnumPublicConnections: *const fn (
             self: *const INetSharingManager,
             Flags: SHARINGCONNECTION_ENUM_FLAGS,
             ppColl: ?*?*INetSharingPublicConnectionCollection,
         ) callconv(.winapi) HRESULT,
-        get_EnumPrivateConnections: *const fn(
+        get_EnumPrivateConnections: *const fn (
             self: *const INetSharingManager,
             Flags: SHARINGCONNECTION_ENUM_FLAGS,
             ppColl: ?*?*INetSharingPrivateConnectionCollection,
         ) callconv(.winapi) HRESULT,
-        get_INetSharingConfigurationForINetConnection: *const fn(
+        get_INetSharingConfigurationForINetConnection: *const fn (
             self: *const INetSharingManager,
             pNetConnection: ?*INetConnection,
             ppNetSharingConfiguration: ?*?*INetSharingConfiguration,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EnumEveryConnection: *const fn(
+        get_EnumEveryConnection: *const fn (
             self: *const INetSharingManager,
             ppColl: ?*?*INetSharingEveryConnectionCollection,
         ) callconv(.winapi) HRESULT,
-        get_NetConnectionProps: *const fn(
+        get_NetConnectionProps: *const fn (
             self: *const INetSharingManager,
             pNetConnection: ?*INetConnection,
             ppProps: ?*?*INetConnectionProps,
@@ -2699,22 +2708,22 @@ pub const INetSharingManager = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_SharingInstalled(self: *const INetSharingManager, pbInstalled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SharingInstalled(self: *const INetSharingManager, pbInstalled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_SharingInstalled(self, pbInstalled);
     }
-    pub fn get_EnumPublicConnections(self: *const INetSharingManager, Flags: SHARINGCONNECTION_ENUM_FLAGS, ppColl: ?*?*INetSharingPublicConnectionCollection) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnumPublicConnections(self: *const INetSharingManager, Flags: SHARINGCONNECTION_ENUM_FLAGS, ppColl: ?*?*INetSharingPublicConnectionCollection) HRESULT {
         return self.vtable.get_EnumPublicConnections(self, Flags, ppColl);
     }
-    pub fn get_EnumPrivateConnections(self: *const INetSharingManager, Flags: SHARINGCONNECTION_ENUM_FLAGS, ppColl: ?*?*INetSharingPrivateConnectionCollection) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnumPrivateConnections(self: *const INetSharingManager, Flags: SHARINGCONNECTION_ENUM_FLAGS, ppColl: ?*?*INetSharingPrivateConnectionCollection) HRESULT {
         return self.vtable.get_EnumPrivateConnections(self, Flags, ppColl);
     }
-    pub fn get_INetSharingConfigurationForINetConnection(self: *const INetSharingManager, pNetConnection: ?*INetConnection, ppNetSharingConfiguration: ?*?*INetSharingConfiguration) callconv(.@"inline") HRESULT {
+    pub inline fn get_INetSharingConfigurationForINetConnection(self: *const INetSharingManager, pNetConnection: ?*INetConnection, ppNetSharingConfiguration: ?*?*INetSharingConfiguration) HRESULT {
         return self.vtable.get_INetSharingConfigurationForINetConnection(self, pNetConnection, ppNetSharingConfiguration);
     }
-    pub fn get_EnumEveryConnection(self: *const INetSharingManager, ppColl: ?*?*INetSharingEveryConnectionCollection) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnumEveryConnection(self: *const INetSharingManager, ppColl: ?*?*INetSharingEveryConnectionCollection) HRESULT {
         return self.vtable.get_EnumEveryConnection(self, ppColl);
     }
-    pub fn get_NetConnectionProps(self: *const INetSharingManager, pNetConnection: ?*INetConnection, ppProps: ?*?*INetConnectionProps) callconv(.@"inline") HRESULT {
+    pub inline fn get_NetConnectionProps(self: *const INetSharingManager, pNetConnection: ?*INetConnection, ppProps: ?*?*INetConnectionProps) HRESULT {
         return self.vtable.get_NetConnectionProps(self, pNetConnection, ppProps);
     }
 };
@@ -2725,34 +2734,34 @@ pub const IID_INetSharingPortMapping = &IID_INetSharingPortMapping_Value;
 pub const INetSharingPortMapping = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Disable: *const fn(
+        Disable: *const fn (
             self: *const INetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
-        Enable: *const fn(
+        Enable: *const fn (
             self: *const INetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Properties: *const fn(
+        get_Properties: *const fn (
             self: *const INetSharingPortMapping,
             ppNSPMP: ?*?*INetSharingPortMappingProps,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const INetSharingPortMapping,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Disable(self: *const INetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Disable(self: *const INetSharingPortMapping) HRESULT {
         return self.vtable.Disable(self);
     }
-    pub fn Enable(self: *const INetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Enable(self: *const INetSharingPortMapping) HRESULT {
         return self.vtable.Enable(self);
     }
-    pub fn get_Properties(self: *const INetSharingPortMapping, ppNSPMP: ?*?*INetSharingPortMappingProps) callconv(.@"inline") HRESULT {
+    pub inline fn get_Properties(self: *const INetSharingPortMapping, ppNSPMP: ?*?*INetSharingPortMappingProps) HRESULT {
         return self.vtable.get_Properties(self, ppNSPMP);
     }
-    pub fn Delete(self: *const INetSharingPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const INetSharingPortMapping) HRESULT {
         return self.vtable.Delete(self);
     }
 };
@@ -2764,12 +2773,12 @@ pub const INetSharingPortMappingCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetSharingPortMappingCollection,
             pVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetSharingPortMappingCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -2777,10 +2786,10 @@ pub const INetSharingPortMappingCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const INetSharingPortMappingCollection, pVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetSharingPortMappingCollection, pVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pVal);
     }
-    pub fn get_Count(self: *const INetSharingPortMappingCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetSharingPortMappingCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
 };
@@ -2792,42 +2801,42 @@ pub const INetSharingPortMappingProps = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const INetSharingPortMappingProps,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IPProtocol: *const fn(
+        get_IPProtocol: *const fn (
             self: *const INetSharingPortMappingProps,
             pucIPProt: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExternalPort: *const fn(
+        get_ExternalPort: *const fn (
             self: *const INetSharingPortMappingProps,
             pusPort: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InternalPort: *const fn(
+        get_InternalPort: *const fn (
             self: *const INetSharingPortMappingProps,
             pusPort: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Options: *const fn(
+        get_Options: *const fn (
             self: *const INetSharingPortMappingProps,
             pdwOptions: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetName: *const fn(
+        get_TargetName: *const fn (
             self: *const INetSharingPortMappingProps,
             pbstrTargetName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetIPAddress: *const fn(
+        get_TargetIPAddress: *const fn (
             self: *const INetSharingPortMappingProps,
             pbstrTargetIPAddress: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const INetSharingPortMappingProps,
             pbool: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -2835,28 +2844,28 @@ pub const INetSharingPortMappingProps = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const INetSharingPortMappingProps, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const INetSharingPortMappingProps, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn get_IPProtocol(self: *const INetSharingPortMappingProps, pucIPProt: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn get_IPProtocol(self: *const INetSharingPortMappingProps, pucIPProt: ?*u8) HRESULT {
         return self.vtable.get_IPProtocol(self, pucIPProt);
     }
-    pub fn get_ExternalPort(self: *const INetSharingPortMappingProps, pusPort: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExternalPort(self: *const INetSharingPortMappingProps, pusPort: ?*i32) HRESULT {
         return self.vtable.get_ExternalPort(self, pusPort);
     }
-    pub fn get_InternalPort(self: *const INetSharingPortMappingProps, pusPort: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_InternalPort(self: *const INetSharingPortMappingProps, pusPort: ?*i32) HRESULT {
         return self.vtable.get_InternalPort(self, pusPort);
     }
-    pub fn get_Options(self: *const INetSharingPortMappingProps, pdwOptions: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Options(self: *const INetSharingPortMappingProps, pdwOptions: ?*i32) HRESULT {
         return self.vtable.get_Options(self, pdwOptions);
     }
-    pub fn get_TargetName(self: *const INetSharingPortMappingProps, pbstrTargetName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetName(self: *const INetSharingPortMappingProps, pbstrTargetName: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetName(self, pbstrTargetName);
     }
-    pub fn get_TargetIPAddress(self: *const INetSharingPortMappingProps, pbstrTargetIPAddress: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetIPAddress(self: *const INetSharingPortMappingProps, pbstrTargetIPAddress: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetIPAddress(self, pbstrTargetIPAddress);
     }
-    pub fn get_Enabled(self: *const INetSharingPortMappingProps, pbool: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const INetSharingPortMappingProps, pbool: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, pbool);
     }
 };
@@ -2868,12 +2877,12 @@ pub const INetSharingPrivateConnectionCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetSharingPrivateConnectionCollection,
             pVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetSharingPrivateConnectionCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -2881,10 +2890,10 @@ pub const INetSharingPrivateConnectionCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const INetSharingPrivateConnectionCollection, pVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetSharingPrivateConnectionCollection, pVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pVal);
     }
-    pub fn get_Count(self: *const INetSharingPrivateConnectionCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetSharingPrivateConnectionCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
 };
@@ -2896,12 +2905,12 @@ pub const INetSharingPublicConnectionCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const INetSharingPublicConnectionCollection,
             pVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const INetSharingPublicConnectionCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -2909,10 +2918,10 @@ pub const INetSharingPublicConnectionCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const INetSharingPublicConnectionCollection, pVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const INetSharingPublicConnectionCollection, pVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pVal);
     }
-    pub fn get_Count(self: *const INetSharingPublicConnectionCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const INetSharingPublicConnectionCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
 };
@@ -2924,53 +2933,53 @@ pub const IStaticPortMapping = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExternalIPAddress: *const fn(
+        get_ExternalIPAddress: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExternalPort: *const fn(
+        get_ExternalPort: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InternalPort: *const fn(
+        get_InternalPort: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Protocol: *const fn(
+        get_Protocol: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InternalClient: *const fn(
+        get_InternalClient: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IStaticPortMapping,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        EditInternalClient: *const fn(
+        EditInternalClient: *const fn (
             self: *const IStaticPortMapping,
             bstrInternalClient: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Enable: *const fn(
+        Enable: *const fn (
             self: *const IStaticPortMapping,
             vb: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        EditDescription: *const fn(
+        EditDescription: *const fn (
             self: *const IStaticPortMapping,
             bstrDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        EditInternalPort: *const fn(
+        EditInternalPort: *const fn (
             self: *const IStaticPortMapping,
             lInternalPort: i32,
         ) callconv(.winapi) HRESULT,
@@ -2978,37 +2987,37 @@ pub const IStaticPortMapping = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ExternalIPAddress(self: *const IStaticPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExternalIPAddress(self: *const IStaticPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_ExternalIPAddress(self, pVal);
     }
-    pub fn get_ExternalPort(self: *const IStaticPortMapping, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExternalPort(self: *const IStaticPortMapping, pVal: ?*i32) HRESULT {
         return self.vtable.get_ExternalPort(self, pVal);
     }
-    pub fn get_InternalPort(self: *const IStaticPortMapping, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_InternalPort(self: *const IStaticPortMapping, pVal: ?*i32) HRESULT {
         return self.vtable.get_InternalPort(self, pVal);
     }
-    pub fn get_Protocol(self: *const IStaticPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Protocol(self: *const IStaticPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_Protocol(self, pVal);
     }
-    pub fn get_InternalClient(self: *const IStaticPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InternalClient(self: *const IStaticPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_InternalClient(self, pVal);
     }
-    pub fn get_Enabled(self: *const IStaticPortMapping, pVal: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const IStaticPortMapping, pVal: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, pVal);
     }
-    pub fn get_Description(self: *const IStaticPortMapping, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IStaticPortMapping, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pVal);
     }
-    pub fn EditInternalClient(self: *const IStaticPortMapping, bstrInternalClient: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn EditInternalClient(self: *const IStaticPortMapping, bstrInternalClient: ?BSTR) HRESULT {
         return self.vtable.EditInternalClient(self, bstrInternalClient);
     }
-    pub fn Enable(self: *const IStaticPortMapping, vb: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Enable(self: *const IStaticPortMapping, vb: VARIANT_BOOL) HRESULT {
         return self.vtable.Enable(self, vb);
     }
-    pub fn EditDescription(self: *const IStaticPortMapping, bstrDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn EditDescription(self: *const IStaticPortMapping, bstrDescription: ?BSTR) HRESULT {
         return self.vtable.EditDescription(self, bstrDescription);
     }
-    pub fn EditInternalPort(self: *const IStaticPortMapping, lInternalPort: i32) callconv(.@"inline") HRESULT {
+    pub inline fn EditInternalPort(self: *const IStaticPortMapping, lInternalPort: i32) HRESULT {
         return self.vtable.EditInternalPort(self, lInternalPort);
     }
 };
@@ -3020,27 +3029,27 @@ pub const IStaticPortMappingCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IStaticPortMappingCollection,
             pVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IStaticPortMappingCollection,
             lExternalPort: i32,
             bstrProtocol: ?BSTR,
             ppSPM: ?*?*IStaticPortMapping,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IStaticPortMappingCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IStaticPortMappingCollection,
             lExternalPort: i32,
             bstrProtocol: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const IStaticPortMappingCollection,
             lExternalPort: i32,
             bstrProtocol: ?BSTR,
@@ -3054,19 +3063,19 @@ pub const IStaticPortMappingCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const IStaticPortMappingCollection, pVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IStaticPortMappingCollection, pVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pVal);
     }
-    pub fn get_Item(self: *const IStaticPortMappingCollection, lExternalPort: i32, bstrProtocol: ?BSTR, ppSPM: ?*?*IStaticPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IStaticPortMappingCollection, lExternalPort: i32, bstrProtocol: ?BSTR, ppSPM: ?*?*IStaticPortMapping) HRESULT {
         return self.vtable.get_Item(self, lExternalPort, bstrProtocol, ppSPM);
     }
-    pub fn get_Count(self: *const IStaticPortMappingCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IStaticPortMappingCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
-    pub fn Remove(self: *const IStaticPortMappingCollection, lExternalPort: i32, bstrProtocol: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IStaticPortMappingCollection, lExternalPort: i32, bstrProtocol: ?BSTR) HRESULT {
         return self.vtable.Remove(self, lExternalPort, bstrProtocol);
     }
-    pub fn Add(self: *const IStaticPortMappingCollection, lExternalPort: i32, bstrProtocol: ?BSTR, lInternalPort: i32, bstrInternalClient: ?BSTR, bEnabled: VARIANT_BOOL, bstrDescription: ?BSTR, ppSPM: ?*?*IStaticPortMapping) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const IStaticPortMappingCollection, lExternalPort: i32, bstrProtocol: ?BSTR, lInternalPort: i32, bstrInternalClient: ?BSTR, bEnabled: VARIANT_BOOL, bstrDescription: ?BSTR, ppSPM: ?*?*IStaticPortMapping) HRESULT {
         return self.vtable.Add(self, lExternalPort, bstrProtocol, lInternalPort, bstrInternalClient, bEnabled, bstrDescription, ppSPM);
     }
 };
@@ -3078,17 +3087,17 @@ pub const IUPnPNAT = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StaticPortMappingCollection: *const fn(
+        get_StaticPortMappingCollection: *const fn (
             self: *const IUPnPNAT,
             ppSPMs: ?*?*IStaticPortMappingCollection,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DynamicPortMappingCollection: *const fn(
+        get_DynamicPortMappingCollection: *const fn (
             self: *const IUPnPNAT,
             ppDPMs: ?*?*IDynamicPortMappingCollection,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NATEventManager: *const fn(
+        get_NATEventManager: *const fn (
             self: *const IUPnPNAT,
             ppNEM: ?*?*INATEventManager,
         ) callconv(.winapi) HRESULT,
@@ -3096,13 +3105,13 @@ pub const IUPnPNAT = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_StaticPortMappingCollection(self: *const IUPnPNAT, ppSPMs: ?*?*IStaticPortMappingCollection) callconv(.@"inline") HRESULT {
+    pub inline fn get_StaticPortMappingCollection(self: *const IUPnPNAT, ppSPMs: ?*?*IStaticPortMappingCollection) HRESULT {
         return self.vtable.get_StaticPortMappingCollection(self, ppSPMs);
     }
-    pub fn get_DynamicPortMappingCollection(self: *const IUPnPNAT, ppDPMs: ?*?*IDynamicPortMappingCollection) callconv(.@"inline") HRESULT {
+    pub inline fn get_DynamicPortMappingCollection(self: *const IUPnPNAT, ppDPMs: ?*?*IDynamicPortMappingCollection) HRESULT {
         return self.vtable.get_DynamicPortMappingCollection(self, ppDPMs);
     }
-    pub fn get_NATEventManager(self: *const IUPnPNAT, ppNEM: ?*?*INATEventManager) callconv(.@"inline") HRESULT {
+    pub inline fn get_NATEventManager(self: *const IUPnPNAT, ppNEM: ?*?*INATEventManager) HRESULT {
         return self.vtable.get_NATEventManager(self, ppNEM);
     }
 };
@@ -3439,40 +3448,40 @@ pub const NETISO_FLAG_MAX = NETISO_FLAG.MAX;
 const CLSID_NetSharingManager_Value = Guid.initString("5c63c1ad-3956-4ff8-8486-40034758315b");
 pub const CLSID_NetSharingManager = &CLSID_NetSharingManager_Value;
 
-pub const PAC_CHANGES_CALLBACK_FN = *const fn(
+pub const PAC_CHANGES_CALLBACK_FN = *const fn (
     context: ?*anyopaque,
     pChange: ?*const INET_FIREWALL_AC_CHANGE,
 ) callconv(.winapi) void;
 
-pub const PFN_FWADDDYNAMICKEYWORDADDRESS0 = *const fn(
+pub const PFN_FWADDDYNAMICKEYWORDADDRESS0 = *const fn (
     dynamicKeywordAddress: ?*const FW_DYNAMIC_KEYWORD_ADDRESS0,
 ) callconv(.winapi) u32;
 
-pub const PFN_FWDELETEDYNAMICKEYWORDADDRESS0 = *const fn(
+pub const PFN_FWDELETEDYNAMICKEYWORDADDRESS0 = *const fn (
     dynamicKeywordAddressId: Guid,
 ) callconv(.winapi) u32;
 
-pub const PFN_FWENUMDYNAMICKEYWORDADDRESSBYID0 = *const fn(
+pub const PFN_FWENUMDYNAMICKEYWORDADDRESSBYID0 = *const fn (
     dynamicKeywordAddressId: Guid,
     dynamicKeywordAddressData: ?*?*FW_DYNAMIC_KEYWORD_ADDRESS_DATA0,
 ) callconv(.winapi) u32;
 
-pub const PFN_FWENUMDYNAMICKEYWORDADDRESSESBYTYPE0 = *const fn(
+pub const PFN_FWENUMDYNAMICKEYWORDADDRESSESBYTYPE0 = *const fn (
     flags: u32,
     dynamicKeywordAddressData: ?*?*FW_DYNAMIC_KEYWORD_ADDRESS_DATA0,
 ) callconv(.winapi) u32;
 
-pub const PFN_FWFREEDYNAMICKEYWORDADDRESSDATA0 = *const fn(
+pub const PFN_FWFREEDYNAMICKEYWORDADDRESSDATA0 = *const fn (
     dynamicKeywordAddressData: ?*FW_DYNAMIC_KEYWORD_ADDRESS_DATA0,
 ) callconv(.winapi) u32;
 
-pub const PFN_FWUPDATEDYNAMICKEYWORDADDRESS0 = *const fn(
+pub const PFN_FWUPDATEDYNAMICKEYWORDADDRESS0 = *const fn (
     dynamicKeywordAddressId: Guid,
     updatedAddresses: ?[*:0]const u16,
     append: BOOL,
 ) callconv(.winapi) u32;
 
-pub const PNETISO_EDP_ID_CALLBACK_FN = *const fn(
+pub const PNETISO_EDP_ID_CALLBACK_FN = *const fn (
     context: ?*anyopaque,
     wszEnterpriseId: ?[*:0]const u16,
     dwErr: u32,
@@ -3495,36 +3504,43 @@ pub const ICSSHARINGTYPE_PRIVATE = SHARINGCONNECTIONTYPE.RIVATE;
 const CLSID_UPnPNAT_Value = Guid.initString("ae1e00aa-3fd5-403c-8a27-2bbdc30cd0e1");
 pub const CLSID_UPnPNAT = &CLSID_UPnPNAT_Value;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (11)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BSTR = *u16;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const SID = @import("../security.zig").SID;
-const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
-const VARIANT = @import("../system/com.zig").VARIANT;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PAC_CHANGES_CALLBACK_FN")) { _ = PAC_CHANGES_CALLBACK_FN; }
-    if (@hasDecl(@This(), "PFN_FWADDDYNAMICKEYWORDADDRESS0")) { _ = PFN_FWADDDYNAMICKEYWORDADDRESS0; }
-    if (@hasDecl(@This(), "PFN_FWDELETEDYNAMICKEYWORDADDRESS0")) { _ = PFN_FWDELETEDYNAMICKEYWORDADDRESS0; }
-    if (@hasDecl(@This(), "PFN_FWENUMDYNAMICKEYWORDADDRESSBYID0")) { _ = PFN_FWENUMDYNAMICKEYWORDADDRESSBYID0; }
-    if (@hasDecl(@This(), "PFN_FWENUMDYNAMICKEYWORDADDRESSESBYTYPE0")) { _ = PFN_FWENUMDYNAMICKEYWORDADDRESSESBYTYPE0; }
-    if (@hasDecl(@This(), "PFN_FWFREEDYNAMICKEYWORDADDRESSDATA0")) { _ = PFN_FWFREEDYNAMICKEYWORDADDRESSDATA0; }
-    if (@hasDecl(@This(), "PFN_FWUPDATEDYNAMICKEYWORDADDRESS0")) { _ = PFN_FWUPDATEDYNAMICKEYWORDADDRESS0; }
-    if (@hasDecl(@This(), "PNETISO_EDP_ID_CALLBACK_FN")) { _ = PNETISO_EDP_ID_CALLBACK_FN; }
+    if (@hasDecl(@This(), "PAC_CHANGES_CALLBACK_FN")) {
+        _ = PAC_CHANGES_CALLBACK_FN;
+    }
+    if (@hasDecl(@This(), "PFN_FWADDDYNAMICKEYWORDADDRESS0")) {
+        _ = PFN_FWADDDYNAMICKEYWORDADDRESS0;
+    }
+    if (@hasDecl(@This(), "PFN_FWDELETEDYNAMICKEYWORDADDRESS0")) {
+        _ = PFN_FWDELETEDYNAMICKEYWORDADDRESS0;
+    }
+    if (@hasDecl(@This(), "PFN_FWENUMDYNAMICKEYWORDADDRESSBYID0")) {
+        _ = PFN_FWENUMDYNAMICKEYWORDADDRESSBYID0;
+    }
+    if (@hasDecl(@This(), "PFN_FWENUMDYNAMICKEYWORDADDRESSESBYTYPE0")) {
+        _ = PFN_FWENUMDYNAMICKEYWORDADDRESSESBYTYPE0;
+    }
+    if (@hasDecl(@This(), "PFN_FWFREEDYNAMICKEYWORDADDRESSDATA0")) {
+        _ = PFN_FWFREEDYNAMICKEYWORDADDRESSDATA0;
+    }
+    if (@hasDecl(@This(), "PFN_FWUPDATEDYNAMICKEYWORDADDRESS0")) {
+        _ = PFN_FWUPDATEDYNAMICKEYWORDADDRESS0;
+    }
+    if (@hasDecl(@This(), "PNETISO_EDP_ID_CALLBACK_FN")) {
+        _ = PNETISO_EDP_ID_CALLBACK_FN;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

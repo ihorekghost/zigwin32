@@ -45,7 +45,7 @@ pub const STGTY_REPEAT = @as(i32, 256);
 //--------------------------------------------------------------------------------
 // Section: Types (244)
 //--------------------------------------------------------------------------------
-pub const ADVANCED_FEATURE_FLAGS = packed struct(u16) {
+pub const ADVANCED_FEATURE_FLAGS = bitpack struct(u16) {
     AUTO: u1 = 0,
     STATIC: u1 = 0,
     EMBEDDED: u1 = 0,
@@ -143,72 +143,72 @@ pub const IID_AsyncIAdviseSink = &IID_AsyncIAdviseSink_Value;
 pub const AsyncIAdviseSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_OnDataChange: *const fn(
+        Begin_OnDataChange: *const fn (
             self: *const AsyncIAdviseSink,
             pFormatetc: ?*FORMATETC,
             pStgmed: ?*STGMEDIUM,
         ) callconv(.winapi) void,
-        Finish_OnDataChange: *const fn(
+        Finish_OnDataChange: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
-        Begin_OnViewChange: *const fn(
+        Begin_OnViewChange: *const fn (
             self: *const AsyncIAdviseSink,
             dwAspect: u32,
             lindex: i32,
         ) callconv(.winapi) void,
-        Finish_OnViewChange: *const fn(
+        Finish_OnViewChange: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
-        Begin_OnRename: *const fn(
+        Begin_OnRename: *const fn (
             self: *const AsyncIAdviseSink,
             pmk: ?*IMoniker,
         ) callconv(.winapi) void,
-        Finish_OnRename: *const fn(
+        Finish_OnRename: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
-        Begin_OnSave: *const fn(
+        Begin_OnSave: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
-        Finish_OnSave: *const fn(
+        Finish_OnSave: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
-        Begin_OnClose: *const fn(
+        Begin_OnClose: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
-        Finish_OnClose: *const fn(
+        Finish_OnClose: *const fn (
             self: *const AsyncIAdviseSink,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_OnDataChange(self: *const AsyncIAdviseSink, pFormatetc: ?*FORMATETC, pStgmed: ?*STGMEDIUM) callconv(.@"inline") void {
+    pub inline fn Begin_OnDataChange(self: *const AsyncIAdviseSink, pFormatetc: ?*FORMATETC, pStgmed: ?*STGMEDIUM) void {
         return self.vtable.Begin_OnDataChange(self, pFormatetc, pStgmed);
     }
-    pub fn Finish_OnDataChange(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Finish_OnDataChange(self: *const AsyncIAdviseSink) void {
         return self.vtable.Finish_OnDataChange(self);
     }
-    pub fn Begin_OnViewChange(self: *const AsyncIAdviseSink, dwAspect: u32, lindex: i32) callconv(.@"inline") void {
+    pub inline fn Begin_OnViewChange(self: *const AsyncIAdviseSink, dwAspect: u32, lindex: i32) void {
         return self.vtable.Begin_OnViewChange(self, dwAspect, lindex);
     }
-    pub fn Finish_OnViewChange(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Finish_OnViewChange(self: *const AsyncIAdviseSink) void {
         return self.vtable.Finish_OnViewChange(self);
     }
-    pub fn Begin_OnRename(self: *const AsyncIAdviseSink, pmk: ?*IMoniker) callconv(.@"inline") void {
+    pub inline fn Begin_OnRename(self: *const AsyncIAdviseSink, pmk: ?*IMoniker) void {
         return self.vtable.Begin_OnRename(self, pmk);
     }
-    pub fn Finish_OnRename(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Finish_OnRename(self: *const AsyncIAdviseSink) void {
         return self.vtable.Finish_OnRename(self);
     }
-    pub fn Begin_OnSave(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Begin_OnSave(self: *const AsyncIAdviseSink) void {
         return self.vtable.Begin_OnSave(self);
     }
-    pub fn Finish_OnSave(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Finish_OnSave(self: *const AsyncIAdviseSink) void {
         return self.vtable.Finish_OnSave(self);
     }
-    pub fn Begin_OnClose(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Begin_OnClose(self: *const AsyncIAdviseSink) void {
         return self.vtable.Begin_OnClose(self);
     }
-    pub fn Finish_OnClose(self: *const AsyncIAdviseSink) callconv(.@"inline") void {
+    pub inline fn Finish_OnClose(self: *const AsyncIAdviseSink) void {
         return self.vtable.Finish_OnClose(self);
     }
 };
@@ -218,21 +218,21 @@ pub const IID_AsyncIAdviseSink2 = &IID_AsyncIAdviseSink2_Value;
 pub const AsyncIAdviseSink2 = extern union {
     pub const VTable = extern struct {
         base: AsyncIAdviseSink.VTable,
-        Begin_OnLinkSrcChange: *const fn(
+        Begin_OnLinkSrcChange: *const fn (
             self: *const AsyncIAdviseSink2,
             pmk: ?*IMoniker,
         ) callconv(.winapi) void,
-        Finish_OnLinkSrcChange: *const fn(
+        Finish_OnLinkSrcChange: *const fn (
             self: *const AsyncIAdviseSink2,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     AsyncIAdviseSink: AsyncIAdviseSink,
     IUnknown: IUnknown,
-    pub fn Begin_OnLinkSrcChange(self: *const AsyncIAdviseSink2, pmk: ?*IMoniker) callconv(.@"inline") void {
+    pub inline fn Begin_OnLinkSrcChange(self: *const AsyncIAdviseSink2, pmk: ?*IMoniker) void {
         return self.vtable.Begin_OnLinkSrcChange(self, pmk);
     }
-    pub fn Finish_OnLinkSrcChange(self: *const AsyncIAdviseSink2) callconv(.@"inline") void {
+    pub inline fn Finish_OnLinkSrcChange(self: *const AsyncIAdviseSink2) void {
         return self.vtable.Finish_OnLinkSrcChange(self);
     }
 };
@@ -242,22 +242,22 @@ pub const IID_AsyncIMultiQI = &IID_AsyncIMultiQI_Value;
 pub const AsyncIMultiQI = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_QueryMultipleInterfaces: *const fn(
+        Begin_QueryMultipleInterfaces: *const fn (
             self: *const AsyncIMultiQI,
             cMQIs: u32,
             pMQIs: [*]MULTI_QI,
         ) callconv(.winapi) HRESULT,
-        Finish_QueryMultipleInterfaces: *const fn(
+        Finish_QueryMultipleInterfaces: *const fn (
             self: *const AsyncIMultiQI,
             pMQIs: ?*MULTI_QI,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_QueryMultipleInterfaces(self: *const AsyncIMultiQI, cMQIs: u32, pMQIs: [*]MULTI_QI) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_QueryMultipleInterfaces(self: *const AsyncIMultiQI, cMQIs: u32, pMQIs: [*]MULTI_QI) HRESULT {
         return self.vtable.Begin_QueryMultipleInterfaces(self, cMQIs, pMQIs);
     }
-    pub fn Finish_QueryMultipleInterfaces(self: *const AsyncIMultiQI, pMQIs: ?*MULTI_QI) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_QueryMultipleInterfaces(self: *const AsyncIMultiQI, pMQIs: ?*MULTI_QI) HRESULT {
         return self.vtable.Finish_QueryMultipleInterfaces(self, pMQIs);
     }
 };
@@ -267,36 +267,36 @@ pub const IID_AsyncIPipeByte = &IID_AsyncIPipeByte_Value;
 pub const AsyncIPipeByte = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_Pull: *const fn(
+        Begin_Pull: *const fn (
             self: *const AsyncIPipeByte,
             cRequest: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Pull: *const fn(
+        Finish_Pull: *const fn (
             self: *const AsyncIPipeByte,
             buf: [*:0]u8,
             pcReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Begin_Push: *const fn(
+        Begin_Push: *const fn (
             self: *const AsyncIPipeByte,
             buf: [*:0]u8,
             cSent: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Push: *const fn(
+        Finish_Push: *const fn (
             self: *const AsyncIPipeByte,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_Pull(self: *const AsyncIPipeByte, cRequest: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Pull(self: *const AsyncIPipeByte, cRequest: u32) HRESULT {
         return self.vtable.Begin_Pull(self, cRequest);
     }
-    pub fn Finish_Pull(self: *const AsyncIPipeByte, buf: [*:0]u8, pcReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Pull(self: *const AsyncIPipeByte, buf: [*:0]u8, pcReturned: ?*u32) HRESULT {
         return self.vtable.Finish_Pull(self, buf, pcReturned);
     }
-    pub fn Begin_Push(self: *const AsyncIPipeByte, buf: [*:0]u8, cSent: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Push(self: *const AsyncIPipeByte, buf: [*:0]u8, cSent: u32) HRESULT {
         return self.vtable.Begin_Push(self, buf, cSent);
     }
-    pub fn Finish_Push(self: *const AsyncIPipeByte) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Push(self: *const AsyncIPipeByte) HRESULT {
         return self.vtable.Finish_Push(self);
     }
 };
@@ -306,36 +306,36 @@ pub const IID_AsyncIPipeDouble = &IID_AsyncIPipeDouble_Value;
 pub const AsyncIPipeDouble = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_Pull: *const fn(
+        Begin_Pull: *const fn (
             self: *const AsyncIPipeDouble,
             cRequest: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Pull: *const fn(
+        Finish_Pull: *const fn (
             self: *const AsyncIPipeDouble,
             buf: [*]f64,
             pcReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Begin_Push: *const fn(
+        Begin_Push: *const fn (
             self: *const AsyncIPipeDouble,
             buf: [*]f64,
             cSent: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Push: *const fn(
+        Finish_Push: *const fn (
             self: *const AsyncIPipeDouble,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_Pull(self: *const AsyncIPipeDouble, cRequest: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Pull(self: *const AsyncIPipeDouble, cRequest: u32) HRESULT {
         return self.vtable.Begin_Pull(self, cRequest);
     }
-    pub fn Finish_Pull(self: *const AsyncIPipeDouble, buf: [*]f64, pcReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Pull(self: *const AsyncIPipeDouble, buf: [*]f64, pcReturned: ?*u32) HRESULT {
         return self.vtable.Finish_Pull(self, buf, pcReturned);
     }
-    pub fn Begin_Push(self: *const AsyncIPipeDouble, buf: [*]f64, cSent: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Push(self: *const AsyncIPipeDouble, buf: [*]f64, cSent: u32) HRESULT {
         return self.vtable.Begin_Push(self, buf, cSent);
     }
-    pub fn Finish_Push(self: *const AsyncIPipeDouble) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Push(self: *const AsyncIPipeDouble) HRESULT {
         return self.vtable.Finish_Push(self);
     }
 };
@@ -345,36 +345,36 @@ pub const IID_AsyncIPipeLong = &IID_AsyncIPipeLong_Value;
 pub const AsyncIPipeLong = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_Pull: *const fn(
+        Begin_Pull: *const fn (
             self: *const AsyncIPipeLong,
             cRequest: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Pull: *const fn(
+        Finish_Pull: *const fn (
             self: *const AsyncIPipeLong,
             buf: [*]i32,
             pcReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Begin_Push: *const fn(
+        Begin_Push: *const fn (
             self: *const AsyncIPipeLong,
             buf: [*]i32,
             cSent: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Push: *const fn(
+        Finish_Push: *const fn (
             self: *const AsyncIPipeLong,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_Pull(self: *const AsyncIPipeLong, cRequest: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Pull(self: *const AsyncIPipeLong, cRequest: u32) HRESULT {
         return self.vtable.Begin_Pull(self, cRequest);
     }
-    pub fn Finish_Pull(self: *const AsyncIPipeLong, buf: [*]i32, pcReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Pull(self: *const AsyncIPipeLong, buf: [*]i32, pcReturned: ?*u32) HRESULT {
         return self.vtable.Finish_Pull(self, buf, pcReturned);
     }
-    pub fn Begin_Push(self: *const AsyncIPipeLong, buf: [*]i32, cSent: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Push(self: *const AsyncIPipeLong, buf: [*]i32, cSent: u32) HRESULT {
         return self.vtable.Begin_Push(self, buf, cSent);
     }
-    pub fn Finish_Push(self: *const AsyncIPipeLong) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Push(self: *const AsyncIPipeLong) HRESULT {
         return self.vtable.Finish_Push(self);
     }
 };
@@ -384,45 +384,45 @@ pub const IID_AsyncIUnknown = &IID_AsyncIUnknown_Value;
 pub const AsyncIUnknown = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_QueryInterface: *const fn(
+        Begin_QueryInterface: *const fn (
             self: *const AsyncIUnknown,
             riid: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        Finish_QueryInterface: *const fn(
+        Finish_QueryInterface: *const fn (
             self: *const AsyncIUnknown,
             ppvObject: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        Begin_AddRef: *const fn(
+        Begin_AddRef: *const fn (
             self: *const AsyncIUnknown,
         ) callconv(.winapi) HRESULT,
-        Finish_AddRef: *const fn(
+        Finish_AddRef: *const fn (
             self: *const AsyncIUnknown,
         ) callconv(.winapi) u32,
-        Begin_Release: *const fn(
+        Begin_Release: *const fn (
             self: *const AsyncIUnknown,
         ) callconv(.winapi) HRESULT,
-        Finish_Release: *const fn(
+        Finish_Release: *const fn (
             self: *const AsyncIUnknown,
         ) callconv(.winapi) u32,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_QueryInterface(self: *const AsyncIUnknown, riid: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_QueryInterface(self: *const AsyncIUnknown, riid: ?*const Guid) HRESULT {
         return self.vtable.Begin_QueryInterface(self, riid);
     }
-    pub fn Finish_QueryInterface(self: *const AsyncIUnknown, ppvObject: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_QueryInterface(self: *const AsyncIUnknown, ppvObject: ?*?*anyopaque) HRESULT {
         return self.vtable.Finish_QueryInterface(self, ppvObject);
     }
-    pub fn Begin_AddRef(self: *const AsyncIUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_AddRef(self: *const AsyncIUnknown) HRESULT {
         return self.vtable.Begin_AddRef(self);
     }
-    pub fn Finish_AddRef(self: *const AsyncIUnknown) callconv(.@"inline") u32 {
+    pub inline fn Finish_AddRef(self: *const AsyncIUnknown) u32 {
         return self.vtable.Finish_AddRef(self);
     }
-    pub fn Begin_Release(self: *const AsyncIUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Release(self: *const AsyncIUnknown) HRESULT {
         return self.vtable.Begin_Release(self);
     }
-    pub fn Finish_Release(self: *const AsyncIUnknown) callconv(.@"inline") u32 {
+    pub inline fn Finish_Release(self: *const AsyncIUnknown) u32 {
         return self.vtable.Finish_Release(self);
     }
 };
@@ -548,7 +548,7 @@ pub const CATEGORYINFO = extern struct {
     szDescription: [128]u16,
 };
 
-pub const CLSCTX = packed struct(u32) {
+pub const CLSCTX = bitpack struct(u32) {
     INPROC_SERVER: u1 = 0,
     INPROC_HANDLER: u1 = 0,
     LOCAL_SERVER: u1 = 0,
@@ -689,7 +689,7 @@ pub const COAUTHINFO = extern struct {
     dwCapabilities: u32,
 };
 
-pub const COINIT = packed struct(u32) {
+pub const COINIT = bitpack struct(u32) {
     _0: u1 = 0,
     APARTMENTTHREADED: u1 = 0,
     DISABLE_OLE1DDE: u1 = 0,
@@ -724,7 +724,7 @@ pub const COINIT = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const COINIT_APARTMENTTHREADED = COINIT{ .APARTMENTTHREADED = 1 };
-pub const COINIT_MULTITHREADED = COINIT{ };
+pub const COINIT_MULTITHREADED = COINIT{};
 pub const COINIT_DISABLE_OLE1DDE = COINIT{ .DISABLE_OLE1DDE = 1 };
 pub const COINIT_SPEED_OVER_MEMORY = COINIT{ .SPEED_OVER_MEMORY = 1 };
 
@@ -842,7 +842,7 @@ pub const DESCKIND_TYPECOMP = DESCKIND.TYPECOMP;
 pub const DESCKIND_IMPLICITAPPOBJ = DESCKIND.IMPLICITAPPOBJ;
 pub const DESCKIND_MAX = DESCKIND.MAX;
 
-pub const DISPATCH_FLAGS = packed struct(u16) {
+pub const DISPATCH_FLAGS = bitpack struct(u16) {
     METHOD: u1 = 0,
     PROPERTYGET: u1 = 0,
     PROPERTYPUT: u1 = 0,
@@ -1143,7 +1143,7 @@ pub const IID_IActivationFilter = &IID_IActivationFilter_Value;
 pub const IActivationFilter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        HandleActivation: *const fn(
+        HandleActivation: *const fn (
             self: *const IActivationFilter,
             dwActivationType: u32,
             rclsid: ?*const Guid,
@@ -1152,7 +1152,7 @@ pub const IActivationFilter = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn HandleActivation(self: *const IActivationFilter, dwActivationType: u32, rclsid: ?*const Guid, pReplacementClsId: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn HandleActivation(self: *const IActivationFilter, dwActivationType: u32, rclsid: ?*const Guid, pReplacementClsId: ?*Guid) HRESULT {
         return self.vtable.HandleActivation(self, dwActivationType, rclsid, pReplacementClsId);
     }
 };
@@ -1162,22 +1162,22 @@ pub const IID_IAddrExclusionControl = &IID_IAddrExclusionControl_Value;
 pub const IAddrExclusionControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrentAddrExclusionList: *const fn(
+        GetCurrentAddrExclusionList: *const fn (
             self: *const IAddrExclusionControl,
             riid: ?*const Guid,
             ppEnumerator: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        UpdateAddrExclusionList: *const fn(
+        UpdateAddrExclusionList: *const fn (
             self: *const IAddrExclusionControl,
             pEnumerator: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrentAddrExclusionList(self: *const IAddrExclusionControl, riid: ?*const Guid, ppEnumerator: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentAddrExclusionList(self: *const IAddrExclusionControl, riid: ?*const Guid, ppEnumerator: ?*?*anyopaque) HRESULT {
         return self.vtable.GetCurrentAddrExclusionList(self, riid, ppEnumerator);
     }
-    pub fn UpdateAddrExclusionList(self: *const IAddrExclusionControl, pEnumerator: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateAddrExclusionList(self: *const IAddrExclusionControl, pEnumerator: ?*IUnknown) HRESULT {
         return self.vtable.UpdateAddrExclusionList(self, pEnumerator);
     }
 };
@@ -1187,19 +1187,19 @@ pub const IID_IAddrTrackingControl = &IID_IAddrTrackingControl_Value;
 pub const IAddrTrackingControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EnableCOMDynamicAddrTracking: *const fn(
+        EnableCOMDynamicAddrTracking: *const fn (
             self: *const IAddrTrackingControl,
         ) callconv(.winapi) HRESULT,
-        DisableCOMDynamicAddrTracking: *const fn(
+        DisableCOMDynamicAddrTracking: *const fn (
             self: *const IAddrTrackingControl,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EnableCOMDynamicAddrTracking(self: *const IAddrTrackingControl) callconv(.@"inline") HRESULT {
+    pub inline fn EnableCOMDynamicAddrTracking(self: *const IAddrTrackingControl) HRESULT {
         return self.vtable.EnableCOMDynamicAddrTracking(self);
     }
-    pub fn DisableCOMDynamicAddrTracking(self: *const IAddrTrackingControl) callconv(.@"inline") HRESULT {
+    pub inline fn DisableCOMDynamicAddrTracking(self: *const IAddrTrackingControl) HRESULT {
         return self.vtable.DisableCOMDynamicAddrTracking(self);
     }
 };
@@ -1210,42 +1210,42 @@ pub const IID_IAdviseSink = &IID_IAdviseSink_Value;
 pub const IAdviseSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnDataChange: *const fn(
+        OnDataChange: *const fn (
             self: *const IAdviseSink,
             pFormatetc: ?*FORMATETC,
             pStgmed: ?*STGMEDIUM,
         ) callconv(.winapi) void,
-        OnViewChange: *const fn(
+        OnViewChange: *const fn (
             self: *const IAdviseSink,
             dwAspect: u32,
             lindex: i32,
         ) callconv(.winapi) void,
-        OnRename: *const fn(
+        OnRename: *const fn (
             self: *const IAdviseSink,
             pmk: ?*IMoniker,
         ) callconv(.winapi) void,
-        OnSave: *const fn(
+        OnSave: *const fn (
             self: *const IAdviseSink,
         ) callconv(.winapi) void,
-        OnClose: *const fn(
+        OnClose: *const fn (
             self: *const IAdviseSink,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnDataChange(self: *const IAdviseSink, pFormatetc: ?*FORMATETC, pStgmed: ?*STGMEDIUM) callconv(.@"inline") void {
+    pub inline fn OnDataChange(self: *const IAdviseSink, pFormatetc: ?*FORMATETC, pStgmed: ?*STGMEDIUM) void {
         return self.vtable.OnDataChange(self, pFormatetc, pStgmed);
     }
-    pub fn OnViewChange(self: *const IAdviseSink, dwAspect: u32, lindex: i32) callconv(.@"inline") void {
+    pub inline fn OnViewChange(self: *const IAdviseSink, dwAspect: u32, lindex: i32) void {
         return self.vtable.OnViewChange(self, dwAspect, lindex);
     }
-    pub fn OnRename(self: *const IAdviseSink, pmk: ?*IMoniker) callconv(.@"inline") void {
+    pub inline fn OnRename(self: *const IAdviseSink, pmk: ?*IMoniker) void {
         return self.vtable.OnRename(self, pmk);
     }
-    pub fn OnSave(self: *const IAdviseSink) callconv(.@"inline") void {
+    pub inline fn OnSave(self: *const IAdviseSink) void {
         return self.vtable.OnSave(self);
     }
-    pub fn OnClose(self: *const IAdviseSink) callconv(.@"inline") void {
+    pub inline fn OnClose(self: *const IAdviseSink) void {
         return self.vtable.OnClose(self);
     }
 };
@@ -1256,7 +1256,7 @@ pub const IID_IAdviseSink2 = &IID_IAdviseSink2_Value;
 pub const IAdviseSink2 = extern union {
     pub const VTable = extern struct {
         base: IAdviseSink.VTable,
-        OnLinkSrcChange: *const fn(
+        OnLinkSrcChange: *const fn (
             self: *const IAdviseSink2,
             pmk: ?*IMoniker,
         ) callconv(.winapi) void,
@@ -1264,7 +1264,7 @@ pub const IAdviseSink2 = extern union {
     vtable: *const VTable,
     IAdviseSink: IAdviseSink,
     IUnknown: IUnknown,
-    pub fn OnLinkSrcChange(self: *const IAdviseSink2, pmk: ?*IMoniker) callconv(.@"inline") void {
+    pub inline fn OnLinkSrcChange(self: *const IAdviseSink2, pmk: ?*IMoniker) void {
         return self.vtable.OnLinkSrcChange(self, pmk);
     }
 };
@@ -1285,29 +1285,29 @@ pub const IID_IAsyncManager = &IID_IAsyncManager_Value;
 pub const IAsyncManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CompleteCall: *const fn(
+        CompleteCall: *const fn (
             self: *const IAsyncManager,
             Result: HRESULT,
         ) callconv(.winapi) HRESULT,
-        GetCallContext: *const fn(
+        GetCallContext: *const fn (
             self: *const IAsyncManager,
             riid: ?*const Guid,
             pInterface: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetState: *const fn(
+        GetState: *const fn (
             self: *const IAsyncManager,
             pulStateFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CompleteCall(self: *const IAsyncManager, Result: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn CompleteCall(self: *const IAsyncManager, Result: HRESULT) HRESULT {
         return self.vtable.CompleteCall(self, Result);
     }
-    pub fn GetCallContext(self: *const IAsyncManager, riid: ?*const Guid, pInterface: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetCallContext(self: *const IAsyncManager, riid: ?*const Guid, pInterface: ?*?*anyopaque) HRESULT {
         return self.vtable.GetCallContext(self, riid, pInterface);
     }
-    pub fn GetState(self: *const IAsyncManager, pulStateFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetState(self: *const IAsyncManager, pulStateFlags: ?*u32) HRESULT {
         return self.vtable.GetState(self, pulStateFlags);
     }
 };
@@ -1317,18 +1317,18 @@ pub const IID_IAsyncRpcChannelBuffer = &IID_IAsyncRpcChannelBuffer_Value;
 pub const IAsyncRpcChannelBuffer = extern union {
     pub const VTable = extern struct {
         base: IRpcChannelBuffer2.VTable,
-        Send: *const fn(
+        Send: *const fn (
             self: *const IAsyncRpcChannelBuffer,
             pMsg: ?*RPCOLEMESSAGE,
             pSync: ?*ISynchronize,
             pulStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Receive: *const fn(
+        Receive: *const fn (
             self: *const IAsyncRpcChannelBuffer,
             pMsg: ?*RPCOLEMESSAGE,
             pulStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetDestCtxEx: *const fn(
+        GetDestCtxEx: *const fn (
             self: *const IAsyncRpcChannelBuffer,
             pMsg: ?*RPCOLEMESSAGE,
             pdwDestContext: ?*u32,
@@ -1339,13 +1339,13 @@ pub const IAsyncRpcChannelBuffer = extern union {
     IRpcChannelBuffer2: IRpcChannelBuffer2,
     IRpcChannelBuffer: IRpcChannelBuffer,
     IUnknown: IUnknown,
-    pub fn Send(self: *const IAsyncRpcChannelBuffer, pMsg: ?*RPCOLEMESSAGE, pSync: ?*ISynchronize, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Send(self: *const IAsyncRpcChannelBuffer, pMsg: ?*RPCOLEMESSAGE, pSync: ?*ISynchronize, pulStatus: ?*u32) HRESULT {
         return self.vtable.Send(self, pMsg, pSync, pulStatus);
     }
-    pub fn Receive(self: *const IAsyncRpcChannelBuffer, pMsg: ?*RPCOLEMESSAGE, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Receive(self: *const IAsyncRpcChannelBuffer, pMsg: ?*RPCOLEMESSAGE, pulStatus: ?*u32) HRESULT {
         return self.vtable.Receive(self, pMsg, pulStatus);
     }
-    pub fn GetDestCtxEx(self: *const IAsyncRpcChannelBuffer, pMsg: ?*RPCOLEMESSAGE, pdwDestContext: ?*u32, ppvDestContext: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDestCtxEx(self: *const IAsyncRpcChannelBuffer, pMsg: ?*RPCOLEMESSAGE, pdwDestContext: ?*u32, ppvDestContext: ?*?*anyopaque) HRESULT {
         return self.vtable.GetDestCtxEx(self, pMsg, pdwDestContext, ppvDestContext);
     }
 };
@@ -1355,7 +1355,7 @@ pub const IID_IAuthenticate = &IID_IAuthenticate_Value;
 pub const IAuthenticate = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Authenticate: *const fn(
+        Authenticate: *const fn (
             self: *const IAuthenticate,
             phwnd: ?*?HWND,
             pszUsername: ?*?[*:0]u16,
@@ -1364,7 +1364,7 @@ pub const IAuthenticate = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Authenticate(self: *const IAuthenticate, phwnd: ?*?HWND, pszUsername: ?*?[*:0]u16, pszPassword: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn Authenticate(self: *const IAuthenticate, phwnd: ?*?HWND, pszUsername: ?*?[*:0]u16, pszPassword: ?*?[*:0]u16) HRESULT {
         return self.vtable.Authenticate(self, phwnd, pszUsername, pszPassword);
     }
 };
@@ -1374,7 +1374,7 @@ pub const IID_IAuthenticateEx = &IID_IAuthenticateEx_Value;
 pub const IAuthenticateEx = extern union {
     pub const VTable = extern struct {
         base: IAuthenticate.VTable,
-        AuthenticateEx: *const fn(
+        AuthenticateEx: *const fn (
             self: *const IAuthenticateEx,
             phwnd: ?*?HWND,
             pszUsername: ?*?[*:0]u16,
@@ -1385,7 +1385,7 @@ pub const IAuthenticateEx = extern union {
     vtable: *const VTable,
     IAuthenticate: IAuthenticate,
     IUnknown: IUnknown,
-    pub fn AuthenticateEx(self: *const IAuthenticateEx, phwnd: ?*?HWND, pszUsername: ?*?[*:0]u16, pszPassword: ?*?[*:0]u16, pauthinfo: ?*AUTHENTICATEINFO) callconv(.@"inline") HRESULT {
+    pub inline fn AuthenticateEx(self: *const IAuthenticateEx, phwnd: ?*?HWND, pszUsername: ?*?[*:0]u16, pszPassword: ?*?[*:0]u16, pauthinfo: ?*AUTHENTICATEINFO) HRESULT {
         return self.vtable.AuthenticateEx(self, phwnd, pszUsername, pszPassword, pauthinfo);
     }
 };
@@ -1396,78 +1396,78 @@ pub const IID_IBindCtx = &IID_IBindCtx_Value;
 pub const IBindCtx = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterObjectBound: *const fn(
+        RegisterObjectBound: *const fn (
             self: *const IBindCtx,
             punk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        RevokeObjectBound: *const fn(
+        RevokeObjectBound: *const fn (
             self: *const IBindCtx,
             punk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        ReleaseBoundObjects: *const fn(
+        ReleaseBoundObjects: *const fn (
             self: *const IBindCtx,
         ) callconv(.winapi) HRESULT,
-        SetBindOptions: *const fn(
-            self: *const IBindCtx,
-            pbindopts: ?*BIND_OPTS,
-        ) callconv(.winapi) HRESULT,
-        GetBindOptions: *const fn(
+        SetBindOptions: *const fn (
             self: *const IBindCtx,
             pbindopts: ?*BIND_OPTS,
         ) callconv(.winapi) HRESULT,
-        GetRunningObjectTable: *const fn(
+        GetBindOptions: *const fn (
+            self: *const IBindCtx,
+            pbindopts: ?*BIND_OPTS,
+        ) callconv(.winapi) HRESULT,
+        GetRunningObjectTable: *const fn (
             self: *const IBindCtx,
             pprot: ?*?*IRunningObjectTable,
         ) callconv(.winapi) HRESULT,
-        RegisterObjectParam: *const fn(
+        RegisterObjectParam: *const fn (
             self: *const IBindCtx,
             pszKey: ?[*:0]u16,
             punk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetObjectParam: *const fn(
+        GetObjectParam: *const fn (
             self: *const IBindCtx,
             pszKey: ?[*:0]u16,
             ppunk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        EnumObjectParam: *const fn(
+        EnumObjectParam: *const fn (
             self: *const IBindCtx,
             ppenum: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
-        RevokeObjectParam: *const fn(
+        RevokeObjectParam: *const fn (
             self: *const IBindCtx,
             pszKey: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterObjectBound(self: *const IBindCtx, punk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterObjectBound(self: *const IBindCtx, punk: ?*IUnknown) HRESULT {
         return self.vtable.RegisterObjectBound(self, punk);
     }
-    pub fn RevokeObjectBound(self: *const IBindCtx, punk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn RevokeObjectBound(self: *const IBindCtx, punk: ?*IUnknown) HRESULT {
         return self.vtable.RevokeObjectBound(self, punk);
     }
-    pub fn ReleaseBoundObjects(self: *const IBindCtx) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseBoundObjects(self: *const IBindCtx) HRESULT {
         return self.vtable.ReleaseBoundObjects(self);
     }
-    pub fn SetBindOptions(self: *const IBindCtx, pbindopts: ?*BIND_OPTS) callconv(.@"inline") HRESULT {
+    pub inline fn SetBindOptions(self: *const IBindCtx, pbindopts: ?*BIND_OPTS) HRESULT {
         return self.vtable.SetBindOptions(self, pbindopts);
     }
-    pub fn GetBindOptions(self: *const IBindCtx, pbindopts: ?*BIND_OPTS) callconv(.@"inline") HRESULT {
+    pub inline fn GetBindOptions(self: *const IBindCtx, pbindopts: ?*BIND_OPTS) HRESULT {
         return self.vtable.GetBindOptions(self, pbindopts);
     }
-    pub fn GetRunningObjectTable(self: *const IBindCtx, pprot: ?*?*IRunningObjectTable) callconv(.@"inline") HRESULT {
+    pub inline fn GetRunningObjectTable(self: *const IBindCtx, pprot: ?*?*IRunningObjectTable) HRESULT {
         return self.vtable.GetRunningObjectTable(self, pprot);
     }
-    pub fn RegisterObjectParam(self: *const IBindCtx, pszKey: ?[*:0]u16, punk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterObjectParam(self: *const IBindCtx, pszKey: ?[*:0]u16, punk: ?*IUnknown) HRESULT {
         return self.vtable.RegisterObjectParam(self, pszKey, punk);
     }
-    pub fn GetObjectParam(self: *const IBindCtx, pszKey: ?[*:0]u16, ppunk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjectParam(self: *const IBindCtx, pszKey: ?[*:0]u16, ppunk: ?*?*IUnknown) HRESULT {
         return self.vtable.GetObjectParam(self, pszKey, ppunk);
     }
-    pub fn EnumObjectParam(self: *const IBindCtx, ppenum: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn EnumObjectParam(self: *const IBindCtx, ppenum: ?*?*IEnumString) HRESULT {
         return self.vtable.EnumObjectParam(self, ppenum);
     }
-    pub fn RevokeObjectParam(self: *const IBindCtx, pszKey: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn RevokeObjectParam(self: *const IBindCtx, pszKey: ?[*:0]u16) HRESULT {
         return self.vtable.RevokeObjectParam(self, pszKey);
     }
 };
@@ -1477,14 +1477,14 @@ pub const IID_IBindHost = &IID_IBindHost_Value;
 pub const IBindHost = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateMoniker: *const fn(
+        CreateMoniker: *const fn (
             self: *const IBindHost,
             szName: ?[*:0]u16,
             pBC: ?*IBindCtx,
             ppmk: ?*?*IMoniker,
             dwReserved: u32,
         ) callconv(.winapi) HRESULT,
-        MonikerBindToStorage: *const fn(
+        MonikerBindToStorage: *const fn (
             self: *const IBindHost,
             pMk: ?*IMoniker,
             pBC: ?*IBindCtx,
@@ -1492,7 +1492,7 @@ pub const IBindHost = extern union {
             riid: ?*const Guid,
             ppvObj: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        MonikerBindToObject: *const fn(
+        MonikerBindToObject: *const fn (
             self: *const IBindHost,
             pMk: ?*IMoniker,
             pBC: ?*IBindCtx,
@@ -1503,13 +1503,13 @@ pub const IBindHost = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateMoniker(self: *const IBindHost, szName: ?[*:0]u16, pBC: ?*IBindCtx, ppmk: ?*?*IMoniker, dwReserved: u32) callconv(.@"inline") HRESULT {
+    pub inline fn CreateMoniker(self: *const IBindHost, szName: ?[*:0]u16, pBC: ?*IBindCtx, ppmk: ?*?*IMoniker, dwReserved: u32) HRESULT {
         return self.vtable.CreateMoniker(self, szName, pBC, ppmk, dwReserved);
     }
-    pub fn MonikerBindToStorage(self: *const IBindHost, pMk: ?*IMoniker, pBC: ?*IBindCtx, pBSC: ?*IBindStatusCallback, riid: ?*const Guid, ppvObj: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn MonikerBindToStorage(self: *const IBindHost, pMk: ?*IMoniker, pBC: ?*IBindCtx, pBSC: ?*IBindStatusCallback, riid: ?*const Guid, ppvObj: ?*?*anyopaque) HRESULT {
         return self.vtable.MonikerBindToStorage(self, pMk, pBC, pBSC, riid, ppvObj);
     }
-    pub fn MonikerBindToObject(self: *const IBindHost, pMk: ?*IMoniker, pBC: ?*IBindCtx, pBSC: ?*IBindStatusCallback, riid: ?*const Guid, ppvObj: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn MonikerBindToObject(self: *const IBindHost, pMk: ?*IMoniker, pBC: ?*IBindCtx, pBSC: ?*IBindStatusCallback, riid: ?*const Guid, ppvObj: ?*?*anyopaque) HRESULT {
         return self.vtable.MonikerBindToObject(self, pMk, pBC, pBSC, riid, ppvObj);
     }
 };
@@ -1519,24 +1519,24 @@ pub const IID_IBinding = &IID_IBinding_Value;
 pub const IBinding = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Abort: *const fn(
+        Abort: *const fn (
             self: *const IBinding,
         ) callconv(.winapi) HRESULT,
-        Suspend: *const fn(
+        Suspend: *const fn (
             self: *const IBinding,
         ) callconv(.winapi) HRESULT,
-        Resume: *const fn(
+        Resume: *const fn (
             self: *const IBinding,
         ) callconv(.winapi) HRESULT,
-        SetPriority: *const fn(
+        SetPriority: *const fn (
             self: *const IBinding,
             nPriority: i32,
         ) callconv(.winapi) HRESULT,
-        GetPriority: *const fn(
+        GetPriority: *const fn (
             self: *const IBinding,
             pnPriority: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetBindResult: *const fn(
+        GetBindResult: *const fn (
             self: *const IBinding,
             pclsidProtocol: ?*Guid,
             pdwResult: ?*u32,
@@ -1546,22 +1546,22 @@ pub const IBinding = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Abort(self: *const IBinding) callconv(.@"inline") HRESULT {
+    pub inline fn Abort(self: *const IBinding) HRESULT {
         return self.vtable.Abort(self);
     }
-    pub fn Suspend(self: *const IBinding) callconv(.@"inline") HRESULT {
+    pub inline fn Suspend(self: *const IBinding) HRESULT {
         return self.vtable.Suspend(self);
     }
-    pub fn Resume(self: *const IBinding) callconv(.@"inline") HRESULT {
+    pub inline fn Resume(self: *const IBinding) HRESULT {
         return self.vtable.Resume(self);
     }
-    pub fn SetPriority(self: *const IBinding, nPriority: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetPriority(self: *const IBinding, nPriority: i32) HRESULT {
         return self.vtable.SetPriority(self, nPriority);
     }
-    pub fn GetPriority(self: *const IBinding, pnPriority: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPriority(self: *const IBinding, pnPriority: ?*i32) HRESULT {
         return self.vtable.GetPriority(self, pnPriority);
     }
-    pub fn GetBindResult(self: *const IBinding, pclsidProtocol: ?*Guid, pdwResult: ?*u32, pszResult: ?*?[*:0]u16, pdwReserved: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetBindResult(self: *const IBinding, pclsidProtocol: ?*Guid, pdwResult: ?*u32, pszResult: ?*?[*:0]u16, pdwReserved: ?*u32) HRESULT {
         return self.vtable.GetBindResult(self, pclsidProtocol, pdwResult, pszResult, pdwReserved);
     }
 };
@@ -1571,44 +1571,44 @@ pub const IID_IBindStatusCallback = &IID_IBindStatusCallback_Value;
 pub const IBindStatusCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnStartBinding: *const fn(
+        OnStartBinding: *const fn (
             self: *const IBindStatusCallback,
             dwReserved: u32,
             pib: ?*IBinding,
         ) callconv(.winapi) HRESULT,
-        GetPriority: *const fn(
+        GetPriority: *const fn (
             self: *const IBindStatusCallback,
             pnPriority: ?*i32,
         ) callconv(.winapi) HRESULT,
-        OnLowResource: *const fn(
+        OnLowResource: *const fn (
             self: *const IBindStatusCallback,
             reserved: u32,
         ) callconv(.winapi) HRESULT,
-        OnProgress: *const fn(
+        OnProgress: *const fn (
             self: *const IBindStatusCallback,
             ulProgress: u32,
             ulProgressMax: u32,
             ulStatusCode: u32,
             szStatusText: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        OnStopBinding: *const fn(
+        OnStopBinding: *const fn (
             self: *const IBindStatusCallback,
             hresult: HRESULT,
             szError: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetBindInfo: *const fn(
+        GetBindInfo: *const fn (
             self: *const IBindStatusCallback,
             grfBINDF: ?*u32,
             pbindinfo: ?*BINDINFO,
         ) callconv(.winapi) HRESULT,
-        OnDataAvailable: *const fn(
+        OnDataAvailable: *const fn (
             self: *const IBindStatusCallback,
             grfBSCF: u32,
             dwSize: u32,
             pformatetc: ?*FORMATETC,
             pstgmed: ?*STGMEDIUM,
         ) callconv(.winapi) HRESULT,
-        OnObjectAvailable: *const fn(
+        OnObjectAvailable: *const fn (
             self: *const IBindStatusCallback,
             riid: ?*const Guid,
             punk: ?*IUnknown,
@@ -1616,28 +1616,28 @@ pub const IBindStatusCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnStartBinding(self: *const IBindStatusCallback, dwReserved: u32, pib: ?*IBinding) callconv(.@"inline") HRESULT {
+    pub inline fn OnStartBinding(self: *const IBindStatusCallback, dwReserved: u32, pib: ?*IBinding) HRESULT {
         return self.vtable.OnStartBinding(self, dwReserved, pib);
     }
-    pub fn GetPriority(self: *const IBindStatusCallback, pnPriority: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPriority(self: *const IBindStatusCallback, pnPriority: ?*i32) HRESULT {
         return self.vtable.GetPriority(self, pnPriority);
     }
-    pub fn OnLowResource(self: *const IBindStatusCallback, reserved: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnLowResource(self: *const IBindStatusCallback, reserved: u32) HRESULT {
         return self.vtable.OnLowResource(self, reserved);
     }
-    pub fn OnProgress(self: *const IBindStatusCallback, ulProgress: u32, ulProgressMax: u32, ulStatusCode: u32, szStatusText: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn OnProgress(self: *const IBindStatusCallback, ulProgress: u32, ulProgressMax: u32, ulStatusCode: u32, szStatusText: ?[*:0]const u16) HRESULT {
         return self.vtable.OnProgress(self, ulProgress, ulProgressMax, ulStatusCode, szStatusText);
     }
-    pub fn OnStopBinding(self: *const IBindStatusCallback, hresult: HRESULT, szError: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn OnStopBinding(self: *const IBindStatusCallback, hresult: HRESULT, szError: ?[*:0]const u16) HRESULT {
         return self.vtable.OnStopBinding(self, hresult, szError);
     }
-    pub fn GetBindInfo(self: *const IBindStatusCallback, grfBINDF: ?*u32, pbindinfo: ?*BINDINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetBindInfo(self: *const IBindStatusCallback, grfBINDF: ?*u32, pbindinfo: ?*BINDINFO) HRESULT {
         return self.vtable.GetBindInfo(self, grfBINDF, pbindinfo);
     }
-    pub fn OnDataAvailable(self: *const IBindStatusCallback, grfBSCF: u32, dwSize: u32, pformatetc: ?*FORMATETC, pstgmed: ?*STGMEDIUM) callconv(.@"inline") HRESULT {
+    pub inline fn OnDataAvailable(self: *const IBindStatusCallback, grfBSCF: u32, dwSize: u32, pformatetc: ?*FORMATETC, pstgmed: ?*STGMEDIUM) HRESULT {
         return self.vtable.OnDataAvailable(self, grfBSCF, dwSize, pformatetc, pstgmed);
     }
-    pub fn OnObjectAvailable(self: *const IBindStatusCallback, riid: ?*const Guid, punk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn OnObjectAvailable(self: *const IBindStatusCallback, riid: ?*const Guid, punk: ?*IUnknown) HRESULT {
         return self.vtable.OnObjectAvailable(self, riid, punk);
     }
 };
@@ -1647,7 +1647,7 @@ pub const IID_IBindStatusCallbackEx = &IID_IBindStatusCallbackEx_Value;
 pub const IBindStatusCallbackEx = extern union {
     pub const VTable = extern struct {
         base: IBindStatusCallback.VTable,
-        GetBindInfoEx: *const fn(
+        GetBindInfoEx: *const fn (
             self: *const IBindStatusCallbackEx,
             grfBINDF: ?*u32,
             pbindinfo: ?*BINDINFO,
@@ -1658,7 +1658,7 @@ pub const IBindStatusCallbackEx = extern union {
     vtable: *const VTable,
     IBindStatusCallback: IBindStatusCallback,
     IUnknown: IUnknown,
-    pub fn GetBindInfoEx(self: *const IBindStatusCallbackEx, grfBINDF: ?*u32, pbindinfo: ?*BINDINFO, grfBINDF2: ?*u32, pdwReserved: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetBindInfoEx(self: *const IBindStatusCallbackEx, grfBINDF: ?*u32, pbindinfo: ?*BINDINFO, grfBINDF2: ?*u32, pdwReserved: ?*u32) HRESULT {
         return self.vtable.GetBindInfoEx(self, grfBINDF, pbindinfo, grfBINDF2, pdwReserved);
     }
 };
@@ -1669,20 +1669,20 @@ pub const IID_IBlockingLock = &IID_IBlockingLock_Value;
 pub const IBlockingLock = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Lock: *const fn(
+        Lock: *const fn (
             self: *const IBlockingLock,
             dwTimeout: u32,
         ) callconv(.winapi) HRESULT,
-        Unlock: *const fn(
+        Unlock: *const fn (
             self: *const IBlockingLock,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Lock(self: *const IBlockingLock, dwTimeout: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Lock(self: *const IBlockingLock, dwTimeout: u32) HRESULT {
         return self.vtable.Lock(self, dwTimeout);
     }
-    pub fn Unlock(self: *const IBlockingLock) callconv(.@"inline") HRESULT {
+    pub inline fn Unlock(self: *const IBlockingLock) HRESULT {
         return self.vtable.Unlock(self);
     }
 };
@@ -1693,7 +1693,7 @@ pub const IID_ICallFactory = &IID_ICallFactory_Value;
 pub const ICallFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateCall: *const fn(
+        CreateCall: *const fn (
             self: *const ICallFactory,
             riid: ?*const Guid,
             pCtrlUnk: ?*IUnknown,
@@ -1703,7 +1703,7 @@ pub const ICallFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateCall(self: *const ICallFactory, riid: ?*const Guid, pCtrlUnk: ?*IUnknown, riid2: ?*const Guid, ppv: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn CreateCall(self: *const ICallFactory, riid: ?*const Guid, pCtrlUnk: ?*IUnknown, riid2: ?*const Guid, ppv: ?*?*IUnknown) HRESULT {
         return self.vtable.CreateCall(self, riid, pCtrlUnk, riid2, ppv);
     }
 };
@@ -1714,20 +1714,20 @@ pub const IID_ICancelMethodCalls = &IID_ICancelMethodCalls_Value;
 pub const ICancelMethodCalls = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const ICancelMethodCalls,
             ulSeconds: u32,
         ) callconv(.winapi) HRESULT,
-        TestCancel: *const fn(
+        TestCancel: *const fn (
             self: *const ICancelMethodCalls,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Cancel(self: *const ICancelMethodCalls, ulSeconds: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const ICancelMethodCalls, ulSeconds: u32) HRESULT {
         return self.vtable.Cancel(self, ulSeconds);
     }
-    pub fn TestCancel(self: *const ICancelMethodCalls) callconv(.@"inline") HRESULT {
+    pub inline fn TestCancel(self: *const ICancelMethodCalls) HRESULT {
         return self.vtable.TestCancel(self);
     }
 };
@@ -1738,18 +1738,18 @@ pub const IID_ICatInformation = &IID_ICatInformation_Value;
 pub const ICatInformation = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EnumCategories: *const fn(
+        EnumCategories: *const fn (
             self: *const ICatInformation,
             lcid: u32,
             ppenumCategoryInfo: ?*?*IEnumCATEGORYINFO,
         ) callconv(.winapi) HRESULT,
-        GetCategoryDesc: *const fn(
+        GetCategoryDesc: *const fn (
             self: *const ICatInformation,
             rcatid: ?*Guid,
             lcid: u32,
             pszDesc: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        EnumClassesOfCategories: *const fn(
+        EnumClassesOfCategories: *const fn (
             self: *const ICatInformation,
             cImplemented: u32,
             rgcatidImpl: [*]const Guid,
@@ -1757,7 +1757,7 @@ pub const ICatInformation = extern union {
             rgcatidReq: [*]const Guid,
             ppenumClsid: ?*?*IEnumGUID,
         ) callconv(.winapi) HRESULT,
-        IsClassOfCategories: *const fn(
+        IsClassOfCategories: *const fn (
             self: *const ICatInformation,
             rclsid: ?*const Guid,
             cImplemented: u32,
@@ -1765,12 +1765,12 @@ pub const ICatInformation = extern union {
             cRequired: u32,
             rgcatidReq: [*]const Guid,
         ) callconv(.winapi) HRESULT,
-        EnumImplCategoriesOfClass: *const fn(
+        EnumImplCategoriesOfClass: *const fn (
             self: *const ICatInformation,
             rclsid: ?*const Guid,
             ppenumCatid: ?*?*IEnumGUID,
         ) callconv(.winapi) HRESULT,
-        EnumReqCategoriesOfClass: *const fn(
+        EnumReqCategoriesOfClass: *const fn (
             self: *const ICatInformation,
             rclsid: ?*const Guid,
             ppenumCatid: ?*?*IEnumGUID,
@@ -1778,22 +1778,22 @@ pub const ICatInformation = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EnumCategories(self: *const ICatInformation, lcid: u32, ppenumCategoryInfo: ?*?*IEnumCATEGORYINFO) callconv(.@"inline") HRESULT {
+    pub inline fn EnumCategories(self: *const ICatInformation, lcid: u32, ppenumCategoryInfo: ?*?*IEnumCATEGORYINFO) HRESULT {
         return self.vtable.EnumCategories(self, lcid, ppenumCategoryInfo);
     }
-    pub fn GetCategoryDesc(self: *const ICatInformation, rcatid: ?*Guid, lcid: u32, pszDesc: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCategoryDesc(self: *const ICatInformation, rcatid: ?*Guid, lcid: u32, pszDesc: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCategoryDesc(self, rcatid, lcid, pszDesc);
     }
-    pub fn EnumClassesOfCategories(self: *const ICatInformation, cImplemented: u32, rgcatidImpl: [*]const Guid, cRequired: u32, rgcatidReq: [*]const Guid, ppenumClsid: ?*?*IEnumGUID) callconv(.@"inline") HRESULT {
+    pub inline fn EnumClassesOfCategories(self: *const ICatInformation, cImplemented: u32, rgcatidImpl: [*]const Guid, cRequired: u32, rgcatidReq: [*]const Guid, ppenumClsid: ?*?*IEnumGUID) HRESULT {
         return self.vtable.EnumClassesOfCategories(self, cImplemented, rgcatidImpl, cRequired, rgcatidReq, ppenumClsid);
     }
-    pub fn IsClassOfCategories(self: *const ICatInformation, rclsid: ?*const Guid, cImplemented: u32, rgcatidImpl: [*]const Guid, cRequired: u32, rgcatidReq: [*]const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn IsClassOfCategories(self: *const ICatInformation, rclsid: ?*const Guid, cImplemented: u32, rgcatidImpl: [*]const Guid, cRequired: u32, rgcatidReq: [*]const Guid) HRESULT {
         return self.vtable.IsClassOfCategories(self, rclsid, cImplemented, rgcatidImpl, cRequired, rgcatidReq);
     }
-    pub fn EnumImplCategoriesOfClass(self: *const ICatInformation, rclsid: ?*const Guid, ppenumCatid: ?*?*IEnumGUID) callconv(.@"inline") HRESULT {
+    pub inline fn EnumImplCategoriesOfClass(self: *const ICatInformation, rclsid: ?*const Guid, ppenumCatid: ?*?*IEnumGUID) HRESULT {
         return self.vtable.EnumImplCategoriesOfClass(self, rclsid, ppenumCatid);
     }
-    pub fn EnumReqCategoriesOfClass(self: *const ICatInformation, rclsid: ?*const Guid, ppenumCatid: ?*?*IEnumGUID) callconv(.@"inline") HRESULT {
+    pub inline fn EnumReqCategoriesOfClass(self: *const ICatInformation, rclsid: ?*const Guid, ppenumCatid: ?*?*IEnumGUID) HRESULT {
         return self.vtable.EnumReqCategoriesOfClass(self, rclsid, ppenumCatid);
     }
 };
@@ -1804,35 +1804,35 @@ pub const IID_ICatRegister = &IID_ICatRegister_Value;
 pub const ICatRegister = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterCategories: *const fn(
+        RegisterCategories: *const fn (
             self: *const ICatRegister,
             cCategories: u32,
             rgCategoryInfo: [*]CATEGORYINFO,
         ) callconv(.winapi) HRESULT,
-        UnRegisterCategories: *const fn(
+        UnRegisterCategories: *const fn (
             self: *const ICatRegister,
             cCategories: u32,
             rgcatid: [*]Guid,
         ) callconv(.winapi) HRESULT,
-        RegisterClassImplCategories: *const fn(
-            self: *const ICatRegister,
-            rclsid: ?*const Guid,
-            cCategories: u32,
-            rgcatid: [*]Guid,
-        ) callconv(.winapi) HRESULT,
-        UnRegisterClassImplCategories: *const fn(
+        RegisterClassImplCategories: *const fn (
             self: *const ICatRegister,
             rclsid: ?*const Guid,
             cCategories: u32,
             rgcatid: [*]Guid,
         ) callconv(.winapi) HRESULT,
-        RegisterClassReqCategories: *const fn(
+        UnRegisterClassImplCategories: *const fn (
             self: *const ICatRegister,
             rclsid: ?*const Guid,
             cCategories: u32,
             rgcatid: [*]Guid,
         ) callconv(.winapi) HRESULT,
-        UnRegisterClassReqCategories: *const fn(
+        RegisterClassReqCategories: *const fn (
+            self: *const ICatRegister,
+            rclsid: ?*const Guid,
+            cCategories: u32,
+            rgcatid: [*]Guid,
+        ) callconv(.winapi) HRESULT,
+        UnRegisterClassReqCategories: *const fn (
             self: *const ICatRegister,
             rclsid: ?*const Guid,
             cCategories: u32,
@@ -1841,22 +1841,22 @@ pub const ICatRegister = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterCategories(self: *const ICatRegister, cCategories: u32, rgCategoryInfo: [*]CATEGORYINFO) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterCategories(self: *const ICatRegister, cCategories: u32, rgCategoryInfo: [*]CATEGORYINFO) HRESULT {
         return self.vtable.RegisterCategories(self, cCategories, rgCategoryInfo);
     }
-    pub fn UnRegisterCategories(self: *const ICatRegister, cCategories: u32, rgcatid: [*]Guid) callconv(.@"inline") HRESULT {
+    pub inline fn UnRegisterCategories(self: *const ICatRegister, cCategories: u32, rgcatid: [*]Guid) HRESULT {
         return self.vtable.UnRegisterCategories(self, cCategories, rgcatid);
     }
-    pub fn RegisterClassImplCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterClassImplCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) HRESULT {
         return self.vtable.RegisterClassImplCategories(self, rclsid, cCategories, rgcatid);
     }
-    pub fn UnRegisterClassImplCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) callconv(.@"inline") HRESULT {
+    pub inline fn UnRegisterClassImplCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) HRESULT {
         return self.vtable.UnRegisterClassImplCategories(self, rclsid, cCategories, rgcatid);
     }
-    pub fn RegisterClassReqCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterClassReqCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) HRESULT {
         return self.vtable.RegisterClassReqCategories(self, rclsid, cCategories, rgcatid);
     }
-    pub fn UnRegisterClassReqCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) callconv(.@"inline") HRESULT {
+    pub inline fn UnRegisterClassReqCategories(self: *const ICatRegister, rclsid: ?*const Guid, cCategories: u32, rgcatid: [*]Guid) HRESULT {
         return self.vtable.UnRegisterClassReqCategories(self, rclsid, cCategories, rgcatid);
     }
 };
@@ -1866,20 +1866,20 @@ pub const IID_IChannelHook = &IID_IChannelHook_Value;
 pub const IChannelHook = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ClientGetSize: *const fn(
+        ClientGetSize: *const fn (
             self: *const IChannelHook,
             uExtent: ?*const Guid,
             riid: ?*const Guid,
             pDataSize: ?*u32,
         ) callconv(.winapi) void,
-        ClientFillBuffer: *const fn(
+        ClientFillBuffer: *const fn (
             self: *const IChannelHook,
             uExtent: ?*const Guid,
             riid: ?*const Guid,
             pDataSize: ?*u32,
             pDataBuffer: ?*anyopaque,
         ) callconv(.winapi) void,
-        ClientNotify: *const fn(
+        ClientNotify: *const fn (
             self: *const IChannelHook,
             uExtent: ?*const Guid,
             riid: ?*const Guid,
@@ -1888,7 +1888,7 @@ pub const IChannelHook = extern union {
             lDataRep: u32,
             hrFault: HRESULT,
         ) callconv(.winapi) void,
-        ServerNotify: *const fn(
+        ServerNotify: *const fn (
             self: *const IChannelHook,
             uExtent: ?*const Guid,
             riid: ?*const Guid,
@@ -1896,14 +1896,14 @@ pub const IChannelHook = extern union {
             pDataBuffer: ?*anyopaque,
             lDataRep: u32,
         ) callconv(.winapi) void,
-        ServerGetSize: *const fn(
+        ServerGetSize: *const fn (
             self: *const IChannelHook,
             uExtent: ?*const Guid,
             riid: ?*const Guid,
             hrFault: HRESULT,
             pDataSize: ?*u32,
         ) callconv(.winapi) void,
-        ServerFillBuffer: *const fn(
+        ServerFillBuffer: *const fn (
             self: *const IChannelHook,
             uExtent: ?*const Guid,
             riid: ?*const Guid,
@@ -1914,22 +1914,22 @@ pub const IChannelHook = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ClientGetSize(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, pDataSize: ?*u32) callconv(.@"inline") void {
+    pub inline fn ClientGetSize(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, pDataSize: ?*u32) void {
         return self.vtable.ClientGetSize(self, uExtent, riid, pDataSize);
     }
-    pub fn ClientFillBuffer(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, pDataSize: ?*u32, pDataBuffer: ?*anyopaque) callconv(.@"inline") void {
+    pub inline fn ClientFillBuffer(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, pDataSize: ?*u32, pDataBuffer: ?*anyopaque) void {
         return self.vtable.ClientFillBuffer(self, uExtent, riid, pDataSize, pDataBuffer);
     }
-    pub fn ClientNotify(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, cbDataSize: u32, pDataBuffer: ?*anyopaque, lDataRep: u32, hrFault: HRESULT) callconv(.@"inline") void {
+    pub inline fn ClientNotify(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, cbDataSize: u32, pDataBuffer: ?*anyopaque, lDataRep: u32, hrFault: HRESULT) void {
         return self.vtable.ClientNotify(self, uExtent, riid, cbDataSize, pDataBuffer, lDataRep, hrFault);
     }
-    pub fn ServerNotify(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, cbDataSize: u32, pDataBuffer: ?*anyopaque, lDataRep: u32) callconv(.@"inline") void {
+    pub inline fn ServerNotify(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, cbDataSize: u32, pDataBuffer: ?*anyopaque, lDataRep: u32) void {
         return self.vtable.ServerNotify(self, uExtent, riid, cbDataSize, pDataBuffer, lDataRep);
     }
-    pub fn ServerGetSize(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, hrFault: HRESULT, pDataSize: ?*u32) callconv(.@"inline") void {
+    pub inline fn ServerGetSize(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, hrFault: HRESULT, pDataSize: ?*u32) void {
         return self.vtable.ServerGetSize(self, uExtent, riid, hrFault, pDataSize);
     }
-    pub fn ServerFillBuffer(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, pDataSize: ?*u32, pDataBuffer: ?*anyopaque, hrFault: HRESULT) callconv(.@"inline") void {
+    pub inline fn ServerFillBuffer(self: *const IChannelHook, uExtent: ?*const Guid, riid: ?*const Guid, pDataSize: ?*u32, pDataBuffer: ?*anyopaque, hrFault: HRESULT) void {
         return self.vtable.ServerFillBuffer(self, uExtent, riid, pDataSize, pDataBuffer, hrFault);
     }
 };
@@ -1940,7 +1940,7 @@ pub const IID_IClassActivator = &IID_IClassActivator_Value;
 pub const IClassActivator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetClassObject: *const fn(
+        GetClassObject: *const fn (
             self: *const IClassActivator,
             rclsid: ?*const Guid,
             dwClassContext: u32,
@@ -1951,7 +1951,7 @@ pub const IClassActivator = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetClassObject(self: *const IClassActivator, rclsid: ?*const Guid, dwClassContext: u32, locale: u32, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetClassObject(self: *const IClassActivator, rclsid: ?*const Guid, dwClassContext: u32, locale: u32, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetClassObject(self, rclsid, dwClassContext, locale, riid, ppv);
     }
 };
@@ -1962,23 +1962,23 @@ pub const IID_IClassFactory = &IID_IClassFactory_Value;
 pub const IClassFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateInstance: *const fn(
+        CreateInstance: *const fn (
             self: *const IClassFactory,
             pUnkOuter: ?*IUnknown,
             riid: ?*const Guid,
             ppvObject: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        LockServer: *const fn(
+        LockServer: *const fn (
             self: *const IClassFactory,
             fLock: BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateInstance(self: *const IClassFactory, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppvObject: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateInstance(self: *const IClassFactory, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppvObject: **anyopaque) HRESULT {
         return self.vtable.CreateInstance(self, pUnkOuter, riid, ppvObject);
     }
-    pub fn LockServer(self: *const IClassFactory, fLock: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn LockServer(self: *const IClassFactory, fLock: BOOL) HRESULT {
         return self.vtable.LockServer(self, fLock);
     }
 };
@@ -1989,7 +1989,7 @@ pub const IID_IClientSecurity = &IID_IClientSecurity_Value;
 pub const IClientSecurity = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryBlanket: *const fn(
+        QueryBlanket: *const fn (
             self: *const IClientSecurity,
             pProxy: ?*IUnknown,
             pAuthnSvc: ?*u32,
@@ -2000,7 +2000,7 @@ pub const IClientSecurity = extern union {
             pAuthInfo: ?*?*anyopaque,
             pCapabilites: ?*EOLE_AUTHENTICATION_CAPABILITIES,
         ) callconv(.winapi) HRESULT,
-        SetBlanket: *const fn(
+        SetBlanket: *const fn (
             self: *const IClientSecurity,
             pProxy: ?*IUnknown,
             dwAuthnSvc: u32,
@@ -2011,7 +2011,7 @@ pub const IClientSecurity = extern union {
             pAuthInfo: ?*anyopaque,
             dwCapabilities: EOLE_AUTHENTICATION_CAPABILITIES,
         ) callconv(.winapi) HRESULT,
-        CopyProxy: *const fn(
+        CopyProxy: *const fn (
             self: *const IClientSecurity,
             pProxy: ?*IUnknown,
             ppCopy: ?*?*IUnknown,
@@ -2019,13 +2019,13 @@ pub const IClientSecurity = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryBlanket(self: *const IClientSecurity, pProxy: ?*IUnknown, pAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: ?*?*u16, pAuthnLevel: ?*RPC_C_AUTHN_LEVEL, pImpLevel: ?*RPC_C_IMP_LEVEL, pAuthInfo: ?*?*anyopaque, pCapabilites: ?*EOLE_AUTHENTICATION_CAPABILITIES) callconv(.@"inline") HRESULT {
+    pub inline fn QueryBlanket(self: *const IClientSecurity, pProxy: ?*IUnknown, pAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: ?*?*u16, pAuthnLevel: ?*RPC_C_AUTHN_LEVEL, pImpLevel: ?*RPC_C_IMP_LEVEL, pAuthInfo: ?*?*anyopaque, pCapabilites: ?*EOLE_AUTHENTICATION_CAPABILITIES) HRESULT {
         return self.vtable.QueryBlanket(self, pProxy, pAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pAuthInfo, pCapabilites);
     }
-    pub fn SetBlanket(self: *const IClientSecurity, pProxy: ?*IUnknown, dwAuthnSvc: u32, dwAuthzSvc: u32, pServerPrincName: ?[*:0]u16, dwAuthnLevel: RPC_C_AUTHN_LEVEL, dwImpLevel: RPC_C_IMP_LEVEL, pAuthInfo: ?*anyopaque, dwCapabilities: EOLE_AUTHENTICATION_CAPABILITIES) callconv(.@"inline") HRESULT {
+    pub inline fn SetBlanket(self: *const IClientSecurity, pProxy: ?*IUnknown, dwAuthnSvc: u32, dwAuthzSvc: u32, pServerPrincName: ?[*:0]u16, dwAuthnLevel: RPC_C_AUTHN_LEVEL, dwImpLevel: RPC_C_IMP_LEVEL, pAuthInfo: ?*anyopaque, dwCapabilities: EOLE_AUTHENTICATION_CAPABILITIES) HRESULT {
         return self.vtable.SetBlanket(self, pProxy, dwAuthnSvc, dwAuthzSvc, pServerPrincName, dwAuthnLevel, dwImpLevel, pAuthInfo, dwCapabilities);
     }
-    pub fn CopyProxy(self: *const IClientSecurity, pProxy: ?*IUnknown, ppCopy: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn CopyProxy(self: *const IClientSecurity, pProxy: ?*IUnknown, ppCopy: ?*?*IUnknown) HRESULT {
         return self.vtable.CopyProxy(self, pProxy, ppCopy);
     }
 };
@@ -2036,35 +2036,35 @@ pub const IID_IComThreadingInfo = &IID_IComThreadingInfo_Value;
 pub const IComThreadingInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrentApartmentType: *const fn(
+        GetCurrentApartmentType: *const fn (
             self: *const IComThreadingInfo,
             pAptType: ?*APTTYPE,
         ) callconv(.winapi) HRESULT,
-        GetCurrentThreadType: *const fn(
+        GetCurrentThreadType: *const fn (
             self: *const IComThreadingInfo,
             pThreadType: ?*THDTYPE,
         ) callconv(.winapi) HRESULT,
-        GetCurrentLogicalThreadId: *const fn(
+        GetCurrentLogicalThreadId: *const fn (
             self: *const IComThreadingInfo,
             pguidLogicalThreadId: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        SetCurrentLogicalThreadId: *const fn(
+        SetCurrentLogicalThreadId: *const fn (
             self: *const IComThreadingInfo,
             rguid: ?*const Guid,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrentApartmentType(self: *const IComThreadingInfo, pAptType: ?*APTTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentApartmentType(self: *const IComThreadingInfo, pAptType: ?*APTTYPE) HRESULT {
         return self.vtable.GetCurrentApartmentType(self, pAptType);
     }
-    pub fn GetCurrentThreadType(self: *const IComThreadingInfo, pThreadType: ?*THDTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentThreadType(self: *const IComThreadingInfo, pThreadType: ?*THDTYPE) HRESULT {
         return self.vtable.GetCurrentThreadType(self, pThreadType);
     }
-    pub fn GetCurrentLogicalThreadId(self: *const IComThreadingInfo, pguidLogicalThreadId: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentLogicalThreadId(self: *const IComThreadingInfo, pguidLogicalThreadId: ?*Guid) HRESULT {
         return self.vtable.GetCurrentLogicalThreadId(self, pguidLogicalThreadId);
     }
-    pub fn SetCurrentLogicalThreadId(self: *const IComThreadingInfo, rguid: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetCurrentLogicalThreadId(self: *const IComThreadingInfo, rguid: ?*const Guid) HRESULT {
         return self.vtable.SetCurrentLogicalThreadId(self, rguid);
     }
 };
@@ -2075,43 +2075,43 @@ pub const IID_IConnectionPoint = &IID_IConnectionPoint_Value;
 pub const IConnectionPoint = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetConnectionInterface: *const fn(
+        GetConnectionInterface: *const fn (
             self: *const IConnectionPoint,
             pIID: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetConnectionPointContainer: *const fn(
+        GetConnectionPointContainer: *const fn (
             self: *const IConnectionPoint,
             ppCPC: ?*?*IConnectionPointContainer,
         ) callconv(.winapi) HRESULT,
-        Advise: *const fn(
+        Advise: *const fn (
             self: *const IConnectionPoint,
             pUnkSink: ?*IUnknown,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Unadvise: *const fn(
+        Unadvise: *const fn (
             self: *const IConnectionPoint,
             dwCookie: u32,
         ) callconv(.winapi) HRESULT,
-        EnumConnections: *const fn(
+        EnumConnections: *const fn (
             self: *const IConnectionPoint,
             ppEnum: ?*?*IEnumConnections,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetConnectionInterface(self: *const IConnectionPoint, pIID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectionInterface(self: *const IConnectionPoint, pIID: ?*Guid) HRESULT {
         return self.vtable.GetConnectionInterface(self, pIID);
     }
-    pub fn GetConnectionPointContainer(self: *const IConnectionPoint, ppCPC: ?*?*IConnectionPointContainer) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectionPointContainer(self: *const IConnectionPoint, ppCPC: ?*?*IConnectionPointContainer) HRESULT {
         return self.vtable.GetConnectionPointContainer(self, ppCPC);
     }
-    pub fn Advise(self: *const IConnectionPoint, pUnkSink: ?*IUnknown, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Advise(self: *const IConnectionPoint, pUnkSink: ?*IUnknown, pdwCookie: ?*u32) HRESULT {
         return self.vtable.Advise(self, pUnkSink, pdwCookie);
     }
-    pub fn Unadvise(self: *const IConnectionPoint, dwCookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Unadvise(self: *const IConnectionPoint, dwCookie: u32) HRESULT {
         return self.vtable.Unadvise(self, dwCookie);
     }
-    pub fn EnumConnections(self: *const IConnectionPoint, ppEnum: ?*?*IEnumConnections) callconv(.@"inline") HRESULT {
+    pub inline fn EnumConnections(self: *const IConnectionPoint, ppEnum: ?*?*IEnumConnections) HRESULT {
         return self.vtable.EnumConnections(self, ppEnum);
     }
 };
@@ -2122,11 +2122,11 @@ pub const IID_IConnectionPointContainer = &IID_IConnectionPointContainer_Value;
 pub const IConnectionPointContainer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EnumConnectionPoints: *const fn(
+        EnumConnectionPoints: *const fn (
             self: *const IConnectionPointContainer,
             ppEnum: ?*?*IEnumConnectionPoints,
         ) callconv(.winapi) HRESULT,
-        FindConnectionPoint: *const fn(
+        FindConnectionPoint: *const fn (
             self: *const IConnectionPointContainer,
             riid: ?*const Guid,
             ppCP: ?*?*IConnectionPoint,
@@ -2134,10 +2134,10 @@ pub const IConnectionPointContainer = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EnumConnectionPoints(self: *const IConnectionPointContainer, ppEnum: ?*?*IEnumConnectionPoints) callconv(.@"inline") HRESULT {
+    pub inline fn EnumConnectionPoints(self: *const IConnectionPointContainer, ppEnum: ?*?*IEnumConnectionPoints) HRESULT {
         return self.vtable.EnumConnectionPoints(self, ppEnum);
     }
-    pub fn FindConnectionPoint(self: *const IConnectionPointContainer, riid: ?*const Guid, ppCP: ?*?*IConnectionPoint) callconv(.@"inline") HRESULT {
+    pub inline fn FindConnectionPoint(self: *const IConnectionPointContainer, riid: ?*const Guid, ppCP: ?*?*IConnectionPoint) HRESULT {
         return self.vtable.FindConnectionPoint(self, riid, ppCP);
     }
 };
@@ -2152,7 +2152,7 @@ pub const IID_IContextCallback = &IID_IContextCallback_Value;
 pub const IContextCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ContextCallback: *const fn(
+        ContextCallback: *const fn (
             self: *const IContextCallback,
             pfnCallback: ?PFNCONTEXTCALL,
             pParam: ?*ComCallData,
@@ -2163,7 +2163,7 @@ pub const IContextCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ContextCallback(self: *const IContextCallback, pfnCallback: ?PFNCONTEXTCALL, pParam: ?*ComCallData, riid: ?*const Guid, iMethod: i32, pUnk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn ContextCallback(self: *const IContextCallback, pfnCallback: ?PFNCONTEXTCALL, pParam: ?*ComCallData, riid: ?*const Guid, iMethod: i32, pUnk: ?*IUnknown) HRESULT {
         return self.vtable.ContextCallback(self, pfnCallback, pParam, riid, iMethod, pUnk);
     }
 };
@@ -2174,7 +2174,7 @@ pub const IID_IDataAdviseHolder = &IID_IDataAdviseHolder_Value;
 pub const IDataAdviseHolder = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Advise: *const fn(
+        Advise: *const fn (
             self: *const IDataAdviseHolder,
             pDataObject: ?*IDataObject,
             pFetc: ?*FORMATETC,
@@ -2182,15 +2182,15 @@ pub const IDataAdviseHolder = extern union {
             pAdvise: ?*IAdviseSink,
             pdwConnection: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Unadvise: *const fn(
+        Unadvise: *const fn (
             self: *const IDataAdviseHolder,
             dwConnection: u32,
         ) callconv(.winapi) HRESULT,
-        EnumAdvise: *const fn(
+        EnumAdvise: *const fn (
             self: *const IDataAdviseHolder,
             ppenumAdvise: ?*?*IEnumSTATDATA,
         ) callconv(.winapi) HRESULT,
-        SendOnDataChange: *const fn(
+        SendOnDataChange: *const fn (
             self: *const IDataAdviseHolder,
             pDataObject: ?*IDataObject,
             dwReserved: u32,
@@ -2199,16 +2199,16 @@ pub const IDataAdviseHolder = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Advise(self: *const IDataAdviseHolder, pDataObject: ?*IDataObject, pFetc: ?*FORMATETC, advf: u32, pAdvise: ?*IAdviseSink, pdwConnection: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Advise(self: *const IDataAdviseHolder, pDataObject: ?*IDataObject, pFetc: ?*FORMATETC, advf: u32, pAdvise: ?*IAdviseSink, pdwConnection: ?*u32) HRESULT {
         return self.vtable.Advise(self, pDataObject, pFetc, advf, pAdvise, pdwConnection);
     }
-    pub fn Unadvise(self: *const IDataAdviseHolder, dwConnection: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Unadvise(self: *const IDataAdviseHolder, dwConnection: u32) HRESULT {
         return self.vtable.Unadvise(self, dwConnection);
     }
-    pub fn EnumAdvise(self: *const IDataAdviseHolder, ppenumAdvise: ?*?*IEnumSTATDATA) callconv(.@"inline") HRESULT {
+    pub inline fn EnumAdvise(self: *const IDataAdviseHolder, ppenumAdvise: ?*?*IEnumSTATDATA) HRESULT {
         return self.vtable.EnumAdvise(self, ppenumAdvise);
     }
-    pub fn SendOnDataChange(self: *const IDataAdviseHolder, pDataObject: ?*IDataObject, dwReserved: u32, advf: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SendOnDataChange(self: *const IDataAdviseHolder, pDataObject: ?*IDataObject, dwReserved: u32, advf: u32) HRESULT {
         return self.vtable.SendOnDataChange(self, pDataObject, dwReserved, advf);
     }
 };
@@ -2219,79 +2219,79 @@ pub const IID_IDataObject = &IID_IDataObject_Value;
 pub const IDataObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetData: *const fn(
+        GetData: *const fn (
             self: *const IDataObject,
             pformatetcIn: ?*FORMATETC,
             pmedium: ?*STGMEDIUM,
         ) callconv(.winapi) HRESULT,
-        GetDataHere: *const fn(
+        GetDataHere: *const fn (
             self: *const IDataObject,
             pformatetc: ?*FORMATETC,
             pmedium: ?*STGMEDIUM,
         ) callconv(.winapi) HRESULT,
-        QueryGetData: *const fn(
+        QueryGetData: *const fn (
             self: *const IDataObject,
             pformatetc: ?*FORMATETC,
         ) callconv(.winapi) HRESULT,
-        GetCanonicalFormatEtc: *const fn(
+        GetCanonicalFormatEtc: *const fn (
             self: *const IDataObject,
             pformatectIn: ?*FORMATETC,
             pformatetcOut: ?*FORMATETC,
         ) callconv(.winapi) HRESULT,
-        SetData: *const fn(
+        SetData: *const fn (
             self: *const IDataObject,
             pformatetc: ?*FORMATETC,
             pmedium: ?*STGMEDIUM,
             fRelease: BOOL,
         ) callconv(.winapi) HRESULT,
-        EnumFormatEtc: *const fn(
+        EnumFormatEtc: *const fn (
             self: *const IDataObject,
             dwDirection: u32,
             ppenumFormatEtc: ?*?*IEnumFORMATETC,
         ) callconv(.winapi) HRESULT,
-        DAdvise: *const fn(
+        DAdvise: *const fn (
             self: *const IDataObject,
             pformatetc: ?*FORMATETC,
             advf: u32,
             pAdvSink: ?*IAdviseSink,
             pdwConnection: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DUnadvise: *const fn(
+        DUnadvise: *const fn (
             self: *const IDataObject,
             dwConnection: u32,
         ) callconv(.winapi) HRESULT,
-        EnumDAdvise: *const fn(
+        EnumDAdvise: *const fn (
             self: *const IDataObject,
             ppenumAdvise: ?*?*IEnumSTATDATA,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetData(self: *const IDataObject, pformatetcIn: ?*FORMATETC, pmedium: ?*STGMEDIUM) callconv(.@"inline") HRESULT {
+    pub inline fn GetData(self: *const IDataObject, pformatetcIn: ?*FORMATETC, pmedium: ?*STGMEDIUM) HRESULT {
         return self.vtable.GetData(self, pformatetcIn, pmedium);
     }
-    pub fn GetDataHere(self: *const IDataObject, pformatetc: ?*FORMATETC, pmedium: ?*STGMEDIUM) callconv(.@"inline") HRESULT {
+    pub inline fn GetDataHere(self: *const IDataObject, pformatetc: ?*FORMATETC, pmedium: ?*STGMEDIUM) HRESULT {
         return self.vtable.GetDataHere(self, pformatetc, pmedium);
     }
-    pub fn QueryGetData(self: *const IDataObject, pformatetc: ?*FORMATETC) callconv(.@"inline") HRESULT {
+    pub inline fn QueryGetData(self: *const IDataObject, pformatetc: ?*FORMATETC) HRESULT {
         return self.vtable.QueryGetData(self, pformatetc);
     }
-    pub fn GetCanonicalFormatEtc(self: *const IDataObject, pformatectIn: ?*FORMATETC, pformatetcOut: ?*FORMATETC) callconv(.@"inline") HRESULT {
+    pub inline fn GetCanonicalFormatEtc(self: *const IDataObject, pformatectIn: ?*FORMATETC, pformatetcOut: ?*FORMATETC) HRESULT {
         return self.vtable.GetCanonicalFormatEtc(self, pformatectIn, pformatetcOut);
     }
-    pub fn SetData(self: *const IDataObject, pformatetc: ?*FORMATETC, pmedium: ?*STGMEDIUM, fRelease: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetData(self: *const IDataObject, pformatetc: ?*FORMATETC, pmedium: ?*STGMEDIUM, fRelease: BOOL) HRESULT {
         return self.vtable.SetData(self, pformatetc, pmedium, fRelease);
     }
-    pub fn EnumFormatEtc(self: *const IDataObject, dwDirection: u32, ppenumFormatEtc: ?*?*IEnumFORMATETC) callconv(.@"inline") HRESULT {
+    pub inline fn EnumFormatEtc(self: *const IDataObject, dwDirection: u32, ppenumFormatEtc: ?*?*IEnumFORMATETC) HRESULT {
         return self.vtable.EnumFormatEtc(self, dwDirection, ppenumFormatEtc);
     }
-    pub fn DAdvise(self: *const IDataObject, pformatetc: ?*FORMATETC, advf: u32, pAdvSink: ?*IAdviseSink, pdwConnection: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn DAdvise(self: *const IDataObject, pformatetc: ?*FORMATETC, advf: u32, pAdvSink: ?*IAdviseSink, pdwConnection: ?*u32) HRESULT {
         return self.vtable.DAdvise(self, pformatetc, advf, pAdvSink, pdwConnection);
     }
-    pub fn DUnadvise(self: *const IDataObject, dwConnection: u32) callconv(.@"inline") HRESULT {
+    pub inline fn DUnadvise(self: *const IDataObject, dwConnection: u32) HRESULT {
         return self.vtable.DUnadvise(self, dwConnection);
     }
-    pub fn EnumDAdvise(self: *const IDataObject, ppenumAdvise: ?*?*IEnumSTATDATA) callconv(.@"inline") HRESULT {
+    pub inline fn EnumDAdvise(self: *const IDataObject, ppenumAdvise: ?*?*IEnumSTATDATA) HRESULT {
         return self.vtable.EnumDAdvise(self, ppenumAdvise);
     }
 };
@@ -2301,17 +2301,17 @@ pub const IID_IDispatch = &IID_IDispatch_Value;
 pub const IDispatch = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetTypeInfoCount: *const fn(
+        GetTypeInfoCount: *const fn (
             self: *const IDispatch,
             pctinfo: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetTypeInfo: *const fn(
+        GetTypeInfo: *const fn (
             self: *const IDispatch,
             iTInfo: u32,
             lcid: u32,
             ppTInfo: ?*?*ITypeInfo,
         ) callconv(.winapi) HRESULT,
-        GetIDsOfNames: *const fn(
+        GetIDsOfNames: *const fn (
             self: *const IDispatch,
             riid: ?*const Guid,
             rgszNames: [*]?[*:0]u16,
@@ -2319,7 +2319,7 @@ pub const IDispatch = extern union {
             lcid: u32,
             rgDispId: [*]i32,
         ) callconv(.winapi) HRESULT,
-        Invoke: *const fn(
+        Invoke: *const fn (
             self: *const IDispatch,
             dispIdMember: i32,
             riid: ?*const Guid,
@@ -2333,16 +2333,16 @@ pub const IDispatch = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetTypeInfoCount(self: *const IDispatch, pctinfo: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeInfoCount(self: *const IDispatch, pctinfo: ?*u32) HRESULT {
         return self.vtable.GetTypeInfoCount(self, pctinfo);
     }
-    pub fn GetTypeInfo(self: *const IDispatch, iTInfo: u32, lcid: u32, ppTInfo: ?*?*ITypeInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeInfo(self: *const IDispatch, iTInfo: u32, lcid: u32, ppTInfo: ?*?*ITypeInfo) HRESULT {
         return self.vtable.GetTypeInfo(self, iTInfo, lcid, ppTInfo);
     }
-    pub fn GetIDsOfNames(self: *const IDispatch, riid: ?*const Guid, rgszNames: [*]?[*:0]u16, cNames: u32, lcid: u32, rgDispId: [*]i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetIDsOfNames(self: *const IDispatch, riid: ?*const Guid, rgszNames: [*]?[*:0]u16, cNames: u32, lcid: u32, rgDispId: [*]i32) HRESULT {
         return self.vtable.GetIDsOfNames(self, riid, rgszNames, cNames, lcid, rgDispId);
     }
-    pub fn Invoke(self: *const IDispatch, dispIdMember: i32, riid: ?*const Guid, lcid: u32, wFlags: DISPATCH_FLAGS, pDispParams: ?*DISPPARAMS, pVarResult: ?*VARIANT, pExcepInfo: ?*EXCEPINFO, puArgErr: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Invoke(self: *const IDispatch, dispIdMember: i32, riid: ?*const Guid, lcid: u32, wFlags: DISPATCH_FLAGS, pDispParams: ?*DISPPARAMS, pVarResult: ?*VARIANT, pExcepInfo: ?*EXCEPINFO, puArgErr: ?*u32) HRESULT {
         return self.vtable.Invoke(self, dispIdMember, riid, lcid, wFlags, pDispParams, pVarResult, pExcepInfo, puArgErr);
     }
 };
@@ -2352,7 +2352,7 @@ pub const IDLDESC = extern struct {
     wIDLFlags: IDLFLAGS,
 };
 
-pub const IDLFLAGS = packed struct(u16) {
+pub const IDLFLAGS = bitpack struct(u16) {
     FIN: u1 = 0,
     FOUT: u1 = 0,
     FLCID: u1 = 0,
@@ -2370,7 +2370,7 @@ pub const IDLFLAGS = packed struct(u16) {
     _14: u1 = 0,
     _15: u1 = 0,
 };
-pub const IDLFLAG_NONE = IDLFLAGS{ };
+pub const IDLFLAG_NONE = IDLFLAGS{};
 pub const IDLFLAG_FIN = IDLFLAGS{ .FIN = 1 };
 pub const IDLFLAG_FOUT = IDLFLAGS{ .FOUT = 1 };
 pub const IDLFLAG_FLCID = IDLFLAGS{ .FLCID = 1 };
@@ -2382,36 +2382,36 @@ pub const IID_IEnumCATEGORYINFO = &IID_IEnumCATEGORYINFO_Value;
 pub const IEnumCATEGORYINFO = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumCATEGORYINFO,
             celt: u32,
             rgelt: [*]CATEGORYINFO,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumCATEGORYINFO,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumCATEGORYINFO,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumCATEGORYINFO,
             ppenum: ?*?*IEnumCATEGORYINFO,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumCATEGORYINFO, celt: u32, rgelt: [*]CATEGORYINFO, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumCATEGORYINFO, celt: u32, rgelt: [*]CATEGORYINFO, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumCATEGORYINFO, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumCATEGORYINFO, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumCATEGORYINFO) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumCATEGORYINFO) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumCATEGORYINFO, ppenum: ?*?*IEnumCATEGORYINFO) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumCATEGORYINFO, ppenum: ?*?*IEnumCATEGORYINFO) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2422,36 +2422,36 @@ pub const IID_IEnumConnectionPoints = &IID_IEnumConnectionPoints_Value;
 pub const IEnumConnectionPoints = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumConnectionPoints,
             cConnections: u32,
             ppCP: [*]?*IConnectionPoint,
             pcFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumConnectionPoints,
             cConnections: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumConnectionPoints,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumConnectionPoints,
             ppEnum: ?*?*IEnumConnectionPoints,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumConnectionPoints, cConnections: u32, ppCP: [*]?*IConnectionPoint, pcFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumConnectionPoints, cConnections: u32, ppCP: [*]?*IConnectionPoint, pcFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, cConnections, ppCP, pcFetched);
     }
-    pub fn Skip(self: *const IEnumConnectionPoints, cConnections: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumConnectionPoints, cConnections: u32) HRESULT {
         return self.vtable.Skip(self, cConnections);
     }
-    pub fn Reset(self: *const IEnumConnectionPoints) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumConnectionPoints) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumConnectionPoints, ppEnum: ?*?*IEnumConnectionPoints) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumConnectionPoints, ppEnum: ?*?*IEnumConnectionPoints) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
 };
@@ -2462,36 +2462,36 @@ pub const IID_IEnumConnections = &IID_IEnumConnections_Value;
 pub const IEnumConnections = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumConnections,
             cConnections: u32,
             rgcd: [*]CONNECTDATA,
             pcFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumConnections,
             cConnections: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumConnections,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumConnections,
             ppEnum: ?*?*IEnumConnections,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumConnections, cConnections: u32, rgcd: [*]CONNECTDATA, pcFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumConnections, cConnections: u32, rgcd: [*]CONNECTDATA, pcFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, cConnections, rgcd, pcFetched);
     }
-    pub fn Skip(self: *const IEnumConnections, cConnections: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumConnections, cConnections: u32) HRESULT {
         return self.vtable.Skip(self, cConnections);
     }
-    pub fn Reset(self: *const IEnumConnections) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumConnections) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumConnections, ppEnum: ?*?*IEnumConnections) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumConnections, ppEnum: ?*?*IEnumConnections) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
 };
@@ -2506,36 +2506,36 @@ pub const IID_IEnumFORMATETC = &IID_IEnumFORMATETC_Value;
 pub const IEnumFORMATETC = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumFORMATETC,
             celt: u32,
             rgelt: [*]FORMATETC,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumFORMATETC,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumFORMATETC,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumFORMATETC,
             ppenum: ?*?*IEnumFORMATETC,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumFORMATETC, celt: u32, rgelt: [*]FORMATETC, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumFORMATETC, celt: u32, rgelt: [*]FORMATETC, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumFORMATETC, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumFORMATETC, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumFORMATETC) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumFORMATETC) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumFORMATETC, ppenum: ?*?*IEnumFORMATETC) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumFORMATETC, ppenum: ?*?*IEnumFORMATETC) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2546,36 +2546,36 @@ pub const IID_IEnumGUID = &IID_IEnumGUID_Value;
 pub const IEnumGUID = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumGUID,
             celt: u32,
             rgelt: [*]Guid,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumGUID,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumGUID,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumGUID,
             ppenum: ?*?*IEnumGUID,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumGUID, celt: u32, rgelt: [*]Guid, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumGUID, celt: u32, rgelt: [*]Guid, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumGUID, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumGUID, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumGUID) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumGUID) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumGUID, ppenum: ?*?*IEnumGUID) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumGUID, ppenum: ?*?*IEnumGUID) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2586,36 +2586,36 @@ pub const IID_IEnumMoniker = &IID_IEnumMoniker_Value;
 pub const IEnumMoniker = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumMoniker,
             celt: u32,
             rgelt: [*]?*IMoniker,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumMoniker,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumMoniker,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumMoniker,
             ppenum: ?*?*IEnumMoniker,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumMoniker, celt: u32, rgelt: [*]?*IMoniker, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumMoniker, celt: u32, rgelt: [*]?*IMoniker, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumMoniker, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumMoniker, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumMoniker) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumMoniker, ppenum: ?*?*IEnumMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumMoniker, ppenum: ?*?*IEnumMoniker) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2626,36 +2626,36 @@ pub const IID_IEnumSTATDATA = &IID_IEnumSTATDATA_Value;
 pub const IEnumSTATDATA = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumSTATDATA,
             celt: u32,
             rgelt: [*]STATDATA,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumSTATDATA,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumSTATDATA,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumSTATDATA,
             ppenum: ?*?*IEnumSTATDATA,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumSTATDATA, celt: u32, rgelt: [*]STATDATA, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumSTATDATA, celt: u32, rgelt: [*]STATDATA, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumSTATDATA, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumSTATDATA, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumSTATDATA) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumSTATDATA) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumSTATDATA, ppenum: ?*?*IEnumSTATDATA) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumSTATDATA, ppenum: ?*?*IEnumSTATDATA) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2666,36 +2666,36 @@ pub const IID_IEnumString = &IID_IEnumString_Value;
 pub const IEnumString = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumString,
             celt: u32,
             rgelt: [*]?[*:0]u16,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumString,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumString,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumString,
             ppenum: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumString, celt: u32, rgelt: [*]?[*:0]u16, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumString, celt: u32, rgelt: [*]?[*:0]u16, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumString, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumString, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumString) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumString, ppenum: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumString, ppenum: ?*?*IEnumString) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2706,36 +2706,36 @@ pub const IID_IEnumUnknown = &IID_IEnumUnknown_Value;
 pub const IEnumUnknown = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumUnknown,
             celt: u32,
             rgelt: [*]?*IUnknown,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumUnknown,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumUnknown,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumUnknown,
             ppenum: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumUnknown, celt: u32, rgelt: [*]?*IUnknown, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumUnknown, celt: u32, rgelt: [*]?*IUnknown, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumUnknown, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumUnknown, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumUnknown) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumUnknown, ppenum: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumUnknown, ppenum: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2745,42 +2745,42 @@ pub const IID_IErrorInfo = &IID_IErrorInfo_Value;
 pub const IErrorInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetGUID: *const fn(
+        GetGUID: *const fn (
             self: *const IErrorInfo,
             pGUID: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetSource: *const fn(
+        GetSource: *const fn (
             self: *const IErrorInfo,
             pBstrSource: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetDescription: *const fn(
+        GetDescription: *const fn (
             self: *const IErrorInfo,
             pBstrDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetHelpFile: *const fn(
+        GetHelpFile: *const fn (
             self: *const IErrorInfo,
             pBstrHelpFile: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetHelpContext: *const fn(
+        GetHelpContext: *const fn (
             self: *const IErrorInfo,
             pdwHelpContext: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetGUID(self: *const IErrorInfo, pGUID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetGUID(self: *const IErrorInfo, pGUID: ?*Guid) HRESULT {
         return self.vtable.GetGUID(self, pGUID);
     }
-    pub fn GetSource(self: *const IErrorInfo, pBstrSource: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetSource(self: *const IErrorInfo, pBstrSource: ?*?BSTR) HRESULT {
         return self.vtable.GetSource(self, pBstrSource);
     }
-    pub fn GetDescription(self: *const IErrorInfo, pBstrDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDescription(self: *const IErrorInfo, pBstrDescription: ?*?BSTR) HRESULT {
         return self.vtable.GetDescription(self, pBstrDescription);
     }
-    pub fn GetHelpFile(self: *const IErrorInfo, pBstrHelpFile: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetHelpFile(self: *const IErrorInfo, pBstrHelpFile: ?*?BSTR) HRESULT {
         return self.vtable.GetHelpFile(self, pBstrHelpFile);
     }
-    pub fn GetHelpContext(self: *const IErrorInfo, pdwHelpContext: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetHelpContext(self: *const IErrorInfo, pdwHelpContext: ?*u32) HRESULT {
         return self.vtable.GetHelpContext(self, pdwHelpContext);
     }
 };
@@ -2790,7 +2790,7 @@ pub const IID_IErrorLog = &IID_IErrorLog_Value;
 pub const IErrorLog = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddError: *const fn(
+        AddError: *const fn (
             self: *const IErrorLog,
             pszPropName: ?[*:0]const u16,
             pExcepInfo: ?*EXCEPINFO,
@@ -2798,7 +2798,7 @@ pub const IErrorLog = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddError(self: *const IErrorLog, pszPropName: ?[*:0]const u16, pExcepInfo: ?*EXCEPINFO) callconv(.@"inline") HRESULT {
+    pub inline fn AddError(self: *const IErrorLog, pszPropName: ?[*:0]const u16, pExcepInfo: ?*EXCEPINFO) HRESULT {
         return self.vtable.AddError(self, pszPropName, pExcepInfo);
     }
 };
@@ -2809,12 +2809,12 @@ pub const IID_IExternalConnection = &IID_IExternalConnection_Value;
 pub const IExternalConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddConnection: *const fn(
+        AddConnection: *const fn (
             self: *const IExternalConnection,
             extconn: u32,
             reserved: u32,
         ) callconv(.winapi) u32,
-        ReleaseConnection: *const fn(
+        ReleaseConnection: *const fn (
             self: *const IExternalConnection,
             extconn: u32,
             reserved: u32,
@@ -2823,10 +2823,10 @@ pub const IExternalConnection = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddConnection(self: *const IExternalConnection, extconn: u32, reserved: u32) callconv(.@"inline") u32 {
+    pub inline fn AddConnection(self: *const IExternalConnection, extconn: u32, reserved: u32) u32 {
         return self.vtable.AddConnection(self, extconn, reserved);
     }
-    pub fn ReleaseConnection(self: *const IExternalConnection, extconn: u32, reserved: u32, fLastReleaseCloses: BOOL) callconv(.@"inline") u32 {
+    pub inline fn ReleaseConnection(self: *const IExternalConnection, extconn: u32, reserved: u32, fLastReleaseCloses: BOOL) u32 {
         return self.vtable.ReleaseConnection(self, extconn, reserved, fLastReleaseCloses);
     }
 };
@@ -2848,14 +2848,14 @@ pub const IID_IForegroundTransfer = &IID_IForegroundTransfer_Value;
 pub const IForegroundTransfer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AllowForegroundTransfer: *const fn(
+        AllowForegroundTransfer: *const fn (
             self: *const IForegroundTransfer,
             lpvReserved: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AllowForegroundTransfer(self: *const IForegroundTransfer, lpvReserved: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn AllowForegroundTransfer(self: *const IForegroundTransfer, lpvReserved: ?*anyopaque) HRESULT {
         return self.vtable.AllowForegroundTransfer(self, lpvReserved);
     }
 };
@@ -2866,17 +2866,17 @@ pub const IID_IGlobalInterfaceTable = &IID_IGlobalInterfaceTable_Value;
 pub const IGlobalInterfaceTable = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterInterfaceInGlobal: *const fn(
+        RegisterInterfaceInGlobal: *const fn (
             self: *const IGlobalInterfaceTable,
             pUnk: ?*IUnknown,
             riid: ?*const Guid,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RevokeInterfaceFromGlobal: *const fn(
+        RevokeInterfaceFromGlobal: *const fn (
             self: *const IGlobalInterfaceTable,
             dwCookie: u32,
         ) callconv(.winapi) HRESULT,
-        GetInterfaceFromGlobal: *const fn(
+        GetInterfaceFromGlobal: *const fn (
             self: *const IGlobalInterfaceTable,
             dwCookie: u32,
             riid: ?*const Guid,
@@ -2885,13 +2885,13 @@ pub const IGlobalInterfaceTable = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterInterfaceInGlobal(self: *const IGlobalInterfaceTable, pUnk: ?*IUnknown, riid: ?*const Guid, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterInterfaceInGlobal(self: *const IGlobalInterfaceTable, pUnk: ?*IUnknown, riid: ?*const Guid, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterInterfaceInGlobal(self, pUnk, riid, pdwCookie);
     }
-    pub fn RevokeInterfaceFromGlobal(self: *const IGlobalInterfaceTable, dwCookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RevokeInterfaceFromGlobal(self: *const IGlobalInterfaceTable, dwCookie: u32) HRESULT {
         return self.vtable.RevokeInterfaceFromGlobal(self, dwCookie);
     }
-    pub fn GetInterfaceFromGlobal(self: *const IGlobalInterfaceTable, dwCookie: u32, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetInterfaceFromGlobal(self: *const IGlobalInterfaceTable, dwCookie: u32, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.GetInterfaceFromGlobal(self, dwCookie, riid, ppv);
     }
 };
@@ -2902,12 +2902,12 @@ pub const IID_IGlobalOptions = &IID_IGlobalOptions_Value;
 pub const IGlobalOptions = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Set: *const fn(
+        Set: *const fn (
             self: *const IGlobalOptions,
             dwProperty: GLOBALOPT_PROPERTIES,
             dwValue: usize,
         ) callconv(.winapi) HRESULT,
-        Query: *const fn(
+        Query: *const fn (
             self: *const IGlobalOptions,
             dwProperty: GLOBALOPT_PROPERTIES,
             pdwValue: ?*usize,
@@ -2915,10 +2915,10 @@ pub const IGlobalOptions = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Set(self: *const IGlobalOptions, dwProperty: GLOBALOPT_PROPERTIES, dwValue: usize) callconv(.@"inline") HRESULT {
+    pub inline fn Set(self: *const IGlobalOptions, dwProperty: GLOBALOPT_PROPERTIES, dwValue: usize) HRESULT {
         return self.vtable.Set(self, dwProperty, dwValue);
     }
-    pub fn Query(self: *const IGlobalOptions, dwProperty: GLOBALOPT_PROPERTIES, pdwValue: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn Query(self: *const IGlobalOptions, dwProperty: GLOBALOPT_PROPERTIES, pdwValue: ?*usize) HRESULT {
         return self.vtable.Query(self, dwProperty, pdwValue);
     }
 };
@@ -2929,38 +2929,38 @@ pub const IID_IInitializeSpy = &IID_IInitializeSpy_Value;
 pub const IInitializeSpy = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        PreInitialize: *const fn(
+        PreInitialize: *const fn (
             self: *const IInitializeSpy,
             dwCoInit: u32,
             dwCurThreadAptRefs: u32,
         ) callconv(.winapi) HRESULT,
-        PostInitialize: *const fn(
+        PostInitialize: *const fn (
             self: *const IInitializeSpy,
             hrCoInit: HRESULT,
             dwCoInit: u32,
             dwNewThreadAptRefs: u32,
         ) callconv(.winapi) HRESULT,
-        PreUninitialize: *const fn(
+        PreUninitialize: *const fn (
             self: *const IInitializeSpy,
             dwCurThreadAptRefs: u32,
         ) callconv(.winapi) HRESULT,
-        PostUninitialize: *const fn(
+        PostUninitialize: *const fn (
             self: *const IInitializeSpy,
             dwNewThreadAptRefs: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn PreInitialize(self: *const IInitializeSpy, dwCoInit: u32, dwCurThreadAptRefs: u32) callconv(.@"inline") HRESULT {
+    pub inline fn PreInitialize(self: *const IInitializeSpy, dwCoInit: u32, dwCurThreadAptRefs: u32) HRESULT {
         return self.vtable.PreInitialize(self, dwCoInit, dwCurThreadAptRefs);
     }
-    pub fn PostInitialize(self: *const IInitializeSpy, hrCoInit: HRESULT, dwCoInit: u32, dwNewThreadAptRefs: u32) callconv(.@"inline") HRESULT {
+    pub inline fn PostInitialize(self: *const IInitializeSpy, hrCoInit: HRESULT, dwCoInit: u32, dwNewThreadAptRefs: u32) HRESULT {
         return self.vtable.PostInitialize(self, hrCoInit, dwCoInit, dwNewThreadAptRefs);
     }
-    pub fn PreUninitialize(self: *const IInitializeSpy, dwCurThreadAptRefs: u32) callconv(.@"inline") HRESULT {
+    pub inline fn PreUninitialize(self: *const IInitializeSpy, dwCurThreadAptRefs: u32) HRESULT {
         return self.vtable.PreUninitialize(self, dwCurThreadAptRefs);
     }
-    pub fn PostUninitialize(self: *const IInitializeSpy, dwNewThreadAptRefs: u32) callconv(.@"inline") HRESULT {
+    pub inline fn PostUninitialize(self: *const IInitializeSpy, dwNewThreadAptRefs: u32) HRESULT {
         return self.vtable.PostUninitialize(self, dwNewThreadAptRefs);
     }
 };
@@ -2971,7 +2971,7 @@ pub const IID_IInternalUnknown = &IID_IInternalUnknown_Value;
 pub const IInternalUnknown = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryInternalInterface: *const fn(
+        QueryInternalInterface: *const fn (
             self: *const IInternalUnknown,
             riid: ?*const Guid,
             ppv: ?*?*anyopaque,
@@ -2979,7 +2979,7 @@ pub const IInternalUnknown = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryInternalInterface(self: *const IInternalUnknown, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn QueryInternalInterface(self: *const IInternalUnknown, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.QueryInternalInterface(self, riid, ppv);
     }
 };
@@ -2989,34 +2989,34 @@ pub const IID_IMachineGlobalObjectTable = &IID_IMachineGlobalObjectTable_Value;
 pub const IMachineGlobalObjectTable = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterObject: *const fn(
+        RegisterObject: *const fn (
             self: *const IMachineGlobalObjectTable,
             clsid: ?*const Guid,
             identifier: ?[*:0]const u16,
             object: ?*IUnknown,
             token: ?*?*MachineGlobalObjectTableRegistrationToken__,
         ) callconv(.winapi) HRESULT,
-        GetObject: *const fn(
+        GetObject: *const fn (
             self: *const IMachineGlobalObjectTable,
             clsid: ?*const Guid,
             identifier: ?[*:0]const u16,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RevokeObject: *const fn(
+        RevokeObject: *const fn (
             self: *const IMachineGlobalObjectTable,
             token: ?*MachineGlobalObjectTableRegistrationToken__,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterObject(self: *const IMachineGlobalObjectTable, clsid: ?*const Guid, identifier: ?[*:0]const u16, object: ?*IUnknown, token: ?*?*MachineGlobalObjectTableRegistrationToken__) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterObject(self: *const IMachineGlobalObjectTable, clsid: ?*const Guid, identifier: ?[*:0]const u16, object: ?*IUnknown, token: ?*?*MachineGlobalObjectTableRegistrationToken__) HRESULT {
         return self.vtable.RegisterObject(self, clsid, identifier, object, token);
     }
-    pub fn GetObject(self: *const IMachineGlobalObjectTable, clsid: ?*const Guid, identifier: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetObject(self: *const IMachineGlobalObjectTable, clsid: ?*const Guid, identifier: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetObject(self, clsid, identifier, riid, ppv);
     }
-    pub fn RevokeObject(self: *const IMachineGlobalObjectTable, token: ?*MachineGlobalObjectTableRegistrationToken__) callconv(.@"inline") HRESULT {
+    pub inline fn RevokeObject(self: *const IMachineGlobalObjectTable, token: ?*MachineGlobalObjectTableRegistrationToken__) HRESULT {
         return self.vtable.RevokeObject(self, token);
     }
 };
@@ -3027,49 +3027,49 @@ pub const IID_IMalloc = &IID_IMalloc_Value;
 pub const IMalloc = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Alloc: *const fn(
+        Alloc: *const fn (
             self: *const IMalloc,
             cb: usize,
         ) callconv(.winapi) ?*anyopaque,
-        Realloc: *const fn(
+        Realloc: *const fn (
             self: *const IMalloc,
             pv: ?*anyopaque,
             cb: usize,
         ) callconv(.winapi) ?*anyopaque,
-        Free: *const fn(
+        Free: *const fn (
             self: *const IMalloc,
             pv: ?*anyopaque,
         ) callconv(.winapi) void,
-        GetSize: *const fn(
+        GetSize: *const fn (
             self: *const IMalloc,
             pv: ?*anyopaque,
         ) callconv(.winapi) usize,
-        DidAlloc: *const fn(
+        DidAlloc: *const fn (
             self: *const IMalloc,
             pv: ?*anyopaque,
         ) callconv(.winapi) i32,
-        HeapMinimize: *const fn(
+        HeapMinimize: *const fn (
             self: *const IMalloc,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Alloc(self: *const IMalloc, cb: usize) callconv(.@"inline") ?*anyopaque {
+    pub inline fn Alloc(self: *const IMalloc, cb: usize) ?*anyopaque {
         return self.vtable.Alloc(self, cb);
     }
-    pub fn Realloc(self: *const IMalloc, pv: ?*anyopaque, cb: usize) callconv(.@"inline") ?*anyopaque {
+    pub inline fn Realloc(self: *const IMalloc, pv: ?*anyopaque, cb: usize) ?*anyopaque {
         return self.vtable.Realloc(self, pv, cb);
     }
-    pub fn Free(self: *const IMalloc, pv: ?*anyopaque) callconv(.@"inline") void {
+    pub inline fn Free(self: *const IMalloc, pv: ?*anyopaque) void {
         return self.vtable.Free(self, pv);
     }
-    pub fn GetSize(self: *const IMalloc, pv: ?*anyopaque) callconv(.@"inline") usize {
+    pub inline fn GetSize(self: *const IMalloc, pv: ?*anyopaque) usize {
         return self.vtable.GetSize(self, pv);
     }
-    pub fn DidAlloc(self: *const IMalloc, pv: ?*anyopaque) callconv(.@"inline") i32 {
+    pub inline fn DidAlloc(self: *const IMalloc, pv: ?*anyopaque) i32 {
         return self.vtable.DidAlloc(self, pv);
     }
-    pub fn HeapMinimize(self: *const IMalloc) callconv(.@"inline") void {
+    pub inline fn HeapMinimize(self: *const IMalloc) void {
         return self.vtable.HeapMinimize(self);
     }
 };
@@ -3080,99 +3080,99 @@ pub const IID_IMallocSpy = &IID_IMallocSpy_Value;
 pub const IMallocSpy = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        PreAlloc: *const fn(
+        PreAlloc: *const fn (
             self: *const IMallocSpy,
             cbRequest: usize,
         ) callconv(.winapi) usize,
-        PostAlloc: *const fn(
+        PostAlloc: *const fn (
             self: *const IMallocSpy,
             pActual: ?*anyopaque,
         ) callconv(.winapi) ?*anyopaque,
-        PreFree: *const fn(
+        PreFree: *const fn (
             self: *const IMallocSpy,
             pRequest: ?*anyopaque,
             fSpyed: BOOL,
         ) callconv(.winapi) ?*anyopaque,
-        PostFree: *const fn(
+        PostFree: *const fn (
             self: *const IMallocSpy,
             fSpyed: BOOL,
         ) callconv(.winapi) void,
-        PreRealloc: *const fn(
+        PreRealloc: *const fn (
             self: *const IMallocSpy,
             pRequest: ?*anyopaque,
             cbRequest: usize,
             ppNewRequest: ?*?*anyopaque,
             fSpyed: BOOL,
         ) callconv(.winapi) usize,
-        PostRealloc: *const fn(
+        PostRealloc: *const fn (
             self: *const IMallocSpy,
             pActual: ?*anyopaque,
             fSpyed: BOOL,
         ) callconv(.winapi) ?*anyopaque,
-        PreGetSize: *const fn(
+        PreGetSize: *const fn (
             self: *const IMallocSpy,
             pRequest: ?*anyopaque,
             fSpyed: BOOL,
         ) callconv(.winapi) ?*anyopaque,
-        PostGetSize: *const fn(
+        PostGetSize: *const fn (
             self: *const IMallocSpy,
             cbActual: usize,
             fSpyed: BOOL,
         ) callconv(.winapi) usize,
-        PreDidAlloc: *const fn(
+        PreDidAlloc: *const fn (
             self: *const IMallocSpy,
             pRequest: ?*anyopaque,
             fSpyed: BOOL,
         ) callconv(.winapi) ?*anyopaque,
-        PostDidAlloc: *const fn(
+        PostDidAlloc: *const fn (
             self: *const IMallocSpy,
             pRequest: ?*anyopaque,
             fSpyed: BOOL,
             fActual: i32,
         ) callconv(.winapi) i32,
-        PreHeapMinimize: *const fn(
+        PreHeapMinimize: *const fn (
             self: *const IMallocSpy,
         ) callconv(.winapi) void,
-        PostHeapMinimize: *const fn(
+        PostHeapMinimize: *const fn (
             self: *const IMallocSpy,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn PreAlloc(self: *const IMallocSpy, cbRequest: usize) callconv(.@"inline") usize {
+    pub inline fn PreAlloc(self: *const IMallocSpy, cbRequest: usize) usize {
         return self.vtable.PreAlloc(self, cbRequest);
     }
-    pub fn PostAlloc(self: *const IMallocSpy, pActual: ?*anyopaque) callconv(.@"inline") ?*anyopaque {
+    pub inline fn PostAlloc(self: *const IMallocSpy, pActual: ?*anyopaque) ?*anyopaque {
         return self.vtable.PostAlloc(self, pActual);
     }
-    pub fn PreFree(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL) callconv(.@"inline") ?*anyopaque {
+    pub inline fn PreFree(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL) ?*anyopaque {
         return self.vtable.PreFree(self, pRequest, fSpyed);
     }
-    pub fn PostFree(self: *const IMallocSpy, fSpyed: BOOL) callconv(.@"inline") void {
+    pub inline fn PostFree(self: *const IMallocSpy, fSpyed: BOOL) void {
         return self.vtable.PostFree(self, fSpyed);
     }
-    pub fn PreRealloc(self: *const IMallocSpy, pRequest: ?*anyopaque, cbRequest: usize, ppNewRequest: ?*?*anyopaque, fSpyed: BOOL) callconv(.@"inline") usize {
+    pub inline fn PreRealloc(self: *const IMallocSpy, pRequest: ?*anyopaque, cbRequest: usize, ppNewRequest: ?*?*anyopaque, fSpyed: BOOL) usize {
         return self.vtable.PreRealloc(self, pRequest, cbRequest, ppNewRequest, fSpyed);
     }
-    pub fn PostRealloc(self: *const IMallocSpy, pActual: ?*anyopaque, fSpyed: BOOL) callconv(.@"inline") ?*anyopaque {
+    pub inline fn PostRealloc(self: *const IMallocSpy, pActual: ?*anyopaque, fSpyed: BOOL) ?*anyopaque {
         return self.vtable.PostRealloc(self, pActual, fSpyed);
     }
-    pub fn PreGetSize(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL) callconv(.@"inline") ?*anyopaque {
+    pub inline fn PreGetSize(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL) ?*anyopaque {
         return self.vtable.PreGetSize(self, pRequest, fSpyed);
     }
-    pub fn PostGetSize(self: *const IMallocSpy, cbActual: usize, fSpyed: BOOL) callconv(.@"inline") usize {
+    pub inline fn PostGetSize(self: *const IMallocSpy, cbActual: usize, fSpyed: BOOL) usize {
         return self.vtable.PostGetSize(self, cbActual, fSpyed);
     }
-    pub fn PreDidAlloc(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL) callconv(.@"inline") ?*anyopaque {
+    pub inline fn PreDidAlloc(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL) ?*anyopaque {
         return self.vtable.PreDidAlloc(self, pRequest, fSpyed);
     }
-    pub fn PostDidAlloc(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL, fActual: i32) callconv(.@"inline") i32 {
+    pub inline fn PostDidAlloc(self: *const IMallocSpy, pRequest: ?*anyopaque, fSpyed: BOOL, fActual: i32) i32 {
         return self.vtable.PostDidAlloc(self, pRequest, fSpyed, fActual);
     }
-    pub fn PreHeapMinimize(self: *const IMallocSpy) callconv(.@"inline") void {
+    pub inline fn PreHeapMinimize(self: *const IMallocSpy) void {
         return self.vtable.PreHeapMinimize(self);
     }
-    pub fn PostHeapMinimize(self: *const IMallocSpy) callconv(.@"inline") void {
+    pub inline fn PostHeapMinimize(self: *const IMallocSpy) void {
         return self.vtable.PostHeapMinimize(self);
     }
 };
@@ -3183,79 +3183,79 @@ pub const IID_IMoniker = &IID_IMoniker_Value;
 pub const IMoniker = extern union {
     pub const VTable = extern struct {
         base: IPersistStream.VTable,
-        BindToObject: *const fn(
+        BindToObject: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             pmkToLeft: ?*IMoniker,
             riidResult: ?*const Guid,
             ppvResult: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        BindToStorage: *const fn(
+        BindToStorage: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             pmkToLeft: ?*IMoniker,
             riid: ?*const Guid,
             ppvObj: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        Reduce: *const fn(
+        Reduce: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             dwReduceHowFar: u32,
             ppmkToLeft: ?*?*IMoniker,
             ppmkReduced: ?*?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        ComposeWith: *const fn(
+        ComposeWith: *const fn (
             self: *const IMoniker,
             pmkRight: ?*IMoniker,
             fOnlyIfNotGeneric: BOOL,
             ppmkComposite: ?*?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        Enum: *const fn(
+        Enum: *const fn (
             self: *const IMoniker,
             fForward: BOOL,
             ppenumMoniker: ?*?*IEnumMoniker,
         ) callconv(.winapi) HRESULT,
-        IsEqual: *const fn(
+        IsEqual: *const fn (
             self: *const IMoniker,
             pmkOtherMoniker: ?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        Hash: *const fn(
+        Hash: *const fn (
             self: *const IMoniker,
             pdwHash: ?*u32,
         ) callconv(.winapi) HRESULT,
-        IsRunning: *const fn(
+        IsRunning: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             pmkToLeft: ?*IMoniker,
             pmkNewlyRunning: ?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        GetTimeOfLastChange: *const fn(
+        GetTimeOfLastChange: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             pmkToLeft: ?*IMoniker,
             pFileTime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
-        Inverse: *const fn(
+        Inverse: *const fn (
             self: *const IMoniker,
             ppmk: ?*?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        CommonPrefixWith: *const fn(
+        CommonPrefixWith: *const fn (
             self: *const IMoniker,
             pmkOther: ?*IMoniker,
             ppmkPrefix: ?*?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        RelativePathTo: *const fn(
+        RelativePathTo: *const fn (
             self: *const IMoniker,
             pmkOther: ?*IMoniker,
             ppmkRelPath: ?*?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        GetDisplayName: *const fn(
+        GetDisplayName: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             pmkToLeft: ?*IMoniker,
             ppszDisplayName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        ParseDisplayName: *const fn(
+        ParseDisplayName: *const fn (
             self: *const IMoniker,
             pbc: ?*IBindCtx,
             pmkToLeft: ?*IMoniker,
@@ -3263,7 +3263,7 @@ pub const IMoniker = extern union {
             pchEaten: ?*u32,
             ppmkOut: ?*?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        IsSystemMoniker: *const fn(
+        IsSystemMoniker: *const fn (
             self: *const IMoniker,
             pdwMksys: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -3272,54 +3272,54 @@ pub const IMoniker = extern union {
     IPersistStream: IPersistStream,
     IPersist: IPersist,
     IUnknown: IUnknown,
-    pub fn BindToObject(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, riidResult: ?*const Guid, ppvResult: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn BindToObject(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, riidResult: ?*const Guid, ppvResult: ?*?*anyopaque) HRESULT {
         return self.vtable.BindToObject(self, pbc, pmkToLeft, riidResult, ppvResult);
     }
-    pub fn BindToStorage(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, riid: ?*const Guid, ppvObj: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn BindToStorage(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, riid: ?*const Guid, ppvObj: ?*?*anyopaque) HRESULT {
         return self.vtable.BindToStorage(self, pbc, pmkToLeft, riid, ppvObj);
     }
-    pub fn Reduce(self: *const IMoniker, pbc: ?*IBindCtx, dwReduceHowFar: u32, ppmkToLeft: ?*?*IMoniker, ppmkReduced: ?*?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn Reduce(self: *const IMoniker, pbc: ?*IBindCtx, dwReduceHowFar: u32, ppmkToLeft: ?*?*IMoniker, ppmkReduced: ?*?*IMoniker) HRESULT {
         return self.vtable.Reduce(self, pbc, dwReduceHowFar, ppmkToLeft, ppmkReduced);
     }
-    pub fn ComposeWith(self: *const IMoniker, pmkRight: ?*IMoniker, fOnlyIfNotGeneric: BOOL, ppmkComposite: ?*?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn ComposeWith(self: *const IMoniker, pmkRight: ?*IMoniker, fOnlyIfNotGeneric: BOOL, ppmkComposite: ?*?*IMoniker) HRESULT {
         return self.vtable.ComposeWith(self, pmkRight, fOnlyIfNotGeneric, ppmkComposite);
     }
-    pub fn Enum(self: *const IMoniker, fForward: BOOL, ppenumMoniker: ?*?*IEnumMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn Enum(self: *const IMoniker, fForward: BOOL, ppenumMoniker: ?*?*IEnumMoniker) HRESULT {
         return self.vtable.Enum(self, fForward, ppenumMoniker);
     }
-    pub fn IsEqual(self: *const IMoniker, pmkOtherMoniker: ?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn IsEqual(self: *const IMoniker, pmkOtherMoniker: ?*IMoniker) HRESULT {
         return self.vtable.IsEqual(self, pmkOtherMoniker);
     }
-    pub fn Hash(self: *const IMoniker, pdwHash: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Hash(self: *const IMoniker, pdwHash: ?*u32) HRESULT {
         return self.vtable.Hash(self, pdwHash);
     }
-    pub fn IsRunning(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, pmkNewlyRunning: ?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn IsRunning(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, pmkNewlyRunning: ?*IMoniker) HRESULT {
         return self.vtable.IsRunning(self, pbc, pmkToLeft, pmkNewlyRunning);
     }
-    pub fn GetTimeOfLastChange(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, pFileTime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn GetTimeOfLastChange(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, pFileTime: ?*FILETIME) HRESULT {
         return self.vtable.GetTimeOfLastChange(self, pbc, pmkToLeft, pFileTime);
     }
-    pub fn Inverse(self: *const IMoniker, ppmk: ?*?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn Inverse(self: *const IMoniker, ppmk: ?*?*IMoniker) HRESULT {
         return self.vtable.Inverse(self, ppmk);
     }
-    pub fn CommonPrefixWith(self: *const IMoniker, pmkOther: ?*IMoniker, ppmkPrefix: ?*?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn CommonPrefixWith(self: *const IMoniker, pmkOther: ?*IMoniker, ppmkPrefix: ?*?*IMoniker) HRESULT {
         return self.vtable.CommonPrefixWith(self, pmkOther, ppmkPrefix);
     }
-    pub fn RelativePathTo(self: *const IMoniker, pmkOther: ?*IMoniker, ppmkRelPath: ?*?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn RelativePathTo(self: *const IMoniker, pmkOther: ?*IMoniker, ppmkRelPath: ?*?*IMoniker) HRESULT {
         return self.vtable.RelativePathTo(self, pmkOther, ppmkRelPath);
     }
-    pub fn GetDisplayName(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, ppszDisplayName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayName(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, ppszDisplayName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDisplayName(self, pbc, pmkToLeft, ppszDisplayName);
     }
-    pub fn ParseDisplayName(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, pszDisplayName: ?[*:0]u16, pchEaten: ?*u32, ppmkOut: ?*?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn ParseDisplayName(self: *const IMoniker, pbc: ?*IBindCtx, pmkToLeft: ?*IMoniker, pszDisplayName: ?[*:0]u16, pchEaten: ?*u32, ppmkOut: ?*?*IMoniker) HRESULT {
         return self.vtable.ParseDisplayName(self, pbc, pmkToLeft, pszDisplayName, pchEaten, ppmkOut);
     }
-    pub fn IsSystemMoniker(self: *const IMoniker, pdwMksys: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn IsSystemMoniker(self: *const IMoniker, pdwMksys: ?*u32) HRESULT {
         return self.vtable.IsSystemMoniker(self, pdwMksys);
     }
 };
 
-pub const IMPLTYPEFLAGS = packed struct(i32) {
+pub const IMPLTYPEFLAGS = bitpack struct(i32) {
     DEFAULT: u1 = 0,
     SOURCE: u1 = 0,
     RESTRICTED: u1 = 0,
@@ -3364,7 +3364,7 @@ pub const IID_IMultiQI = &IID_IMultiQI_Value;
 pub const IMultiQI = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryMultipleInterfaces: *const fn(
+        QueryMultipleInterfaces: *const fn (
             self: *const IMultiQI,
             cMQIs: u32,
             pMQIs: [*]MULTI_QI,
@@ -3372,7 +3372,7 @@ pub const IMultiQI = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryMultipleInterfaces(self: *const IMultiQI, cMQIs: u32, pMQIs: [*]MULTI_QI) callconv(.@"inline") HRESULT {
+    pub inline fn QueryMultipleInterfaces(self: *const IMultiQI, cMQIs: u32, pMQIs: [*]MULTI_QI) HRESULT {
         return self.vtable.QueryMultipleInterfaces(self, cMQIs, pMQIs);
     }
 };
@@ -3410,7 +3410,7 @@ pub const IID_IOplockStorage = &IID_IOplockStorage_Value;
 pub const IOplockStorage = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateStorageEx: *const fn(
+        CreateStorageEx: *const fn (
             self: *const IOplockStorage,
             pwcsName: ?[*:0]const u16,
             grfMode: u32,
@@ -3419,7 +3419,7 @@ pub const IOplockStorage = extern union {
             riid: ?*const Guid,
             ppstgOpen: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        OpenStorageEx: *const fn(
+        OpenStorageEx: *const fn (
             self: *const IOplockStorage,
             pwcsName: ?[*:0]const u16,
             grfMode: u32,
@@ -3431,10 +3431,10 @@ pub const IOplockStorage = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateStorageEx(self: *const IOplockStorage, pwcsName: ?[*:0]const u16, grfMode: u32, stgfmt: u32, grfAttrs: u32, riid: ?*const Guid, ppstgOpen: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateStorageEx(self: *const IOplockStorage, pwcsName: ?[*:0]const u16, grfMode: u32, stgfmt: u32, grfAttrs: u32, riid: ?*const Guid, ppstgOpen: **anyopaque) HRESULT {
         return self.vtable.CreateStorageEx(self, pwcsName, grfMode, stgfmt, grfAttrs, riid, ppstgOpen);
     }
-    pub fn OpenStorageEx(self: *const IOplockStorage, pwcsName: ?[*:0]const u16, grfMode: u32, stgfmt: u32, grfAttrs: u32, riid: ?*const Guid, ppstgOpen: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn OpenStorageEx(self: *const IOplockStorage, pwcsName: ?[*:0]const u16, grfMode: u32, stgfmt: u32, grfAttrs: u32, riid: ?*const Guid, ppstgOpen: **anyopaque) HRESULT {
         return self.vtable.OpenStorageEx(self, pwcsName, grfMode, stgfmt, grfAttrs, riid, ppstgOpen);
     }
 };
@@ -3445,14 +3445,14 @@ pub const IID_IPersist = &IID_IPersist_Value;
 pub const IPersist = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetClassID: *const fn(
+        GetClassID: *const fn (
             self: *const IPersist,
             pClassID: ?*Guid,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetClassID(self: *const IPersist, pClassID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetClassID(self: *const IPersist, pClassID: ?*Guid) HRESULT {
         return self.vtable.GetClassID(self, pClassID);
     }
 };
@@ -3463,24 +3463,24 @@ pub const IID_IPersistFile = &IID_IPersistFile_Value;
 pub const IPersistFile = extern union {
     pub const VTable = extern struct {
         base: IPersist.VTable,
-        IsDirty: *const fn(
+        IsDirty: *const fn (
             self: *const IPersistFile,
         ) callconv(.winapi) HRESULT,
-        Load: *const fn(
+        Load: *const fn (
             self: *const IPersistFile,
             pszFileName: ?[*:0]const u16,
             dwMode: STGM,
         ) callconv(.winapi) HRESULT,
-        Save: *const fn(
+        Save: *const fn (
             self: *const IPersistFile,
             pszFileName: ?[*:0]const u16,
             fRemember: BOOL,
         ) callconv(.winapi) HRESULT,
-        SaveCompleted: *const fn(
+        SaveCompleted: *const fn (
             self: *const IPersistFile,
             pszFileName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetCurFile: *const fn(
+        GetCurFile: *const fn (
             self: *const IPersistFile,
             ppszFileName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
@@ -3488,19 +3488,19 @@ pub const IPersistFile = extern union {
     vtable: *const VTable,
     IPersist: IPersist,
     IUnknown: IUnknown,
-    pub fn IsDirty(self: *const IPersistFile) callconv(.@"inline") HRESULT {
+    pub inline fn IsDirty(self: *const IPersistFile) HRESULT {
         return self.vtable.IsDirty(self);
     }
-    pub fn Load(self: *const IPersistFile, pszFileName: ?[*:0]const u16, dwMode: STGM) callconv(.@"inline") HRESULT {
+    pub inline fn Load(self: *const IPersistFile, pszFileName: ?[*:0]const u16, dwMode: STGM) HRESULT {
         return self.vtable.Load(self, pszFileName, dwMode);
     }
-    pub fn Save(self: *const IPersistFile, pszFileName: ?[*:0]const u16, fRemember: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Save(self: *const IPersistFile, pszFileName: ?[*:0]const u16, fRemember: BOOL) HRESULT {
         return self.vtable.Save(self, pszFileName, fRemember);
     }
-    pub fn SaveCompleted(self: *const IPersistFile, pszFileName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SaveCompleted(self: *const IPersistFile, pszFileName: ?[*:0]const u16) HRESULT {
         return self.vtable.SaveCompleted(self, pszFileName);
     }
-    pub fn GetCurFile(self: *const IPersistFile, ppszFileName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurFile(self: *const IPersistFile, ppszFileName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCurFile(self, ppszFileName);
     }
 };
@@ -3510,44 +3510,44 @@ pub const IID_IPersistMemory = &IID_IPersistMemory_Value;
 pub const IPersistMemory = extern union {
     pub const VTable = extern struct {
         base: IPersist.VTable,
-        IsDirty: *const fn(
+        IsDirty: *const fn (
             self: *const IPersistMemory,
         ) callconv(.winapi) HRESULT,
-        Load: *const fn(
+        Load: *const fn (
             self: *const IPersistMemory,
             pMem: [*]u8,
             cbSize: u32,
         ) callconv(.winapi) HRESULT,
-        Save: *const fn(
+        Save: *const fn (
             self: *const IPersistMemory,
             pMem: [*]u8,
             fClearDirty: BOOL,
             cbSize: u32,
         ) callconv(.winapi) HRESULT,
-        GetSizeMax: *const fn(
+        GetSizeMax: *const fn (
             self: *const IPersistMemory,
             pCbSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        InitNew: *const fn(
+        InitNew: *const fn (
             self: *const IPersistMemory,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IPersist: IPersist,
     IUnknown: IUnknown,
-    pub fn IsDirty(self: *const IPersistMemory) callconv(.@"inline") HRESULT {
+    pub inline fn IsDirty(self: *const IPersistMemory) HRESULT {
         return self.vtable.IsDirty(self);
     }
-    pub fn Load(self: *const IPersistMemory, pMem: [*]u8, cbSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Load(self: *const IPersistMemory, pMem: [*]u8, cbSize: u32) HRESULT {
         return self.vtable.Load(self, pMem, cbSize);
     }
-    pub fn Save(self: *const IPersistMemory, pMem: [*]u8, fClearDirty: BOOL, cbSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Save(self: *const IPersistMemory, pMem: [*]u8, fClearDirty: BOOL, cbSize: u32) HRESULT {
         return self.vtable.Save(self, pMem, fClearDirty, cbSize);
     }
-    pub fn GetSizeMax(self: *const IPersistMemory, pCbSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSizeMax(self: *const IPersistMemory, pCbSize: ?*u32) HRESULT {
         return self.vtable.GetSizeMax(self, pCbSize);
     }
-    pub fn InitNew(self: *const IPersistMemory) callconv(.@"inline") HRESULT {
+    pub inline fn InitNew(self: *const IPersistMemory) HRESULT {
         return self.vtable.InitNew(self);
     }
 };
@@ -3558,19 +3558,19 @@ pub const IID_IPersistStream = &IID_IPersistStream_Value;
 pub const IPersistStream = extern union {
     pub const VTable = extern struct {
         base: IPersist.VTable,
-        IsDirty: *const fn(
+        IsDirty: *const fn (
             self: *const IPersistStream,
         ) callconv(.winapi) HRESULT,
-        Load: *const fn(
+        Load: *const fn (
             self: *const IPersistStream,
             pStm: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Save: *const fn(
+        Save: *const fn (
             self: *const IPersistStream,
             pStm: ?*IStream,
             fClearDirty: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetSizeMax: *const fn(
+        GetSizeMax: *const fn (
             self: *const IPersistStream,
             pcbSize: ?*ULARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
@@ -3578,16 +3578,16 @@ pub const IPersistStream = extern union {
     vtable: *const VTable,
     IPersist: IPersist,
     IUnknown: IUnknown,
-    pub fn IsDirty(self: *const IPersistStream) callconv(.@"inline") HRESULT {
+    pub inline fn IsDirty(self: *const IPersistStream) HRESULT {
         return self.vtable.IsDirty(self);
     }
-    pub fn Load(self: *const IPersistStream, pStm: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn Load(self: *const IPersistStream, pStm: ?*IStream) HRESULT {
         return self.vtable.Load(self, pStm);
     }
-    pub fn Save(self: *const IPersistStream, pStm: ?*IStream, fClearDirty: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Save(self: *const IPersistStream, pStm: ?*IStream, fClearDirty: BOOL) HRESULT {
         return self.vtable.Save(self, pStm, fClearDirty);
     }
-    pub fn GetSizeMax(self: *const IPersistStream, pcbSize: ?*ULARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn GetSizeMax(self: *const IPersistStream, pcbSize: ?*ULARGE_INTEGER) HRESULT {
         return self.vtable.GetSizeMax(self, pcbSize);
     }
 };
@@ -3598,42 +3598,42 @@ pub const IID_IPersistStreamInit = &IID_IPersistStreamInit_Value;
 pub const IPersistStreamInit = extern union {
     pub const VTable = extern struct {
         base: IPersist.VTable,
-        IsDirty: *const fn(
+        IsDirty: *const fn (
             self: *const IPersistStreamInit,
         ) callconv(.winapi) HRESULT,
-        Load: *const fn(
+        Load: *const fn (
             self: *const IPersistStreamInit,
             pStm: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Save: *const fn(
+        Save: *const fn (
             self: *const IPersistStreamInit,
             pStm: ?*IStream,
             fClearDirty: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetSizeMax: *const fn(
+        GetSizeMax: *const fn (
             self: *const IPersistStreamInit,
             pCbSize: ?*ULARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
-        InitNew: *const fn(
+        InitNew: *const fn (
             self: *const IPersistStreamInit,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IPersist: IPersist,
     IUnknown: IUnknown,
-    pub fn IsDirty(self: *const IPersistStreamInit) callconv(.@"inline") HRESULT {
+    pub inline fn IsDirty(self: *const IPersistStreamInit) HRESULT {
         return self.vtable.IsDirty(self);
     }
-    pub fn Load(self: *const IPersistStreamInit, pStm: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn Load(self: *const IPersistStreamInit, pStm: ?*IStream) HRESULT {
         return self.vtable.Load(self, pStm);
     }
-    pub fn Save(self: *const IPersistStreamInit, pStm: ?*IStream, fClearDirty: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Save(self: *const IPersistStreamInit, pStm: ?*IStream, fClearDirty: BOOL) HRESULT {
         return self.vtable.Save(self, pStm, fClearDirty);
     }
-    pub fn GetSizeMax(self: *const IPersistStreamInit, pCbSize: ?*ULARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn GetSizeMax(self: *const IPersistStreamInit, pCbSize: ?*ULARGE_INTEGER) HRESULT {
         return self.vtable.GetSizeMax(self, pCbSize);
     }
-    pub fn InitNew(self: *const IPersistStreamInit) callconv(.@"inline") HRESULT {
+    pub inline fn InitNew(self: *const IPersistStreamInit) HRESULT {
         return self.vtable.InitNew(self);
     }
 };
@@ -3644,13 +3644,13 @@ pub const IID_IPipeByte = &IID_IPipeByte_Value;
 pub const IPipeByte = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Pull: *const fn(
+        Pull: *const fn (
             self: *const IPipeByte,
             buf: [*:0]u8,
             cRequest: u32,
             pcReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Push: *const fn(
+        Push: *const fn (
             self: *const IPipeByte,
             buf: [*:0]u8,
             cSent: u32,
@@ -3658,10 +3658,10 @@ pub const IPipeByte = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Pull(self: *const IPipeByte, buf: [*:0]u8, cRequest: u32, pcReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Pull(self: *const IPipeByte, buf: [*:0]u8, cRequest: u32, pcReturned: ?*u32) HRESULT {
         return self.vtable.Pull(self, buf, cRequest, pcReturned);
     }
-    pub fn Push(self: *const IPipeByte, buf: [*:0]u8, cSent: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Push(self: *const IPipeByte, buf: [*:0]u8, cSent: u32) HRESULT {
         return self.vtable.Push(self, buf, cSent);
     }
 };
@@ -3672,13 +3672,13 @@ pub const IID_IPipeDouble = &IID_IPipeDouble_Value;
 pub const IPipeDouble = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Pull: *const fn(
+        Pull: *const fn (
             self: *const IPipeDouble,
             buf: [*]f64,
             cRequest: u32,
             pcReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Push: *const fn(
+        Push: *const fn (
             self: *const IPipeDouble,
             buf: [*]f64,
             cSent: u32,
@@ -3686,10 +3686,10 @@ pub const IPipeDouble = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Pull(self: *const IPipeDouble, buf: [*]f64, cRequest: u32, pcReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Pull(self: *const IPipeDouble, buf: [*]f64, cRequest: u32, pcReturned: ?*u32) HRESULT {
         return self.vtable.Pull(self, buf, cRequest, pcReturned);
     }
-    pub fn Push(self: *const IPipeDouble, buf: [*]f64, cSent: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Push(self: *const IPipeDouble, buf: [*]f64, cSent: u32) HRESULT {
         return self.vtable.Push(self, buf, cSent);
     }
 };
@@ -3700,13 +3700,13 @@ pub const IID_IPipeLong = &IID_IPipeLong_Value;
 pub const IPipeLong = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Pull: *const fn(
+        Pull: *const fn (
             self: *const IPipeLong,
             buf: [*]i32,
             cRequest: u32,
             pcReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Push: *const fn(
+        Push: *const fn (
             self: *const IPipeLong,
             buf: [*]i32,
             cSent: u32,
@@ -3714,10 +3714,10 @@ pub const IPipeLong = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Pull(self: *const IPipeLong, buf: [*]i32, cRequest: u32, pcReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Pull(self: *const IPipeLong, buf: [*]i32, cRequest: u32, pcReturned: ?*u32) HRESULT {
         return self.vtable.Pull(self, buf, cRequest, pcReturned);
     }
-    pub fn Push(self: *const IPipeLong, buf: [*]i32, cSent: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Push(self: *const IPipeLong, buf: [*]i32, cSent: u32) HRESULT {
         return self.vtable.Push(self, buf, cSent);
     }
 };
@@ -3728,14 +3728,14 @@ pub const IID_IProcessInitControl = &IID_IProcessInitControl_Value;
 pub const IProcessInitControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ResetInitializerTimeout: *const fn(
+        ResetInitializerTimeout: *const fn (
             self: *const IProcessInitControl,
             dwSecondsRemaining: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ResetInitializerTimeout(self: *const IProcessInitControl, dwSecondsRemaining: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ResetInitializerTimeout(self: *const IProcessInitControl, dwSecondsRemaining: u32) HRESULT {
         return self.vtable.ResetInitializerTimeout(self, dwSecondsRemaining);
     }
 };
@@ -3746,19 +3746,19 @@ pub const IID_IProcessLock = &IID_IProcessLock_Value;
 pub const IProcessLock = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddRefOnProcess: *const fn(
+        AddRefOnProcess: *const fn (
             self: *const IProcessLock,
         ) callconv(.winapi) u32,
-        ReleaseRefOnProcess: *const fn(
+        ReleaseRefOnProcess: *const fn (
             self: *const IProcessLock,
         ) callconv(.winapi) u32,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddRefOnProcess(self: *const IProcessLock) callconv(.@"inline") u32 {
+    pub inline fn AddRefOnProcess(self: *const IProcessLock) u32 {
         return self.vtable.AddRefOnProcess(self);
     }
-    pub fn ReleaseRefOnProcess(self: *const IProcessLock) callconv(.@"inline") u32 {
+    pub inline fn ReleaseRefOnProcess(self: *const IProcessLock) u32 {
         return self.vtable.ReleaseRefOnProcess(self);
     }
 };
@@ -3769,7 +3769,7 @@ pub const IID_IProgressNotify = &IID_IProgressNotify_Value;
 pub const IProgressNotify = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnProgress: *const fn(
+        OnProgress: *const fn (
             self: *const IProgressNotify,
             dwProgressCurrent: u32,
             dwProgressMaximum: u32,
@@ -3779,7 +3779,7 @@ pub const IProgressNotify = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnProgress(self: *const IProgressNotify, dwProgressCurrent: u32, dwProgressMaximum: u32, fAccurate: BOOL, fOwner: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn OnProgress(self: *const IProgressNotify, dwProgressCurrent: u32, dwProgressMaximum: u32, fAccurate: BOOL, fOwner: BOOL) HRESULT {
         return self.vtable.OnProgress(self, dwProgressCurrent, dwProgressMaximum, fAccurate, fOwner);
     }
 };
@@ -3790,14 +3790,14 @@ pub const IID_IPSFactoryBuffer = &IID_IPSFactoryBuffer_Value;
 pub const IPSFactoryBuffer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateProxy: *const fn(
+        CreateProxy: *const fn (
             self: *const IPSFactoryBuffer,
             pUnkOuter: ?*IUnknown,
             riid: ?*const Guid,
             ppProxy: ?*?*IRpcProxyBuffer,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        CreateStub: *const fn(
+        CreateStub: *const fn (
             self: *const IPSFactoryBuffer,
             riid: ?*const Guid,
             pUnkServer: ?*IUnknown,
@@ -3806,10 +3806,10 @@ pub const IPSFactoryBuffer = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateProxy(self: *const IPSFactoryBuffer, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppProxy: ?*?*IRpcProxyBuffer, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateProxy(self: *const IPSFactoryBuffer, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppProxy: ?*?*IRpcProxyBuffer, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.CreateProxy(self, pUnkOuter, riid, ppProxy, ppv);
     }
-    pub fn CreateStub(self: *const IPSFactoryBuffer, riid: ?*const Guid, pUnkServer: ?*IUnknown, ppStub: ?*?*IRpcStubBuffer) callconv(.@"inline") HRESULT {
+    pub inline fn CreateStub(self: *const IPSFactoryBuffer, riid: ?*const Guid, pUnkServer: ?*IUnknown, ppStub: ?*?*IRpcStubBuffer) HRESULT {
         return self.vtable.CreateStub(self, riid, pUnkServer, ppStub);
     }
 };
@@ -3819,7 +3819,7 @@ pub const IID_IReleaseMarshalBuffers = &IID_IReleaseMarshalBuffers_Value;
 pub const IReleaseMarshalBuffers = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ReleaseMarshalBuffer: *const fn(
+        ReleaseMarshalBuffer: *const fn (
             self: *const IReleaseMarshalBuffers,
             pMsg: ?*RPCOLEMESSAGE,
             dwFlags: u32,
@@ -3828,7 +3828,7 @@ pub const IReleaseMarshalBuffers = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ReleaseMarshalBuffer(self: *const IReleaseMarshalBuffers, pMsg: ?*RPCOLEMESSAGE, dwFlags: u32, pChnl: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseMarshalBuffer(self: *const IReleaseMarshalBuffers, pMsg: ?*RPCOLEMESSAGE, dwFlags: u32, pChnl: ?*IUnknown) HRESULT {
         return self.vtable.ReleaseMarshalBuffer(self, pMsg, dwFlags, pChnl);
     }
 };
@@ -3839,7 +3839,7 @@ pub const IID_IROTData = &IID_IROTData_Value;
 pub const IROTData = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetComparisonData: *const fn(
+        GetComparisonData: *const fn (
             self: *const IROTData,
             pbData: [*:0]u8,
             cbMax: u32,
@@ -3848,7 +3848,7 @@ pub const IROTData = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetComparisonData(self: *const IROTData, pbData: [*:0]u8, cbMax: u32, pcbData: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetComparisonData(self: *const IROTData, pbData: [*:0]u8, cbMax: u32, pcbData: ?*u32) HRESULT {
         return self.vtable.GetComparisonData(self, pbData, cbMax, pcbData);
     }
 };
@@ -3859,44 +3859,44 @@ pub const IID_IRpcChannelBuffer = &IID_IRpcChannelBuffer_Value;
 pub const IRpcChannelBuffer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetBuffer: *const fn(
+        GetBuffer: *const fn (
             self: *const IRpcChannelBuffer,
             pMessage: ?*RPCOLEMESSAGE,
             riid: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        SendReceive: *const fn(
+        SendReceive: *const fn (
             self: *const IRpcChannelBuffer,
             pMessage: ?*RPCOLEMESSAGE,
             pStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        FreeBuffer: *const fn(
+        FreeBuffer: *const fn (
             self: *const IRpcChannelBuffer,
             pMessage: ?*RPCOLEMESSAGE,
         ) callconv(.winapi) HRESULT,
-        GetDestCtx: *const fn(
+        GetDestCtx: *const fn (
             self: *const IRpcChannelBuffer,
             pdwDestContext: ?*u32,
             ppvDestContext: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        IsConnected: *const fn(
+        IsConnected: *const fn (
             self: *const IRpcChannelBuffer,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetBuffer(self: *const IRpcChannelBuffer, pMessage: ?*RPCOLEMESSAGE, riid: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetBuffer(self: *const IRpcChannelBuffer, pMessage: ?*RPCOLEMESSAGE, riid: ?*const Guid) HRESULT {
         return self.vtable.GetBuffer(self, pMessage, riid);
     }
-    pub fn SendReceive(self: *const IRpcChannelBuffer, pMessage: ?*RPCOLEMESSAGE, pStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SendReceive(self: *const IRpcChannelBuffer, pMessage: ?*RPCOLEMESSAGE, pStatus: ?*u32) HRESULT {
         return self.vtable.SendReceive(self, pMessage, pStatus);
     }
-    pub fn FreeBuffer(self: *const IRpcChannelBuffer, pMessage: ?*RPCOLEMESSAGE) callconv(.@"inline") HRESULT {
+    pub inline fn FreeBuffer(self: *const IRpcChannelBuffer, pMessage: ?*RPCOLEMESSAGE) HRESULT {
         return self.vtable.FreeBuffer(self, pMessage);
     }
-    pub fn GetDestCtx(self: *const IRpcChannelBuffer, pdwDestContext: ?*u32, ppvDestContext: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDestCtx(self: *const IRpcChannelBuffer, pdwDestContext: ?*u32, ppvDestContext: ?*?*anyopaque) HRESULT {
         return self.vtable.GetDestCtx(self, pdwDestContext, ppvDestContext);
     }
-    pub fn IsConnected(self: *const IRpcChannelBuffer) callconv(.@"inline") HRESULT {
+    pub inline fn IsConnected(self: *const IRpcChannelBuffer) HRESULT {
         return self.vtable.IsConnected(self);
     }
 };
@@ -3906,7 +3906,7 @@ pub const IID_IRpcChannelBuffer2 = &IID_IRpcChannelBuffer2_Value;
 pub const IRpcChannelBuffer2 = extern union {
     pub const VTable = extern struct {
         base: IRpcChannelBuffer.VTable,
-        GetProtocolVersion: *const fn(
+        GetProtocolVersion: *const fn (
             self: *const IRpcChannelBuffer2,
             pdwVersion: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -3914,7 +3914,7 @@ pub const IRpcChannelBuffer2 = extern union {
     vtable: *const VTable,
     IRpcChannelBuffer: IRpcChannelBuffer,
     IUnknown: IUnknown,
-    pub fn GetProtocolVersion(self: *const IRpcChannelBuffer2, pdwVersion: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetProtocolVersion(self: *const IRpcChannelBuffer2, pdwVersion: ?*u32) HRESULT {
         return self.vtable.GetProtocolVersion(self, pdwVersion);
     }
 };
@@ -3924,39 +3924,39 @@ pub const IID_IRpcChannelBuffer3 = &IID_IRpcChannelBuffer3_Value;
 pub const IRpcChannelBuffer3 = extern union {
     pub const VTable = extern struct {
         base: IRpcChannelBuffer2.VTable,
-        Send: *const fn(
+        Send: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
             pulStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Receive: *const fn(
+        Receive: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
             ulSize: u32,
             pulStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
         ) callconv(.winapi) HRESULT,
-        GetCallContext: *const fn(
+        GetCallContext: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
             riid: ?*const Guid,
             pInterface: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetDestCtxEx: *const fn(
+        GetDestCtxEx: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
             pdwDestContext: ?*u32,
             ppvDestContext: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetState: *const fn(
+        GetState: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
             pState: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RegisterAsync: *const fn(
+        RegisterAsync: *const fn (
             self: *const IRpcChannelBuffer3,
             pMsg: ?*RPCOLEMESSAGE,
             pAsyncMgr: ?*IAsyncManager,
@@ -3966,25 +3966,25 @@ pub const IRpcChannelBuffer3 = extern union {
     IRpcChannelBuffer2: IRpcChannelBuffer2,
     IRpcChannelBuffer: IRpcChannelBuffer,
     IUnknown: IUnknown,
-    pub fn Send(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Send(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pulStatus: ?*u32) HRESULT {
         return self.vtable.Send(self, pMsg, pulStatus);
     }
-    pub fn Receive(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, ulSize: u32, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Receive(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, ulSize: u32, pulStatus: ?*u32) HRESULT {
         return self.vtable.Receive(self, pMsg, ulSize, pulStatus);
     }
-    pub fn Cancel(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE) HRESULT {
         return self.vtable.Cancel(self, pMsg);
     }
-    pub fn GetCallContext(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, riid: ?*const Guid, pInterface: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetCallContext(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, riid: ?*const Guid, pInterface: ?*?*anyopaque) HRESULT {
         return self.vtable.GetCallContext(self, pMsg, riid, pInterface);
     }
-    pub fn GetDestCtxEx(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pdwDestContext: ?*u32, ppvDestContext: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDestCtxEx(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pdwDestContext: ?*u32, ppvDestContext: ?*?*anyopaque) HRESULT {
         return self.vtable.GetDestCtxEx(self, pMsg, pdwDestContext, ppvDestContext);
     }
-    pub fn GetState(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pState: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetState(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pState: ?*u32) HRESULT {
         return self.vtable.GetState(self, pMsg, pState);
     }
-    pub fn RegisterAsync(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pAsyncMgr: ?*IAsyncManager) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterAsync(self: *const IRpcChannelBuffer3, pMsg: ?*RPCOLEMESSAGE, pAsyncMgr: ?*IAsyncManager) HRESULT {
         return self.vtable.RegisterAsync(self, pMsg, pAsyncMgr);
     }
 };
@@ -3994,11 +3994,11 @@ pub const IID_IRpcHelper = &IID_IRpcHelper_Value;
 pub const IRpcHelper = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDCOMProtocolVersion: *const fn(
+        GetDCOMProtocolVersion: *const fn (
             self: *const IRpcHelper,
             pComVersion: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetIIDFromOBJREF: *const fn(
+        GetIIDFromOBJREF: *const fn (
             self: *const IRpcHelper,
             pObjRef: ?*anyopaque,
             piid: ?*?*Guid,
@@ -4006,10 +4006,10 @@ pub const IRpcHelper = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDCOMProtocolVersion(self: *const IRpcHelper, pComVersion: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDCOMProtocolVersion(self: *const IRpcHelper, pComVersion: ?*u32) HRESULT {
         return self.vtable.GetDCOMProtocolVersion(self, pComVersion);
     }
-    pub fn GetIIDFromOBJREF(self: *const IRpcHelper, pObjRef: ?*anyopaque, piid: ?*?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetIIDFromOBJREF(self: *const IRpcHelper, pObjRef: ?*anyopaque, piid: ?*?*Guid) HRESULT {
         return self.vtable.GetIIDFromOBJREF(self, pObjRef, piid);
     }
 };
@@ -4020,13 +4020,13 @@ pub const IID_IRpcOptions = &IID_IRpcOptions_Value;
 pub const IRpcOptions = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Set: *const fn(
+        Set: *const fn (
             self: *const IRpcOptions,
             pPrx: ?*IUnknown,
             dwProperty: RPCOPT_PROPERTIES,
             dwValue: usize,
         ) callconv(.winapi) HRESULT,
-        Query: *const fn(
+        Query: *const fn (
             self: *const IRpcOptions,
             pPrx: ?*IUnknown,
             dwProperty: RPCOPT_PROPERTIES,
@@ -4035,10 +4035,10 @@ pub const IRpcOptions = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Set(self: *const IRpcOptions, pPrx: ?*IUnknown, dwProperty: RPCOPT_PROPERTIES, dwValue: usize) callconv(.@"inline") HRESULT {
+    pub inline fn Set(self: *const IRpcOptions, pPrx: ?*IUnknown, dwProperty: RPCOPT_PROPERTIES, dwValue: usize) HRESULT {
         return self.vtable.Set(self, pPrx, dwProperty, dwValue);
     }
-    pub fn Query(self: *const IRpcOptions, pPrx: ?*IUnknown, dwProperty: RPCOPT_PROPERTIES, pdwValue: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn Query(self: *const IRpcOptions, pPrx: ?*IUnknown, dwProperty: RPCOPT_PROPERTIES, pdwValue: ?*usize) HRESULT {
         return self.vtable.Query(self, pPrx, dwProperty, pdwValue);
     }
 };
@@ -4049,20 +4049,20 @@ pub const IID_IRpcProxyBuffer = &IID_IRpcProxyBuffer_Value;
 pub const IRpcProxyBuffer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const IRpcProxyBuffer,
             pRpcChannelBuffer: ?*IRpcChannelBuffer,
         ) callconv(.winapi) HRESULT,
-        Disconnect: *const fn(
+        Disconnect: *const fn (
             self: *const IRpcProxyBuffer,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Connect(self: *const IRpcProxyBuffer, pRpcChannelBuffer: ?*IRpcChannelBuffer) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const IRpcProxyBuffer, pRpcChannelBuffer: ?*IRpcChannelBuffer) HRESULT {
         return self.vtable.Connect(self, pRpcChannelBuffer);
     }
-    pub fn Disconnect(self: *const IRpcProxyBuffer) callconv(.@"inline") void {
+    pub inline fn Disconnect(self: *const IRpcProxyBuffer) void {
         return self.vtable.Disconnect(self);
     }
 };
@@ -4073,55 +4073,55 @@ pub const IID_IRpcStubBuffer = &IID_IRpcStubBuffer_Value;
 pub const IRpcStubBuffer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const IRpcStubBuffer,
             pUnkServer: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Disconnect: *const fn(
+        Disconnect: *const fn (
             self: *const IRpcStubBuffer,
         ) callconv(.winapi) void,
-        Invoke: *const fn(
+        Invoke: *const fn (
             self: *const IRpcStubBuffer,
             _prpcmsg: ?*RPCOLEMESSAGE,
             _pRpcChannelBuffer: ?*IRpcChannelBuffer,
         ) callconv(.winapi) HRESULT,
-        IsIIDSupported: *const fn(
+        IsIIDSupported: *const fn (
             self: *const IRpcStubBuffer,
             riid: ?*const Guid,
         ) callconv(.winapi) ?*IRpcStubBuffer,
-        CountRefs: *const fn(
+        CountRefs: *const fn (
             self: *const IRpcStubBuffer,
         ) callconv(.winapi) u32,
-        DebugServerQueryInterface: *const fn(
+        DebugServerQueryInterface: *const fn (
             self: *const IRpcStubBuffer,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        DebugServerRelease: *const fn(
+        DebugServerRelease: *const fn (
             self: *const IRpcStubBuffer,
             pv: ?*anyopaque,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Connect(self: *const IRpcStubBuffer, pUnkServer: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const IRpcStubBuffer, pUnkServer: ?*IUnknown) HRESULT {
         return self.vtable.Connect(self, pUnkServer);
     }
-    pub fn Disconnect(self: *const IRpcStubBuffer) callconv(.@"inline") void {
+    pub inline fn Disconnect(self: *const IRpcStubBuffer) void {
         return self.vtable.Disconnect(self);
     }
-    pub fn Invoke(self: *const IRpcStubBuffer, _prpcmsg: ?*RPCOLEMESSAGE, _pRpcChannelBuffer: ?*IRpcChannelBuffer) callconv(.@"inline") HRESULT {
+    pub inline fn Invoke(self: *const IRpcStubBuffer, _prpcmsg: ?*RPCOLEMESSAGE, _pRpcChannelBuffer: ?*IRpcChannelBuffer) HRESULT {
         return self.vtable.Invoke(self, _prpcmsg, _pRpcChannelBuffer);
     }
-    pub fn IsIIDSupported(self: *const IRpcStubBuffer, riid: ?*const Guid) callconv(.@"inline") ?*IRpcStubBuffer {
+    pub inline fn IsIIDSupported(self: *const IRpcStubBuffer, riid: ?*const Guid) ?*IRpcStubBuffer {
         return self.vtable.IsIIDSupported(self, riid);
     }
-    pub fn CountRefs(self: *const IRpcStubBuffer) callconv(.@"inline") u32 {
+    pub inline fn CountRefs(self: *const IRpcStubBuffer) u32 {
         return self.vtable.CountRefs(self);
     }
-    pub fn DebugServerQueryInterface(self: *const IRpcStubBuffer, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn DebugServerQueryInterface(self: *const IRpcStubBuffer, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.DebugServerQueryInterface(self, ppv);
     }
-    pub fn DebugServerRelease(self: *const IRpcStubBuffer, pv: ?*anyopaque) callconv(.@"inline") void {
+    pub inline fn DebugServerRelease(self: *const IRpcStubBuffer, pv: ?*anyopaque) void {
         return self.vtable.DebugServerRelease(self, pv);
     }
 };
@@ -4131,14 +4131,14 @@ pub const IID_IRpcSyntaxNegotiate = &IID_IRpcSyntaxNegotiate_Value;
 pub const IRpcSyntaxNegotiate = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NegotiateSyntax: *const fn(
+        NegotiateSyntax: *const fn (
             self: *const IRpcSyntaxNegotiate,
             pMsg: ?*RPCOLEMESSAGE,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NegotiateSyntax(self: *const IRpcSyntaxNegotiate, pMsg: ?*RPCOLEMESSAGE) callconv(.@"inline") HRESULT {
+    pub inline fn NegotiateSyntax(self: *const IRpcSyntaxNegotiate, pMsg: ?*RPCOLEMESSAGE) HRESULT {
         return self.vtable.NegotiateSyntax(self, pMsg);
     }
 };
@@ -4149,42 +4149,42 @@ pub const IID_IRunnableObject = &IID_IRunnableObject_Value;
 pub const IRunnableObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetRunningClass: *const fn(
+        GetRunningClass: *const fn (
             self: *const IRunnableObject,
             lpClsid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        Run: *const fn(
+        Run: *const fn (
             self: *const IRunnableObject,
             pbc: ?*IBindCtx,
         ) callconv(.winapi) HRESULT,
-        IsRunning: *const fn(
+        IsRunning: *const fn (
             self: *const IRunnableObject,
         ) callconv(.winapi) BOOL,
-        LockRunning: *const fn(
+        LockRunning: *const fn (
             self: *const IRunnableObject,
             fLock: BOOL,
             fLastUnlockCloses: BOOL,
         ) callconv(.winapi) HRESULT,
-        SetContainedObject: *const fn(
+        SetContainedObject: *const fn (
             self: *const IRunnableObject,
             fContained: BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetRunningClass(self: *const IRunnableObject, lpClsid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetRunningClass(self: *const IRunnableObject, lpClsid: ?*Guid) HRESULT {
         return self.vtable.GetRunningClass(self, lpClsid);
     }
-    pub fn Run(self: *const IRunnableObject, pbc: ?*IBindCtx) callconv(.@"inline") HRESULT {
+    pub inline fn Run(self: *const IRunnableObject, pbc: ?*IBindCtx) HRESULT {
         return self.vtable.Run(self, pbc);
     }
-    pub fn IsRunning(self: *const IRunnableObject) callconv(.@"inline") BOOL {
+    pub inline fn IsRunning(self: *const IRunnableObject) BOOL {
         return self.vtable.IsRunning(self);
     }
-    pub fn LockRunning(self: *const IRunnableObject, fLock: BOOL, fLastUnlockCloses: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn LockRunning(self: *const IRunnableObject, fLock: BOOL, fLastUnlockCloses: BOOL) HRESULT {
         return self.vtable.LockRunning(self, fLock, fLastUnlockCloses);
     }
-    pub fn SetContainedObject(self: *const IRunnableObject, fContained: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetContainedObject(self: *const IRunnableObject, fContained: BOOL) HRESULT {
         return self.vtable.SetContainedObject(self, fContained);
     }
 };
@@ -4195,62 +4195,62 @@ pub const IID_IRunningObjectTable = &IID_IRunningObjectTable_Value;
 pub const IRunningObjectTable = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Register: *const fn(
+        Register: *const fn (
             self: *const IRunningObjectTable,
             grfFlags: ROT_FLAGS,
             punkObject: ?*IUnknown,
             pmkObjectName: ?*IMoniker,
             pdwRegister: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Revoke: *const fn(
+        Revoke: *const fn (
             self: *const IRunningObjectTable,
             dwRegister: u32,
         ) callconv(.winapi) HRESULT,
-        IsRunning: *const fn(
+        IsRunning: *const fn (
             self: *const IRunningObjectTable,
             pmkObjectName: ?*IMoniker,
         ) callconv(.winapi) HRESULT,
-        GetObject: *const fn(
+        GetObject: *const fn (
             self: *const IRunningObjectTable,
             pmkObjectName: ?*IMoniker,
             ppunkObject: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        NoteChangeTime: *const fn(
+        NoteChangeTime: *const fn (
             self: *const IRunningObjectTable,
             dwRegister: u32,
             pfiletime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
-        GetTimeOfLastChange: *const fn(
+        GetTimeOfLastChange: *const fn (
             self: *const IRunningObjectTable,
             pmkObjectName: ?*IMoniker,
             pfiletime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
-        EnumRunning: *const fn(
+        EnumRunning: *const fn (
             self: *const IRunningObjectTable,
             ppenumMoniker: ?*?*IEnumMoniker,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Register(self: *const IRunningObjectTable, grfFlags: ROT_FLAGS, punkObject: ?*IUnknown, pmkObjectName: ?*IMoniker, pdwRegister: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Register(self: *const IRunningObjectTable, grfFlags: ROT_FLAGS, punkObject: ?*IUnknown, pmkObjectName: ?*IMoniker, pdwRegister: ?*u32) HRESULT {
         return self.vtable.Register(self, grfFlags, punkObject, pmkObjectName, pdwRegister);
     }
-    pub fn Revoke(self: *const IRunningObjectTable, dwRegister: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Revoke(self: *const IRunningObjectTable, dwRegister: u32) HRESULT {
         return self.vtable.Revoke(self, dwRegister);
     }
-    pub fn IsRunning(self: *const IRunningObjectTable, pmkObjectName: ?*IMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn IsRunning(self: *const IRunningObjectTable, pmkObjectName: ?*IMoniker) HRESULT {
         return self.vtable.IsRunning(self, pmkObjectName);
     }
-    pub fn GetObject(self: *const IRunningObjectTable, pmkObjectName: ?*IMoniker, ppunkObject: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetObject(self: *const IRunningObjectTable, pmkObjectName: ?*IMoniker, ppunkObject: ?*?*IUnknown) HRESULT {
         return self.vtable.GetObject(self, pmkObjectName, ppunkObject);
     }
-    pub fn NoteChangeTime(self: *const IRunningObjectTable, dwRegister: u32, pfiletime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn NoteChangeTime(self: *const IRunningObjectTable, dwRegister: u32, pfiletime: ?*FILETIME) HRESULT {
         return self.vtable.NoteChangeTime(self, dwRegister, pfiletime);
     }
-    pub fn GetTimeOfLastChange(self: *const IRunningObjectTable, pmkObjectName: ?*IMoniker, pfiletime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn GetTimeOfLastChange(self: *const IRunningObjectTable, pmkObjectName: ?*IMoniker, pfiletime: ?*FILETIME) HRESULT {
         return self.vtable.GetTimeOfLastChange(self, pmkObjectName, pfiletime);
     }
-    pub fn EnumRunning(self: *const IRunningObjectTable, ppenumMoniker: ?*?*IEnumMoniker) callconv(.@"inline") HRESULT {
+    pub inline fn EnumRunning(self: *const IRunningObjectTable, ppenumMoniker: ?*?*IEnumMoniker) HRESULT {
         return self.vtable.EnumRunning(self, ppenumMoniker);
     }
 };
@@ -4261,14 +4261,14 @@ pub const IID_ISequentialStream = &IID_ISequentialStream_Value;
 pub const ISequentialStream = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Read: *const fn(
+        Read: *const fn (
             self: *const ISequentialStream,
             /// parameter "cb" is the size in bytes
             pv: ?*anyopaque,
             cb: u32,
             pcbRead: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Write: *const fn(
+        Write: *const fn (
             self: *const ISequentialStream,
             /// parameter "cb" is the size in bytes
             pv: ?*const anyopaque,
@@ -4278,10 +4278,10 @@ pub const ISequentialStream = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Read(self: *const ISequentialStream, pv: ?*anyopaque, cb: u32, pcbRead: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Read(self: *const ISequentialStream, pv: ?*anyopaque, cb: u32, pcbRead: ?*u32) HRESULT {
         return self.vtable.Read(self, pv, cb, pcbRead);
     }
-    pub fn Write(self: *const ISequentialStream, pv: ?*const anyopaque, cb: u32, pcbWritten: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Write(self: *const ISequentialStream, pv: ?*const anyopaque, cb: u32, pcbWritten: ?*u32) HRESULT {
         return self.vtable.Write(self, pv, cb, pcbWritten);
     }
 };
@@ -4292,7 +4292,7 @@ pub const IID_IServerSecurity = &IID_IServerSecurity_Value;
 pub const IServerSecurity = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryBlanket: *const fn(
+        QueryBlanket: *const fn (
             self: *const IServerSecurity,
             pAuthnSvc: ?*u32,
             pAuthzSvc: ?*u32,
@@ -4302,28 +4302,28 @@ pub const IServerSecurity = extern union {
             pPrivs: ?*?*anyopaque,
             pCapabilities: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ImpersonateClient: *const fn(
+        ImpersonateClient: *const fn (
             self: *const IServerSecurity,
         ) callconv(.winapi) HRESULT,
-        RevertToSelf: *const fn(
+        RevertToSelf: *const fn (
             self: *const IServerSecurity,
         ) callconv(.winapi) HRESULT,
-        IsImpersonating: *const fn(
+        IsImpersonating: *const fn (
             self: *const IServerSecurity,
         ) callconv(.winapi) BOOL,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryBlanket(self: *const IServerSecurity, pAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: ?*?*u16, pAuthnLevel: ?*u32, pImpLevel: ?*u32, pPrivs: ?*?*anyopaque, pCapabilities: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn QueryBlanket(self: *const IServerSecurity, pAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: ?*?*u16, pAuthnLevel: ?*u32, pImpLevel: ?*u32, pPrivs: ?*?*anyopaque, pCapabilities: ?*u32) HRESULT {
         return self.vtable.QueryBlanket(self, pAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pPrivs, pCapabilities);
     }
-    pub fn ImpersonateClient(self: *const IServerSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn ImpersonateClient(self: *const IServerSecurity) HRESULT {
         return self.vtable.ImpersonateClient(self);
     }
-    pub fn RevertToSelf(self: *const IServerSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn RevertToSelf(self: *const IServerSecurity) HRESULT {
         return self.vtable.RevertToSelf(self);
     }
-    pub fn IsImpersonating(self: *const IServerSecurity) callconv(.@"inline") BOOL {
+    pub inline fn IsImpersonating(self: *const IServerSecurity) BOOL {
         return self.vtable.IsImpersonating(self);
     }
 };
@@ -4333,7 +4333,7 @@ pub const IID_IServiceProvider = &IID_IServiceProvider_Value;
 pub const IServiceProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryService: *const fn(
+        QueryService: *const fn (
             self: *const IServiceProvider,
             guidService: ?*const Guid,
             riid: ?*const Guid,
@@ -4342,7 +4342,7 @@ pub const IServiceProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryService(self: *const IServiceProvider, guidService: ?*const Guid, riid: ?*const Guid, ppvObject: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn QueryService(self: *const IServiceProvider, guidService: ?*const Guid, riid: ?*const Guid, ppvObject: ?*?*anyopaque) HRESULT {
         return self.vtable.QueryService(self, guidService, riid, ppvObject);
     }
 };
@@ -4353,7 +4353,7 @@ pub const IID_IStdMarshalInfo = &IID_IStdMarshalInfo_Value;
 pub const IStdMarshalInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetClassForHandler: *const fn(
+        GetClassForHandler: *const fn (
             self: *const IStdMarshalInfo,
             dwDestContext: u32,
             pvDestContext: ?*anyopaque,
@@ -4362,7 +4362,7 @@ pub const IStdMarshalInfo = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetClassForHandler(self: *const IStdMarshalInfo, dwDestContext: u32, pvDestContext: ?*anyopaque, pClsid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetClassForHandler(self: *const IStdMarshalInfo, dwDestContext: u32, pvDestContext: ?*anyopaque, pClsid: ?*Guid) HRESULT {
         return self.vtable.GetClassForHandler(self, dwDestContext, pvDestContext, pClsid);
     }
 };
@@ -4373,48 +4373,48 @@ pub const IID_IStream = &IID_IStream_Value;
 pub const IStream = extern union {
     pub const VTable = extern struct {
         base: ISequentialStream.VTable,
-        Seek: *const fn(
+        Seek: *const fn (
             self: *const IStream,
             dlibMove: LARGE_INTEGER,
             dwOrigin: STREAM_SEEK,
             plibNewPosition: ?*ULARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
-        SetSize: *const fn(
+        SetSize: *const fn (
             self: *const IStream,
             libNewSize: ULARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
-        CopyTo: *const fn(
+        CopyTo: *const fn (
             self: *const IStream,
             pstm: ?*IStream,
             cb: ULARGE_INTEGER,
             pcbRead: ?*ULARGE_INTEGER,
             pcbWritten: ?*ULARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
-        Commit: *const fn(
+        Commit: *const fn (
             self: *const IStream,
             grfCommitFlags: STGC,
         ) callconv(.winapi) HRESULT,
-        Revert: *const fn(
+        Revert: *const fn (
             self: *const IStream,
         ) callconv(.winapi) HRESULT,
-        LockRegion: *const fn(
+        LockRegion: *const fn (
             self: *const IStream,
             libOffset: ULARGE_INTEGER,
             cb: ULARGE_INTEGER,
             dwLockType: LOCKTYPE,
         ) callconv(.winapi) HRESULT,
-        UnlockRegion: *const fn(
+        UnlockRegion: *const fn (
             self: *const IStream,
             libOffset: ULARGE_INTEGER,
             cb: ULARGE_INTEGER,
             dwLockType: u32,
         ) callconv(.winapi) HRESULT,
-        Stat: *const fn(
+        Stat: *const fn (
             self: *const IStream,
             pstatstg: ?*STATSTG,
             grfStatFlag: STATFLAG,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IStream,
             ppstm: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
@@ -4422,31 +4422,31 @@ pub const IStream = extern union {
     vtable: *const VTable,
     ISequentialStream: ISequentialStream,
     IUnknown: IUnknown,
-    pub fn Seek(self: *const IStream, dlibMove: LARGE_INTEGER, dwOrigin: STREAM_SEEK, plibNewPosition: ?*ULARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn Seek(self: *const IStream, dlibMove: LARGE_INTEGER, dwOrigin: STREAM_SEEK, plibNewPosition: ?*ULARGE_INTEGER) HRESULT {
         return self.vtable.Seek(self, dlibMove, dwOrigin, plibNewPosition);
     }
-    pub fn SetSize(self: *const IStream, libNewSize: ULARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn SetSize(self: *const IStream, libNewSize: ULARGE_INTEGER) HRESULT {
         return self.vtable.SetSize(self, libNewSize);
     }
-    pub fn CopyTo(self: *const IStream, pstm: ?*IStream, cb: ULARGE_INTEGER, pcbRead: ?*ULARGE_INTEGER, pcbWritten: ?*ULARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn CopyTo(self: *const IStream, pstm: ?*IStream, cb: ULARGE_INTEGER, pcbRead: ?*ULARGE_INTEGER, pcbWritten: ?*ULARGE_INTEGER) HRESULT {
         return self.vtable.CopyTo(self, pstm, cb, pcbRead, pcbWritten);
     }
-    pub fn Commit(self: *const IStream, grfCommitFlags: STGC) callconv(.@"inline") HRESULT {
+    pub inline fn Commit(self: *const IStream, grfCommitFlags: STGC) HRESULT {
         return self.vtable.Commit(self, grfCommitFlags);
     }
-    pub fn Revert(self: *const IStream) callconv(.@"inline") HRESULT {
+    pub inline fn Revert(self: *const IStream) HRESULT {
         return self.vtable.Revert(self);
     }
-    pub fn LockRegion(self: *const IStream, libOffset: ULARGE_INTEGER, cb: ULARGE_INTEGER, dwLockType: LOCKTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn LockRegion(self: *const IStream, libOffset: ULARGE_INTEGER, cb: ULARGE_INTEGER, dwLockType: LOCKTYPE) HRESULT {
         return self.vtable.LockRegion(self, libOffset, cb, dwLockType);
     }
-    pub fn UnlockRegion(self: *const IStream, libOffset: ULARGE_INTEGER, cb: ULARGE_INTEGER, dwLockType: u32) callconv(.@"inline") HRESULT {
+    pub inline fn UnlockRegion(self: *const IStream, libOffset: ULARGE_INTEGER, cb: ULARGE_INTEGER, dwLockType: u32) HRESULT {
         return self.vtable.UnlockRegion(self, libOffset, cb, dwLockType);
     }
-    pub fn Stat(self: *const IStream, pstatstg: ?*STATSTG, grfStatFlag: STATFLAG) callconv(.@"inline") HRESULT {
+    pub inline fn Stat(self: *const IStream, pstatstg: ?*STATSTG, grfStatFlag: STATFLAG) HRESULT {
         return self.vtable.Stat(self, pstatstg, grfStatFlag);
     }
-    pub fn Clone(self: *const IStream, ppstm: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IStream, ppstm: ?*?*IStream) HRESULT {
         return self.vtable.Clone(self, ppstm);
     }
 };
@@ -4456,14 +4456,14 @@ pub const IID_ISupportErrorInfo = &IID_ISupportErrorInfo_Value;
 pub const ISupportErrorInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        InterfaceSupportsErrorInfo: *const fn(
+        InterfaceSupportsErrorInfo: *const fn (
             self: *const ISupportErrorInfo,
             riid: ?*const Guid,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn InterfaceSupportsErrorInfo(self: *const ISupportErrorInfo, riid: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn InterfaceSupportsErrorInfo(self: *const ISupportErrorInfo, riid: ?*const Guid) HRESULT {
         return self.vtable.InterfaceSupportsErrorInfo(self, riid);
     }
 };
@@ -4474,20 +4474,20 @@ pub const IID_ISurrogate = &IID_ISurrogate_Value;
 pub const ISurrogate = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        LoadDllServer: *const fn(
+        LoadDllServer: *const fn (
             self: *const ISurrogate,
             Clsid: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        FreeSurrogate: *const fn(
+        FreeSurrogate: *const fn (
             self: *const ISurrogate,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn LoadDllServer(self: *const ISurrogate, Clsid: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn LoadDllServer(self: *const ISurrogate, Clsid: ?*const Guid) HRESULT {
         return self.vtable.LoadDllServer(self, Clsid);
     }
-    pub fn FreeSurrogate(self: *const ISurrogate) callconv(.@"inline") HRESULT {
+    pub inline fn FreeSurrogate(self: *const ISurrogate) HRESULT {
         return self.vtable.FreeSurrogate(self);
     }
 };
@@ -4498,45 +4498,45 @@ pub const IID_ISurrogateService = &IID_ISurrogateService_Value;
 pub const ISurrogateService = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Init: *const fn(
+        Init: *const fn (
             self: *const ISurrogateService,
             rguidProcessID: ?*const Guid,
             pProcessLock: ?*IProcessLock,
             pfApplicationAware: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        ApplicationLaunch: *const fn(
+        ApplicationLaunch: *const fn (
             self: *const ISurrogateService,
             rguidApplID: ?*const Guid,
             appType: ApplicationType,
         ) callconv(.winapi) HRESULT,
-        ApplicationFree: *const fn(
+        ApplicationFree: *const fn (
             self: *const ISurrogateService,
             rguidApplID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        CatalogRefresh: *const fn(
+        CatalogRefresh: *const fn (
             self: *const ISurrogateService,
             ulReserved: u32,
         ) callconv(.winapi) HRESULT,
-        ProcessShutdown: *const fn(
+        ProcessShutdown: *const fn (
             self: *const ISurrogateService,
             shutdownType: ShutdownType,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Init(self: *const ISurrogateService, rguidProcessID: ?*const Guid, pProcessLock: ?*IProcessLock, pfApplicationAware: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Init(self: *const ISurrogateService, rguidProcessID: ?*const Guid, pProcessLock: ?*IProcessLock, pfApplicationAware: ?*BOOL) HRESULT {
         return self.vtable.Init(self, rguidProcessID, pProcessLock, pfApplicationAware);
     }
-    pub fn ApplicationLaunch(self: *const ISurrogateService, rguidApplID: ?*const Guid, appType: ApplicationType) callconv(.@"inline") HRESULT {
+    pub inline fn ApplicationLaunch(self: *const ISurrogateService, rguidApplID: ?*const Guid, appType: ApplicationType) HRESULT {
         return self.vtable.ApplicationLaunch(self, rguidApplID, appType);
     }
-    pub fn ApplicationFree(self: *const ISurrogateService, rguidApplID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn ApplicationFree(self: *const ISurrogateService, rguidApplID: ?*const Guid) HRESULT {
         return self.vtable.ApplicationFree(self, rguidApplID);
     }
-    pub fn CatalogRefresh(self: *const ISurrogateService, ulReserved: u32) callconv(.@"inline") HRESULT {
+    pub inline fn CatalogRefresh(self: *const ISurrogateService, ulReserved: u32) HRESULT {
         return self.vtable.CatalogRefresh(self, ulReserved);
     }
-    pub fn ProcessShutdown(self: *const ISurrogateService, shutdownType: ShutdownType) callconv(.@"inline") HRESULT {
+    pub inline fn ProcessShutdown(self: *const ISurrogateService, shutdownType: ShutdownType) HRESULT {
         return self.vtable.ProcessShutdown(self, shutdownType);
     }
 };
@@ -4547,27 +4547,27 @@ pub const IID_ISynchronize = &IID_ISynchronize_Value;
 pub const ISynchronize = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Wait: *const fn(
+        Wait: *const fn (
             self: *const ISynchronize,
             dwFlags: u32,
             dwMilliseconds: u32,
         ) callconv(.winapi) HRESULT,
-        Signal: *const fn(
+        Signal: *const fn (
             self: *const ISynchronize,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const ISynchronize,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Wait(self: *const ISynchronize, dwFlags: u32, dwMilliseconds: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Wait(self: *const ISynchronize, dwFlags: u32, dwMilliseconds: u32) HRESULT {
         return self.vtable.Wait(self, dwFlags, dwMilliseconds);
     }
-    pub fn Signal(self: *const ISynchronize) callconv(.@"inline") HRESULT {
+    pub inline fn Signal(self: *const ISynchronize) HRESULT {
         return self.vtable.Signal(self);
     }
-    pub fn Reset(self: *const ISynchronize) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const ISynchronize) HRESULT {
         return self.vtable.Reset(self);
     }
 };
@@ -4578,11 +4578,11 @@ pub const IID_ISynchronizeContainer = &IID_ISynchronizeContainer_Value;
 pub const ISynchronizeContainer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddSynchronize: *const fn(
+        AddSynchronize: *const fn (
             self: *const ISynchronizeContainer,
             pSync: ?*ISynchronize,
         ) callconv(.winapi) HRESULT,
-        WaitMultiple: *const fn(
+        WaitMultiple: *const fn (
             self: *const ISynchronizeContainer,
             dwFlags: u32,
             dwTimeOut: u32,
@@ -4591,10 +4591,10 @@ pub const ISynchronizeContainer = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddSynchronize(self: *const ISynchronizeContainer, pSync: ?*ISynchronize) callconv(.@"inline") HRESULT {
+    pub inline fn AddSynchronize(self: *const ISynchronizeContainer, pSync: ?*ISynchronize) HRESULT {
         return self.vtable.AddSynchronize(self, pSync);
     }
-    pub fn WaitMultiple(self: *const ISynchronizeContainer, dwFlags: u32, dwTimeOut: u32, ppSync: ?*?*ISynchronize) callconv(.@"inline") HRESULT {
+    pub inline fn WaitMultiple(self: *const ISynchronizeContainer, dwFlags: u32, dwTimeOut: u32, ppSync: ?*?*ISynchronize) HRESULT {
         return self.vtable.WaitMultiple(self, dwFlags, dwTimeOut, ppSync);
     }
 };
@@ -4605,7 +4605,7 @@ pub const IID_ISynchronizeEvent = &IID_ISynchronizeEvent_Value;
 pub const ISynchronizeEvent = extern union {
     pub const VTable = extern struct {
         base: ISynchronizeHandle.VTable,
-        SetEventHandle: *const fn(
+        SetEventHandle: *const fn (
             self: *const ISynchronizeEvent,
             ph: ?*?HANDLE,
         ) callconv(.winapi) HRESULT,
@@ -4613,7 +4613,7 @@ pub const ISynchronizeEvent = extern union {
     vtable: *const VTable,
     ISynchronizeHandle: ISynchronizeHandle,
     IUnknown: IUnknown,
-    pub fn SetEventHandle(self: *const ISynchronizeEvent, ph: ?*?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn SetEventHandle(self: *const ISynchronizeEvent, ph: ?*?HANDLE) HRESULT {
         return self.vtable.SetEventHandle(self, ph);
     }
 };
@@ -4624,14 +4624,14 @@ pub const IID_ISynchronizeHandle = &IID_ISynchronizeHandle_Value;
 pub const ISynchronizeHandle = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetHandle: *const fn(
+        GetHandle: *const fn (
             self: *const ISynchronizeHandle,
             ph: ?*?HANDLE,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetHandle(self: *const ISynchronizeHandle, ph: ?*?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn GetHandle(self: *const ISynchronizeHandle, ph: ?*?HANDLE) HRESULT {
         return self.vtable.GetHandle(self, ph);
     }
 };
@@ -4641,14 +4641,14 @@ pub const IID_ISynchronizeMutex = &IID_ISynchronizeMutex_Value;
 pub const ISynchronizeMutex = extern union {
     pub const VTable = extern struct {
         base: ISynchronize.VTable,
-        ReleaseMutex: *const fn(
+        ReleaseMutex: *const fn (
             self: *const ISynchronizeMutex,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     ISynchronize: ISynchronize,
     IUnknown: IUnknown,
-    pub fn ReleaseMutex(self: *const ISynchronizeMutex) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseMutex(self: *const ISynchronizeMutex) HRESULT {
         return self.vtable.ReleaseMutex(self);
     }
 };
@@ -4658,7 +4658,7 @@ pub const IID_ITimeAndNoticeControl = &IID_ITimeAndNoticeControl_Value;
 pub const ITimeAndNoticeControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SuppressChanges: *const fn(
+        SuppressChanges: *const fn (
             self: *const ITimeAndNoticeControl,
             res1: u32,
             res2: u32,
@@ -4666,7 +4666,7 @@ pub const ITimeAndNoticeControl = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SuppressChanges(self: *const ITimeAndNoticeControl, res1: u32, res2: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SuppressChanges(self: *const ITimeAndNoticeControl, res1: u32, res2: u32) HRESULT {
         return self.vtable.SuppressChanges(self, res1, res2);
     }
 };
@@ -4676,7 +4676,7 @@ pub const IID_ITypeComp = &IID_ITypeComp_Value;
 pub const ITypeComp = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Bind: *const fn(
+        Bind: *const fn (
             self: *const ITypeComp,
             szName: ?[*:0]u16,
             lHashVal: u32,
@@ -4685,7 +4685,7 @@ pub const ITypeComp = extern union {
             pDescKind: ?*DESCKIND,
             pBindPtr: ?*BINDPTR,
         ) callconv(.winapi) HRESULT,
-        BindType: *const fn(
+        BindType: *const fn (
             self: *const ITypeComp,
             szName: ?[*:0]u16,
             lHashVal: u32,
@@ -4695,10 +4695,10 @@ pub const ITypeComp = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Bind(self: *const ITypeComp, szName: ?[*:0]u16, lHashVal: u32, wFlags: u16, ppTInfo: ?*?*ITypeInfo, pDescKind: ?*DESCKIND, pBindPtr: ?*BINDPTR) callconv(.@"inline") HRESULT {
+    pub inline fn Bind(self: *const ITypeComp, szName: ?[*:0]u16, lHashVal: u32, wFlags: u16, ppTInfo: ?*?*ITypeInfo, pDescKind: ?*DESCKIND, pBindPtr: ?*BINDPTR) HRESULT {
         return self.vtable.Bind(self, szName, lHashVal, wFlags, ppTInfo, pDescKind, pBindPtr);
     }
-    pub fn BindType(self: *const ITypeComp, szName: ?[*:0]u16, lHashVal: u32, ppTInfo: ?*?*ITypeInfo, ppTComp: ?*?*ITypeComp) callconv(.@"inline") HRESULT {
+    pub inline fn BindType(self: *const ITypeComp, szName: ?[*:0]u16, lHashVal: u32, ppTInfo: ?*?*ITypeInfo, ppTComp: ?*?*ITypeComp) HRESULT {
         return self.vtable.BindType(self, szName, lHashVal, ppTInfo, ppTComp);
     }
 };
@@ -4708,48 +4708,48 @@ pub const IID_ITypeInfo = &IID_ITypeInfo_Value;
 pub const ITypeInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetTypeAttr: *const fn(
+        GetTypeAttr: *const fn (
             self: *const ITypeInfo,
             ppTypeAttr: ?*?*TYPEATTR,
         ) callconv(.winapi) HRESULT,
-        GetTypeComp: *const fn(
+        GetTypeComp: *const fn (
             self: *const ITypeInfo,
             ppTComp: ?*?*ITypeComp,
         ) callconv(.winapi) HRESULT,
-        GetFuncDesc: *const fn(
+        GetFuncDesc: *const fn (
             self: *const ITypeInfo,
             index: u32,
             ppFuncDesc: ?*?*FUNCDESC,
         ) callconv(.winapi) HRESULT,
-        GetVarDesc: *const fn(
+        GetVarDesc: *const fn (
             self: *const ITypeInfo,
             index: u32,
             ppVarDesc: ?*?*VARDESC,
         ) callconv(.winapi) HRESULT,
-        GetNames: *const fn(
+        GetNames: *const fn (
             self: *const ITypeInfo,
             memid: i32,
             rgBstrNames: [*]?BSTR,
             cMaxNames: u32,
             pcNames: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetRefTypeOfImplType: *const fn(
+        GetRefTypeOfImplType: *const fn (
             self: *const ITypeInfo,
             index: u32,
             pRefType: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetImplTypeFlags: *const fn(
+        GetImplTypeFlags: *const fn (
             self: *const ITypeInfo,
             index: u32,
             pImplTypeFlags: ?*IMPLTYPEFLAGS,
         ) callconv(.winapi) HRESULT,
-        GetIDsOfNames: *const fn(
+        GetIDsOfNames: *const fn (
             self: *const ITypeInfo,
             rgszNames: [*]?[*:0]u16,
             cNames: u32,
             pMemId: [*]i32,
         ) callconv(.winapi) HRESULT,
-        Invoke: *const fn(
+        Invoke: *const fn (
             self: *const ITypeInfo,
             pvInstance: ?*anyopaque,
             memid: i32,
@@ -4759,7 +4759,7 @@ pub const ITypeInfo = extern union {
             pExcepInfo: ?*EXCEPINFO,
             puArgErr: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetDocumentation: *const fn(
+        GetDocumentation: *const fn (
             self: *const ITypeInfo,
             memid: i32,
             pBstrName: ?*?BSTR,
@@ -4767,7 +4767,7 @@ pub const ITypeInfo = extern union {
             pdwHelpContext: ?*u32,
             pBstrHelpFile: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetDllEntry: *const fn(
+        GetDllEntry: *const fn (
             self: *const ITypeInfo,
             memid: i32,
             invKind: INVOKEKIND,
@@ -4775,103 +4775,103 @@ pub const ITypeInfo = extern union {
             pBstrName: ?*?BSTR,
             pwOrdinal: ?*u16,
         ) callconv(.winapi) HRESULT,
-        GetRefTypeInfo: *const fn(
+        GetRefTypeInfo: *const fn (
             self: *const ITypeInfo,
             hRefType: u32,
             ppTInfo: ?*?*ITypeInfo,
         ) callconv(.winapi) HRESULT,
-        AddressOfMember: *const fn(
+        AddressOfMember: *const fn (
             self: *const ITypeInfo,
             memid: i32,
             invKind: INVOKEKIND,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        CreateInstance: *const fn(
+        CreateInstance: *const fn (
             self: *const ITypeInfo,
             pUnkOuter: ?*IUnknown,
             riid: ?*const Guid,
             ppvObj: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetMops: *const fn(
+        GetMops: *const fn (
             self: *const ITypeInfo,
             memid: i32,
             pBstrMops: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetContainingTypeLib: *const fn(
+        GetContainingTypeLib: *const fn (
             self: *const ITypeInfo,
             ppTLib: ?*?*ITypeLib,
             pIndex: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ReleaseTypeAttr: *const fn(
+        ReleaseTypeAttr: *const fn (
             self: *const ITypeInfo,
             pTypeAttr: ?*TYPEATTR,
         ) callconv(.winapi) void,
-        ReleaseFuncDesc: *const fn(
+        ReleaseFuncDesc: *const fn (
             self: *const ITypeInfo,
             pFuncDesc: ?*FUNCDESC,
         ) callconv(.winapi) void,
-        ReleaseVarDesc: *const fn(
+        ReleaseVarDesc: *const fn (
             self: *const ITypeInfo,
             pVarDesc: ?*VARDESC,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetTypeAttr(self: *const ITypeInfo, ppTypeAttr: ?*?*TYPEATTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeAttr(self: *const ITypeInfo, ppTypeAttr: ?*?*TYPEATTR) HRESULT {
         return self.vtable.GetTypeAttr(self, ppTypeAttr);
     }
-    pub fn GetTypeComp(self: *const ITypeInfo, ppTComp: ?*?*ITypeComp) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeComp(self: *const ITypeInfo, ppTComp: ?*?*ITypeComp) HRESULT {
         return self.vtable.GetTypeComp(self, ppTComp);
     }
-    pub fn GetFuncDesc(self: *const ITypeInfo, index: u32, ppFuncDesc: ?*?*FUNCDESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetFuncDesc(self: *const ITypeInfo, index: u32, ppFuncDesc: ?*?*FUNCDESC) HRESULT {
         return self.vtable.GetFuncDesc(self, index, ppFuncDesc);
     }
-    pub fn GetVarDesc(self: *const ITypeInfo, index: u32, ppVarDesc: ?*?*VARDESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetVarDesc(self: *const ITypeInfo, index: u32, ppVarDesc: ?*?*VARDESC) HRESULT {
         return self.vtable.GetVarDesc(self, index, ppVarDesc);
     }
-    pub fn GetNames(self: *const ITypeInfo, memid: i32, rgBstrNames: [*]?BSTR, cMaxNames: u32, pcNames: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNames(self: *const ITypeInfo, memid: i32, rgBstrNames: [*]?BSTR, cMaxNames: u32, pcNames: ?*u32) HRESULT {
         return self.vtable.GetNames(self, memid, rgBstrNames, cMaxNames, pcNames);
     }
-    pub fn GetRefTypeOfImplType(self: *const ITypeInfo, index: u32, pRefType: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetRefTypeOfImplType(self: *const ITypeInfo, index: u32, pRefType: ?*u32) HRESULT {
         return self.vtable.GetRefTypeOfImplType(self, index, pRefType);
     }
-    pub fn GetImplTypeFlags(self: *const ITypeInfo, index: u32, pImplTypeFlags: ?*IMPLTYPEFLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetImplTypeFlags(self: *const ITypeInfo, index: u32, pImplTypeFlags: ?*IMPLTYPEFLAGS) HRESULT {
         return self.vtable.GetImplTypeFlags(self, index, pImplTypeFlags);
     }
-    pub fn GetIDsOfNames(self: *const ITypeInfo, rgszNames: [*]?[*:0]u16, cNames: u32, pMemId: [*]i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetIDsOfNames(self: *const ITypeInfo, rgszNames: [*]?[*:0]u16, cNames: u32, pMemId: [*]i32) HRESULT {
         return self.vtable.GetIDsOfNames(self, rgszNames, cNames, pMemId);
     }
-    pub fn Invoke(self: *const ITypeInfo, pvInstance: ?*anyopaque, memid: i32, wFlags: DISPATCH_FLAGS, pDispParams: ?*DISPPARAMS, pVarResult: ?*VARIANT, pExcepInfo: ?*EXCEPINFO, puArgErr: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Invoke(self: *const ITypeInfo, pvInstance: ?*anyopaque, memid: i32, wFlags: DISPATCH_FLAGS, pDispParams: ?*DISPPARAMS, pVarResult: ?*VARIANT, pExcepInfo: ?*EXCEPINFO, puArgErr: ?*u32) HRESULT {
         return self.vtable.Invoke(self, pvInstance, memid, wFlags, pDispParams, pVarResult, pExcepInfo, puArgErr);
     }
-    pub fn GetDocumentation(self: *const ITypeInfo, memid: i32, pBstrName: ?*?BSTR, pBstrDocString: ?*?BSTR, pdwHelpContext: ?*u32, pBstrHelpFile: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDocumentation(self: *const ITypeInfo, memid: i32, pBstrName: ?*?BSTR, pBstrDocString: ?*?BSTR, pdwHelpContext: ?*u32, pBstrHelpFile: ?*?BSTR) HRESULT {
         return self.vtable.GetDocumentation(self, memid, pBstrName, pBstrDocString, pdwHelpContext, pBstrHelpFile);
     }
-    pub fn GetDllEntry(self: *const ITypeInfo, memid: i32, invKind: INVOKEKIND, pBstrDllName: ?*?BSTR, pBstrName: ?*?BSTR, pwOrdinal: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDllEntry(self: *const ITypeInfo, memid: i32, invKind: INVOKEKIND, pBstrDllName: ?*?BSTR, pBstrName: ?*?BSTR, pwOrdinal: ?*u16) HRESULT {
         return self.vtable.GetDllEntry(self, memid, invKind, pBstrDllName, pBstrName, pwOrdinal);
     }
-    pub fn GetRefTypeInfo(self: *const ITypeInfo, hRefType: u32, ppTInfo: ?*?*ITypeInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetRefTypeInfo(self: *const ITypeInfo, hRefType: u32, ppTInfo: ?*?*ITypeInfo) HRESULT {
         return self.vtable.GetRefTypeInfo(self, hRefType, ppTInfo);
     }
-    pub fn AddressOfMember(self: *const ITypeInfo, memid: i32, invKind: INVOKEKIND, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn AddressOfMember(self: *const ITypeInfo, memid: i32, invKind: INVOKEKIND, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.AddressOfMember(self, memid, invKind, ppv);
     }
-    pub fn CreateInstance(self: *const ITypeInfo, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppvObj: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateInstance(self: *const ITypeInfo, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppvObj: **anyopaque) HRESULT {
         return self.vtable.CreateInstance(self, pUnkOuter, riid, ppvObj);
     }
-    pub fn GetMops(self: *const ITypeInfo, memid: i32, pBstrMops: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetMops(self: *const ITypeInfo, memid: i32, pBstrMops: ?*?BSTR) HRESULT {
         return self.vtable.GetMops(self, memid, pBstrMops);
     }
-    pub fn GetContainingTypeLib(self: *const ITypeInfo, ppTLib: ?*?*ITypeLib, pIndex: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetContainingTypeLib(self: *const ITypeInfo, ppTLib: ?*?*ITypeLib, pIndex: ?*u32) HRESULT {
         return self.vtable.GetContainingTypeLib(self, ppTLib, pIndex);
     }
-    pub fn ReleaseTypeAttr(self: *const ITypeInfo, pTypeAttr: ?*TYPEATTR) callconv(.@"inline") void {
+    pub inline fn ReleaseTypeAttr(self: *const ITypeInfo, pTypeAttr: ?*TYPEATTR) void {
         return self.vtable.ReleaseTypeAttr(self, pTypeAttr);
     }
-    pub fn ReleaseFuncDesc(self: *const ITypeInfo, pFuncDesc: ?*FUNCDESC) callconv(.@"inline") void {
+    pub inline fn ReleaseFuncDesc(self: *const ITypeInfo, pFuncDesc: ?*FUNCDESC) void {
         return self.vtable.ReleaseFuncDesc(self, pFuncDesc);
     }
-    pub fn ReleaseVarDesc(self: *const ITypeInfo, pVarDesc: ?*VARDESC) callconv(.@"inline") void {
+    pub inline fn ReleaseVarDesc(self: *const ITypeInfo, pVarDesc: ?*VARDESC) void {
         return self.vtable.ReleaseVarDesc(self, pVarDesc);
     }
 };
@@ -4881,56 +4881,56 @@ pub const IID_ITypeInfo2 = &IID_ITypeInfo2_Value;
 pub const ITypeInfo2 = extern union {
     pub const VTable = extern struct {
         base: ITypeInfo.VTable,
-        GetTypeKind: *const fn(
+        GetTypeKind: *const fn (
             self: *const ITypeInfo2,
             pTypeKind: ?*TYPEKIND,
         ) callconv(.winapi) HRESULT,
-        GetTypeFlags: *const fn(
+        GetTypeFlags: *const fn (
             self: *const ITypeInfo2,
             pTypeFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFuncIndexOfMemId: *const fn(
+        GetFuncIndexOfMemId: *const fn (
             self: *const ITypeInfo2,
             memid: i32,
             invKind: INVOKEKIND,
             pFuncIndex: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetVarIndexOfMemId: *const fn(
+        GetVarIndexOfMemId: *const fn (
             self: *const ITypeInfo2,
             memid: i32,
             pVarIndex: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetCustData: *const fn(
+        GetCustData: *const fn (
             self: *const ITypeInfo2,
             guid: ?*const Guid,
             pVarVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetFuncCustData: *const fn(
+        GetFuncCustData: *const fn (
             self: *const ITypeInfo2,
             index: u32,
             guid: ?*const Guid,
             pVarVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetParamCustData: *const fn(
+        GetParamCustData: *const fn (
             self: *const ITypeInfo2,
             indexFunc: u32,
             indexParam: u32,
             guid: ?*const Guid,
             pVarVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetVarCustData: *const fn(
+        GetVarCustData: *const fn (
             self: *const ITypeInfo2,
             index: u32,
             guid: ?*const Guid,
             pVarVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetImplTypeCustData: *const fn(
+        GetImplTypeCustData: *const fn (
             self: *const ITypeInfo2,
             index: u32,
             guid: ?*const Guid,
             pVarVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetDocumentation2: *const fn(
+        GetDocumentation2: *const fn (
             self: *const ITypeInfo2,
             memid: i32,
             lcid: u32,
@@ -4938,27 +4938,27 @@ pub const ITypeInfo2 = extern union {
             pdwHelpStringContext: ?*u32,
             pbstrHelpStringDll: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetAllCustData: *const fn(
+        GetAllCustData: *const fn (
             self: *const ITypeInfo2,
             pCustData: ?*CUSTDATA,
         ) callconv(.winapi) HRESULT,
-        GetAllFuncCustData: *const fn(
+        GetAllFuncCustData: *const fn (
             self: *const ITypeInfo2,
             index: u32,
             pCustData: ?*CUSTDATA,
         ) callconv(.winapi) HRESULT,
-        GetAllParamCustData: *const fn(
+        GetAllParamCustData: *const fn (
             self: *const ITypeInfo2,
             indexFunc: u32,
             indexParam: u32,
             pCustData: ?*CUSTDATA,
         ) callconv(.winapi) HRESULT,
-        GetAllVarCustData: *const fn(
+        GetAllVarCustData: *const fn (
             self: *const ITypeInfo2,
             index: u32,
             pCustData: ?*CUSTDATA,
         ) callconv(.winapi) HRESULT,
-        GetAllImplTypeCustData: *const fn(
+        GetAllImplTypeCustData: *const fn (
             self: *const ITypeInfo2,
             index: u32,
             pCustData: ?*CUSTDATA,
@@ -4967,49 +4967,49 @@ pub const ITypeInfo2 = extern union {
     vtable: *const VTable,
     ITypeInfo: ITypeInfo,
     IUnknown: IUnknown,
-    pub fn GetTypeKind(self: *const ITypeInfo2, pTypeKind: ?*TYPEKIND) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeKind(self: *const ITypeInfo2, pTypeKind: ?*TYPEKIND) HRESULT {
         return self.vtable.GetTypeKind(self, pTypeKind);
     }
-    pub fn GetTypeFlags(self: *const ITypeInfo2, pTypeFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeFlags(self: *const ITypeInfo2, pTypeFlags: ?*u32) HRESULT {
         return self.vtable.GetTypeFlags(self, pTypeFlags);
     }
-    pub fn GetFuncIndexOfMemId(self: *const ITypeInfo2, memid: i32, invKind: INVOKEKIND, pFuncIndex: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFuncIndexOfMemId(self: *const ITypeInfo2, memid: i32, invKind: INVOKEKIND, pFuncIndex: ?*u32) HRESULT {
         return self.vtable.GetFuncIndexOfMemId(self, memid, invKind, pFuncIndex);
     }
-    pub fn GetVarIndexOfMemId(self: *const ITypeInfo2, memid: i32, pVarIndex: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetVarIndexOfMemId(self: *const ITypeInfo2, memid: i32, pVarIndex: ?*u32) HRESULT {
         return self.vtable.GetVarIndexOfMemId(self, memid, pVarIndex);
     }
-    pub fn GetCustData(self: *const ITypeInfo2, guid: ?*const Guid, pVarVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetCustData(self: *const ITypeInfo2, guid: ?*const Guid, pVarVal: ?*VARIANT) HRESULT {
         return self.vtable.GetCustData(self, guid, pVarVal);
     }
-    pub fn GetFuncCustData(self: *const ITypeInfo2, index: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetFuncCustData(self: *const ITypeInfo2, index: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) HRESULT {
         return self.vtable.GetFuncCustData(self, index, guid, pVarVal);
     }
-    pub fn GetParamCustData(self: *const ITypeInfo2, indexFunc: u32, indexParam: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetParamCustData(self: *const ITypeInfo2, indexFunc: u32, indexParam: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) HRESULT {
         return self.vtable.GetParamCustData(self, indexFunc, indexParam, guid, pVarVal);
     }
-    pub fn GetVarCustData(self: *const ITypeInfo2, index: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetVarCustData(self: *const ITypeInfo2, index: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) HRESULT {
         return self.vtable.GetVarCustData(self, index, guid, pVarVal);
     }
-    pub fn GetImplTypeCustData(self: *const ITypeInfo2, index: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetImplTypeCustData(self: *const ITypeInfo2, index: u32, guid: ?*const Guid, pVarVal: ?*VARIANT) HRESULT {
         return self.vtable.GetImplTypeCustData(self, index, guid, pVarVal);
     }
-    pub fn GetDocumentation2(self: *const ITypeInfo2, memid: i32, lcid: u32, pbstrHelpString: ?*?BSTR, pdwHelpStringContext: ?*u32, pbstrHelpStringDll: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDocumentation2(self: *const ITypeInfo2, memid: i32, lcid: u32, pbstrHelpString: ?*?BSTR, pdwHelpStringContext: ?*u32, pbstrHelpStringDll: ?*?BSTR) HRESULT {
         return self.vtable.GetDocumentation2(self, memid, lcid, pbstrHelpString, pdwHelpStringContext, pbstrHelpStringDll);
     }
-    pub fn GetAllCustData(self: *const ITypeInfo2, pCustData: ?*CUSTDATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetAllCustData(self: *const ITypeInfo2, pCustData: ?*CUSTDATA) HRESULT {
         return self.vtable.GetAllCustData(self, pCustData);
     }
-    pub fn GetAllFuncCustData(self: *const ITypeInfo2, index: u32, pCustData: ?*CUSTDATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetAllFuncCustData(self: *const ITypeInfo2, index: u32, pCustData: ?*CUSTDATA) HRESULT {
         return self.vtable.GetAllFuncCustData(self, index, pCustData);
     }
-    pub fn GetAllParamCustData(self: *const ITypeInfo2, indexFunc: u32, indexParam: u32, pCustData: ?*CUSTDATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetAllParamCustData(self: *const ITypeInfo2, indexFunc: u32, indexParam: u32, pCustData: ?*CUSTDATA) HRESULT {
         return self.vtable.GetAllParamCustData(self, indexFunc, indexParam, pCustData);
     }
-    pub fn GetAllVarCustData(self: *const ITypeInfo2, index: u32, pCustData: ?*CUSTDATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetAllVarCustData(self: *const ITypeInfo2, index: u32, pCustData: ?*CUSTDATA) HRESULT {
         return self.vtable.GetAllVarCustData(self, index, pCustData);
     }
-    pub fn GetAllImplTypeCustData(self: *const ITypeInfo2, index: u32, pCustData: ?*CUSTDATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetAllImplTypeCustData(self: *const ITypeInfo2, index: u32, pCustData: ?*CUSTDATA) HRESULT {
         return self.vtable.GetAllImplTypeCustData(self, index, pCustData);
     }
 };
@@ -5019,33 +5019,33 @@ pub const IID_ITypeLib = &IID_ITypeLib_Value;
 pub const ITypeLib = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetTypeInfoCount: *const fn(
+        GetTypeInfoCount: *const fn (
             self: *const ITypeLib,
         ) callconv(.winapi) u32,
-        GetTypeInfo: *const fn(
+        GetTypeInfo: *const fn (
             self: *const ITypeLib,
             index: u32,
             ppTInfo: ?*?*ITypeInfo,
         ) callconv(.winapi) HRESULT,
-        GetTypeInfoType: *const fn(
+        GetTypeInfoType: *const fn (
             self: *const ITypeLib,
             index: u32,
             pTKind: ?*TYPEKIND,
         ) callconv(.winapi) HRESULT,
-        GetTypeInfoOfGuid: *const fn(
+        GetTypeInfoOfGuid: *const fn (
             self: *const ITypeLib,
             guid: ?*const Guid,
             ppTinfo: ?*?*ITypeInfo,
         ) callconv(.winapi) HRESULT,
-        GetLibAttr: *const fn(
+        GetLibAttr: *const fn (
             self: *const ITypeLib,
             ppTLibAttr: ?*?*TLIBATTR,
         ) callconv(.winapi) HRESULT,
-        GetTypeComp: *const fn(
+        GetTypeComp: *const fn (
             self: *const ITypeLib,
             ppTComp: ?*?*ITypeComp,
         ) callconv(.winapi) HRESULT,
-        GetDocumentation: *const fn(
+        GetDocumentation: *const fn (
             self: *const ITypeLib,
             index: i32,
             pBstrName: ?*?BSTR,
@@ -5053,13 +5053,13 @@ pub const ITypeLib = extern union {
             pdwHelpContext: ?*u32,
             pBstrHelpFile: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        IsName: *const fn(
+        IsName: *const fn (
             self: *const ITypeLib,
             szNameBuf: ?[*:0]u16,
             lHashVal: u32,
             pfName: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        FindName: *const fn(
+        FindName: *const fn (
             self: *const ITypeLib,
             szNameBuf: ?[*:0]u16,
             lHashVal: u32,
@@ -5067,41 +5067,41 @@ pub const ITypeLib = extern union {
             rgMemId: [*]i32,
             pcFound: ?*u16,
         ) callconv(.winapi) HRESULT,
-        ReleaseTLibAttr: *const fn(
+        ReleaseTLibAttr: *const fn (
             self: *const ITypeLib,
             pTLibAttr: ?*TLIBATTR,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetTypeInfoCount(self: *const ITypeLib) callconv(.@"inline") u32 {
+    pub inline fn GetTypeInfoCount(self: *const ITypeLib) u32 {
         return self.vtable.GetTypeInfoCount(self);
     }
-    pub fn GetTypeInfo(self: *const ITypeLib, index: u32, ppTInfo: ?*?*ITypeInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeInfo(self: *const ITypeLib, index: u32, ppTInfo: ?*?*ITypeInfo) HRESULT {
         return self.vtable.GetTypeInfo(self, index, ppTInfo);
     }
-    pub fn GetTypeInfoType(self: *const ITypeLib, index: u32, pTKind: ?*TYPEKIND) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeInfoType(self: *const ITypeLib, index: u32, pTKind: ?*TYPEKIND) HRESULT {
         return self.vtable.GetTypeInfoType(self, index, pTKind);
     }
-    pub fn GetTypeInfoOfGuid(self: *const ITypeLib, guid: ?*const Guid, ppTinfo: ?*?*ITypeInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeInfoOfGuid(self: *const ITypeLib, guid: ?*const Guid, ppTinfo: ?*?*ITypeInfo) HRESULT {
         return self.vtable.GetTypeInfoOfGuid(self, guid, ppTinfo);
     }
-    pub fn GetLibAttr(self: *const ITypeLib, ppTLibAttr: ?*?*TLIBATTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetLibAttr(self: *const ITypeLib, ppTLibAttr: ?*?*TLIBATTR) HRESULT {
         return self.vtable.GetLibAttr(self, ppTLibAttr);
     }
-    pub fn GetTypeComp(self: *const ITypeLib, ppTComp: ?*?*ITypeComp) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeComp(self: *const ITypeLib, ppTComp: ?*?*ITypeComp) HRESULT {
         return self.vtable.GetTypeComp(self, ppTComp);
     }
-    pub fn GetDocumentation(self: *const ITypeLib, index: i32, pBstrName: ?*?BSTR, pBstrDocString: ?*?BSTR, pdwHelpContext: ?*u32, pBstrHelpFile: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDocumentation(self: *const ITypeLib, index: i32, pBstrName: ?*?BSTR, pBstrDocString: ?*?BSTR, pdwHelpContext: ?*u32, pBstrHelpFile: ?*?BSTR) HRESULT {
         return self.vtable.GetDocumentation(self, index, pBstrName, pBstrDocString, pdwHelpContext, pBstrHelpFile);
     }
-    pub fn IsName(self: *const ITypeLib, szNameBuf: ?[*:0]u16, lHashVal: u32, pfName: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsName(self: *const ITypeLib, szNameBuf: ?[*:0]u16, lHashVal: u32, pfName: ?*BOOL) HRESULT {
         return self.vtable.IsName(self, szNameBuf, lHashVal, pfName);
     }
-    pub fn FindName(self: *const ITypeLib, szNameBuf: ?[*:0]u16, lHashVal: u32, ppTInfo: [*]?*ITypeInfo, rgMemId: [*]i32, pcFound: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn FindName(self: *const ITypeLib, szNameBuf: ?[*:0]u16, lHashVal: u32, ppTInfo: [*]?*ITypeInfo, rgMemId: [*]i32, pcFound: ?*u16) HRESULT {
         return self.vtable.FindName(self, szNameBuf, lHashVal, ppTInfo, rgMemId, pcFound);
     }
-    pub fn ReleaseTLibAttr(self: *const ITypeLib, pTLibAttr: ?*TLIBATTR) callconv(.@"inline") void {
+    pub inline fn ReleaseTLibAttr(self: *const ITypeLib, pTLibAttr: ?*TLIBATTR) void {
         return self.vtable.ReleaseTLibAttr(self, pTLibAttr);
     }
 };
@@ -5111,17 +5111,17 @@ pub const IID_ITypeLib2 = &IID_ITypeLib2_Value;
 pub const ITypeLib2 = extern union {
     pub const VTable = extern struct {
         base: ITypeLib.VTable,
-        GetCustData: *const fn(
+        GetCustData: *const fn (
             self: *const ITypeLib2,
             guid: ?*const Guid,
             pVarVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetLibStatistics: *const fn(
+        GetLibStatistics: *const fn (
             self: *const ITypeLib2,
             pcUniqueNames: ?*u32,
             pcchUniqueNames: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetDocumentation2: *const fn(
+        GetDocumentation2: *const fn (
             self: *const ITypeLib2,
             index: i32,
             lcid: u32,
@@ -5129,7 +5129,7 @@ pub const ITypeLib2 = extern union {
             pdwHelpStringContext: ?*u32,
             pbstrHelpStringDll: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetAllCustData: *const fn(
+        GetAllCustData: *const fn (
             self: *const ITypeLib2,
             pCustData: ?*CUSTDATA,
         ) callconv(.winapi) HRESULT,
@@ -5137,16 +5137,16 @@ pub const ITypeLib2 = extern union {
     vtable: *const VTable,
     ITypeLib: ITypeLib,
     IUnknown: IUnknown,
-    pub fn GetCustData(self: *const ITypeLib2, guid: ?*const Guid, pVarVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetCustData(self: *const ITypeLib2, guid: ?*const Guid, pVarVal: ?*VARIANT) HRESULT {
         return self.vtable.GetCustData(self, guid, pVarVal);
     }
-    pub fn GetLibStatistics(self: *const ITypeLib2, pcUniqueNames: ?*u32, pcchUniqueNames: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLibStatistics(self: *const ITypeLib2, pcUniqueNames: ?*u32, pcchUniqueNames: ?*u32) HRESULT {
         return self.vtable.GetLibStatistics(self, pcUniqueNames, pcchUniqueNames);
     }
-    pub fn GetDocumentation2(self: *const ITypeLib2, index: i32, lcid: u32, pbstrHelpString: ?*?BSTR, pdwHelpStringContext: ?*u32, pbstrHelpStringDll: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDocumentation2(self: *const ITypeLib2, index: i32, lcid: u32, pbstrHelpString: ?*?BSTR, pdwHelpStringContext: ?*u32, pbstrHelpStringDll: ?*?BSTR) HRESULT {
         return self.vtable.GetDocumentation2(self, index, lcid, pbstrHelpString, pdwHelpStringContext, pbstrHelpStringDll);
     }
-    pub fn GetAllCustData(self: *const ITypeLib2, pCustData: ?*CUSTDATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetAllCustData(self: *const ITypeLib2, pCustData: ?*CUSTDATA) HRESULT {
         return self.vtable.GetAllCustData(self, pCustData);
     }
 };
@@ -5156,63 +5156,63 @@ pub const IID_ITypeLibRegistration = &IID_ITypeLibRegistration_Value;
 pub const ITypeLibRegistration = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetGuid: *const fn(
+        GetGuid: *const fn (
             self: *const ITypeLibRegistration,
             pGuid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetVersion: *const fn(
+        GetVersion: *const fn (
             self: *const ITypeLibRegistration,
             pVersion: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetLcid: *const fn(
+        GetLcid: *const fn (
             self: *const ITypeLibRegistration,
             pLcid: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetWin32Path: *const fn(
+        GetWin32Path: *const fn (
             self: *const ITypeLibRegistration,
             pWin32Path: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetWin64Path: *const fn(
+        GetWin64Path: *const fn (
             self: *const ITypeLibRegistration,
             pWin64Path: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetDisplayName: *const fn(
+        GetDisplayName: *const fn (
             self: *const ITypeLibRegistration,
             pDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetFlags: *const fn(
+        GetFlags: *const fn (
             self: *const ITypeLibRegistration,
             pFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetHelpDir: *const fn(
+        GetHelpDir: *const fn (
             self: *const ITypeLibRegistration,
             pHelpDir: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetGuid(self: *const ITypeLibRegistration, pGuid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetGuid(self: *const ITypeLibRegistration, pGuid: ?*Guid) HRESULT {
         return self.vtable.GetGuid(self, pGuid);
     }
-    pub fn GetVersion(self: *const ITypeLibRegistration, pVersion: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetVersion(self: *const ITypeLibRegistration, pVersion: ?*?BSTR) HRESULT {
         return self.vtable.GetVersion(self, pVersion);
     }
-    pub fn GetLcid(self: *const ITypeLibRegistration, pLcid: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLcid(self: *const ITypeLibRegistration, pLcid: ?*u32) HRESULT {
         return self.vtable.GetLcid(self, pLcid);
     }
-    pub fn GetWin32Path(self: *const ITypeLibRegistration, pWin32Path: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetWin32Path(self: *const ITypeLibRegistration, pWin32Path: ?*?BSTR) HRESULT {
         return self.vtable.GetWin32Path(self, pWin32Path);
     }
-    pub fn GetWin64Path(self: *const ITypeLibRegistration, pWin64Path: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetWin64Path(self: *const ITypeLibRegistration, pWin64Path: ?*?BSTR) HRESULT {
         return self.vtable.GetWin64Path(self, pWin64Path);
     }
-    pub fn GetDisplayName(self: *const ITypeLibRegistration, pDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayName(self: *const ITypeLibRegistration, pDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.GetDisplayName(self, pDisplayName);
     }
-    pub fn GetFlags(self: *const ITypeLibRegistration, pFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFlags(self: *const ITypeLibRegistration, pFlags: ?*u32) HRESULT {
         return self.vtable.GetFlags(self, pFlags);
     }
-    pub fn GetHelpDir(self: *const ITypeLibRegistration, pHelpDir: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetHelpDir(self: *const ITypeLibRegistration, pHelpDir: ?*?BSTR) HRESULT {
         return self.vtable.GetHelpDir(self, pHelpDir);
     }
 };
@@ -5222,14 +5222,14 @@ pub const IID_ITypeLibRegistrationReader = &IID_ITypeLibRegistrationReader_Value
 pub const ITypeLibRegistrationReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EnumTypeLibRegistrations: *const fn(
+        EnumTypeLibRegistrations: *const fn (
             self: *const ITypeLibRegistrationReader,
             ppEnumUnknown: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EnumTypeLibRegistrations(self: *const ITypeLibRegistrationReader, ppEnumUnknown: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn EnumTypeLibRegistrations(self: *const ITypeLibRegistrationReader, ppEnumUnknown: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.EnumTypeLibRegistrations(self, ppEnumUnknown);
     }
 };
@@ -5238,26 +5238,26 @@ const IID_IUnknown_Value = Guid.initString("00000000-0000-0000-c000-000000000046
 pub const IID_IUnknown = &IID_IUnknown_Value;
 pub const IUnknown = extern union {
     pub const VTable = extern struct {
-        QueryInterface: *const fn(
+        QueryInterface: *const fn (
             self: *const IUnknown,
             riid: *const Guid,
             ppvObject: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        AddRef: *const fn(
+        AddRef: *const fn (
             self: *const IUnknown,
         ) callconv(.winapi) u32,
-        Release: *const fn(
+        Release: *const fn (
             self: *const IUnknown,
         ) callconv(.winapi) u32,
     };
     vtable: *const VTable,
-    pub fn QueryInterface(self: *const IUnknown, riid: *const Guid, ppvObject: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn QueryInterface(self: *const IUnknown, riid: *const Guid, ppvObject: **anyopaque) HRESULT {
         return self.vtable.QueryInterface(self, riid, ppvObject);
     }
-    pub fn AddRef(self: *const IUnknown) callconv(.@"inline") u32 {
+    pub inline fn AddRef(self: *const IUnknown) u32 {
         return self.vtable.AddRef(self);
     }
-    pub fn Release(self: *const IUnknown) callconv(.@"inline") u32 {
+    pub inline fn Release(self: *const IUnknown) u32 {
         return self.vtable.Release(self);
     }
 };
@@ -5267,110 +5267,110 @@ pub const IID_IUri = &IID_IUri_Value;
 pub const IUri = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPropertyBSTR: *const fn(
+        GetPropertyBSTR: *const fn (
             self: *const IUri,
             uriProp: Uri_PROPERTY,
             pbstrProperty: ?*?BSTR,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        GetPropertyLength: *const fn(
+        GetPropertyLength: *const fn (
             self: *const IUri,
             uriProp: Uri_PROPERTY,
             pcchProperty: ?*u32,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        GetPropertyDWORD: *const fn(
+        GetPropertyDWORD: *const fn (
             self: *const IUri,
             uriProp: Uri_PROPERTY,
             pdwProperty: ?*u32,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        HasProperty: *const fn(
+        HasProperty: *const fn (
             self: *const IUri,
             uriProp: Uri_PROPERTY,
             pfHasProperty: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetAbsoluteUri: *const fn(
+        GetAbsoluteUri: *const fn (
             self: *const IUri,
             pbstrAbsoluteUri: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetAuthority: *const fn(
+        GetAuthority: *const fn (
             self: *const IUri,
             pbstrAuthority: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetDisplayUri: *const fn(
+        GetDisplayUri: *const fn (
             self: *const IUri,
             pbstrDisplayString: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetDomain: *const fn(
+        GetDomain: *const fn (
             self: *const IUri,
             pbstrDomain: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetExtension: *const fn(
+        GetExtension: *const fn (
             self: *const IUri,
             pbstrExtension: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetFragment: *const fn(
+        GetFragment: *const fn (
             self: *const IUri,
             pbstrFragment: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetHost: *const fn(
+        GetHost: *const fn (
             self: *const IUri,
             pbstrHost: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetPassword: *const fn(
+        GetPassword: *const fn (
             self: *const IUri,
             pbstrPassword: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetPath: *const fn(
+        GetPath: *const fn (
             self: *const IUri,
             pbstrPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetPathAndQuery: *const fn(
+        GetPathAndQuery: *const fn (
             self: *const IUri,
             pbstrPathAndQuery: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetQuery: *const fn(
+        GetQuery: *const fn (
             self: *const IUri,
             pbstrQuery: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetRawUri: *const fn(
+        GetRawUri: *const fn (
             self: *const IUri,
             pbstrRawUri: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetSchemeName: *const fn(
+        GetSchemeName: *const fn (
             self: *const IUri,
             pbstrSchemeName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetUserInfo: *const fn(
+        GetUserInfo: *const fn (
             self: *const IUri,
             pbstrUserInfo: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetUserName: *const fn(
+        GetUserName: *const fn (
             self: *const IUri,
             pbstrUserName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetHostType: *const fn(
+        GetHostType: *const fn (
             self: *const IUri,
             pdwHostType: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetPort: *const fn(
+        GetPort: *const fn (
             self: *const IUri,
             pdwPort: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetScheme: *const fn(
+        GetScheme: *const fn (
             self: *const IUri,
             pdwScheme: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetZone: *const fn(
+        GetZone: *const fn (
             self: *const IUri,
             pdwZone: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetProperties: *const fn(
+        GetProperties: *const fn (
             self: *const IUri,
             pdwFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
-        IsEqual: *const fn(
+        IsEqual: *const fn (
             self: *const IUri,
             pUri: ?*IUri,
             pfEqual: ?*BOOL,
@@ -5378,79 +5378,79 @@ pub const IUri = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPropertyBSTR(self: *const IUri, uriProp: Uri_PROPERTY, pbstrProperty: ?*?BSTR, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyBSTR(self: *const IUri, uriProp: Uri_PROPERTY, pbstrProperty: ?*?BSTR, dwFlags: u32) HRESULT {
         return self.vtable.GetPropertyBSTR(self, uriProp, pbstrProperty, dwFlags);
     }
-    pub fn GetPropertyLength(self: *const IUri, uriProp: Uri_PROPERTY, pcchProperty: ?*u32, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyLength(self: *const IUri, uriProp: Uri_PROPERTY, pcchProperty: ?*u32, dwFlags: u32) HRESULT {
         return self.vtable.GetPropertyLength(self, uriProp, pcchProperty, dwFlags);
     }
-    pub fn GetPropertyDWORD(self: *const IUri, uriProp: Uri_PROPERTY, pdwProperty: ?*u32, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyDWORD(self: *const IUri, uriProp: Uri_PROPERTY, pdwProperty: ?*u32, dwFlags: u32) HRESULT {
         return self.vtable.GetPropertyDWORD(self, uriProp, pdwProperty, dwFlags);
     }
-    pub fn HasProperty(self: *const IUri, uriProp: Uri_PROPERTY, pfHasProperty: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn HasProperty(self: *const IUri, uriProp: Uri_PROPERTY, pfHasProperty: ?*BOOL) HRESULT {
         return self.vtable.HasProperty(self, uriProp, pfHasProperty);
     }
-    pub fn GetAbsoluteUri(self: *const IUri, pbstrAbsoluteUri: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetAbsoluteUri(self: *const IUri, pbstrAbsoluteUri: ?*?BSTR) HRESULT {
         return self.vtable.GetAbsoluteUri(self, pbstrAbsoluteUri);
     }
-    pub fn GetAuthority(self: *const IUri, pbstrAuthority: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetAuthority(self: *const IUri, pbstrAuthority: ?*?BSTR) HRESULT {
         return self.vtable.GetAuthority(self, pbstrAuthority);
     }
-    pub fn GetDisplayUri(self: *const IUri, pbstrDisplayString: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayUri(self: *const IUri, pbstrDisplayString: ?*?BSTR) HRESULT {
         return self.vtable.GetDisplayUri(self, pbstrDisplayString);
     }
-    pub fn GetDomain(self: *const IUri, pbstrDomain: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDomain(self: *const IUri, pbstrDomain: ?*?BSTR) HRESULT {
         return self.vtable.GetDomain(self, pbstrDomain);
     }
-    pub fn GetExtension(self: *const IUri, pbstrExtension: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetExtension(self: *const IUri, pbstrExtension: ?*?BSTR) HRESULT {
         return self.vtable.GetExtension(self, pbstrExtension);
     }
-    pub fn GetFragment(self: *const IUri, pbstrFragment: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetFragment(self: *const IUri, pbstrFragment: ?*?BSTR) HRESULT {
         return self.vtable.GetFragment(self, pbstrFragment);
     }
-    pub fn GetHost(self: *const IUri, pbstrHost: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetHost(self: *const IUri, pbstrHost: ?*?BSTR) HRESULT {
         return self.vtable.GetHost(self, pbstrHost);
     }
-    pub fn GetPassword(self: *const IUri, pbstrPassword: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetPassword(self: *const IUri, pbstrPassword: ?*?BSTR) HRESULT {
         return self.vtable.GetPassword(self, pbstrPassword);
     }
-    pub fn GetPath(self: *const IUri, pbstrPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetPath(self: *const IUri, pbstrPath: ?*?BSTR) HRESULT {
         return self.vtable.GetPath(self, pbstrPath);
     }
-    pub fn GetPathAndQuery(self: *const IUri, pbstrPathAndQuery: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetPathAndQuery(self: *const IUri, pbstrPathAndQuery: ?*?BSTR) HRESULT {
         return self.vtable.GetPathAndQuery(self, pbstrPathAndQuery);
     }
-    pub fn GetQuery(self: *const IUri, pbstrQuery: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuery(self: *const IUri, pbstrQuery: ?*?BSTR) HRESULT {
         return self.vtable.GetQuery(self, pbstrQuery);
     }
-    pub fn GetRawUri(self: *const IUri, pbstrRawUri: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetRawUri(self: *const IUri, pbstrRawUri: ?*?BSTR) HRESULT {
         return self.vtable.GetRawUri(self, pbstrRawUri);
     }
-    pub fn GetSchemeName(self: *const IUri, pbstrSchemeName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetSchemeName(self: *const IUri, pbstrSchemeName: ?*?BSTR) HRESULT {
         return self.vtable.GetSchemeName(self, pbstrSchemeName);
     }
-    pub fn GetUserInfo(self: *const IUri, pbstrUserInfo: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserInfo(self: *const IUri, pbstrUserInfo: ?*?BSTR) HRESULT {
         return self.vtable.GetUserInfo(self, pbstrUserInfo);
     }
-    pub fn GetUserName(self: *const IUri, pbstrUserName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserName(self: *const IUri, pbstrUserName: ?*?BSTR) HRESULT {
         return self.vtable.GetUserName(self, pbstrUserName);
     }
-    pub fn GetHostType(self: *const IUri, pdwHostType: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetHostType(self: *const IUri, pdwHostType: ?*u32) HRESULT {
         return self.vtable.GetHostType(self, pdwHostType);
     }
-    pub fn GetPort(self: *const IUri, pdwPort: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPort(self: *const IUri, pdwPort: ?*u32) HRESULT {
         return self.vtable.GetPort(self, pdwPort);
     }
-    pub fn GetScheme(self: *const IUri, pdwScheme: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetScheme(self: *const IUri, pdwScheme: ?*u32) HRESULT {
         return self.vtable.GetScheme(self, pdwScheme);
     }
-    pub fn GetZone(self: *const IUri, pdwZone: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetZone(self: *const IUri, pdwZone: ?*u32) HRESULT {
         return self.vtable.GetZone(self, pdwZone);
     }
-    pub fn GetProperties(self: *const IUri, pdwFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperties(self: *const IUri, pdwFlags: ?*u32) HRESULT {
         return self.vtable.GetProperties(self, pdwFlags);
     }
-    pub fn IsEqual(self: *const IUri, pUri: ?*IUri, pfEqual: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsEqual(self: *const IUri, pUri: ?*IUri, pfEqual: ?*BOOL) HRESULT {
         return self.vtable.IsEqual(self, pUri, pfEqual);
     }
 };
@@ -5460,20 +5460,20 @@ pub const IID_IUriBuilder = &IID_IUriBuilder_Value;
 pub const IUriBuilder = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateUriSimple: *const fn(
+        CreateUriSimple: *const fn (
             self: *const IUriBuilder,
             dwAllowEncodingPropertyMask: u32,
             dwReserved: usize,
             ppIUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        CreateUri: *const fn(
+        CreateUri: *const fn (
             self: *const IUriBuilder,
             dwCreateFlags: u32,
             dwAllowEncodingPropertyMask: u32,
             dwReserved: usize,
             ppIUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        CreateUriWithFlags: *const fn(
+        CreateUriWithFlags: *const fn (
             self: *const IUriBuilder,
             dwCreateFlags: u32,
             dwUriBuilderFlags: u32,
@@ -5481,165 +5481,165 @@ pub const IUriBuilder = extern union {
             dwReserved: usize,
             ppIUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        GetIUri: *const fn(
+        GetIUri: *const fn (
             self: *const IUriBuilder,
             ppIUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        SetIUri: *const fn(
+        SetIUri: *const fn (
             self: *const IUriBuilder,
             pIUri: ?*IUri,
         ) callconv(.winapi) HRESULT,
-        GetFragment: *const fn(
+        GetFragment: *const fn (
             self: *const IUriBuilder,
             pcchFragment: ?*u32,
             ppwzFragment: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetHost: *const fn(
+        GetHost: *const fn (
             self: *const IUriBuilder,
             pcchHost: ?*u32,
             ppwzHost: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPassword: *const fn(
+        GetPassword: *const fn (
             self: *const IUriBuilder,
             pcchPassword: ?*u32,
             ppwzPassword: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPath: *const fn(
+        GetPath: *const fn (
             self: *const IUriBuilder,
             pcchPath: ?*u32,
             ppwzPath: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPort: *const fn(
+        GetPort: *const fn (
             self: *const IUriBuilder,
             pfHasPort: ?*BOOL,
             pdwPort: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetQuery: *const fn(
+        GetQuery: *const fn (
             self: *const IUriBuilder,
             pcchQuery: ?*u32,
             ppwzQuery: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetSchemeName: *const fn(
+        GetSchemeName: *const fn (
             self: *const IUriBuilder,
             pcchSchemeName: ?*u32,
             ppwzSchemeName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetUserName: *const fn(
+        GetUserName: *const fn (
             self: *const IUriBuilder,
             pcchUserName: ?*u32,
             ppwzUserName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetFragment: *const fn(
+        SetFragment: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetHost: *const fn(
+        SetHost: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetPassword: *const fn(
+        SetPassword: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetPath: *const fn(
+        SetPath: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetPort: *const fn(
+        SetPort: *const fn (
             self: *const IUriBuilder,
             fHasPort: BOOL,
             dwNewValue: u32,
         ) callconv(.winapi) HRESULT,
-        SetQuery: *const fn(
+        SetQuery: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetSchemeName: *const fn(
+        SetSchemeName: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetUserName: *const fn(
+        SetUserName: *const fn (
             self: *const IUriBuilder,
             pwzNewValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        RemoveProperties: *const fn(
+        RemoveProperties: *const fn (
             self: *const IUriBuilder,
             dwPropertyMask: u32,
         ) callconv(.winapi) HRESULT,
-        HasBeenModified: *const fn(
+        HasBeenModified: *const fn (
             self: *const IUriBuilder,
             pfModified: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateUriSimple(self: *const IUriBuilder, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn CreateUriSimple(self: *const IUriBuilder, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: ?*?*IUri) HRESULT {
         return self.vtable.CreateUriSimple(self, dwAllowEncodingPropertyMask, dwReserved, ppIUri);
     }
-    pub fn CreateUri(self: *const IUriBuilder, dwCreateFlags: u32, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn CreateUri(self: *const IUriBuilder, dwCreateFlags: u32, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: ?*?*IUri) HRESULT {
         return self.vtable.CreateUri(self, dwCreateFlags, dwAllowEncodingPropertyMask, dwReserved, ppIUri);
     }
-    pub fn CreateUriWithFlags(self: *const IUriBuilder, dwCreateFlags: u32, dwUriBuilderFlags: u32, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn CreateUriWithFlags(self: *const IUriBuilder, dwCreateFlags: u32, dwUriBuilderFlags: u32, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: ?*?*IUri) HRESULT {
         return self.vtable.CreateUriWithFlags(self, dwCreateFlags, dwUriBuilderFlags, dwAllowEncodingPropertyMask, dwReserved, ppIUri);
     }
-    pub fn GetIUri(self: *const IUriBuilder, ppIUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetIUri(self: *const IUriBuilder, ppIUri: ?*?*IUri) HRESULT {
         return self.vtable.GetIUri(self, ppIUri);
     }
-    pub fn SetIUri(self: *const IUriBuilder, pIUri: ?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn SetIUri(self: *const IUriBuilder, pIUri: ?*IUri) HRESULT {
         return self.vtable.SetIUri(self, pIUri);
     }
-    pub fn GetFragment(self: *const IUriBuilder, pcchFragment: ?*u32, ppwzFragment: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetFragment(self: *const IUriBuilder, pcchFragment: ?*u32, ppwzFragment: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetFragment(self, pcchFragment, ppwzFragment);
     }
-    pub fn GetHost(self: *const IUriBuilder, pcchHost: ?*u32, ppwzHost: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetHost(self: *const IUriBuilder, pcchHost: ?*u32, ppwzHost: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetHost(self, pcchHost, ppwzHost);
     }
-    pub fn GetPassword(self: *const IUriBuilder, pcchPassword: ?*u32, ppwzPassword: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPassword(self: *const IUriBuilder, pcchPassword: ?*u32, ppwzPassword: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPassword(self, pcchPassword, ppwzPassword);
     }
-    pub fn GetPath(self: *const IUriBuilder, pcchPath: ?*u32, ppwzPath: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPath(self: *const IUriBuilder, pcchPath: ?*u32, ppwzPath: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPath(self, pcchPath, ppwzPath);
     }
-    pub fn GetPort(self: *const IUriBuilder, pfHasPort: ?*BOOL, pdwPort: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPort(self: *const IUriBuilder, pfHasPort: ?*BOOL, pdwPort: ?*u32) HRESULT {
         return self.vtable.GetPort(self, pfHasPort, pdwPort);
     }
-    pub fn GetQuery(self: *const IUriBuilder, pcchQuery: ?*u32, ppwzQuery: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuery(self: *const IUriBuilder, pcchQuery: ?*u32, ppwzQuery: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetQuery(self, pcchQuery, ppwzQuery);
     }
-    pub fn GetSchemeName(self: *const IUriBuilder, pcchSchemeName: ?*u32, ppwzSchemeName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSchemeName(self: *const IUriBuilder, pcchSchemeName: ?*u32, ppwzSchemeName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSchemeName(self, pcchSchemeName, ppwzSchemeName);
     }
-    pub fn GetUserName(self: *const IUriBuilder, pcchUserName: ?*u32, ppwzUserName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserName(self: *const IUriBuilder, pcchUserName: ?*u32, ppwzUserName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetUserName(self, pcchUserName, ppwzUserName);
     }
-    pub fn SetFragment(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetFragment(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetFragment(self, pwzNewValue);
     }
-    pub fn SetHost(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetHost(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetHost(self, pwzNewValue);
     }
-    pub fn SetPassword(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetPassword(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetPassword(self, pwzNewValue);
     }
-    pub fn SetPath(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetPath(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetPath(self, pwzNewValue);
     }
-    pub fn SetPort(self: *const IUriBuilder, fHasPort: BOOL, dwNewValue: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetPort(self: *const IUriBuilder, fHasPort: BOOL, dwNewValue: u32) HRESULT {
         return self.vtable.SetPort(self, fHasPort, dwNewValue);
     }
-    pub fn SetQuery(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetQuery(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetQuery(self, pwzNewValue);
     }
-    pub fn SetSchemeName(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetSchemeName(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetSchemeName(self, pwzNewValue);
     }
-    pub fn SetUserName(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetUserName(self: *const IUriBuilder, pwzNewValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetUserName(self, pwzNewValue);
     }
-    pub fn RemoveProperties(self: *const IUriBuilder, dwPropertyMask: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveProperties(self: *const IUriBuilder, dwPropertyMask: u32) HRESULT {
         return self.vtable.RemoveProperties(self, dwPropertyMask);
     }
-    pub fn HasBeenModified(self: *const IUriBuilder, pfModified: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn HasBeenModified(self: *const IUriBuilder, pfModified: ?*BOOL) HRESULT {
         return self.vtable.HasBeenModified(self, pfModified);
     }
 };
@@ -5649,7 +5649,7 @@ pub const IID_IUrlMon = &IID_IUrlMon_Value;
 pub const IUrlMon = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AsyncGetClassBits: *const fn(
+        AsyncGetClassBits: *const fn (
             self: *const IUrlMon,
             rclsid: ?*const Guid,
             pszTYPE: ?[*:0]const u16,
@@ -5665,7 +5665,7 @@ pub const IUrlMon = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AsyncGetClassBits(self: *const IUrlMon, rclsid: ?*const Guid, pszTYPE: ?[*:0]const u16, pszExt: ?[*:0]const u16, dwFileVersionMS: u32, dwFileVersionLS: u32, pszCodeBase: ?[*:0]const u16, pbc: ?*IBindCtx, dwClassContext: u32, riid: ?*const Guid, flags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn AsyncGetClassBits(self: *const IUrlMon, rclsid: ?*const Guid, pszTYPE: ?[*:0]const u16, pszExt: ?[*:0]const u16, dwFileVersionMS: u32, dwFileVersionLS: u32, pszCodeBase: ?[*:0]const u16, pbc: ?*IBindCtx, dwClassContext: u32, riid: ?*const Guid, flags: u32) HRESULT {
         return self.vtable.AsyncGetClassBits(self, rclsid, pszTYPE, pszExt, dwFileVersionMS, dwFileVersionLS, pszCodeBase, pbc, dwClassContext, riid, flags);
     }
 };
@@ -5675,22 +5675,22 @@ pub const IID_IWaitMultiple = &IID_IWaitMultiple_Value;
 pub const IWaitMultiple = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        WaitMultiple: *const fn(
+        WaitMultiple: *const fn (
             self: *const IWaitMultiple,
             timeout: u32,
             pSync: ?*?*ISynchronize,
         ) callconv(.winapi) HRESULT,
-        AddSynchronize: *const fn(
+        AddSynchronize: *const fn (
             self: *const IWaitMultiple,
             pSync: ?*ISynchronize,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn WaitMultiple(self: *const IWaitMultiple, timeout: u32, pSync: ?*?*ISynchronize) callconv(.@"inline") HRESULT {
+    pub inline fn WaitMultiple(self: *const IWaitMultiple, timeout: u32, pSync: ?*?*ISynchronize) HRESULT {
         return self.vtable.WaitMultiple(self, timeout, pSync);
     }
-    pub fn AddSynchronize(self: *const IWaitMultiple, pSync: ?*ISynchronize) callconv(.@"inline") HRESULT {
+    pub inline fn AddSynchronize(self: *const IWaitMultiple, pSync: ?*ISynchronize) HRESULT {
         return self.vtable.AddSynchronize(self, pSync);
     }
 };
@@ -5705,12 +5705,11 @@ pub const LOCK_EXCLUSIVE = LOCKTYPE.EXCLUSIVE;
 pub const LOCK_ONLYONCE = LOCKTYPE.ONLYONCE;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const LPEXCEPFINO_DEFERRED_FILLIN = *const fn() callconv(.winapi) void;
+pub const LPEXCEPFINO_DEFERRED_FILLIN = *const fn () callconv(.winapi) void;
 
-pub const LPFNCANUNLOADNOW = *const fn(
-) callconv(.winapi) HRESULT;
+pub const LPFNCANUNLOADNOW = *const fn () callconv(.winapi) HRESULT;
 
-pub const LPFNGETCLASSOBJECT = *const fn(
+pub const LPFNGETCLASSOBJECT = *const fn (
     param0: ?*const Guid,
     param1: ?*const Guid,
     param2: ?*?*anyopaque,
@@ -5823,7 +5822,7 @@ pub const PENDINGTYPE = enum(i32) {
 pub const PENDINGTYPE_TOPLEVEL = PENDINGTYPE.TOPLEVEL;
 pub const PENDINGTYPE_NESTED = PENDINGTYPE.NESTED;
 
-pub const PFNCONTEXTCALL = *const fn(
+pub const PFNCONTEXTCALL = *const fn (
     pParam: ?*ComCallData,
 ) callconv(.winapi) HRESULT;
 
@@ -5859,7 +5858,7 @@ pub const RemSTGMEDIUM = extern struct {
     data: [1]u8,
 };
 
-pub const ROT_FLAGS = packed struct(u32) {
+pub const ROT_FLAGS = bitpack struct(u32) {
     REGISTRATIONKEEPSALIVE: u1 = 0,
     ALLOWANYCLIENT: u1 = 0,
     _2: u1 = 0,
@@ -6047,7 +6046,7 @@ pub const STATSTG = extern struct {
     reserved: u32,
 };
 
-pub const STGC = packed struct(u32) {
+pub const STGC = bitpack struct(u32) {
     OVERWRITE: u1 = 0,
     ONLYIFCURRENT: u1 = 0,
     DANGEROUSLYCOMMITMERELYTODISKCACHE: u1 = 0,
@@ -6081,13 +6080,13 @@ pub const STGC = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const STGC_DEFAULT = STGC{ };
+pub const STGC_DEFAULT = STGC{};
 pub const STGC_OVERWRITE = STGC{ .OVERWRITE = 1 };
 pub const STGC_ONLYIFCURRENT = STGC{ .ONLYIFCURRENT = 1 };
 pub const STGC_DANGEROUSLYCOMMITMERELYTODISKCACHE = STGC{ .DANGEROUSLYCOMMITMERELYTODISKCACHE = 1 };
 pub const STGC_CONSOLIDATE = STGC{ .CONSOLIDATE = 1 };
 
-pub const STGM = packed struct(u32) {
+pub const STGM = bitpack struct(u32) {
     WRITE: u1 = 0,
     READWRITE: u1 = 0,
     _2: u1 = 0,
@@ -6121,10 +6120,10 @@ pub const STGM = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const STGM_DIRECT = STGM{ };
+pub const STGM_DIRECT = STGM{};
 pub const STGM_TRANSACTED = STGM{ .TRANSACTED = 1 };
 pub const STGM_SIMPLE = STGM{ .SIMPLE = 1 };
-pub const STGM_READ = STGM{ };
+pub const STGM_READ = STGM{};
 pub const STGM_WRITE = STGM{ .WRITE = 1 };
 pub const STGM_READWRITE = STGM{ .READWRITE = 1 };
 pub const STGM_SHARE_DENY_NONE = STGM{ .SHARE_DENY_NONE = 1 };
@@ -6139,7 +6138,7 @@ pub const STGM_DELETEONRELEASE = STGM{ .DELETEONRELEASE = 1 };
 pub const STGM_NOSCRATCH = STGM{ .NOSCRATCH = 1 };
 pub const STGM_CREATE = STGM{ .CREATE = 1 };
 pub const STGM_CONVERT = STGM{ .CONVERT = 1 };
-pub const STGM_FAILIFTHERE = STGM{ };
+pub const STGM_FAILIFTHERE = STGM{};
 pub const STGM_NOSNAPSHOT = STGM{ .NOSNAPSHOT = 1 };
 pub const STGM_DIRECT_SWMR = STGM{ .DIRECT_SWMR = 1 };
 
@@ -6317,7 +6316,7 @@ pub const uCLSSPEC = extern struct {
     },
 };
 
-pub const URI_CREATE_FLAGS = packed struct(u32) {
+pub const URI_CREATE_FLAGS = bitpack struct(u32) {
     ALLOW_RELATIVE: u1 = 0,
     ALLOW_IMPLICIT_WILDCARD_SCHEME: u1 = 0,
     ALLOW_IMPLICIT_FILE_SCHEME: u1 = 0,
@@ -6673,43 +6672,28 @@ pub const WORD_SIZEDARR = extern struct {
     pData: ?*u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (23)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const ARRAYDESC = @import("../system/ole.zig").ARRAYDESC;
+
 const BOOL = i32;
 const BSTR = *u16;
-const DECIMAL = @import("../foundation.zig").DECIMAL;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
-const HENHMETAFILE = @import("../graphics/gdi.zig").HENHMETAFILE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IRecordInfo = @import("../system/ole.zig").IRecordInfo;
-const IStorage = @import("../system/com/structured_storage.zig").IStorage;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const PARAMDESC = @import("../system/ole.zig").PARAMDESC;
-const SECURITY_ATTRIBUTES = @import("../security.zig").SECURITY_ATTRIBUTES;
-const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
-const userHBITMAP = @import("../system/system_services.zig").userHBITMAP;
-const userHENHMETAFILE = @import("../system/system_services.zig").userHENHMETAFILE;
-const userHGLOBAL = @import("../system/system_services.zig").userHGLOBAL;
-const userHMETAFILEPICT = @import("../system/system_services.zig").userHMETAFILEPICT;
-const userHPALETTE = @import("../system/system_services.zig").userHPALETTE;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "LPFNCANUNLOADNOW")) { _ = LPFNCANUNLOADNOW; }
-    if (@hasDecl(@This(), "LPFNGETCLASSOBJECT")) { _ = LPFNGETCLASSOBJECT; }
-    if (@hasDecl(@This(), "PFNCONTEXTCALL")) { _ = PFNCONTEXTCALL; }
+    if (@hasDecl(@This(), "LPFNCANUNLOADNOW")) {
+        _ = LPFNCANUNLOADNOW;
+    }
+    if (@hasDecl(@This(), "LPFNGETCLASSOBJECT")) {
+        _ = LPFNGETCLASSOBJECT;
+    }
+    if (@hasDecl(@This(), "PFNCONTEXTCALL")) {
+        _ = PFNCONTEXTCALL;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -6722,6 +6706,27 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (7)
 //--------------------------------------------------------------------------------
+
+const DECIMAL = @import("../foundation.zig").DECIMAL;
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
+const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
+const HENHMETAFILE = @import("../graphics/gdi.zig").HENHMETAFILE;
+const SECURITY_ATTRIBUTES = @import("../security.zig").SECURITY_ATTRIBUTES;
+const IStorage = @import("../system/com/structured_storage.zig").IStorage;
+const ARRAYDESC = @import("../system/ole.zig").ARRAYDESC;
+const IRecordInfo = @import("../system/ole.zig").IRecordInfo;
+const PARAMDESC = @import("../system/ole.zig").PARAMDESC;
+const userHBITMAP = @import("../system/system_services.zig").userHBITMAP;
+const userHENHMETAFILE = @import("../system/system_services.zig").userHENHMETAFILE;
+const userHGLOBAL = @import("../system/system_services.zig").userHGLOBAL;
+const userHMETAFILEPICT = @import("../system/system_services.zig").userHMETAFILEPICT;
+const userHPALETTE = @import("../system/system_services.zig").userHPALETTE;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const call_obj = @import("com/call_obj.zig");
 pub const channel_credentials = @import("com/channel_credentials.zig");
 pub const events = @import("com/events.zig");

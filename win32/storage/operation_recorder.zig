@@ -12,7 +12,7 @@ pub const OPERATION_END_PARAMETERS = extern struct {
     Flags: OPERATION_END_PARAMETERS_FLAGS,
 };
 
-pub const OPERATION_END_PARAMETERS_FLAGS = packed struct(u32) {
+pub const OPERATION_END_PARAMETERS_FLAGS = bitpack struct(u32) {
     D: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -48,7 +48,7 @@ pub const OPERATION_END_PARAMETERS_FLAGS = packed struct(u32) {
 };
 pub const OPERATION_END_DISCARD = OPERATION_END_PARAMETERS_FLAGS{ .D = 1 };
 
-pub const OPERATION_START_FLAGS = packed struct(u32) {
+pub const OPERATION_START_FLAGS = bitpack struct(u32) {
     D: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -90,15 +90,12 @@ pub const OPERATION_START_PARAMETERS = extern struct {
     Flags: OPERATION_START_FLAGS,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

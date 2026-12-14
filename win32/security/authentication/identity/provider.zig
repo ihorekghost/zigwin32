@@ -2,6 +2,17 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (12)
 //--------------------------------------------------------------------------------
+const HWND = @import("../../../foundation.zig").HWND;
+const IBindCtx = @import("../../../system/com.zig").IBindCtx;
+const IEnumUnknown = @import("../../../system/com.zig").IEnumUnknown;
+const IUnknown = @import("../../../system/com.zig").IUnknown;
+const VARIANT = @import("../../../system/com.zig").VARIANT;
+const PROPVARIANT = @import("../../../system/com/structured_storage.zig").PROPVARIANT;
+const IPropertyStore = @import("../../../ui/shell/properties_system.zig").IPropertyStore;
+const PROPERTYKEY = @import("../../../ui/shell/properties_system.zig").PROPERTYKEY;
+const Guid = @import("../../../zig.zig").Guid;
+const HRESULT = @import("../../../zig.zig").HRESULT;
+
 pub const IDENTITY_KEYWORD_ASSOCIATED = "associated";
 pub const IDENTITY_KEYWORD_CONNECTED = "connected";
 pub const IDENTITY_KEYWORD_HOMEGROUP = "homegroup";
@@ -32,49 +43,49 @@ pub const IID_AsyncIAssociatedIdentityProvider = &IID_AsyncIAssociatedIdentityPr
 pub const AsyncIAssociatedIdentityProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_AssociateIdentity: *const fn(
+        Begin_AssociateIdentity: *const fn (
             self: *const AsyncIAssociatedIdentityProvider,
             hwndParent: ?HWND,
         ) callconv(.winapi) HRESULT,
-        Finish_AssociateIdentity: *const fn(
+        Finish_AssociateIdentity: *const fn (
             self: *const AsyncIAssociatedIdentityProvider,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Begin_DisassociateIdentity: *const fn(
+        Begin_DisassociateIdentity: *const fn (
             self: *const AsyncIAssociatedIdentityProvider,
             hwndParent: ?HWND,
             lpszUniqueID: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Finish_DisassociateIdentity: *const fn(
+        Finish_DisassociateIdentity: *const fn (
             self: *const AsyncIAssociatedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Begin_ChangeCredential: *const fn(
+        Begin_ChangeCredential: *const fn (
             self: *const AsyncIAssociatedIdentityProvider,
             hwndParent: ?HWND,
             lpszUniqueID: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Finish_ChangeCredential: *const fn(
+        Finish_ChangeCredential: *const fn (
             self: *const AsyncIAssociatedIdentityProvider,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_AssociateIdentity(self: *const AsyncIAssociatedIdentityProvider, hwndParent: ?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_AssociateIdentity(self: *const AsyncIAssociatedIdentityProvider, hwndParent: ?HWND) HRESULT {
         return self.vtable.Begin_AssociateIdentity(self, hwndParent);
     }
-    pub fn Finish_AssociateIdentity(self: *const AsyncIAssociatedIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_AssociateIdentity(self: *const AsyncIAssociatedIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.Finish_AssociateIdentity(self, ppPropertyStore);
     }
-    pub fn Begin_DisassociateIdentity(self: *const AsyncIAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_DisassociateIdentity(self: *const AsyncIAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.Begin_DisassociateIdentity(self, hwndParent, lpszUniqueID);
     }
-    pub fn Finish_DisassociateIdentity(self: *const AsyncIAssociatedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_DisassociateIdentity(self: *const AsyncIAssociatedIdentityProvider) HRESULT {
         return self.vtable.Finish_DisassociateIdentity(self);
     }
-    pub fn Begin_ChangeCredential(self: *const AsyncIAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_ChangeCredential(self: *const AsyncIAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.Begin_ChangeCredential(self, hwndParent, lpszUniqueID);
     }
-    pub fn Finish_ChangeCredential(self: *const AsyncIAssociatedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_ChangeCredential(self: *const AsyncIAssociatedIdentityProvider) HRESULT {
         return self.vtable.Finish_ChangeCredential(self);
     }
 };
@@ -84,75 +95,75 @@ pub const IID_AsyncIConnectedIdentityProvider = &IID_AsyncIConnectedIdentityProv
 pub const AsyncIConnectedIdentityProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_ConnectIdentity: *const fn(
+        Begin_ConnectIdentity: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
             AuthBuffer: [*:0]u8,
             AuthBufferSize: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_ConnectIdentity: *const fn(
+        Finish_ConnectIdentity: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Begin_DisconnectIdentity: *const fn(
+        Begin_DisconnectIdentity: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Finish_DisconnectIdentity: *const fn(
+        Finish_DisconnectIdentity: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Begin_IsConnected: *const fn(
+        Begin_IsConnected: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Finish_IsConnected: *const fn(
+        Finish_IsConnected: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
             Connected: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        Begin_GetUrl: *const fn(
+        Begin_GetUrl: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
             Identifier: IDENTITY_URL,
             Context: ?*IBindCtx,
         ) callconv(.winapi) HRESULT,
-        Finish_GetUrl: *const fn(
+        Finish_GetUrl: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
             PostData: ?*VARIANT,
             Url: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        Begin_GetAccountState: *const fn(
+        Begin_GetAccountState: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Finish_GetAccountState: *const fn(
+        Finish_GetAccountState: *const fn (
             self: *const AsyncIConnectedIdentityProvider,
             pState: ?*ACCOUNT_STATE,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_ConnectIdentity(self: *const AsyncIConnectedIdentityProvider, AuthBuffer: [*:0]u8, AuthBufferSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_ConnectIdentity(self: *const AsyncIConnectedIdentityProvider, AuthBuffer: [*:0]u8, AuthBufferSize: u32) HRESULT {
         return self.vtable.Begin_ConnectIdentity(self, AuthBuffer, AuthBufferSize);
     }
-    pub fn Finish_ConnectIdentity(self: *const AsyncIConnectedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_ConnectIdentity(self: *const AsyncIConnectedIdentityProvider) HRESULT {
         return self.vtable.Finish_ConnectIdentity(self);
     }
-    pub fn Begin_DisconnectIdentity(self: *const AsyncIConnectedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_DisconnectIdentity(self: *const AsyncIConnectedIdentityProvider) HRESULT {
         return self.vtable.Begin_DisconnectIdentity(self);
     }
-    pub fn Finish_DisconnectIdentity(self: *const AsyncIConnectedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_DisconnectIdentity(self: *const AsyncIConnectedIdentityProvider) HRESULT {
         return self.vtable.Finish_DisconnectIdentity(self);
     }
-    pub fn Begin_IsConnected(self: *const AsyncIConnectedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_IsConnected(self: *const AsyncIConnectedIdentityProvider) HRESULT {
         return self.vtable.Begin_IsConnected(self);
     }
-    pub fn Finish_IsConnected(self: *const AsyncIConnectedIdentityProvider, Connected: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_IsConnected(self: *const AsyncIConnectedIdentityProvider, Connected: ?*BOOL) HRESULT {
         return self.vtable.Finish_IsConnected(self, Connected);
     }
-    pub fn Begin_GetUrl(self: *const AsyncIConnectedIdentityProvider, Identifier: IDENTITY_URL, Context: ?*IBindCtx) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_GetUrl(self: *const AsyncIConnectedIdentityProvider, Identifier: IDENTITY_URL, Context: ?*IBindCtx) HRESULT {
         return self.vtable.Begin_GetUrl(self, Identifier, Context);
     }
-    pub fn Finish_GetUrl(self: *const AsyncIConnectedIdentityProvider, PostData: ?*VARIANT, Url: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_GetUrl(self: *const AsyncIConnectedIdentityProvider, PostData: ?*VARIANT, Url: ?*?[*:0]u16) HRESULT {
         return self.vtable.Finish_GetUrl(self, PostData, Url);
     }
-    pub fn Begin_GetAccountState(self: *const AsyncIConnectedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_GetAccountState(self: *const AsyncIConnectedIdentityProvider) HRESULT {
         return self.vtable.Begin_GetAccountState(self);
     }
-    pub fn Finish_GetAccountState(self: *const AsyncIConnectedIdentityProvider, pState: ?*ACCOUNT_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_GetAccountState(self: *const AsyncIConnectedIdentityProvider, pState: ?*ACCOUNT_STATE) HRESULT {
         return self.vtable.Finish_GetAccountState(self, pState);
     }
 };
@@ -162,21 +173,21 @@ pub const IID_AsyncIIdentityAdvise = &IID_AsyncIIdentityAdvise_Value;
 pub const AsyncIIdentityAdvise = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_IdentityUpdated: *const fn(
+        Begin_IdentityUpdated: *const fn (
             self: *const AsyncIIdentityAdvise,
             dwIdentityUpdateEvents: u32,
             lpszUniqueID: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Finish_IdentityUpdated: *const fn(
+        Finish_IdentityUpdated: *const fn (
             self: *const AsyncIIdentityAdvise,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_IdentityUpdated(self: *const AsyncIIdentityAdvise, dwIdentityUpdateEvents: u32, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_IdentityUpdated(self: *const AsyncIIdentityAdvise, dwIdentityUpdateEvents: u32, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.Begin_IdentityUpdated(self, dwIdentityUpdateEvents, lpszUniqueID);
     }
-    pub fn Finish_IdentityUpdated(self: *const AsyncIIdentityAdvise) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_IdentityUpdated(self: *const AsyncIIdentityAdvise) HRESULT {
         return self.vtable.Finish_IdentityUpdated(self);
     }
 };
@@ -186,37 +197,37 @@ pub const IID_AsyncIIdentityAuthentication = &IID_AsyncIIdentityAuthentication_V
 pub const AsyncIIdentityAuthentication = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_SetIdentityCredential: *const fn(
+        Begin_SetIdentityCredential: *const fn (
             self: *const AsyncIIdentityAuthentication,
             CredBuffer: ?[*:0]u8,
             CredBufferLength: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_SetIdentityCredential: *const fn(
+        Finish_SetIdentityCredential: *const fn (
             self: *const AsyncIIdentityAuthentication,
         ) callconv(.winapi) HRESULT,
-        Begin_ValidateIdentityCredential: *const fn(
+        Begin_ValidateIdentityCredential: *const fn (
             self: *const AsyncIIdentityAuthentication,
             CredBuffer: [*:0]u8,
             CredBufferLength: u32,
             ppIdentityProperties: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Finish_ValidateIdentityCredential: *const fn(
+        Finish_ValidateIdentityCredential: *const fn (
             self: *const AsyncIIdentityAuthentication,
             ppIdentityProperties: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_SetIdentityCredential(self: *const AsyncIIdentityAuthentication, CredBuffer: ?[*:0]u8, CredBufferLength: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_SetIdentityCredential(self: *const AsyncIIdentityAuthentication, CredBuffer: ?[*:0]u8, CredBufferLength: u32) HRESULT {
         return self.vtable.Begin_SetIdentityCredential(self, CredBuffer, CredBufferLength);
     }
-    pub fn Finish_SetIdentityCredential(self: *const AsyncIIdentityAuthentication) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_SetIdentityCredential(self: *const AsyncIIdentityAuthentication) HRESULT {
         return self.vtable.Finish_SetIdentityCredential(self);
     }
-    pub fn Begin_ValidateIdentityCredential(self: *const AsyncIIdentityAuthentication, CredBuffer: [*:0]u8, CredBufferLength: u32, ppIdentityProperties: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_ValidateIdentityCredential(self: *const AsyncIIdentityAuthentication, CredBuffer: [*:0]u8, CredBufferLength: u32, ppIdentityProperties: ?*?*IPropertyStore) HRESULT {
         return self.vtable.Begin_ValidateIdentityCredential(self, CredBuffer, CredBufferLength, ppIdentityProperties);
     }
-    pub fn Finish_ValidateIdentityCredential(self: *const AsyncIIdentityAuthentication, ppIdentityProperties: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_ValidateIdentityCredential(self: *const AsyncIIdentityAuthentication, ppIdentityProperties: ?*?*IPropertyStore) HRESULT {
         return self.vtable.Finish_ValidateIdentityCredential(self, ppIdentityProperties);
     }
 };
@@ -226,120 +237,120 @@ pub const IID_AsyncIIdentityProvider = &IID_AsyncIIdentityProvider_Value;
 pub const AsyncIIdentityProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_GetIdentityEnum: *const fn(
+        Begin_GetIdentityEnum: *const fn (
             self: *const AsyncIIdentityProvider,
             eIdentityType: IDENTITY_TYPE,
             pFilterkey: ?*const PROPERTYKEY,
             pFilterPropVarValue: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        Finish_GetIdentityEnum: *const fn(
+        Finish_GetIdentityEnum: *const fn (
             self: *const AsyncIIdentityProvider,
             ppIdentityEnum: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
-        Begin_Create: *const fn(
+        Begin_Create: *const fn (
             self: *const AsyncIIdentityProvider,
             lpszUserName: ?[*:0]const u16,
             pKeywordsToAdd: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        Finish_Create: *const fn(
+        Finish_Create: *const fn (
             self: *const AsyncIIdentityProvider,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Begin_Import: *const fn(
+        Begin_Import: *const fn (
             self: *const AsyncIIdentityProvider,
             pPropertyStore: ?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Finish_Import: *const fn(
+        Finish_Import: *const fn (
             self: *const AsyncIIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Begin_Delete: *const fn(
+        Begin_Delete: *const fn (
             self: *const AsyncIIdentityProvider,
             lpszUniqueID: ?[*:0]const u16,
             pKeywordsToDelete: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        Finish_Delete: *const fn(
+        Finish_Delete: *const fn (
             self: *const AsyncIIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Begin_FindByUniqueID: *const fn(
+        Begin_FindByUniqueID: *const fn (
             self: *const AsyncIIdentityProvider,
             lpszUniqueID: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Finish_FindByUniqueID: *const fn(
+        Finish_FindByUniqueID: *const fn (
             self: *const AsyncIIdentityProvider,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Begin_GetProviderPropertyStore: *const fn(
+        Begin_GetProviderPropertyStore: *const fn (
             self: *const AsyncIIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        Finish_GetProviderPropertyStore: *const fn(
+        Finish_GetProviderPropertyStore: *const fn (
             self: *const AsyncIIdentityProvider,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Begin_Advise: *const fn(
+        Begin_Advise: *const fn (
             self: *const AsyncIIdentityProvider,
             pIdentityAdvise: ?*IIdentityAdvise,
             dwIdentityUpdateEvents: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_Advise: *const fn(
+        Finish_Advise: *const fn (
             self: *const AsyncIIdentityProvider,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Begin_UnAdvise: *const fn(
+        Begin_UnAdvise: *const fn (
             self: *const AsyncIIdentityProvider,
             dwCookie: u32,
         ) callconv(.winapi) HRESULT,
-        Finish_UnAdvise: *const fn(
+        Finish_UnAdvise: *const fn (
             self: *const AsyncIIdentityProvider,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_GetIdentityEnum(self: *const AsyncIIdentityProvider, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_GetIdentityEnum(self: *const AsyncIIdentityProvider, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT) HRESULT {
         return self.vtable.Begin_GetIdentityEnum(self, eIdentityType, pFilterkey, pFilterPropVarValue);
     }
-    pub fn Finish_GetIdentityEnum(self: *const AsyncIIdentityProvider, ppIdentityEnum: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_GetIdentityEnum(self: *const AsyncIIdentityProvider, ppIdentityEnum: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.Finish_GetIdentityEnum(self, ppIdentityEnum);
     }
-    pub fn Begin_Create(self: *const AsyncIIdentityProvider, lpszUserName: ?[*:0]const u16, pKeywordsToAdd: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Create(self: *const AsyncIIdentityProvider, lpszUserName: ?[*:0]const u16, pKeywordsToAdd: ?*const PROPVARIANT) HRESULT {
         return self.vtable.Begin_Create(self, lpszUserName, pKeywordsToAdd);
     }
-    pub fn Finish_Create(self: *const AsyncIIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Create(self: *const AsyncIIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.Finish_Create(self, ppPropertyStore);
     }
-    pub fn Begin_Import(self: *const AsyncIIdentityProvider, pPropertyStore: ?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Import(self: *const AsyncIIdentityProvider, pPropertyStore: ?*IPropertyStore) HRESULT {
         return self.vtable.Begin_Import(self, pPropertyStore);
     }
-    pub fn Finish_Import(self: *const AsyncIIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Import(self: *const AsyncIIdentityProvider) HRESULT {
         return self.vtable.Finish_Import(self);
     }
-    pub fn Begin_Delete(self: *const AsyncIIdentityProvider, lpszUniqueID: ?[*:0]const u16, pKeywordsToDelete: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Delete(self: *const AsyncIIdentityProvider, lpszUniqueID: ?[*:0]const u16, pKeywordsToDelete: ?*const PROPVARIANT) HRESULT {
         return self.vtable.Begin_Delete(self, lpszUniqueID, pKeywordsToDelete);
     }
-    pub fn Finish_Delete(self: *const AsyncIIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Delete(self: *const AsyncIIdentityProvider) HRESULT {
         return self.vtable.Finish_Delete(self);
     }
-    pub fn Begin_FindByUniqueID(self: *const AsyncIIdentityProvider, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_FindByUniqueID(self: *const AsyncIIdentityProvider, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.Begin_FindByUniqueID(self, lpszUniqueID);
     }
-    pub fn Finish_FindByUniqueID(self: *const AsyncIIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_FindByUniqueID(self: *const AsyncIIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.Finish_FindByUniqueID(self, ppPropertyStore);
     }
-    pub fn Begin_GetProviderPropertyStore(self: *const AsyncIIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_GetProviderPropertyStore(self: *const AsyncIIdentityProvider) HRESULT {
         return self.vtable.Begin_GetProviderPropertyStore(self);
     }
-    pub fn Finish_GetProviderPropertyStore(self: *const AsyncIIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_GetProviderPropertyStore(self: *const AsyncIIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.Finish_GetProviderPropertyStore(self, ppPropertyStore);
     }
-    pub fn Begin_Advise(self: *const AsyncIIdentityProvider, pIdentityAdvise: ?*IIdentityAdvise, dwIdentityUpdateEvents: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Advise(self: *const AsyncIIdentityProvider, pIdentityAdvise: ?*IIdentityAdvise, dwIdentityUpdateEvents: u32) HRESULT {
         return self.vtable.Begin_Advise(self, pIdentityAdvise, dwIdentityUpdateEvents);
     }
-    pub fn Finish_Advise(self: *const AsyncIIdentityProvider, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Advise(self: *const AsyncIIdentityProvider, pdwCookie: ?*u32) HRESULT {
         return self.vtable.Finish_Advise(self, pdwCookie);
     }
-    pub fn Begin_UnAdvise(self: *const AsyncIIdentityProvider, dwCookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_UnAdvise(self: *const AsyncIIdentityProvider, dwCookie: u32) HRESULT {
         return self.vtable.Begin_UnAdvise(self, dwCookie);
     }
-    pub fn Finish_UnAdvise(self: *const AsyncIIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_UnAdvise(self: *const AsyncIIdentityProvider) HRESULT {
         return self.vtable.Finish_UnAdvise(self);
     }
 };
@@ -349,96 +360,96 @@ pub const IID_AsyncIIdentityStore = &IID_AsyncIIdentityStore_Value;
 pub const AsyncIIdentityStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_GetCount: *const fn(
+        Begin_GetCount: *const fn (
             self: *const AsyncIIdentityStore,
         ) callconv(.winapi) HRESULT,
-        Finish_GetCount: *const fn(
+        Finish_GetCount: *const fn (
             self: *const AsyncIIdentityStore,
             pdwProviders: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Begin_GetAt: *const fn(
+        Begin_GetAt: *const fn (
             self: *const AsyncIIdentityStore,
             dwProvider: u32,
             pProvGuid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        Finish_GetAt: *const fn(
+        Finish_GetAt: *const fn (
             self: *const AsyncIIdentityStore,
             pProvGuid: ?*Guid,
             ppIdentityProvider: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Begin_AddToCache: *const fn(
+        Begin_AddToCache: *const fn (
             self: *const AsyncIIdentityStore,
             lpszUniqueID: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        Finish_AddToCache: *const fn(
+        Finish_AddToCache: *const fn (
             self: *const AsyncIIdentityStore,
         ) callconv(.winapi) HRESULT,
-        Begin_ConvertToSid: *const fn(
+        Begin_ConvertToSid: *const fn (
             self: *const AsyncIIdentityStore,
             lpszUniqueID: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
             cbSid: u16,
             pSid: ?*u8,
         ) callconv(.winapi) HRESULT,
-        Finish_ConvertToSid: *const fn(
+        Finish_ConvertToSid: *const fn (
             self: *const AsyncIIdentityStore,
             pSid: ?*u8,
             pcbRequiredSid: ?*u16,
         ) callconv(.winapi) HRESULT,
-        Begin_EnumerateIdentities: *const fn(
+        Begin_EnumerateIdentities: *const fn (
             self: *const AsyncIIdentityStore,
             eIdentityType: IDENTITY_TYPE,
             pFilterkey: ?*const PROPERTYKEY,
             pFilterPropVarValue: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        Finish_EnumerateIdentities: *const fn(
+        Finish_EnumerateIdentities: *const fn (
             self: *const AsyncIIdentityStore,
             ppIdentityEnum: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
-        Begin_Reset: *const fn(
+        Begin_Reset: *const fn (
             self: *const AsyncIIdentityStore,
         ) callconv(.winapi) HRESULT,
-        Finish_Reset: *const fn(
+        Finish_Reset: *const fn (
             self: *const AsyncIIdentityStore,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_GetCount(self: *const AsyncIIdentityStore) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_GetCount(self: *const AsyncIIdentityStore) HRESULT {
         return self.vtable.Begin_GetCount(self);
     }
-    pub fn Finish_GetCount(self: *const AsyncIIdentityStore, pdwProviders: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_GetCount(self: *const AsyncIIdentityStore, pdwProviders: ?*u32) HRESULT {
         return self.vtable.Finish_GetCount(self, pdwProviders);
     }
-    pub fn Begin_GetAt(self: *const AsyncIIdentityStore, dwProvider: u32, pProvGuid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_GetAt(self: *const AsyncIIdentityStore, dwProvider: u32, pProvGuid: ?*Guid) HRESULT {
         return self.vtable.Begin_GetAt(self, dwProvider, pProvGuid);
     }
-    pub fn Finish_GetAt(self: *const AsyncIIdentityStore, pProvGuid: ?*Guid, ppIdentityProvider: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_GetAt(self: *const AsyncIIdentityStore, pProvGuid: ?*Guid, ppIdentityProvider: ?*?*IUnknown) HRESULT {
         return self.vtable.Finish_GetAt(self, pProvGuid, ppIdentityProvider);
     }
-    pub fn Begin_AddToCache(self: *const AsyncIIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_AddToCache(self: *const AsyncIIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid) HRESULT {
         return self.vtable.Begin_AddToCache(self, lpszUniqueID, ProviderGUID);
     }
-    pub fn Finish_AddToCache(self: *const AsyncIIdentityStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_AddToCache(self: *const AsyncIIdentityStore) HRESULT {
         return self.vtable.Finish_AddToCache(self);
     }
-    pub fn Begin_ConvertToSid(self: *const AsyncIIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid, cbSid: u16, pSid: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_ConvertToSid(self: *const AsyncIIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid, cbSid: u16, pSid: ?*u8) HRESULT {
         return self.vtable.Begin_ConvertToSid(self, lpszUniqueID, ProviderGUID, cbSid, pSid);
     }
-    pub fn Finish_ConvertToSid(self: *const AsyncIIdentityStore, pSid: ?*u8, pcbRequiredSid: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_ConvertToSid(self: *const AsyncIIdentityStore, pSid: ?*u8, pcbRequiredSid: ?*u16) HRESULT {
         return self.vtable.Finish_ConvertToSid(self, pSid, pcbRequiredSid);
     }
-    pub fn Begin_EnumerateIdentities(self: *const AsyncIIdentityStore, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_EnumerateIdentities(self: *const AsyncIIdentityStore, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT) HRESULT {
         return self.vtable.Begin_EnumerateIdentities(self, eIdentityType, pFilterkey, pFilterPropVarValue);
     }
-    pub fn Finish_EnumerateIdentities(self: *const AsyncIIdentityStore, ppIdentityEnum: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_EnumerateIdentities(self: *const AsyncIIdentityStore, ppIdentityEnum: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.Finish_EnumerateIdentities(self, ppIdentityEnum);
     }
-    pub fn Begin_Reset(self: *const AsyncIIdentityStore) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_Reset(self: *const AsyncIIdentityStore) HRESULT {
         return self.vtable.Begin_Reset(self);
     }
-    pub fn Finish_Reset(self: *const AsyncIIdentityStore) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_Reset(self: *const AsyncIIdentityStore) HRESULT {
         return self.vtable.Finish_Reset(self);
     }
 };
@@ -448,36 +459,36 @@ pub const IID_AsyncIIdentityStoreEx = &IID_AsyncIIdentityStoreEx_Value;
 pub const AsyncIIdentityStoreEx = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Begin_CreateConnectedIdentity: *const fn(
+        Begin_CreateConnectedIdentity: *const fn (
             self: *const AsyncIIdentityStoreEx,
             LocalName: ?[*:0]const u16,
             ConnectedName: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        Finish_CreateConnectedIdentity: *const fn(
+        Finish_CreateConnectedIdentity: *const fn (
             self: *const AsyncIIdentityStoreEx,
         ) callconv(.winapi) HRESULT,
-        Begin_DeleteConnectedIdentity: *const fn(
+        Begin_DeleteConnectedIdentity: *const fn (
             self: *const AsyncIIdentityStoreEx,
             ConnectedName: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        Finish_DeleteConnectedIdentity: *const fn(
+        Finish_DeleteConnectedIdentity: *const fn (
             self: *const AsyncIIdentityStoreEx,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Begin_CreateConnectedIdentity(self: *const AsyncIIdentityStoreEx, LocalName: ?[*:0]const u16, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_CreateConnectedIdentity(self: *const AsyncIIdentityStoreEx, LocalName: ?[*:0]const u16, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) HRESULT {
         return self.vtable.Begin_CreateConnectedIdentity(self, LocalName, ConnectedName, ProviderGUID);
     }
-    pub fn Finish_CreateConnectedIdentity(self: *const AsyncIIdentityStoreEx) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_CreateConnectedIdentity(self: *const AsyncIIdentityStoreEx) HRESULT {
         return self.vtable.Finish_CreateConnectedIdentity(self);
     }
-    pub fn Begin_DeleteConnectedIdentity(self: *const AsyncIIdentityStoreEx, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn Begin_DeleteConnectedIdentity(self: *const AsyncIIdentityStoreEx, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) HRESULT {
         return self.vtable.Begin_DeleteConnectedIdentity(self, ConnectedName, ProviderGUID);
     }
-    pub fn Finish_DeleteConnectedIdentity(self: *const AsyncIIdentityStoreEx) callconv(.@"inline") HRESULT {
+    pub inline fn Finish_DeleteConnectedIdentity(self: *const AsyncIIdentityStoreEx) HRESULT {
         return self.vtable.Finish_DeleteConnectedIdentity(self);
     }
 };
@@ -494,17 +505,17 @@ pub const IID_IAssociatedIdentityProvider = &IID_IAssociatedIdentityProvider_Val
 pub const IAssociatedIdentityProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AssociateIdentity: *const fn(
+        AssociateIdentity: *const fn (
             self: *const IAssociatedIdentityProvider,
             hwndParent: ?HWND,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        DisassociateIdentity: *const fn(
+        DisassociateIdentity: *const fn (
             self: *const IAssociatedIdentityProvider,
             hwndParent: ?HWND,
             lpszUniqueID: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        ChangeCredential: *const fn(
+        ChangeCredential: *const fn (
             self: *const IAssociatedIdentityProvider,
             hwndParent: ?HWND,
             lpszUniqueID: ?[*:0]const u16,
@@ -512,13 +523,13 @@ pub const IAssociatedIdentityProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AssociateIdentity(self: *const IAssociatedIdentityProvider, hwndParent: ?HWND, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn AssociateIdentity(self: *const IAssociatedIdentityProvider, hwndParent: ?HWND, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.AssociateIdentity(self, hwndParent, ppPropertyStore);
     }
-    pub fn DisassociateIdentity(self: *const IAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DisassociateIdentity(self: *const IAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.DisassociateIdentity(self, hwndParent, lpszUniqueID);
     }
-    pub fn ChangeCredential(self: *const IAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn ChangeCredential(self: *const IAssociatedIdentityProvider, hwndParent: ?HWND, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.ChangeCredential(self, hwndParent, lpszUniqueID);
     }
 };
@@ -529,45 +540,45 @@ pub const IID_IConnectedIdentityProvider = &IID_IConnectedIdentityProvider_Value
 pub const IConnectedIdentityProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ConnectIdentity: *const fn(
+        ConnectIdentity: *const fn (
             self: *const IConnectedIdentityProvider,
             AuthBuffer: [*:0]u8,
             AuthBufferSize: u32,
         ) callconv(.winapi) HRESULT,
-        DisconnectIdentity: *const fn(
+        DisconnectIdentity: *const fn (
             self: *const IConnectedIdentityProvider,
         ) callconv(.winapi) HRESULT,
-        IsConnected: *const fn(
+        IsConnected: *const fn (
             self: *const IConnectedIdentityProvider,
             Connected: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetUrl: *const fn(
+        GetUrl: *const fn (
             self: *const IConnectedIdentityProvider,
             Identifier: IDENTITY_URL,
             Context: ?*IBindCtx,
             PostData: ?*VARIANT,
             Url: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetAccountState: *const fn(
+        GetAccountState: *const fn (
             self: *const IConnectedIdentityProvider,
             pState: ?*ACCOUNT_STATE,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ConnectIdentity(self: *const IConnectedIdentityProvider, AuthBuffer: [*:0]u8, AuthBufferSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectIdentity(self: *const IConnectedIdentityProvider, AuthBuffer: [*:0]u8, AuthBufferSize: u32) HRESULT {
         return self.vtable.ConnectIdentity(self, AuthBuffer, AuthBufferSize);
     }
-    pub fn DisconnectIdentity(self: *const IConnectedIdentityProvider) callconv(.@"inline") HRESULT {
+    pub inline fn DisconnectIdentity(self: *const IConnectedIdentityProvider) HRESULT {
         return self.vtable.DisconnectIdentity(self);
     }
-    pub fn IsConnected(self: *const IConnectedIdentityProvider, Connected: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsConnected(self: *const IConnectedIdentityProvider, Connected: ?*BOOL) HRESULT {
         return self.vtable.IsConnected(self, Connected);
     }
-    pub fn GetUrl(self: *const IConnectedIdentityProvider, Identifier: IDENTITY_URL, Context: ?*IBindCtx, PostData: ?*VARIANT, Url: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetUrl(self: *const IConnectedIdentityProvider, Identifier: IDENTITY_URL, Context: ?*IBindCtx, PostData: ?*VARIANT, Url: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetUrl(self, Identifier, Context, PostData, Url);
     }
-    pub fn GetAccountState(self: *const IConnectedIdentityProvider, pState: ?*ACCOUNT_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn GetAccountState(self: *const IConnectedIdentityProvider, pState: ?*ACCOUNT_STATE) HRESULT {
         return self.vtable.GetAccountState(self, pState);
     }
 };
@@ -596,7 +607,7 @@ pub const IDENTITY_URL_ACCOUNT_SETTINGS = IDENTITY_URL.ACCOUNT_SETTINGS;
 pub const IDENTITY_URL_RESTORE_WIZARD = IDENTITY_URL.RESTORE_WIZARD;
 pub const IDENTITY_URL_CONNECT_WIZARD = IDENTITY_URL.CONNECT_WIZARD;
 
-pub const IdentityUpdateEvent = packed struct(u32) {
+pub const IdentityUpdateEvent = bitpack struct(u32) {
     ASSOCIATED: u1 = 0,
     DISASSOCIATED: u1 = 0,
     CREATED: u1 = 0,
@@ -645,7 +656,7 @@ pub const IID_IIdentityAdvise = &IID_IIdentityAdvise_Value;
 pub const IIdentityAdvise = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        IdentityUpdated: *const fn(
+        IdentityUpdated: *const fn (
             self: *const IIdentityAdvise,
             dwIdentityUpdateEvents: IdentityUpdateEvent,
             lpszUniqueID: ?[*:0]const u16,
@@ -653,7 +664,7 @@ pub const IIdentityAdvise = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn IdentityUpdated(self: *const IIdentityAdvise, dwIdentityUpdateEvents: IdentityUpdateEvent, lpszUniqueID: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn IdentityUpdated(self: *const IIdentityAdvise, dwIdentityUpdateEvents: IdentityUpdateEvent, lpszUniqueID: ?[*:0]const u16) HRESULT {
         return self.vtable.IdentityUpdated(self, dwIdentityUpdateEvents, lpszUniqueID);
     }
 };
@@ -663,12 +674,12 @@ pub const IID_IIdentityAuthentication = &IID_IIdentityAuthentication_Value;
 pub const IIdentityAuthentication = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetIdentityCredential: *const fn(
+        SetIdentityCredential: *const fn (
             self: *const IIdentityAuthentication,
             CredBuffer: ?[*:0]u8,
             CredBufferLength: u32,
         ) callconv(.winapi) HRESULT,
-        ValidateIdentityCredential: *const fn(
+        ValidateIdentityCredential: *const fn (
             self: *const IIdentityAuthentication,
             CredBuffer: [*:0]u8,
             CredBufferLength: u32,
@@ -677,10 +688,10 @@ pub const IIdentityAuthentication = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetIdentityCredential(self: *const IIdentityAuthentication, CredBuffer: ?[*:0]u8, CredBufferLength: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetIdentityCredential(self: *const IIdentityAuthentication, CredBuffer: ?[*:0]u8, CredBufferLength: u32) HRESULT {
         return self.vtable.SetIdentityCredential(self, CredBuffer, CredBufferLength);
     }
-    pub fn ValidateIdentityCredential(self: *const IIdentityAuthentication, CredBuffer: [*:0]u8, CredBufferLength: u32, ppIdentityProperties: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn ValidateIdentityCredential(self: *const IIdentityAuthentication, CredBuffer: [*:0]u8, CredBufferLength: u32, ppIdentityProperties: ?*?*IPropertyStore) HRESULT {
         return self.vtable.ValidateIdentityCredential(self, CredBuffer, CredBufferLength, ppIdentityProperties);
     }
 };
@@ -691,72 +702,72 @@ pub const IID_IIdentityProvider = &IID_IIdentityProvider_Value;
 pub const IIdentityProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIdentityEnum: *const fn(
+        GetIdentityEnum: *const fn (
             self: *const IIdentityProvider,
             eIdentityType: IDENTITY_TYPE,
             pFilterkey: ?*const PROPERTYKEY,
             pFilterPropVarValue: ?*const PROPVARIANT,
             ppIdentityEnum: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
-        Create: *const fn(
+        Create: *const fn (
             self: *const IIdentityProvider,
             lpszUserName: ?[*:0]const u16,
             ppPropertyStore: ?*?*IPropertyStore,
             pKeywordsToAdd: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        Import: *const fn(
+        Import: *const fn (
             self: *const IIdentityProvider,
             pPropertyStore: ?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IIdentityProvider,
             lpszUniqueID: ?[*:0]const u16,
             pKeywordsToDelete: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        FindByUniqueID: *const fn(
+        FindByUniqueID: *const fn (
             self: *const IIdentityProvider,
             lpszUniqueID: ?[*:0]const u16,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        GetProviderPropertyStore: *const fn(
+        GetProviderPropertyStore: *const fn (
             self: *const IIdentityProvider,
             ppPropertyStore: ?*?*IPropertyStore,
         ) callconv(.winapi) HRESULT,
-        Advise: *const fn(
+        Advise: *const fn (
             self: *const IIdentityProvider,
             pIdentityAdvise: ?*IIdentityAdvise,
             dwIdentityUpdateEvents: IdentityUpdateEvent,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnAdvise: *const fn(
+        UnAdvise: *const fn (
             self: *const IIdentityProvider,
             dwCookie: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIdentityEnum(self: *const IIdentityProvider, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT, ppIdentityEnum: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetIdentityEnum(self: *const IIdentityProvider, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT, ppIdentityEnum: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.GetIdentityEnum(self, eIdentityType, pFilterkey, pFilterPropVarValue, ppIdentityEnum);
     }
-    pub fn Create(self: *const IIdentityProvider, lpszUserName: ?[*:0]const u16, ppPropertyStore: ?*?*IPropertyStore, pKeywordsToAdd: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Create(self: *const IIdentityProvider, lpszUserName: ?[*:0]const u16, ppPropertyStore: ?*?*IPropertyStore, pKeywordsToAdd: ?*const PROPVARIANT) HRESULT {
         return self.vtable.Create(self, lpszUserName, ppPropertyStore, pKeywordsToAdd);
     }
-    pub fn Import(self: *const IIdentityProvider, pPropertyStore: ?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Import(self: *const IIdentityProvider, pPropertyStore: ?*IPropertyStore) HRESULT {
         return self.vtable.Import(self, pPropertyStore);
     }
-    pub fn Delete(self: *const IIdentityProvider, lpszUniqueID: ?[*:0]const u16, pKeywordsToDelete: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IIdentityProvider, lpszUniqueID: ?[*:0]const u16, pKeywordsToDelete: ?*const PROPVARIANT) HRESULT {
         return self.vtable.Delete(self, lpszUniqueID, pKeywordsToDelete);
     }
-    pub fn FindByUniqueID(self: *const IIdentityProvider, lpszUniqueID: ?[*:0]const u16, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn FindByUniqueID(self: *const IIdentityProvider, lpszUniqueID: ?[*:0]const u16, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.FindByUniqueID(self, lpszUniqueID, ppPropertyStore);
     }
-    pub fn GetProviderPropertyStore(self: *const IIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn GetProviderPropertyStore(self: *const IIdentityProvider, ppPropertyStore: ?*?*IPropertyStore) HRESULT {
         return self.vtable.GetProviderPropertyStore(self, ppPropertyStore);
     }
-    pub fn Advise(self: *const IIdentityProvider, pIdentityAdvise: ?*IIdentityAdvise, dwIdentityUpdateEvents: IdentityUpdateEvent, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Advise(self: *const IIdentityProvider, pIdentityAdvise: ?*IIdentityAdvise, dwIdentityUpdateEvents: IdentityUpdateEvent, pdwCookie: ?*u32) HRESULT {
         return self.vtable.Advise(self, pIdentityAdvise, dwIdentityUpdateEvents, pdwCookie);
     }
-    pub fn UnAdvise(self: *const IIdentityProvider, dwCookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn UnAdvise(self: *const IIdentityProvider, dwCookie: u32) HRESULT {
         return self.vtable.UnAdvise(self, dwCookie);
     }
 };
@@ -767,22 +778,22 @@ pub const IID_IIdentityStore = &IID_IIdentityStore_Value;
 pub const IIdentityStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCount: *const fn(
+        GetCount: *const fn (
             self: *const IIdentityStore,
             pdwProviders: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IIdentityStore,
             dwProvider: u32,
             pProvGuid: ?*Guid,
             ppIdentityProvider: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        AddToCache: *const fn(
+        AddToCache: *const fn (
             self: *const IIdentityStore,
             lpszUniqueID: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        ConvertToSid: *const fn(
+        ConvertToSid: *const fn (
             self: *const IIdentityStore,
             lpszUniqueID: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
@@ -790,35 +801,35 @@ pub const IIdentityStore = extern union {
             pSid: ?[*:0]u8,
             pcbRequiredSid: ?*u16,
         ) callconv(.winapi) HRESULT,
-        EnumerateIdentities: *const fn(
+        EnumerateIdentities: *const fn (
             self: *const IIdentityStore,
             eIdentityType: IDENTITY_TYPE,
             pFilterkey: ?*const PROPERTYKEY,
             pFilterPropVarValue: ?*const PROPVARIANT,
             ppIdentityEnum: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IIdentityStore,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCount(self: *const IIdentityStore, pdwProviders: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCount(self: *const IIdentityStore, pdwProviders: ?*u32) HRESULT {
         return self.vtable.GetCount(self, pdwProviders);
     }
-    pub fn GetAt(self: *const IIdentityStore, dwProvider: u32, pProvGuid: ?*Guid, ppIdentityProvider: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IIdentityStore, dwProvider: u32, pProvGuid: ?*Guid, ppIdentityProvider: ?*?*IUnknown) HRESULT {
         return self.vtable.GetAt(self, dwProvider, pProvGuid, ppIdentityProvider);
     }
-    pub fn AddToCache(self: *const IIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn AddToCache(self: *const IIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid) HRESULT {
         return self.vtable.AddToCache(self, lpszUniqueID, ProviderGUID);
     }
-    pub fn ConvertToSid(self: *const IIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid, cbSid: u16, pSid: ?[*:0]u8, pcbRequiredSid: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertToSid(self: *const IIdentityStore, lpszUniqueID: ?[*:0]const u16, ProviderGUID: ?*const Guid, cbSid: u16, pSid: ?[*:0]u8, pcbRequiredSid: ?*u16) HRESULT {
         return self.vtable.ConvertToSid(self, lpszUniqueID, ProviderGUID, cbSid, pSid, pcbRequiredSid);
     }
-    pub fn EnumerateIdentities(self: *const IIdentityStore, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT, ppIdentityEnum: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateIdentities(self: *const IIdentityStore, eIdentityType: IDENTITY_TYPE, pFilterkey: ?*const PROPERTYKEY, pFilterPropVarValue: ?*const PROPVARIANT, ppIdentityEnum: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.EnumerateIdentities(self, eIdentityType, pFilterkey, pFilterPropVarValue, ppIdentityEnum);
     }
-    pub fn Reset(self: *const IIdentityStore) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IIdentityStore) HRESULT {
         return self.vtable.Reset(self);
     }
 };
@@ -828,13 +839,13 @@ pub const IID_IIdentityStoreEx = &IID_IIdentityStoreEx_Value;
 pub const IIdentityStoreEx = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateConnectedIdentity: *const fn(
+        CreateConnectedIdentity: *const fn (
             self: *const IIdentityStoreEx,
             LocalName: ?[*:0]const u16,
             ConnectedName: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        DeleteConnectedIdentity: *const fn(
+        DeleteConnectedIdentity: *const fn (
             self: *const IIdentityStoreEx,
             ConnectedName: ?[*:0]const u16,
             ProviderGUID: ?*const Guid,
@@ -842,34 +853,22 @@ pub const IIdentityStoreEx = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateConnectedIdentity(self: *const IIdentityStoreEx, LocalName: ?[*:0]const u16, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn CreateConnectedIdentity(self: *const IIdentityStoreEx, LocalName: ?[*:0]const u16, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) HRESULT {
         return self.vtable.CreateConnectedIdentity(self, LocalName, ConnectedName, ProviderGUID);
     }
-    pub fn DeleteConnectedIdentity(self: *const IIdentityStoreEx, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteConnectedIdentity(self: *const IIdentityStoreEx, ConnectedName: ?[*:0]const u16, ProviderGUID: ?*const Guid) HRESULT {
         return self.vtable.DeleteConnectedIdentity(self, ConnectedName, ProviderGUID);
     }
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (11)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../../zig.zig").Guid;
+
 const BOOL = i32;
-const HRESULT = @import("../../../zig.zig").HRESULT;
-const HWND = @import("../../../foundation.zig").HWND;
-const IBindCtx = @import("../../../system/com.zig").IBindCtx;
-const IEnumUnknown = @import("../../../system/com.zig").IEnumUnknown;
-const IPropertyStore = @import("../../../ui/shell/properties_system.zig").IPropertyStore;
-const IUnknown = @import("../../../system/com.zig").IUnknown;
-const PROPERTYKEY = @import("../../../ui/shell/properties_system.zig").PROPERTYKEY;
-const PROPVARIANT = @import("../../../system/com/structured_storage.zig").PROPVARIANT;
-const VARIANT = @import("../../../system/com.zig").VARIANT;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

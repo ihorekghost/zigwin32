@@ -2,6 +2,9 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (134)
 //--------------------------------------------------------------------------------
+const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
+const Guid = @import("../zig.zig").Guid;
+
 pub const ACPI_TIME_ADJUST_DAYLIGHT = @as(u32, 1);
 pub const ACPI_TIME_IN_DAYLIGHT = @as(u32, 2);
 pub const ACPI_TIME_ZONE_UNKNOWN = @as(u32, 2047);
@@ -115,7 +118,7 @@ pub const PDCAP_WAKE_FROM_S2_SUPPORTED = @as(u32, 4194304);
 pub const PDCAP_WAKE_FROM_S3_SUPPORTED = @as(u32, 8388608);
 pub const POWER_ATTRIBUTE_HIDE = @as(u32, 1);
 pub const POWER_ATTRIBUTE_SHOW_AOAC = @as(u32, 2);
-pub const PROCESSOR_NUMBER_PKEY = DEVPROPKEY { .fmtid = Guid.initString("5724c81d-d5af-4c1f-a103-a06e28f204c6"), .pid = 1 };
+pub const PROCESSOR_NUMBER_PKEY = DEVPROPKEY{ .fmtid = Guid.initString("5724c81d-d5af-4c1f-a103-a06e28f204c6"), .pid = 1 };
 pub const SYS_BUTTON_LID = @as(u32, 4);
 pub const SYS_BUTTON_LID_CHANGED = @as(u32, 524288);
 pub const SYS_BUTTON_LID_CLOSED = @as(u32, 131072);
@@ -337,7 +340,7 @@ pub const EffectivePowerModeGameMode = EFFECTIVE_POWER_MODE.GameMode;
 pub const EffectivePowerModeMixedReality = EFFECTIVE_POWER_MODE.MixedReality;
 
 // TODO: this type is limited to platform 'windows10.0.17763'
-pub const EFFECTIVE_POWER_MODE_CALLBACK = *const fn(
+pub const EFFECTIVE_POWER_MODE_CALLBACK = *const fn (
     Mode: EFFECTIVE_POWER_MODE,
     Context: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -387,7 +390,7 @@ pub const EMI_VERSION = extern struct {
     EmiVersion: u16,
 };
 
-pub const EXECUTION_STATE = packed struct(u32) {
+pub const EXECUTION_STATE = bitpack struct(u32) {
     SYSTEM_REQUIRED: u1 = 0,
     DISPLAY_REQUIRED: u1 = 0,
     USER_PRESENT: u1 = 0,
@@ -453,7 +456,7 @@ pub const GLOBAL_USER_POWER_POLICY = extern struct {
 
 // TODO: this type has a FreeFunc 'UnregisterPowerSettingNotification', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HPOWERNOTIFY = *opaque{};
+pub const HPOWERNOTIFY = *opaque {};
 
 pub const LATENCY_TIME = enum(i32) {
     DONT_CARE = 0,
@@ -485,7 +488,7 @@ pub const MACHINE_PROCESSOR_POWER_POLICY = extern struct {
     ProcessorPolicyDc: PROCESSOR_POWER_POLICY,
 };
 
-pub const PDEVICE_NOTIFY_CALLBACK_ROUTINE = *const fn(
+pub const PDEVICE_NOTIFY_CALLBACK_ROUTINE = *const fn (
     Context: ?*anyopaque,
     Type: u32,
     Setting: ?*anyopaque,
@@ -518,7 +521,7 @@ pub const POWER_ACTION_POLICY = extern struct {
     EventCode: POWER_ACTION_POLICY_EVENT_CODE,
 };
 
-pub const POWER_ACTION_POLICY_EVENT_CODE = packed struct(u32) {
+pub const POWER_ACTION_POLICY_EVENT_CODE = bitpack struct(u32) {
     LEVEL_USER_NOTIFY_TEXT: u1 = 0,
     LEVEL_USER_NOTIFY_SOUND: u1 = 0,
     LEVEL_USER_NOTIFY_EXEC: u1 = 0,
@@ -927,7 +930,7 @@ pub const PROCESSOR_POWER_POLICY_INFO = extern struct {
     _bitfield: u32,
 };
 
-pub const PWRSCHEMESENUMPROC = *const fn(
+pub const PWRSCHEMESENUMPROC = *const fn (
     Index: u32,
     NameSize: u32,
     /// parameter "NameSize" is the size in bytes
@@ -939,7 +942,7 @@ pub const PWRSCHEMESENUMPROC = *const fn(
     Context: LPARAM,
 ) callconv(.winapi) BOOLEAN;
 
-pub const PWRSCHEMESENUMPROC_V1 = *const fn(
+pub const PWRSCHEMESENUMPROC_V1 = *const fn (
     Index: u32,
     NameSize: u32,
     /// parameter "NameSize" is the size in bytes
@@ -1174,25 +1177,30 @@ pub const WAKE_ALARM_INFORMATION = extern struct {
     Timeout: u32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOLEAN = u8;
-const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
+
 const LPARAM = isize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "EFFECTIVE_POWER_MODE_CALLBACK")) { _ = EFFECTIVE_POWER_MODE_CALLBACK; }
-    if (@hasDecl(@This(), "PDEVICE_NOTIFY_CALLBACK_ROUTINE")) { _ = PDEVICE_NOTIFY_CALLBACK_ROUTINE; }
-    if (@hasDecl(@This(), "PWRSCHEMESENUMPROC")) { _ = PWRSCHEMESENUMPROC; }
-    if (@hasDecl(@This(), "PWRSCHEMESENUMPROC_V1")) { _ = PWRSCHEMESENUMPROC_V1; }
+    if (@hasDecl(@This(), "EFFECTIVE_POWER_MODE_CALLBACK")) {
+        _ = EFFECTIVE_POWER_MODE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PDEVICE_NOTIFY_CALLBACK_ROUTINE")) {
+        _ = PDEVICE_NOTIFY_CALLBACK_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PWRSCHEMESENUMPROC")) {
+        _ = PWRSCHEMESENUMPROC;
+    }
+    if (@hasDecl(@This(), "PWRSCHEMESENUMPROC_V1")) {
+        _ = PWRSCHEMESENUMPROC_V1;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

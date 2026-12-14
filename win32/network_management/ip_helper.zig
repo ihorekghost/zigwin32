@@ -2,6 +2,35 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (445)
 //--------------------------------------------------------------------------------
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const IF_OPER_STATUS = @import("../network_management/ndis.zig").IF_OPER_STATUS;
+const NDIS_MEDIUM = @import("../network_management/ndis.zig").NDIS_MEDIUM;
+const NDIS_PHYSICAL_MEDIUM = @import("../network_management/ndis.zig").NDIS_PHYSICAL_MEDIUM;
+const NET_IF_ACCESS_TYPE = @import("../network_management/ndis.zig").NET_IF_ACCESS_TYPE;
+const NET_IF_ADMIN_STATUS = @import("../network_management/ndis.zig").NET_IF_ADMIN_STATUS;
+const NET_IF_CONNECTION_TYPE = @import("../network_management/ndis.zig").NET_IF_CONNECTION_TYPE;
+const NET_IF_DIRECTION_TYPE = @import("../network_management/ndis.zig").NET_IF_DIRECTION_TYPE;
+const NET_IF_MEDIA_CONNECT_STATE = @import("../network_management/ndis.zig").NET_IF_MEDIA_CONNECT_STATE;
+const NET_LUID_LH = @import("../network_management/ndis.zig").NET_LUID_LH;
+const TUNNEL_TYPE = @import("../network_management/ndis.zig").TUNNEL_TYPE;
+const ADDRESS_FAMILY = @import("../networking/win_sock.zig").ADDRESS_FAMILY;
+const IN6_ADDR = @import("../networking/win_sock.zig").IN6_ADDR;
+const NL_BANDWIDTH_INFORMATION = @import("../networking/win_sock.zig").NL_BANDWIDTH_INFORMATION;
+const NL_DAD_STATE = @import("../networking/win_sock.zig").NL_DAD_STATE;
+const NL_INTERFACE_OFFLOAD_ROD = @import("../networking/win_sock.zig").NL_INTERFACE_OFFLOAD_ROD;
+const NL_LINK_LOCAL_ADDRESS_BEHAVIOR = @import("../networking/win_sock.zig").NL_LINK_LOCAL_ADDRESS_BEHAVIOR;
+const NL_NEIGHBOR_STATE = @import("../networking/win_sock.zig").NL_NEIGHBOR_STATE;
+const NL_NETWORK_CONNECTIVITY_HINT = @import("../networking/win_sock.zig").NL_NETWORK_CONNECTIVITY_HINT;
+const NL_PREFIX_ORIGIN = @import("../networking/win_sock.zig").NL_PREFIX_ORIGIN;
+const NL_ROUTE_ORIGIN = @import("../networking/win_sock.zig").NL_ROUTE_ORIGIN;
+const NL_ROUTE_PROTOCOL = @import("../networking/win_sock.zig").NL_ROUTE_PROTOCOL;
+const NL_ROUTER_DISCOVERY_BEHAVIOR = @import("../networking/win_sock.zig").NL_ROUTER_DISCOVERY_BEHAVIOR;
+const NL_SUFFIX_ORIGIN = @import("../networking/win_sock.zig").NL_SUFFIX_ORIGIN;
+const SCOPE_ID = @import("../networking/win_sock.zig").SCOPE_ID;
+const SOCKADDR_INET = @import("../networking/win_sock.zig").SOCKADDR_INET;
+const SOCKET_ADDRESS = @import("../networking/win_sock.zig").SOCKET_ADDRESS;
+const Guid = @import("../zig.zig").Guid;
+
 pub const ANY_SIZE = @as(u32, 1);
 pub const BEST_IF = @as(u32, 20);
 pub const BEST_ROUTE = @as(u32, 21);
@@ -546,7 +575,7 @@ pub const FIXED_INFO_W2KSP1 = extern struct {
     EnableDns: u32,
 };
 
-pub const GET_ADAPTERS_ADDRESSES_FLAGS = packed struct(u32) {
+pub const GET_ADAPTERS_ADDRESSES_FLAGS = bitpack struct(u32) {
     SKIP_UNICAST: u1 = 0,
     SKIP_ANYCAST: u1 = 0,
     SKIP_MULTICAST: u1 = 0,
@@ -602,7 +631,7 @@ pub const GF_STRONGHOST = GLOBAL_FILTER.STRONGHOST;
 pub const GF_FRAGCACHE = GLOBAL_FILTER.FRAGCACHE;
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HIFTIMESTAMPCHANGE = *opaque{};
+pub const HIFTIMESTAMPCHANGE = *opaque {};
 
 pub const ICMP4_TYPE = enum(i32) {
     ECHO_REPLY = 0,
@@ -675,7 +704,6 @@ pub const ICMP_ECHO_REPLY = extern struct {
     Data: ?*anyopaque,
     Options: IP_OPTION_INFORMATION,
 };
-
 
 // TODO: this type has a FreeFunc 'IcmpCloseHandle', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
@@ -1018,7 +1046,6 @@ pub const IP_OPTION_INFORMATION = extern struct {
     OptionsSize: u8,
     OptionsData: ?*u8,
 };
-
 
 pub const IP_PER_ADAPTER_INFO_W2KSP1 = extern struct {
     AutoconfigEnabled: u32,
@@ -2196,39 +2223,39 @@ pub const PFLOGFRAME = extern struct {
     bPacketData: [1]u8,
 };
 
-pub const PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK = *const fn(
+pub const PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PIPFORWARD_CHANGE_CALLBACK = *const fn(
+pub const PIPFORWARD_CHANGE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
     Row: ?*MIB_IPFORWARD_ROW2,
     NotificationType: MIB_NOTIFICATION_TYPE,
 ) callconv(.winapi) void;
 
-pub const PIPINTERFACE_CHANGE_CALLBACK = *const fn(
+pub const PIPINTERFACE_CHANGE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
     Row: ?*MIB_IPINTERFACE_ROW,
     NotificationType: MIB_NOTIFICATION_TYPE,
 ) callconv(.winapi) void;
 
-pub const PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK = *const fn(
+pub const PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
     ConnectivityHint: NL_NETWORK_CONNECTIVITY_HINT,
 ) callconv(.winapi) void;
 
-pub const PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK = *const fn(
+pub const PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
     AddressTable: ?*MIB_UNICASTIPADDRESS_TABLE,
 ) callconv(.winapi) void;
 
-pub const PTEREDO_PORT_CHANGE_CALLBACK = *const fn(
+pub const PTEREDO_PORT_CHANGE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
     Port: u16,
     NotificationType: MIB_NOTIFICATION_TYPE,
 ) callconv(.winapi) void;
 
-pub const PUNICAST_IPADDRESS_CHANGE_CALLBACK = *const fn(
+pub const PUNICAST_IPADDRESS_CHANGE_CALLBACK = *const fn (
     CallerContext: ?*anyopaque,
     Row: ?*MIB_UNICASTIPADDRESS_ROW,
     NotificationType: MIB_NOTIFICATION_TYPE,
@@ -2537,7 +2564,7 @@ pub const UDP_TABLE_BASIC = UDP_TABLE_CLASS.BASIC;
 pub const UDP_TABLE_OWNER_PID = UDP_TABLE_CLASS.OWNER_PID;
 pub const UDP_TABLE_OWNER_MODULE = UDP_TABLE_CLASS.OWNER_MODULE;
 
-pub const ICMP_ECHO_REPLY32 = switch(@import("../zig.zig").arch) {
+pub const ICMP_ECHO_REPLY32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Address: u32,
         Status: u32,
@@ -2549,7 +2576,7 @@ pub const ICMP_ECHO_REPLY32 = switch(@import("../zig.zig").arch) {
     },
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const IP_OPTION_INFORMATION32 = switch(@import("../zig.zig").arch) {
+pub const IP_OPTION_INFORMATION32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Ttl: u8,
         Tos: u8,
@@ -2563,50 +2590,35 @@ pub const IP_OPTION_INFORMATION32 = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (30)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const ADDRESS_FAMILY = @import("../networking/win_sock.zig").ADDRESS_FAMILY;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const IF_OPER_STATUS = @import("../network_management/ndis.zig").IF_OPER_STATUS;
-const IN6_ADDR = @import("../networking/win_sock.zig").IN6_ADDR;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const NDIS_MEDIUM = @import("../network_management/ndis.zig").NDIS_MEDIUM;
-const NDIS_PHYSICAL_MEDIUM = @import("../network_management/ndis.zig").NDIS_PHYSICAL_MEDIUM;
-const NET_IF_ACCESS_TYPE = @import("../network_management/ndis.zig").NET_IF_ACCESS_TYPE;
-const NET_IF_ADMIN_STATUS = @import("../network_management/ndis.zig").NET_IF_ADMIN_STATUS;
-const NET_IF_CONNECTION_TYPE = @import("../network_management/ndis.zig").NET_IF_CONNECTION_TYPE;
-const NET_IF_DIRECTION_TYPE = @import("../network_management/ndis.zig").NET_IF_DIRECTION_TYPE;
-const NET_IF_MEDIA_CONNECT_STATE = @import("../network_management/ndis.zig").NET_IF_MEDIA_CONNECT_STATE;
-const NET_LUID_LH = @import("../network_management/ndis.zig").NET_LUID_LH;
-const NL_BANDWIDTH_INFORMATION = @import("../networking/win_sock.zig").NL_BANDWIDTH_INFORMATION;
-const NL_DAD_STATE = @import("../networking/win_sock.zig").NL_DAD_STATE;
-const NL_INTERFACE_OFFLOAD_ROD = @import("../networking/win_sock.zig").NL_INTERFACE_OFFLOAD_ROD;
-const NL_LINK_LOCAL_ADDRESS_BEHAVIOR = @import("../networking/win_sock.zig").NL_LINK_LOCAL_ADDRESS_BEHAVIOR;
-const NL_NEIGHBOR_STATE = @import("../networking/win_sock.zig").NL_NEIGHBOR_STATE;
-const NL_NETWORK_CONNECTIVITY_HINT = @import("../networking/win_sock.zig").NL_NETWORK_CONNECTIVITY_HINT;
-const NL_PREFIX_ORIGIN = @import("../networking/win_sock.zig").NL_PREFIX_ORIGIN;
-const NL_ROUTE_ORIGIN = @import("../networking/win_sock.zig").NL_ROUTE_ORIGIN;
-const NL_ROUTE_PROTOCOL = @import("../networking/win_sock.zig").NL_ROUTE_PROTOCOL;
-const NL_ROUTER_DISCOVERY_BEHAVIOR = @import("../networking/win_sock.zig").NL_ROUTER_DISCOVERY_BEHAVIOR;
-const NL_SUFFIX_ORIGIN = @import("../networking/win_sock.zig").NL_SUFFIX_ORIGIN;
-const SCOPE_ID = @import("../networking/win_sock.zig").SCOPE_ID;
-const SOCKADDR_INET = @import("../networking/win_sock.zig").SOCKADDR_INET;
-const SOCKET_ADDRESS = @import("../networking/win_sock.zig").SOCKET_ADDRESS;
-const TUNNEL_TYPE = @import("../network_management/ndis.zig").TUNNEL_TYPE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK")) { _ = PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK; }
-    if (@hasDecl(@This(), "PIPFORWARD_CHANGE_CALLBACK")) { _ = PIPFORWARD_CHANGE_CALLBACK; }
-    if (@hasDecl(@This(), "PIPINTERFACE_CHANGE_CALLBACK")) { _ = PIPINTERFACE_CHANGE_CALLBACK; }
-    if (@hasDecl(@This(), "PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK")) { _ = PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK; }
-    if (@hasDecl(@This(), "PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK")) { _ = PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK; }
-    if (@hasDecl(@This(), "PTEREDO_PORT_CHANGE_CALLBACK")) { _ = PTEREDO_PORT_CHANGE_CALLBACK; }
-    if (@hasDecl(@This(), "PUNICAST_IPADDRESS_CHANGE_CALLBACK")) { _ = PUNICAST_IPADDRESS_CHANGE_CALLBACK; }
+    if (@hasDecl(@This(), "PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK")) {
+        _ = PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PIPFORWARD_CHANGE_CALLBACK")) {
+        _ = PIPFORWARD_CHANGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PIPINTERFACE_CHANGE_CALLBACK")) {
+        _ = PIPINTERFACE_CHANGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK")) {
+        _ = PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK")) {
+        _ = PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTEREDO_PORT_CHANGE_CALLBACK")) {
+        _ = PTEREDO_PORT_CHANGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PUNICAST_IPADDRESS_CHANGE_CALLBACK")) {
+        _ = PUNICAST_IPADDRESS_CHANGE_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

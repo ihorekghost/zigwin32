@@ -11,7 +11,7 @@ pub const DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED = @import("../zig.zig").typedC
 //--------------------------------------------------------------------------------
 // Section: Types (7)
 //--------------------------------------------------------------------------------
-pub const DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS = packed struct(u32) {
+pub const DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS = bitpack struct(u32) {
     ISABLE_FONT_UPDATE: u1 = 0,
     ISABLE_RELAYOUT: u1 = 0,
     _2: u1 = 0,
@@ -45,11 +45,11 @@ pub const DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DCDC_DEFAULT = DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS{ };
+pub const DCDC_DEFAULT = DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS{};
 pub const DCDC_DISABLE_FONT_UPDATE = DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS{ .ISABLE_FONT_UPDATE = 1 };
 pub const DCDC_DISABLE_RELAYOUT = DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS{ .ISABLE_RELAYOUT = 1 };
 
-pub const DIALOG_DPI_CHANGE_BEHAVIORS = packed struct(u32) {
+pub const DIALOG_DPI_CHANGE_BEHAVIORS = bitpack struct(u32) {
     ISABLE_ALL: u1 = 0,
     ISABLE_RESIZE: u1 = 0,
     ISABLE_CONTROL_RELAYOUT: u1 = 0,
@@ -83,7 +83,7 @@ pub const DIALOG_DPI_CHANGE_BEHAVIORS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DDC_DEFAULT = DIALOG_DPI_CHANGE_BEHAVIORS{ };
+pub const DDC_DEFAULT = DIALOG_DPI_CHANGE_BEHAVIORS{};
 pub const DDC_DISABLE_ALL = DIALOG_DPI_CHANGE_BEHAVIORS{ .ISABLE_ALL = 1 };
 pub const DDC_DISABLE_RESIZE = DIALOG_DPI_CHANGE_BEHAVIORS{ .ISABLE_RESIZE = 1 };
 pub const DDC_DISABLE_CONTROL_RELAYOUT = DIALOG_DPI_CHANGE_BEHAVIORS{ .ISABLE_CONTROL_RELAYOUT = 1 };
@@ -131,15 +131,12 @@ pub const PROCESS_DPI_UNAWARE = PROCESS_DPI_AWARENESS.DPI_UNAWARE;
 pub const PROCESS_SYSTEM_DPI_AWARE = PROCESS_DPI_AWARENESS.SYSTEM_DPI_AWARE;
 pub const PROCESS_PER_MONITOR_DPI_AWARE = PROCESS_DPI_AWARENESS.PER_MONITOR_DPI_AWARE;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

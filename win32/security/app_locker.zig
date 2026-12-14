@@ -2,6 +2,12 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (41)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const Guid = @import("../zig.zig").Guid;
+
 pub const SAFER_CRITERIA_APPX_PACKAGE = @as(u32, 32);
 pub const SAFER_CRITERIA_AUTHENTICODE = @as(u32, 8);
 pub const SAFER_CRITERIA_IMAGEHASH = @as(u32, 4);
@@ -82,7 +88,7 @@ pub const SAFER_CODE_PROPERTIES_V2 = extern struct {
     PackageIsFramework: BOOL,
 };
 
-pub const SAFER_COMPUTE_TOKEN_FROM_LEVEL_FLAGS = packed struct(u32) {
+pub const SAFER_COMPUTE_TOKEN_FROM_LEVEL_FLAGS = bitpack struct(u32) {
     NULL_IF_EQUAL: u1 = 0,
     COMPARE_ONLY: u1 = 0,
     MAKE_INERT: u1 = 0,
@@ -224,21 +230,14 @@ pub const SAFER_URLZONE_IDENTIFICATION = extern struct {
     dwSaferFlags: u32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (6)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HWND = @import("../foundation.zig").HWND;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

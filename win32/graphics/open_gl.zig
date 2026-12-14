@@ -2,6 +2,9 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (703)
 //--------------------------------------------------------------------------------
+const EMR = @import("../graphics/gdi.zig").EMR;
+const COLORREF = @import("../zig.zig").COLORREF;
+
 pub const GL_2_BYTES = @as(u32, 5127);
 pub const GL_2D = @as(u32, 1536);
 pub const GL_3_BYTES = @as(u32, 5128);
@@ -718,7 +721,7 @@ pub const GLUnurbs = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const GLUnurbsErrorProc = *const fn(
+pub const GLUnurbsErrorProc = *const fn (
     param0: u32,
 ) callconv(.winapi) void;
 
@@ -726,20 +729,20 @@ pub const GLUquadric = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const GLUquadricErrorProc = *const fn(
+pub const GLUquadricErrorProc = *const fn (
     param0: u32,
 ) callconv(.winapi) void;
 
-pub const GLUtessBeginDataProc = *const fn(
+pub const GLUtessBeginDataProc = *const fn (
     param0: u32,
     param1: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessBeginProc = *const fn(
+pub const GLUtessBeginProc = *const fn (
     param0: u32,
 ) callconv(.winapi) void;
 
-pub const GLUtessCombineDataProc = *const fn(
+pub const GLUtessCombineDataProc = *const fn (
     param0: ?*f64,
     param1: ?*?*anyopaque,
     param2: ?*f32,
@@ -747,19 +750,19 @@ pub const GLUtessCombineDataProc = *const fn(
     param4: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessCombineProc = *const fn(
+pub const GLUtessCombineProc = *const fn (
     param0: ?*f64,
     param1: ?*?*anyopaque,
     param2: ?*f32,
     param3: ?*?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessEdgeFlagDataProc = *const fn(
+pub const GLUtessEdgeFlagDataProc = *const fn (
     param0: u8,
     param1: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessEdgeFlagProc = *const fn(
+pub const GLUtessEdgeFlagProc = *const fn (
     param0: u8,
 ) callconv(.winapi) void;
 
@@ -767,28 +770,27 @@ pub const GLUtesselator = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const GLUtessEndDataProc = *const fn(
+pub const GLUtessEndDataProc = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessEndProc = *const fn(
-) callconv(.winapi) void;
+pub const GLUtessEndProc = *const fn () callconv(.winapi) void;
 
-pub const GLUtessErrorDataProc = *const fn(
+pub const GLUtessErrorDataProc = *const fn (
     param0: u32,
     param1: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessErrorProc = *const fn(
+pub const GLUtessErrorProc = *const fn (
     param0: u32,
 ) callconv(.winapi) void;
 
-pub const GLUtessVertexDataProc = *const fn(
+pub const GLUtessVertexDataProc = *const fn (
     param0: ?*anyopaque,
     param1: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const GLUtessVertexProc = *const fn(
+pub const GLUtessVertexProc = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -802,7 +804,7 @@ pub const GLYPHMETRICSFLOAT = extern struct {
 
 // TODO: this type has a FreeFunc 'wglDeleteContext', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HGLRC = *opaque{};
+pub const HGLRC = *opaque {};
 
 pub const LAYERPLANEDESCRIPTOR = extern struct {
     nSize: u16,
@@ -831,7 +833,7 @@ pub const LAYERPLANEDESCRIPTOR = extern struct {
     crTransparent: COLORREF,
 };
 
-pub const PFD_FLAGS = packed struct(u32) {
+pub const PFD_FLAGS = bitpack struct(u32) {
     DOUBLEBUFFER: u1 = 0,
     STEREO: u1 = 0,
     DRAW_TO_WINDOW: u1 = 0,
@@ -901,24 +903,24 @@ pub const PFD_PIXEL_TYPE = enum(i8) {
 pub const PFD_TYPE_RGBA = PFD_PIXEL_TYPE.RGBA;
 pub const PFD_TYPE_COLORINDEX = PFD_PIXEL_TYPE.COLORINDEX;
 
-pub const PFNGLADDSWAPHINTRECTWINPROC = *const fn(
+pub const PFNGLADDSWAPHINTRECTWINPROC = *const fn (
     x: i32,
     y: i32,
     width: i32,
     height: i32,
 ) callconv(.winapi) void;
 
-pub const PFNGLARRAYELEMENTARRAYEXTPROC = *const fn(
+pub const PFNGLARRAYELEMENTARRAYEXTPROC = *const fn (
     mode: u32,
     count: i32,
     pi: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLARRAYELEMENTEXTPROC = *const fn(
+pub const PFNGLARRAYELEMENTEXTPROC = *const fn (
     i: i32,
 ) callconv(.winapi) void;
 
-pub const PFNGLCOLORPOINTEREXTPROC = *const fn(
+pub const PFNGLCOLORPOINTEREXTPROC = *const fn (
     size: i32,
     type: u32,
     stride: i32,
@@ -926,7 +928,7 @@ pub const PFNGLCOLORPOINTEREXTPROC = *const fn(
     pointer: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLCOLORSUBTABLEEXTPROC = *const fn(
+pub const PFNGLCOLORSUBTABLEEXTPROC = *const fn (
     target: u32,
     start: i32,
     count: i32,
@@ -935,7 +937,7 @@ pub const PFNGLCOLORSUBTABLEEXTPROC = *const fn(
     data: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLCOLORTABLEEXTPROC = *const fn(
+pub const PFNGLCOLORTABLEEXTPROC = *const fn (
     target: u32,
     internalFormat: u32,
     width: i32,
@@ -944,13 +946,13 @@ pub const PFNGLCOLORTABLEEXTPROC = *const fn(
     data: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLDRAWARRAYSEXTPROC = *const fn(
+pub const PFNGLDRAWARRAYSEXTPROC = *const fn (
     mode: u32,
     first: i32,
     count: i32,
 ) callconv(.winapi) void;
 
-pub const PFNGLDRAWRANGEELEMENTSWINPROC = *const fn(
+pub const PFNGLDRAWRANGEELEMENTSWINPROC = *const fn (
     mode: u32,
     start: u32,
     end: u32,
@@ -959,51 +961,51 @@ pub const PFNGLDRAWRANGEELEMENTSWINPROC = *const fn(
     indices: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLEDGEFLAGPOINTEREXTPROC = *const fn(
+pub const PFNGLEDGEFLAGPOINTEREXTPROC = *const fn (
     stride: i32,
     count: i32,
     pointer: ?*const u8,
 ) callconv(.winapi) void;
 
-pub const PFNGLGETCOLORTABLEEXTPROC = *const fn(
+pub const PFNGLGETCOLORTABLEEXTPROC = *const fn (
     target: u32,
     format: u32,
     type: u32,
     data: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLGETCOLORTABLEPARAMETERFVEXTPROC = *const fn(
+pub const PFNGLGETCOLORTABLEPARAMETERFVEXTPROC = *const fn (
     target: u32,
     pname: u32,
     params: ?*f32,
 ) callconv(.winapi) void;
 
-pub const PFNGLGETCOLORTABLEPARAMETERIVEXTPROC = *const fn(
+pub const PFNGLGETCOLORTABLEPARAMETERIVEXTPROC = *const fn (
     target: u32,
     pname: u32,
     params: ?*i32,
 ) callconv(.winapi) void;
 
-pub const PFNGLGETPOINTERVEXTPROC = *const fn(
+pub const PFNGLGETPOINTERVEXTPROC = *const fn (
     pname: u32,
     params: ?*?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLINDEXPOINTEREXTPROC = *const fn(
+pub const PFNGLINDEXPOINTEREXTPROC = *const fn (
     type: u32,
     stride: i32,
     count: i32,
     pointer: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLNORMALPOINTEREXTPROC = *const fn(
+pub const PFNGLNORMALPOINTEREXTPROC = *const fn (
     type: u32,
     stride: i32,
     count: i32,
     pointer: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLTEXCOORDPOINTEREXTPROC = *const fn(
+pub const PFNGLTEXCOORDPOINTEREXTPROC = *const fn (
     size: i32,
     type: u32,
     stride: i32,
@@ -1011,7 +1013,7 @@ pub const PFNGLTEXCOORDPOINTEREXTPROC = *const fn(
     pointer: ?*const anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNGLVERTEXPOINTEREXTPROC = *const fn(
+pub const PFNGLVERTEXPOINTEREXTPROC = *const fn (
     size: i32,
     type: u32,
     stride: i32,
@@ -1053,50 +1055,107 @@ pub const POINTFLOAT = extern struct {
     y: f32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
-const COLORREF = @import("../zig.zig").COLORREF;
-const EMR = @import("../graphics/gdi.zig").EMR;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "GLUnurbsErrorProc")) { _ = GLUnurbsErrorProc; }
-    if (@hasDecl(@This(), "GLUquadricErrorProc")) { _ = GLUquadricErrorProc; }
-    if (@hasDecl(@This(), "GLUtessBeginDataProc")) { _ = GLUtessBeginDataProc; }
-    if (@hasDecl(@This(), "GLUtessBeginProc")) { _ = GLUtessBeginProc; }
-    if (@hasDecl(@This(), "GLUtessCombineDataProc")) { _ = GLUtessCombineDataProc; }
-    if (@hasDecl(@This(), "GLUtessCombineProc")) { _ = GLUtessCombineProc; }
-    if (@hasDecl(@This(), "GLUtessEdgeFlagDataProc")) { _ = GLUtessEdgeFlagDataProc; }
-    if (@hasDecl(@This(), "GLUtessEdgeFlagProc")) { _ = GLUtessEdgeFlagProc; }
-    if (@hasDecl(@This(), "GLUtessEndDataProc")) { _ = GLUtessEndDataProc; }
-    if (@hasDecl(@This(), "GLUtessEndProc")) { _ = GLUtessEndProc; }
-    if (@hasDecl(@This(), "GLUtessErrorDataProc")) { _ = GLUtessErrorDataProc; }
-    if (@hasDecl(@This(), "GLUtessErrorProc")) { _ = GLUtessErrorProc; }
-    if (@hasDecl(@This(), "GLUtessVertexDataProc")) { _ = GLUtessVertexDataProc; }
-    if (@hasDecl(@This(), "GLUtessVertexProc")) { _ = GLUtessVertexProc; }
-    if (@hasDecl(@This(), "PFNGLADDSWAPHINTRECTWINPROC")) { _ = PFNGLADDSWAPHINTRECTWINPROC; }
-    if (@hasDecl(@This(), "PFNGLARRAYELEMENTARRAYEXTPROC")) { _ = PFNGLARRAYELEMENTARRAYEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLARRAYELEMENTEXTPROC")) { _ = PFNGLARRAYELEMENTEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLCOLORPOINTEREXTPROC")) { _ = PFNGLCOLORPOINTEREXTPROC; }
-    if (@hasDecl(@This(), "PFNGLCOLORSUBTABLEEXTPROC")) { _ = PFNGLCOLORSUBTABLEEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLCOLORTABLEEXTPROC")) { _ = PFNGLCOLORTABLEEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLDRAWARRAYSEXTPROC")) { _ = PFNGLDRAWARRAYSEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLDRAWRANGEELEMENTSWINPROC")) { _ = PFNGLDRAWRANGEELEMENTSWINPROC; }
-    if (@hasDecl(@This(), "PFNGLEDGEFLAGPOINTEREXTPROC")) { _ = PFNGLEDGEFLAGPOINTEREXTPROC; }
-    if (@hasDecl(@This(), "PFNGLGETCOLORTABLEEXTPROC")) { _ = PFNGLGETCOLORTABLEEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLGETCOLORTABLEPARAMETERFVEXTPROC")) { _ = PFNGLGETCOLORTABLEPARAMETERFVEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLGETCOLORTABLEPARAMETERIVEXTPROC")) { _ = PFNGLGETCOLORTABLEPARAMETERIVEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLGETPOINTERVEXTPROC")) { _ = PFNGLGETPOINTERVEXTPROC; }
-    if (@hasDecl(@This(), "PFNGLINDEXPOINTEREXTPROC")) { _ = PFNGLINDEXPOINTEREXTPROC; }
-    if (@hasDecl(@This(), "PFNGLNORMALPOINTEREXTPROC")) { _ = PFNGLNORMALPOINTEREXTPROC; }
-    if (@hasDecl(@This(), "PFNGLTEXCOORDPOINTEREXTPROC")) { _ = PFNGLTEXCOORDPOINTEREXTPROC; }
-    if (@hasDecl(@This(), "PFNGLVERTEXPOINTEREXTPROC")) { _ = PFNGLVERTEXPOINTEREXTPROC; }
+    if (@hasDecl(@This(), "GLUnurbsErrorProc")) {
+        _ = GLUnurbsErrorProc;
+    }
+    if (@hasDecl(@This(), "GLUquadricErrorProc")) {
+        _ = GLUquadricErrorProc;
+    }
+    if (@hasDecl(@This(), "GLUtessBeginDataProc")) {
+        _ = GLUtessBeginDataProc;
+    }
+    if (@hasDecl(@This(), "GLUtessBeginProc")) {
+        _ = GLUtessBeginProc;
+    }
+    if (@hasDecl(@This(), "GLUtessCombineDataProc")) {
+        _ = GLUtessCombineDataProc;
+    }
+    if (@hasDecl(@This(), "GLUtessCombineProc")) {
+        _ = GLUtessCombineProc;
+    }
+    if (@hasDecl(@This(), "GLUtessEdgeFlagDataProc")) {
+        _ = GLUtessEdgeFlagDataProc;
+    }
+    if (@hasDecl(@This(), "GLUtessEdgeFlagProc")) {
+        _ = GLUtessEdgeFlagProc;
+    }
+    if (@hasDecl(@This(), "GLUtessEndDataProc")) {
+        _ = GLUtessEndDataProc;
+    }
+    if (@hasDecl(@This(), "GLUtessEndProc")) {
+        _ = GLUtessEndProc;
+    }
+    if (@hasDecl(@This(), "GLUtessErrorDataProc")) {
+        _ = GLUtessErrorDataProc;
+    }
+    if (@hasDecl(@This(), "GLUtessErrorProc")) {
+        _ = GLUtessErrorProc;
+    }
+    if (@hasDecl(@This(), "GLUtessVertexDataProc")) {
+        _ = GLUtessVertexDataProc;
+    }
+    if (@hasDecl(@This(), "GLUtessVertexProc")) {
+        _ = GLUtessVertexProc;
+    }
+    if (@hasDecl(@This(), "PFNGLADDSWAPHINTRECTWINPROC")) {
+        _ = PFNGLADDSWAPHINTRECTWINPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLARRAYELEMENTARRAYEXTPROC")) {
+        _ = PFNGLARRAYELEMENTARRAYEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLARRAYELEMENTEXTPROC")) {
+        _ = PFNGLARRAYELEMENTEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLCOLORPOINTEREXTPROC")) {
+        _ = PFNGLCOLORPOINTEREXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLCOLORSUBTABLEEXTPROC")) {
+        _ = PFNGLCOLORSUBTABLEEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLCOLORTABLEEXTPROC")) {
+        _ = PFNGLCOLORTABLEEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLDRAWARRAYSEXTPROC")) {
+        _ = PFNGLDRAWARRAYSEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLDRAWRANGEELEMENTSWINPROC")) {
+        _ = PFNGLDRAWRANGEELEMENTSWINPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLEDGEFLAGPOINTEREXTPROC")) {
+        _ = PFNGLEDGEFLAGPOINTEREXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLGETCOLORTABLEEXTPROC")) {
+        _ = PFNGLGETCOLORTABLEEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLGETCOLORTABLEPARAMETERFVEXTPROC")) {
+        _ = PFNGLGETCOLORTABLEPARAMETERFVEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLGETCOLORTABLEPARAMETERIVEXTPROC")) {
+        _ = PFNGLGETCOLORTABLEPARAMETERIVEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLGETPOINTERVEXTPROC")) {
+        _ = PFNGLGETPOINTERVEXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLINDEXPOINTEREXTPROC")) {
+        _ = PFNGLINDEXPOINTEREXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLNORMALPOINTEREXTPROC")) {
+        _ = PFNGLNORMALPOINTEREXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLTEXCOORDPOINTEREXTPROC")) {
+        _ = PFNGLTEXCOORDPOINTEREXTPROC;
+    }
+    if (@hasDecl(@This(), "PFNGLVERTEXPOINTEREXTPROC")) {
+        _ = PFNGLVERTEXPOINTEREXTPROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

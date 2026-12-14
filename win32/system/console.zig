@@ -2,6 +2,8 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (49)
 //--------------------------------------------------------------------------------
+const COLORREF = @import("../zig.zig").COLORREF;
+
 pub const ALTNUMPAD_BIT = @as(u32, 67108864);
 pub const ATTACH_PARENT_PROCESS = @as(u32, 4294967295);
 pub const CAPSLOCK_ON = @as(u32, 128);
@@ -63,7 +65,7 @@ pub const CHAR_INFO = extern struct {
     Attributes: u16,
 };
 
-pub const CONSOLE_CHARACTER_ATTRIBUTES = packed struct(u16) {
+pub const CONSOLE_CHARACTER_ATTRIBUTES = bitpack struct(u16) {
     FOREGROUND_BLUE: u1 = 0,
     FOREGROUND_GREEN: u1 = 0,
     FOREGROUND_RED: u1 = 0,
@@ -127,7 +129,7 @@ pub const CONSOLE_HISTORY_INFO = extern struct {
     dwFlags: u32,
 };
 
-pub const CONSOLE_MODE = packed struct(u32) {
+pub const CONSOLE_MODE = bitpack struct(u32) {
     ENABLE_PROCESSED_INPUT: u1 = 0,
     ENABLE_LINE_INPUT: u1 = 0,
     ENABLE_ECHO_INPUT: u1 = 0,
@@ -226,7 +228,7 @@ pub const FOCUS_EVENT_RECORD = extern struct {
 
 // TODO: this type has a FreeFunc 'ClosePseudoConsole', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HPCON = *opaque{};
+pub const HPCON = *opaque {};
 
 pub const INPUT_RECORD = extern struct {
     EventType: u16,
@@ -262,7 +264,7 @@ pub const MOUSE_EVENT_RECORD = extern struct {
     dwEventFlags: u32,
 };
 
-pub const PHANDLER_ROUTINE = *const fn(
+pub const PHANDLER_ROUTINE = *const fn (
     CtrlType: u32,
 ) callconv(.winapi) BOOL;
 
@@ -286,20 +288,18 @@ pub const WINDOW_BUFFER_SIZE_RECORD = extern struct {
     dwSize: COORD,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const COLORREF = @import("../zig.zig").COLORREF;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PHANDLER_ROUTINE")) { _ = PHANDLER_ROUTINE; }
+    if (@hasDecl(@This(), "PHANDLER_ROUTINE")) {
+        _ = PHANDLER_ROUTINE;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

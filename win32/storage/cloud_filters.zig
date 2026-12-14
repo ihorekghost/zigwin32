@@ -2,6 +2,14 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (5)
 //--------------------------------------------------------------------------------
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const FILE_BASIC_INFO = @import("../storage/file_system.zig").FILE_BASIC_INFO;
+const CORRELATION_VECTOR = @import("../system/correlation_vector.zig").CORRELATION_VECTOR;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const CF_MAX_PRIORITY_HINT = @as(u32, 15);
 pub const CF_MAX_PROVIDER_NAME_LENGTH = @as(u32, 255);
 pub const CF_MAX_PROVIDER_VERSION_LENGTH = @as(u32, 255);
@@ -11,12 +19,12 @@ pub const CF_REQUEST_KEY_DEFAULT = @as(u32, 0);
 //--------------------------------------------------------------------------------
 // Section: Types (75)
 //--------------------------------------------------------------------------------
-pub const CF_CALLBACK = *const fn(
+pub const CF_CALLBACK = *const fn (
     CallbackInfo: ?*const CF_CALLBACK_INFO,
     CallbackParameters: ?*const CF_CALLBACK_PARAMETERS,
 ) callconv(.winapi) void;
 
-pub const CF_CALLBACK_CANCEL_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_CANCEL_FLAGS = bitpack struct(u32) {
     IO_TIMEOUT: u1 = 0,
     IO_ABORTED: u1 = 0,
     _2: u1 = 0,
@@ -50,11 +58,11 @@ pub const CF_CALLBACK_CANCEL_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_CANCEL_FLAG_NONE = CF_CALLBACK_CANCEL_FLAGS{ };
+pub const CF_CALLBACK_CANCEL_FLAG_NONE = CF_CALLBACK_CANCEL_FLAGS{};
 pub const CF_CALLBACK_CANCEL_FLAG_IO_TIMEOUT = CF_CALLBACK_CANCEL_FLAGS{ .IO_TIMEOUT = 1 };
 pub const CF_CALLBACK_CANCEL_FLAG_IO_ABORTED = CF_CALLBACK_CANCEL_FLAGS{ .IO_ABORTED = 1 };
 
-pub const CF_CALLBACK_CLOSE_COMPLETION_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_CLOSE_COMPLETION_FLAGS = bitpack struct(u32) {
     DELETED: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -88,10 +96,10 @@ pub const CF_CALLBACK_CLOSE_COMPLETION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_CLOSE_COMPLETION_FLAG_NONE = CF_CALLBACK_CLOSE_COMPLETION_FLAGS{ };
+pub const CF_CALLBACK_CLOSE_COMPLETION_FLAG_NONE = CF_CALLBACK_CLOSE_COMPLETION_FLAGS{};
 pub const CF_CALLBACK_CLOSE_COMPLETION_FLAG_DELETED = CF_CALLBACK_CLOSE_COMPLETION_FLAGS{ .DELETED = 1 };
 
-pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS = bitpack struct(u32) {
     BACKGROUND: u1 = 0,
     DEHYDRATED: u1 = 0,
     _2: u1 = 0,
@@ -125,11 +133,11 @@ pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_NONE = CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS{ };
+pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_NONE = CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS{};
 pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_BACKGROUND = CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS{ .BACKGROUND = 1 };
 pub const CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_DEHYDRATED = CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS{ .DEHYDRATED = 1 };
 
-pub const CF_CALLBACK_DEHYDRATE_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_DEHYDRATE_FLAGS = bitpack struct(u32) {
     BACKGROUND: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -163,7 +171,7 @@ pub const CF_CALLBACK_DEHYDRATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_DEHYDRATE_FLAG_NONE = CF_CALLBACK_DEHYDRATE_FLAGS{ };
+pub const CF_CALLBACK_DEHYDRATE_FLAG_NONE = CF_CALLBACK_DEHYDRATE_FLAGS{};
 pub const CF_CALLBACK_DEHYDRATE_FLAG_BACKGROUND = CF_CALLBACK_DEHYDRATE_FLAGS{ .BACKGROUND = 1 };
 
 pub const CF_CALLBACK_DEHYDRATION_REASON = enum(i32) {
@@ -179,7 +187,7 @@ pub const CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_LOW_SPACE = CF_CALLBACK_DEHYDRAT
 pub const CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_INACTIVITY = CF_CALLBACK_DEHYDRATION_REASON.SYSTEM_INACTIVITY;
 pub const CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_OS_UPGRADE = CF_CALLBACK_DEHYDRATION_REASON.SYSTEM_OS_UPGRADE;
 
-pub const CF_CALLBACK_DELETE_COMPLETION_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_DELETE_COMPLETION_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -213,9 +221,9 @@ pub const CF_CALLBACK_DELETE_COMPLETION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_DELETE_COMPLETION_FLAG_NONE = CF_CALLBACK_DELETE_COMPLETION_FLAGS{ };
+pub const CF_CALLBACK_DELETE_COMPLETION_FLAG_NONE = CF_CALLBACK_DELETE_COMPLETION_FLAGS{};
 
-pub const CF_CALLBACK_DELETE_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_DELETE_FLAGS = bitpack struct(u32) {
     IS_DIRECTORY: u1 = 0,
     IS_UNDELETE: u1 = 0,
     _2: u1 = 0,
@@ -249,11 +257,11 @@ pub const CF_CALLBACK_DELETE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_DELETE_FLAG_NONE = CF_CALLBACK_DELETE_FLAGS{ };
+pub const CF_CALLBACK_DELETE_FLAG_NONE = CF_CALLBACK_DELETE_FLAGS{};
 pub const CF_CALLBACK_DELETE_FLAG_IS_DIRECTORY = CF_CALLBACK_DELETE_FLAGS{ .IS_DIRECTORY = 1 };
 pub const CF_CALLBACK_DELETE_FLAG_IS_UNDELETE = CF_CALLBACK_DELETE_FLAGS{ .IS_UNDELETE = 1 };
 
-pub const CF_CALLBACK_FETCH_DATA_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_FETCH_DATA_FLAGS = bitpack struct(u32) {
     RECOVERY: u1 = 0,
     EXPLICIT_HYDRATION: u1 = 0,
     _2: u1 = 0,
@@ -287,11 +295,11 @@ pub const CF_CALLBACK_FETCH_DATA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_FETCH_DATA_FLAG_NONE = CF_CALLBACK_FETCH_DATA_FLAGS{ };
+pub const CF_CALLBACK_FETCH_DATA_FLAG_NONE = CF_CALLBACK_FETCH_DATA_FLAGS{};
 pub const CF_CALLBACK_FETCH_DATA_FLAG_RECOVERY = CF_CALLBACK_FETCH_DATA_FLAGS{ .RECOVERY = 1 };
 pub const CF_CALLBACK_FETCH_DATA_FLAG_EXPLICIT_HYDRATION = CF_CALLBACK_FETCH_DATA_FLAGS{ .EXPLICIT_HYDRATION = 1 };
 
-pub const CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -325,7 +333,7 @@ pub const CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_FETCH_PLACEHOLDERS_FLAG_NONE = CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS{ };
+pub const CF_CALLBACK_FETCH_PLACEHOLDERS_FLAG_NONE = CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS{};
 
 pub const CF_CALLBACK_INFO = extern struct {
     StructSize: u32,
@@ -349,7 +357,7 @@ pub const CF_CALLBACK_INFO = extern struct {
     RequestKey: LARGE_INTEGER,
 };
 
-pub const CF_CALLBACK_OPEN_COMPLETION_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_OPEN_COMPLETION_FLAGS = bitpack struct(u32) {
     PLACEHOLDER_UNKNOWN: u1 = 0,
     PLACEHOLDER_UNSUPPORTED: u1 = 0,
     _2: u1 = 0,
@@ -383,7 +391,7 @@ pub const CF_CALLBACK_OPEN_COMPLETION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_OPEN_COMPLETION_FLAG_NONE = CF_CALLBACK_OPEN_COMPLETION_FLAGS{ };
+pub const CF_CALLBACK_OPEN_COMPLETION_FLAG_NONE = CF_CALLBACK_OPEN_COMPLETION_FLAGS{};
 pub const CF_CALLBACK_OPEN_COMPLETION_FLAG_PLACEHOLDER_UNKNOWN = CF_CALLBACK_OPEN_COMPLETION_FLAGS{ .PLACEHOLDER_UNKNOWN = 1 };
 pub const CF_CALLBACK_OPEN_COMPLETION_FLAG_PLACEHOLDER_UNSUPPORTED = CF_CALLBACK_OPEN_COMPLETION_FLAGS{ .PLACEHOLDER_UNSUPPORTED = 1 };
 
@@ -453,7 +461,7 @@ pub const CF_CALLBACK_REGISTRATION = extern struct {
     Callback: ?CF_CALLBACK,
 };
 
-pub const CF_CALLBACK_RENAME_COMPLETION_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_RENAME_COMPLETION_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -487,9 +495,9 @@ pub const CF_CALLBACK_RENAME_COMPLETION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_RENAME_COMPLETION_FLAG_NONE = CF_CALLBACK_RENAME_COMPLETION_FLAGS{ };
+pub const CF_CALLBACK_RENAME_COMPLETION_FLAG_NONE = CF_CALLBACK_RENAME_COMPLETION_FLAGS{};
 
-pub const CF_CALLBACK_RENAME_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_RENAME_FLAGS = bitpack struct(u32) {
     IS_DIRECTORY: u1 = 0,
     SOURCE_IN_SCOPE: u1 = 0,
     TARGET_IN_SCOPE: u1 = 0,
@@ -523,7 +531,7 @@ pub const CF_CALLBACK_RENAME_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_RENAME_FLAG_NONE = CF_CALLBACK_RENAME_FLAGS{ };
+pub const CF_CALLBACK_RENAME_FLAG_NONE = CF_CALLBACK_RENAME_FLAGS{};
 pub const CF_CALLBACK_RENAME_FLAG_IS_DIRECTORY = CF_CALLBACK_RENAME_FLAGS{ .IS_DIRECTORY = 1 };
 pub const CF_CALLBACK_RENAME_FLAG_SOURCE_IN_SCOPE = CF_CALLBACK_RENAME_FLAGS{ .SOURCE_IN_SCOPE = 1 };
 pub const CF_CALLBACK_RENAME_FLAG_TARGET_IN_SCOPE = CF_CALLBACK_RENAME_FLAGS{ .TARGET_IN_SCOPE = 1 };
@@ -559,7 +567,7 @@ pub const CF_CALLBACK_TYPE_NOTIFY_RENAME = CF_CALLBACK_TYPE.NOTIFY_RENAME;
 pub const CF_CALLBACK_TYPE_NOTIFY_RENAME_COMPLETION = CF_CALLBACK_TYPE.NOTIFY_RENAME_COMPLETION;
 pub const CF_CALLBACK_TYPE_NONE = CF_CALLBACK_TYPE.NONE;
 
-pub const CF_CALLBACK_VALIDATE_DATA_FLAGS = packed struct(u32) {
+pub const CF_CALLBACK_VALIDATE_DATA_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     EXPLICIT_HYDRATION: u1 = 0,
     _2: u1 = 0,
@@ -593,10 +601,10 @@ pub const CF_CALLBACK_VALIDATE_DATA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CALLBACK_VALIDATE_DATA_FLAG_NONE = CF_CALLBACK_VALIDATE_DATA_FLAGS{ };
+pub const CF_CALLBACK_VALIDATE_DATA_FLAG_NONE = CF_CALLBACK_VALIDATE_DATA_FLAGS{};
 pub const CF_CALLBACK_VALIDATE_DATA_FLAG_EXPLICIT_HYDRATION = CF_CALLBACK_VALIDATE_DATA_FLAGS{ .EXPLICIT_HYDRATION = 1 };
 
-pub const CF_CONNECT_FLAGS = packed struct(u32) {
+pub const CF_CONNECT_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     REQUIRE_PROCESS_INFO: u1 = 0,
     REQUIRE_FULL_FILE_PATH: u1 = 0,
@@ -630,7 +638,7 @@ pub const CF_CONNECT_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CONNECT_FLAG_NONE = CF_CONNECT_FLAGS{ };
+pub const CF_CONNECT_FLAG_NONE = CF_CONNECT_FLAGS{};
 pub const CF_CONNECT_FLAG_REQUIRE_PROCESS_INFO = CF_CONNECT_FLAGS{ .REQUIRE_PROCESS_INFO = 1 };
 pub const CF_CONNECT_FLAG_REQUIRE_FULL_FILE_PATH = CF_CONNECT_FLAGS{ .REQUIRE_FULL_FILE_PATH = 1 };
 pub const CF_CONNECT_FLAG_BLOCK_SELF_IMPLICIT_HYDRATION = CF_CONNECT_FLAGS{ .BLOCK_SELF_IMPLICIT_HYDRATION = 1 };
@@ -638,7 +646,7 @@ pub const CF_CONNECT_FLAG_BLOCK_SELF_IMPLICIT_HYDRATION = CF_CONNECT_FLAGS{ .BLO
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const CF_CONNECTION_KEY = i64;
 
-pub const CF_CONVERT_FLAGS = packed struct(u32) {
+pub const CF_CONVERT_FLAGS = bitpack struct(u32) {
     MARK_IN_SYNC: u1 = 0,
     DEHYDRATE: u1 = 0,
     ENABLE_ON_DEMAND_POPULATION: u1 = 0,
@@ -672,14 +680,14 @@ pub const CF_CONVERT_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CONVERT_FLAG_NONE = CF_CONVERT_FLAGS{ };
+pub const CF_CONVERT_FLAG_NONE = CF_CONVERT_FLAGS{};
 pub const CF_CONVERT_FLAG_MARK_IN_SYNC = CF_CONVERT_FLAGS{ .MARK_IN_SYNC = 1 };
 pub const CF_CONVERT_FLAG_DEHYDRATE = CF_CONVERT_FLAGS{ .DEHYDRATE = 1 };
 pub const CF_CONVERT_FLAG_ENABLE_ON_DEMAND_POPULATION = CF_CONVERT_FLAGS{ .ENABLE_ON_DEMAND_POPULATION = 1 };
 pub const CF_CONVERT_FLAG_ALWAYS_FULL = CF_CONVERT_FLAGS{ .ALWAYS_FULL = 1 };
 pub const CF_CONVERT_FLAG_FORCE_CONVERT_TO_CLOUD_FILE = CF_CONVERT_FLAGS{ .FORCE_CONVERT_TO_CLOUD_FILE = 1 };
 
-pub const CF_CREATE_FLAGS = packed struct(u32) {
+pub const CF_CREATE_FLAGS = bitpack struct(u32) {
     STOP_ON_ERROR: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -713,10 +721,10 @@ pub const CF_CREATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_CREATE_FLAG_NONE = CF_CREATE_FLAGS{ };
+pub const CF_CREATE_FLAG_NONE = CF_CREATE_FLAGS{};
 pub const CF_CREATE_FLAG_STOP_ON_ERROR = CF_CREATE_FLAGS{ .STOP_ON_ERROR = 1 };
 
-pub const CF_DEHYDRATE_FLAGS = packed struct(u32) {
+pub const CF_DEHYDRATE_FLAGS = bitpack struct(u32) {
     BACKGROUND: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -750,7 +758,7 @@ pub const CF_DEHYDRATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_DEHYDRATE_FLAG_NONE = CF_DEHYDRATE_FLAGS{ };
+pub const CF_DEHYDRATE_FLAG_NONE = CF_DEHYDRATE_FLAGS{};
 pub const CF_DEHYDRATE_FLAG_BACKGROUND = CF_DEHYDRATE_FLAGS{ .BACKGROUND = 1 };
 
 pub const CF_FILE_RANGE = extern struct {
@@ -763,7 +771,7 @@ pub const CF_FS_METADATA = extern struct {
     FileSize: LARGE_INTEGER,
 };
 
-pub const CF_HARDLINK_POLICY = packed struct(u32) {
+pub const CF_HARDLINK_POLICY = bitpack struct(u32) {
     ALLOWED: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -797,10 +805,10 @@ pub const CF_HARDLINK_POLICY = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_HARDLINK_POLICY_NONE = CF_HARDLINK_POLICY{ };
+pub const CF_HARDLINK_POLICY_NONE = CF_HARDLINK_POLICY{};
 pub const CF_HARDLINK_POLICY_ALLOWED = CF_HARDLINK_POLICY{ .ALLOWED = 1 };
 
-pub const CF_HYDRATE_FLAGS = packed struct(u32) {
+pub const CF_HYDRATE_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -834,14 +842,14 @@ pub const CF_HYDRATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_HYDRATE_FLAG_NONE = CF_HYDRATE_FLAGS{ };
+pub const CF_HYDRATE_FLAG_NONE = CF_HYDRATE_FLAGS{};
 
 pub const CF_HYDRATION_POLICY = extern struct {
     Primary: CF_HYDRATION_POLICY_PRIMARY_USHORT,
     Modifier: CF_HYDRATION_POLICY_MODIFIER_USHORT,
 };
 
-pub const CF_HYDRATION_POLICY_MODIFIER = packed struct(u16) {
+pub const CF_HYDRATION_POLICY_MODIFIER = bitpack struct(u16) {
     VALIDATION_REQUIRED: u1 = 0,
     STREAMING_ALLOWED: u1 = 0,
     AUTO_DEHYDRATION_ALLOWED: u1 = 0,
@@ -859,7 +867,7 @@ pub const CF_HYDRATION_POLICY_MODIFIER = packed struct(u16) {
     _14: u1 = 0,
     _15: u1 = 0,
 };
-pub const CF_HYDRATION_POLICY_MODIFIER_NONE = CF_HYDRATION_POLICY_MODIFIER{ };
+pub const CF_HYDRATION_POLICY_MODIFIER_NONE = CF_HYDRATION_POLICY_MODIFIER{};
 pub const CF_HYDRATION_POLICY_MODIFIER_VALIDATION_REQUIRED = CF_HYDRATION_POLICY_MODIFIER{ .VALIDATION_REQUIRED = 1 };
 pub const CF_HYDRATION_POLICY_MODIFIER_STREAMING_ALLOWED = CF_HYDRATION_POLICY_MODIFIER{ .STREAMING_ALLOWED = 1 };
 pub const CF_HYDRATION_POLICY_MODIFIER_AUTO_DEHYDRATION_ALLOWED = CF_HYDRATION_POLICY_MODIFIER{ .AUTO_DEHYDRATION_ALLOWED = 1 };
@@ -891,7 +899,7 @@ pub const CF_IN_SYNC_STATE = enum(i32) {
 pub const CF_IN_SYNC_STATE_NOT_IN_SYNC = CF_IN_SYNC_STATE.NOT_IN_SYNC;
 pub const CF_IN_SYNC_STATE_IN_SYNC = CF_IN_SYNC_STATE.IN_SYNC;
 
-pub const CF_INSYNC_POLICY = packed struct(u32) {
+pub const CF_INSYNC_POLICY = bitpack struct(u32) {
     TRACK_FILE_CREATION_TIME: u1 = 0,
     TRACK_FILE_READONLY_ATTRIBUTE: u1 = 0,
     TRACK_FILE_HIDDEN_ATTRIBUTE: u1 = 0,
@@ -925,7 +933,7 @@ pub const CF_INSYNC_POLICY = packed struct(u32) {
     _30: u1 = 0,
     PRESERVE_INSYNC_FOR_SYNC_ENGINE: u1 = 0,
 };
-pub const CF_INSYNC_POLICY_NONE = CF_INSYNC_POLICY{ };
+pub const CF_INSYNC_POLICY_NONE = CF_INSYNC_POLICY{};
 pub const CF_INSYNC_POLICY_TRACK_FILE_CREATION_TIME = CF_INSYNC_POLICY{ .TRACK_FILE_CREATION_TIME = 1 };
 pub const CF_INSYNC_POLICY_TRACK_FILE_READONLY_ATTRIBUTE = CF_INSYNC_POLICY{ .TRACK_FILE_READONLY_ATTRIBUTE = 1 };
 pub const CF_INSYNC_POLICY_TRACK_FILE_HIDDEN_ATTRIBUTE = CF_INSYNC_POLICY{ .TRACK_FILE_HIDDEN_ATTRIBUTE = 1 };
@@ -992,7 +1000,7 @@ pub const CF_INSYNC_POLICY_TRACK_ALL = CF_INSYNC_POLICY{
 };
 pub const CF_INSYNC_POLICY_PRESERVE_INSYNC_FOR_SYNC_ENGINE = CF_INSYNC_POLICY{ .PRESERVE_INSYNC_FOR_SYNC_ENGINE = 1 };
 
-pub const CF_OPEN_FILE_FLAGS = packed struct(u32) {
+pub const CF_OPEN_FILE_FLAGS = bitpack struct(u32) {
     EXCLUSIVE: u1 = 0,
     WRITE_ACCESS: u1 = 0,
     DELETE_ACCESS: u1 = 0,
@@ -1026,13 +1034,13 @@ pub const CF_OPEN_FILE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPEN_FILE_FLAG_NONE = CF_OPEN_FILE_FLAGS{ };
+pub const CF_OPEN_FILE_FLAG_NONE = CF_OPEN_FILE_FLAGS{};
 pub const CF_OPEN_FILE_FLAG_EXCLUSIVE = CF_OPEN_FILE_FLAGS{ .EXCLUSIVE = 1 };
 pub const CF_OPEN_FILE_FLAG_WRITE_ACCESS = CF_OPEN_FILE_FLAGS{ .WRITE_ACCESS = 1 };
 pub const CF_OPEN_FILE_FLAG_DELETE_ACCESS = CF_OPEN_FILE_FLAGS{ .DELETE_ACCESS = 1 };
 pub const CF_OPEN_FILE_FLAG_FOREGROUND = CF_OPEN_FILE_FLAGS{ .FOREGROUND = 1 };
 
-pub const CF_OPERATION_ACK_DATA_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_ACK_DATA_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1066,9 +1074,9 @@ pub const CF_OPERATION_ACK_DATA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_ACK_DATA_FLAG_NONE = CF_OPERATION_ACK_DATA_FLAGS{ };
+pub const CF_OPERATION_ACK_DATA_FLAG_NONE = CF_OPERATION_ACK_DATA_FLAGS{};
 
-pub const CF_OPERATION_ACK_DEHYDRATE_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_ACK_DEHYDRATE_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1102,9 +1110,9 @@ pub const CF_OPERATION_ACK_DEHYDRATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_ACK_DEHYDRATE_FLAG_NONE = CF_OPERATION_ACK_DEHYDRATE_FLAGS{ };
+pub const CF_OPERATION_ACK_DEHYDRATE_FLAG_NONE = CF_OPERATION_ACK_DEHYDRATE_FLAGS{};
 
-pub const CF_OPERATION_ACK_DELETE_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_ACK_DELETE_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1138,9 +1146,9 @@ pub const CF_OPERATION_ACK_DELETE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_ACK_DELETE_FLAG_NONE = CF_OPERATION_ACK_DELETE_FLAGS{ };
+pub const CF_OPERATION_ACK_DELETE_FLAG_NONE = CF_OPERATION_ACK_DELETE_FLAGS{};
 
-pub const CF_OPERATION_ACK_RENAME_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_ACK_RENAME_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1174,7 +1182,7 @@ pub const CF_OPERATION_ACK_RENAME_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_ACK_RENAME_FLAG_NONE = CF_OPERATION_ACK_RENAME_FLAGS{ };
+pub const CF_OPERATION_ACK_RENAME_FLAG_NONE = CF_OPERATION_ACK_RENAME_FLAGS{};
 
 pub const CF_OPERATION_INFO = extern struct {
     StructSize: u32,
@@ -1240,7 +1248,7 @@ pub const CF_OPERATION_PARAMETERS = extern struct {
     },
 };
 
-pub const CF_OPERATION_RESTART_HYDRATION_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_RESTART_HYDRATION_FLAGS = bitpack struct(u32) {
     MARK_IN_SYNC: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1274,10 +1282,10 @@ pub const CF_OPERATION_RESTART_HYDRATION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_RESTART_HYDRATION_FLAG_NONE = CF_OPERATION_RESTART_HYDRATION_FLAGS{ };
+pub const CF_OPERATION_RESTART_HYDRATION_FLAG_NONE = CF_OPERATION_RESTART_HYDRATION_FLAGS{};
 pub const CF_OPERATION_RESTART_HYDRATION_FLAG_MARK_IN_SYNC = CF_OPERATION_RESTART_HYDRATION_FLAGS{ .MARK_IN_SYNC = 1 };
 
-pub const CF_OPERATION_RETRIEVE_DATA_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_RETRIEVE_DATA_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1311,9 +1319,9 @@ pub const CF_OPERATION_RETRIEVE_DATA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_RETRIEVE_DATA_FLAG_NONE = CF_OPERATION_RETRIEVE_DATA_FLAGS{ };
+pub const CF_OPERATION_RETRIEVE_DATA_FLAG_NONE = CF_OPERATION_RETRIEVE_DATA_FLAGS{};
 
-pub const CF_OPERATION_TRANSFER_DATA_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_TRANSFER_DATA_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1347,9 +1355,9 @@ pub const CF_OPERATION_TRANSFER_DATA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_TRANSFER_DATA_FLAG_NONE = CF_OPERATION_TRANSFER_DATA_FLAGS{ };
+pub const CF_OPERATION_TRANSFER_DATA_FLAG_NONE = CF_OPERATION_TRANSFER_DATA_FLAGS{};
 
-pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS = packed struct(u32) {
+pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS = bitpack struct(u32) {
     STOP_ON_ERROR: u1 = 0,
     DISABLE_ON_DEMAND_POPULATION: u1 = 0,
     _2: u1 = 0,
@@ -1383,7 +1391,7 @@ pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_NONE = CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS{ };
+pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_NONE = CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS{};
 pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_STOP_ON_ERROR = CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS{ .STOP_ON_ERROR = 1 };
 pub const CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_DISABLE_ON_DEMAND_POPULATION = CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS{ .DISABLE_ON_DEMAND_POPULATION = 1 };
 
@@ -1428,7 +1436,7 @@ pub const CF_PLACEHOLDER_BASIC_INFO = extern struct {
     FileIdentity: [1]u8,
 };
 
-pub const CF_PLACEHOLDER_CREATE_FLAGS = packed struct(u32) {
+pub const CF_PLACEHOLDER_CREATE_FLAGS = bitpack struct(u32) {
     DISABLE_ON_DEMAND_POPULATION: u1 = 0,
     MARK_IN_SYNC: u1 = 0,
     SUPERSEDE: u1 = 0,
@@ -1462,7 +1470,7 @@ pub const CF_PLACEHOLDER_CREATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_PLACEHOLDER_CREATE_FLAG_NONE = CF_PLACEHOLDER_CREATE_FLAGS{ };
+pub const CF_PLACEHOLDER_CREATE_FLAG_NONE = CF_PLACEHOLDER_CREATE_FLAGS{};
 pub const CF_PLACEHOLDER_CREATE_FLAG_DISABLE_ON_DEMAND_POPULATION = CF_PLACEHOLDER_CREATE_FLAGS{ .DISABLE_ON_DEMAND_POPULATION = 1 };
 pub const CF_PLACEHOLDER_CREATE_FLAG_MARK_IN_SYNC = CF_PLACEHOLDER_CREATE_FLAGS{ .MARK_IN_SYNC = 1 };
 pub const CF_PLACEHOLDER_CREATE_FLAG_SUPERSEDE = CF_PLACEHOLDER_CREATE_FLAGS{ .SUPERSEDE = 1 };
@@ -1518,7 +1526,7 @@ pub const CF_PLACEHOLDER_STANDARD_INFO = extern struct {
     FileIdentity: [1]u8,
 };
 
-pub const CF_PLACEHOLDER_STATE = packed struct(u32) {
+pub const CF_PLACEHOLDER_STATE = bitpack struct(u32) {
     PLACEHOLDER: u1 = 0,
     SYNC_ROOT: u1 = 0,
     ESSENTIAL_PROP_PRESENT: u1 = 0,
@@ -1552,7 +1560,7 @@ pub const CF_PLACEHOLDER_STATE = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_PLACEHOLDER_STATE_NO_STATES = CF_PLACEHOLDER_STATE{ };
+pub const CF_PLACEHOLDER_STATE_NO_STATES = CF_PLACEHOLDER_STATE{};
 pub const CF_PLACEHOLDER_STATE_PLACEHOLDER = CF_PLACEHOLDER_STATE{ .PLACEHOLDER = 1 };
 pub const CF_PLACEHOLDER_STATE_SYNC_ROOT = CF_PLACEHOLDER_STATE{ .SYNC_ROOT = 1 };
 pub const CF_PLACEHOLDER_STATE_ESSENTIAL_PROP_PRESENT = CF_PLACEHOLDER_STATE{ .ESSENTIAL_PROP_PRESENT = 1 };
@@ -1605,7 +1613,7 @@ pub const CF_POPULATION_POLICY = extern struct {
     Modifier: CF_POPULATION_POLICY_MODIFIER_USHORT,
 };
 
-pub const CF_POPULATION_POLICY_MODIFIER = packed struct(u16) {
+pub const CF_POPULATION_POLICY_MODIFIER = bitpack struct(u16) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1623,7 +1631,7 @@ pub const CF_POPULATION_POLICY_MODIFIER = packed struct(u16) {
     _14: u1 = 0,
     _15: u1 = 0,
 };
-pub const CF_POPULATION_POLICY_MODIFIER_NONE = CF_POPULATION_POLICY_MODIFIER{ };
+pub const CF_POPULATION_POLICY_MODIFIER_NONE = CF_POPULATION_POLICY_MODIFIER{};
 
 pub const CF_POPULATION_POLICY_MODIFIER_USHORT = extern struct {
     us: u16,
@@ -1652,7 +1660,7 @@ pub const CF_PROCESS_INFO = extern struct {
     SessionId: u32,
 };
 
-pub const CF_REGISTER_FLAGS = packed struct(u32) {
+pub const CF_REGISTER_FLAGS = bitpack struct(u32) {
     UPDATE: u1 = 0,
     DISABLE_ON_DEMAND_POPULATION_ON_ROOT: u1 = 0,
     MARK_IN_SYNC_ON_ROOT: u1 = 0,
@@ -1686,12 +1694,12 @@ pub const CF_REGISTER_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_REGISTER_FLAG_NONE = CF_REGISTER_FLAGS{ };
+pub const CF_REGISTER_FLAG_NONE = CF_REGISTER_FLAGS{};
 pub const CF_REGISTER_FLAG_UPDATE = CF_REGISTER_FLAGS{ .UPDATE = 1 };
 pub const CF_REGISTER_FLAG_DISABLE_ON_DEMAND_POPULATION_ON_ROOT = CF_REGISTER_FLAGS{ .DISABLE_ON_DEMAND_POPULATION_ON_ROOT = 1 };
 pub const CF_REGISTER_FLAG_MARK_IN_SYNC_ON_ROOT = CF_REGISTER_FLAGS{ .MARK_IN_SYNC_ON_ROOT = 1 };
 
-pub const CF_REVERT_FLAGS = packed struct(u32) {
+pub const CF_REVERT_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1725,9 +1733,9 @@ pub const CF_REVERT_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_REVERT_FLAG_NONE = CF_REVERT_FLAGS{ };
+pub const CF_REVERT_FLAG_NONE = CF_REVERT_FLAGS{};
 
-pub const CF_SET_IN_SYNC_FLAGS = packed struct(u32) {
+pub const CF_SET_IN_SYNC_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1761,9 +1769,9 @@ pub const CF_SET_IN_SYNC_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_SET_IN_SYNC_FLAG_NONE = CF_SET_IN_SYNC_FLAGS{ };
+pub const CF_SET_IN_SYNC_FLAG_NONE = CF_SET_IN_SYNC_FLAGS{};
 
-pub const CF_SET_PIN_FLAGS = packed struct(u32) {
+pub const CF_SET_PIN_FLAGS = bitpack struct(u32) {
     RECURSE: u1 = 0,
     RECURSE_ONLY: u1 = 0,
     RECURSE_STOP_ON_ERROR: u1 = 0,
@@ -1797,7 +1805,7 @@ pub const CF_SET_PIN_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_SET_PIN_FLAG_NONE = CF_SET_PIN_FLAGS{ };
+pub const CF_SET_PIN_FLAG_NONE = CF_SET_PIN_FLAGS{};
 pub const CF_SET_PIN_FLAG_RECURSE = CF_SET_PIN_FLAGS{ .RECURSE = 1 };
 pub const CF_SET_PIN_FLAG_RECURSE_ONLY = CF_SET_PIN_FLAGS{ .RECURSE_ONLY = 1 };
 pub const CF_SET_PIN_FLAG_RECURSE_STOP_ON_ERROR = CF_SET_PIN_FLAGS{ .RECURSE_STOP_ON_ERROR = 1 };
@@ -1811,7 +1819,7 @@ pub const CF_SYNC_POLICIES = extern struct {
     PlaceholderManagement: CF_PLACEHOLDER_MANAGEMENT_POLICY,
 };
 
-pub const CF_SYNC_PROVIDER_STATUS = packed struct(u32) {
+pub const CF_SYNC_PROVIDER_STATUS = bitpack struct(u32) {
     IDLE: u1 = 0,
     POPULATE_NAMESPACE: u1 = 0,
     POPULATE_METADATA: u1 = 0,
@@ -1845,7 +1853,7 @@ pub const CF_SYNC_PROVIDER_STATUS = packed struct(u32) {
     _30: u1 = 0,
     CLEAR_FLAGS: u1 = 0,
 };
-pub const CF_PROVIDER_STATUS_DISCONNECTED = CF_SYNC_PROVIDER_STATUS{ };
+pub const CF_PROVIDER_STATUS_DISCONNECTED = CF_SYNC_PROVIDER_STATUS{};
 pub const CF_PROVIDER_STATUS_IDLE = CF_SYNC_PROVIDER_STATUS{ .IDLE = 1 };
 pub const CF_PROVIDER_STATUS_POPULATE_NAMESPACE = CF_SYNC_PROVIDER_STATUS{ .POPULATE_NAMESPACE = 1 };
 pub const CF_PROVIDER_STATUS_POPULATE_METADATA = CF_SYNC_PROVIDER_STATUS{ .POPULATE_METADATA = 1 };
@@ -1917,7 +1925,7 @@ pub const CF_SYNC_STATUS = extern struct {
     DeviceIdLength: u32,
 };
 
-pub const CF_UPDATE_FLAGS = packed struct(u32) {
+pub const CF_UPDATE_FLAGS = bitpack struct(u32) {
     VERIFY_IN_SYNC: u1 = 0,
     MARK_IN_SYNC: u1 = 0,
     DEHYDRATE: u1 = 0,
@@ -1951,7 +1959,7 @@ pub const CF_UPDATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CF_UPDATE_FLAG_NONE = CF_UPDATE_FLAGS{ };
+pub const CF_UPDATE_FLAG_NONE = CF_UPDATE_FLAGS{};
 pub const CF_UPDATE_FLAG_VERIFY_IN_SYNC = CF_UPDATE_FLAGS{ .VERIFY_IN_SYNC = 1 };
 pub const CF_UPDATE_FLAG_MARK_IN_SYNC = CF_UPDATE_FLAGS{ .MARK_IN_SYNC = 1 };
 pub const CF_UPDATE_FLAG_DEHYDRATE = CF_UPDATE_FLAGS{ .DEHYDRATE = 1 };
@@ -1964,24 +1972,17 @@ pub const CF_UPDATE_FLAG_PASSTHROUGH_FS_METADATA = CF_UPDATE_FLAGS{ .PASSTHROUGH
 pub const CF_UPDATE_FLAG_ALWAYS_FULL = CF_UPDATE_FLAGS{ .ALWAYS_FULL = 1 };
 pub const CF_UPDATE_FLAG_ALLOW_PARTIAL = CF_UPDATE_FLAGS{ .ALLOW_PARTIAL = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (6)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const CORRELATION_VECTOR = @import("../system/correlation_vector.zig").CORRELATION_VECTOR;
-const FILE_BASIC_INFO = @import("../storage/file_system.zig").FILE_BASIC_INFO;
-const HRESULT = @import("../zig.zig").HRESULT;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CF_CALLBACK")) { _ = CF_CALLBACK; }
+    if (@hasDecl(@This(), "CF_CALLBACK")) {
+        _ = CF_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

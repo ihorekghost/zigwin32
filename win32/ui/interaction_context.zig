@@ -6,7 +6,9 @@
 //--------------------------------------------------------------------------------
 // Section: Types (25)
 //--------------------------------------------------------------------------------
-pub const CROSS_SLIDE_FLAGS = packed struct(u32) {
+const POINTER_INPUT_TYPE = @import("../ui/windows_and_messaging.zig").POINTER_INPUT_TYPE;
+
+pub const CROSS_SLIDE_FLAGS = bitpack struct(u32) {
     SELECT: u1 = 0,
     SPEED_BUMP: u1 = 0,
     REARRANGE: u1 = 0,
@@ -40,7 +42,7 @@ pub const CROSS_SLIDE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CROSS_SLIDE_FLAGS_NONE = CROSS_SLIDE_FLAGS{ };
+pub const CROSS_SLIDE_FLAGS_NONE = CROSS_SLIDE_FLAGS{};
 pub const CROSS_SLIDE_FLAGS_SELECT = CROSS_SLIDE_FLAGS{ .SELECT = 1 };
 pub const CROSS_SLIDE_FLAGS_SPEED_BUMP = CROSS_SLIDE_FLAGS{ .SPEED_BUMP = 1 };
 pub const CROSS_SLIDE_FLAGS_REARRANGE = CROSS_SLIDE_FLAGS{ .REARRANGE = 1 };
@@ -100,7 +102,7 @@ pub const CROSS_SLIDE_THRESHOLD_COUNT = CROSS_SLIDE_THRESHOLD.COUNT;
 pub const CROSS_SLIDE_THRESHOLD_MAX = CROSS_SLIDE_THRESHOLD.MAX;
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HINTERACTIONCONTEXT = *opaque{};
+pub const HINTERACTIONCONTEXT = *opaque {};
 
 pub const HOLD_PARAMETER = enum(i32) {
     MIN_CONTACT_COUNT = 0,
@@ -147,7 +149,7 @@ pub const INTERACTION_ARGUMENTS_TAP = extern struct {
     count: u32,
 };
 
-pub const INTERACTION_CONFIGURATION_FLAGS = packed struct(u32) {
+pub const INTERACTION_CONFIGURATION_FLAGS = bitpack struct(u32) {
     MANIPULATION: u1 = 0,
     MANIPULATION_TRANSLATION_X: u1 = 0,
     MANIPULATION_TRANSLATION_Y: u1 = 0,
@@ -195,7 +197,7 @@ pub const INTERACTION_CONFIGURATION_FLAGS = packed struct(u32) {
     // HOLD_MULTIPLE_FINGER (bit index 2) conflicts with MANIPULATION_TRANSLATION_Y
     // DRAG (bit index 0) conflicts with MANIPULATION
 };
-pub const INTERACTION_CONFIGURATION_FLAG_NONE = INTERACTION_CONFIGURATION_FLAGS{ };
+pub const INTERACTION_CONFIGURATION_FLAG_NONE = INTERACTION_CONFIGURATION_FLAGS{};
 pub const INTERACTION_CONFIGURATION_FLAG_MANIPULATION = INTERACTION_CONFIGURATION_FLAGS{ .MANIPULATION = 1 };
 pub const INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_X = INTERACTION_CONFIGURATION_FLAGS{ .MANIPULATION_TRANSLATION_X = 1 };
 pub const INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_Y = INTERACTION_CONFIGURATION_FLAGS{ .MANIPULATION_TRANSLATION_Y = 1 };
@@ -290,12 +292,12 @@ pub const INTERACTION_CONTEXT_OUTPUT2 = extern struct {
     },
 };
 
-pub const INTERACTION_CONTEXT_OUTPUT_CALLBACK = *const fn(
+pub const INTERACTION_CONTEXT_OUTPUT_CALLBACK = *const fn (
     clientData: ?*anyopaque,
     output: ?*const INTERACTION_CONTEXT_OUTPUT,
 ) callconv(.winapi) void;
 
-pub const INTERACTION_CONTEXT_OUTPUT_CALLBACK2 = *const fn(
+pub const INTERACTION_CONTEXT_OUTPUT_CALLBACK2 = *const fn (
     clientData: ?*anyopaque,
     output: ?*const INTERACTION_CONTEXT_OUTPUT2,
 ) callconv(.winapi) void;
@@ -311,7 +313,7 @@ pub const INTERACTION_CONTEXT_PROPERTY_INTERACTION_UI_FEEDBACK = INTERACTION_CON
 pub const INTERACTION_CONTEXT_PROPERTY_FILTER_POINTERS = INTERACTION_CONTEXT_PROPERTY.FILTER_POINTERS;
 pub const INTERACTION_CONTEXT_PROPERTY_MAX = INTERACTION_CONTEXT_PROPERTY.MAX;
 
-pub const INTERACTION_FLAGS = packed struct(u32) {
+pub const INTERACTION_FLAGS = bitpack struct(u32) {
     BEGIN: u1 = 0,
     END: u1 = 0,
     CANCEL: u1 = 0,
@@ -345,7 +347,7 @@ pub const INTERACTION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const INTERACTION_FLAG_NONE = INTERACTION_FLAGS{ };
+pub const INTERACTION_FLAG_NONE = INTERACTION_FLAGS{};
 pub const INTERACTION_FLAG_BEGIN = INTERACTION_FLAGS{ .BEGIN = 1 };
 pub const INTERACTION_FLAG_END = INTERACTION_FLAGS{ .END = 1 };
 pub const INTERACTION_FLAG_CANCEL = INTERACTION_FLAGS{ .CANCEL = 1 };
@@ -476,20 +478,20 @@ pub const TRANSLATION_PARAMETER_MIN_CONTACT_COUNT = TRANSLATION_PARAMETER.IN_CON
 pub const TRANSLATION_PARAMETER_MAX_CONTACT_COUNT = TRANSLATION_PARAMETER.AX_CONTACT_COUNT;
 pub const TRANSLATION_PARAMETER_MAX = TRANSLATION_PARAMETER.AX;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (1)
 //--------------------------------------------------------------------------------
-const POINTER_INPUT_TYPE = @import("../ui/windows_and_messaging.zig").POINTER_INPUT_TYPE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "INTERACTION_CONTEXT_OUTPUT_CALLBACK")) { _ = INTERACTION_CONTEXT_OUTPUT_CALLBACK; }
-    if (@hasDecl(@This(), "INTERACTION_CONTEXT_OUTPUT_CALLBACK2")) { _ = INTERACTION_CONTEXT_OUTPUT_CALLBACK2; }
+    if (@hasDecl(@This(), "INTERACTION_CONTEXT_OUTPUT_CALLBACK")) {
+        _ = INTERACTION_CONTEXT_OUTPUT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "INTERACTION_CONTEXT_OUTPUT_CALLBACK2")) {
+        _ = INTERACTION_CONTEXT_OUTPUT_CALLBACK2;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

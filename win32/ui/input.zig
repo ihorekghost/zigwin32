@@ -7,7 +7,7 @@
 // Section: Types (19)
 //--------------------------------------------------------------------------------
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HRAWINPUT = *opaque{};
+pub const HRAWINPUT = *opaque {};
 
 pub const INPUT_MESSAGE_DEVICE_TYPE = enum(i32) {
     UNAVAILABLE = 0,
@@ -78,7 +78,7 @@ pub const RAWINPUTDEVICE = extern struct {
     hwndTarget: ?HWND,
 };
 
-pub const RAWINPUTDEVICE_FLAGS = packed struct(u32) {
+pub const RAWINPUTDEVICE_FLAGS = bitpack struct(u32) {
     REMOVE: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -206,19 +206,15 @@ pub const RIM_TYPEMOUSE = RID_DEVICE_INFO_TYPE.MOUSE;
 pub const RIM_TYPEKEYBOARD = RID_DEVICE_INFO_TYPE.KEYBOARD;
 pub const RIM_TYPEHID = RID_DEVICE_INFO_TYPE.HID;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HWND = @import("../foundation.zig").HWND;
+
 const WPARAM = usize;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -231,6 +227,9 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (7)
 //--------------------------------------------------------------------------------
+
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
 pub const ime = @import("input/ime.zig");
 pub const ink = @import("input/ink.zig");
 pub const keyboard_and_mouse = @import("input/keyboard_and_mouse.zig");

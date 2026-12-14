@@ -108,7 +108,7 @@ pub const WAVERR_BASE = @as(u32, 32);
 // Section: Types (11)
 //--------------------------------------------------------------------------------
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HTASK = *opaque{};
+pub const HTASK = *opaque {};
 
 // TODO: this type is limited to platform 'windows5.0'
 const IID_IReferenceClock_Value = Guid.initString("56a86897-0ad4-11ce-b03a-0020af0ba770");
@@ -116,41 +116,41 @@ pub const IID_IReferenceClock = &IID_IReferenceClock_Value;
 pub const IReferenceClock = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetTime: *const fn(
+        GetTime: *const fn (
             self: *const IReferenceClock,
             pTime: ?*i64,
         ) callconv(.winapi) HRESULT,
-        AdviseTime: *const fn(
+        AdviseTime: *const fn (
             self: *const IReferenceClock,
             baseTime: i64,
             streamTime: i64,
             hEvent: ?HANDLE,
             pdwAdviseCookie: ?*usize,
         ) callconv(.winapi) HRESULT,
-        AdvisePeriodic: *const fn(
+        AdvisePeriodic: *const fn (
             self: *const IReferenceClock,
             startTime: i64,
             periodTime: i64,
             hSemaphore: ?HANDLE,
             pdwAdviseCookie: ?*usize,
         ) callconv(.winapi) HRESULT,
-        Unadvise: *const fn(
+        Unadvise: *const fn (
             self: *const IReferenceClock,
             dwAdviseCookie: usize,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetTime(self: *const IReferenceClock, pTime: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetTime(self: *const IReferenceClock, pTime: ?*i64) HRESULT {
         return self.vtable.GetTime(self, pTime);
     }
-    pub fn AdviseTime(self: *const IReferenceClock, baseTime: i64, streamTime: i64, hEvent: ?HANDLE, pdwAdviseCookie: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn AdviseTime(self: *const IReferenceClock, baseTime: i64, streamTime: i64, hEvent: ?HANDLE, pdwAdviseCookie: ?*usize) HRESULT {
         return self.vtable.AdviseTime(self, baseTime, streamTime, hEvent, pdwAdviseCookie);
     }
-    pub fn AdvisePeriodic(self: *const IReferenceClock, startTime: i64, periodTime: i64, hSemaphore: ?HANDLE, pdwAdviseCookie: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn AdvisePeriodic(self: *const IReferenceClock, startTime: i64, periodTime: i64, hSemaphore: ?HANDLE, pdwAdviseCookie: ?*usize) HRESULT {
         return self.vtable.AdvisePeriodic(self, startTime, periodTime, hSemaphore, pdwAdviseCookie);
     }
-    pub fn Unadvise(self: *const IReferenceClock, dwAdviseCookie: usize) callconv(.@"inline") HRESULT {
+    pub inline fn Unadvise(self: *const IReferenceClock, dwAdviseCookie: usize) HRESULT {
         return self.vtable.Unadvise(self, dwAdviseCookie);
     }
 };
@@ -172,26 +172,26 @@ pub const IID_IReferenceClockTimerControl = &IID_IReferenceClockTimerControl_Val
 pub const IReferenceClockTimerControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetDefaultTimerResolution: *const fn(
+        SetDefaultTimerResolution: *const fn (
             self: *const IReferenceClockTimerControl,
             timerResolution: i64,
         ) callconv(.winapi) HRESULT,
-        GetDefaultTimerResolution: *const fn(
+        GetDefaultTimerResolution: *const fn (
             self: *const IReferenceClockTimerControl,
             pTimerResolution: ?*i64,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetDefaultTimerResolution(self: *const IReferenceClockTimerControl, timerResolution: i64) callconv(.@"inline") HRESULT {
+    pub inline fn SetDefaultTimerResolution(self: *const IReferenceClockTimerControl, timerResolution: i64) HRESULT {
         return self.vtable.SetDefaultTimerResolution(self, timerResolution);
     }
-    pub fn GetDefaultTimerResolution(self: *const IReferenceClockTimerControl, pTimerResolution: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultTimerResolution(self: *const IReferenceClockTimerControl, pTimerResolution: ?*i64) HRESULT {
         return self.vtable.GetDefaultTimerResolution(self, pTimerResolution);
     }
 };
 
-pub const LPDRVCALLBACK = *const fn(
+pub const LPDRVCALLBACK = *const fn (
     hdrvr: ?HDRVR,
     uMsg: u32,
     dwUser: usize,
@@ -199,7 +199,7 @@ pub const LPDRVCALLBACK = *const fn(
     dw2: usize,
 ) callconv(.winapi) void;
 
-pub const LPTIMECALLBACK = *const fn(
+pub const LPTIMECALLBACK = *const fn (
     uTimerID: u32,
     uMsg: u32,
     dwUser: usize,
@@ -250,7 +250,7 @@ pub const TIMECODE_SAMPLE = extern struct {
     dwFlags: TIMECODE_SAMPLE_FLAGS,
 };
 
-pub const TIMECODE_SAMPLE_FLAGS = packed struct(u32) {
+pub const TIMECODE_SAMPLE_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -312,24 +312,20 @@ pub const ED_DEVCAP_RTC_READ = TIMECODE_SAMPLE_FLAGS{
     ._12 = 1,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const Guid = @import("zig.zig").Guid;
-const HANDLE = @import("foundation.zig").HANDLE;
-const HDRVR = @import("media/multimedia.zig").HDRVR;
-const HRESULT = @import("zig.zig").HRESULT;
-const IUnknown = @import("system/com.zig").IUnknown;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "LPDRVCALLBACK")) { _ = LPDRVCALLBACK; }
-    if (@hasDecl(@This(), "LPTIMECALLBACK")) { _ = LPTIMECALLBACK; }
+    if (@hasDecl(@This(), "LPDRVCALLBACK")) {
+        _ = LPDRVCALLBACK;
+    }
+    if (@hasDecl(@This(), "LPTIMECALLBACK")) {
+        _ = LPTIMECALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -342,6 +338,10 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (13)
 //--------------------------------------------------------------------------------
+
+const Guid = @import("zig.zig").Guid;
+const HANDLE = @import("foundation.zig").HANDLE;
+const HRESULT = @import("zig.zig").HRESULT;
 pub const audio = @import("media/audio.zig");
 pub const device_manager = @import("media/device_manager.zig");
 pub const direct_show = @import("media/direct_show.zig");
@@ -350,8 +350,10 @@ pub const kernel_streaming = @import("media/kernel_streaming.zig");
 pub const library_sharing_services = @import("media/library_sharing_services.zig");
 pub const media_foundation = @import("media/media_foundation.zig");
 pub const media_player = @import("media/media_player.zig");
+const HDRVR = @import("media/multimedia.zig").HDRVR;
 pub const multimedia = @import("media/multimedia.zig");
 pub const picture_acquisition = @import("media/picture_acquisition.zig");
 pub const speech = @import("media/speech.zig");
 pub const streaming = @import("media/streaming.zig");
 pub const windows_media_format = @import("media/windows_media_format.zig");
+const IUnknown = @import("system/com.zig").IUnknown;

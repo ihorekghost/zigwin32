@@ -1398,7 +1398,7 @@ pub const _HMAPPER = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const ACCEPT_SECURITY_CONTEXT_FN = *const fn(
+pub const ACCEPT_SECURITY_CONTEXT_FN = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecHandle,
     param2: ?*SecBufferDesc,
@@ -1410,7 +1410,7 @@ pub const ACCEPT_SECURITY_CONTEXT_FN = *const fn(
     param8: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const ACQUIRE_CREDENTIALS_HANDLE_FN_A = *const fn(
+pub const ACQUIRE_CREDENTIALS_HANDLE_FN_A = *const fn (
     param0: ?*i8,
     param1: ?*i8,
     param2: u32,
@@ -1422,7 +1422,7 @@ pub const ACQUIRE_CREDENTIALS_HANDLE_FN_A = *const fn(
     param8: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const ACQUIRE_CREDENTIALS_HANDLE_FN_W = *const fn(
+pub const ACQUIRE_CREDENTIALS_HANDLE_FN_W = *const fn (
     param0: ?*u16,
     param1: ?*u16,
     param2: u32,
@@ -1434,7 +1434,7 @@ pub const ACQUIRE_CREDENTIALS_HANDLE_FN_W = *const fn(
     param8: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const ADD_CREDENTIALS_FN_A = *const fn(
+pub const ADD_CREDENTIALS_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: ?*i8,
     param2: ?*i8,
@@ -1445,7 +1445,7 @@ pub const ADD_CREDENTIALS_FN_A = *const fn(
     param7: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const ADD_CREDENTIALS_FN_W = *const fn(
+pub const ADD_CREDENTIALS_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: ?*u16,
     param2: ?*u16,
@@ -1456,12 +1456,12 @@ pub const ADD_CREDENTIALS_FN_W = *const fn(
     param7: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const APPLY_CONTROL_TOKEN_FN = *const fn(
+pub const APPLY_CONTROL_TOKEN_FN = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecBufferDesc,
 ) callconv(.winapi) HRESULT;
 
-pub const ASC_REQ_FLAGS = packed struct(u32) {
+pub const ASC_REQ_FLAGS = bitpack struct(u32) {
     DELEGATE: u1 = 0,
     MUTUAL_AUTH: u1 = 0,
     REPLAY_DETECT: u1 = 0,
@@ -1521,7 +1521,7 @@ pub const ASC_REQ_NO_TOKEN = ASC_REQ_FLAGS{ .NO_TOKEN = 1 };
 pub const ASC_REQ_PROXY_BINDINGS = ASC_REQ_FLAGS{ .PROXY_BINDINGS = 1 };
 pub const ASC_REQ_ALLOW_MISSING_BINDINGS = ASC_REQ_FLAGS{ .ALLOW_MISSING_BINDINGS = 1 };
 
-pub const ASC_REQ_HIGH_FLAGS = packed struct(u64) {
+pub const ASC_REQ_HIGH_FLAGS = bitpack struct(u64) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1618,7 +1618,7 @@ pub const CENTRAL_ACCESS_POLICY_ENTRY = extern struct {
     Flags: u32,
 };
 
-pub const CHANGE_PASSWORD_FN_A = *const fn(
+pub const CHANGE_PASSWORD_FN_A = *const fn (
     param0: ?*i8,
     param1: ?*i8,
     param2: ?*i8,
@@ -1629,7 +1629,7 @@ pub const CHANGE_PASSWORD_FN_A = *const fn(
     param7: ?*SecBufferDesc,
 ) callconv(.winapi) HRESULT;
 
-pub const CHANGE_PASSWORD_FN_W = *const fn(
+pub const CHANGE_PASSWORD_FN_W = *const fn (
     param0: ?*u16,
     param1: ?*u16,
     param2: ?*u16,
@@ -1644,7 +1644,7 @@ pub const CLEAR_BLOCK = extern struct {
     data: [8]u8,
 };
 
-pub const COMPLETE_AUTH_TOKEN_FN = *const fn(
+pub const COMPLETE_AUTH_TOKEN_FN = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecBufferDesc,
 ) callconv(.winapi) HRESULT;
@@ -1658,19 +1658,19 @@ pub const CredFetchDefault = CRED_FETCH.Default;
 pub const CredFetchDPAPI = CRED_FETCH.DPAPI;
 pub const CredFetchForced = CRED_FETCH.Forced;
 
-pub const CredFreeCredentialsFn = *const fn(
+pub const CredFreeCredentialsFn = *const fn (
     Count: u32,
     Credentials: ?[*]?*ENCRYPTED_CREDENTIALW,
 ) callconv(.winapi) void;
 
-pub const CrediUnmarshalandDecodeStringFn = *const fn(
+pub const CrediUnmarshalandDecodeStringFn = *const fn (
     MarshaledString: ?[*:0]u16,
     Blob: ?*?*u8,
     BlobSize: ?*u32,
     IsFailureFatal: ?*u8,
 ) callconv(.winapi) NTSTATUS;
 
-pub const CredReadDomainCredentialsFn = *const fn(
+pub const CredReadDomainCredentialsFn = *const fn (
     LogonId: ?*LUID,
     CredFlags: u32,
     TargetInfo: ?*CREDENTIAL_TARGET_INFORMATIONW,
@@ -1679,7 +1679,7 @@ pub const CredReadDomainCredentialsFn = *const fn(
     Credential: ?*?*?*ENCRYPTED_CREDENTIALW,
 ) callconv(.winapi) NTSTATUS;
 
-pub const CredReadFn = *const fn(
+pub const CredReadFn = *const fn (
     LogonId: ?*LUID,
     CredFlags: u32,
     TargetName: ?[*:0]u16,
@@ -1688,21 +1688,21 @@ pub const CredReadFn = *const fn(
     Credential: ?*?*ENCRYPTED_CREDENTIALW,
 ) callconv(.winapi) NTSTATUS;
 
-pub const CredWriteFn = *const fn(
+pub const CredWriteFn = *const fn (
     LogonId: ?*LUID,
     CredFlags: u32,
     Credential: ?*ENCRYPTED_CREDENTIALW,
     Flags: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const DECRYPT_MESSAGE_FN = *const fn(
+pub const DECRYPT_MESSAGE_FN = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecBufferDesc,
     param2: u32,
     param3: ?*u32,
 ) callconv(.winapi) HRESULT;
 
-pub const DELETE_SECURITY_CONTEXT_FN = *const fn(
+pub const DELETE_SECURITY_CONTEXT_FN = *const fn (
     param0: ?*SecHandle,
 ) callconv(.winapi) HRESULT;
 
@@ -1714,7 +1714,7 @@ pub const DOMAIN_PASSWORD_INFORMATION = extern struct {
     MinPasswordAge: LARGE_INTEGER,
 };
 
-pub const DOMAIN_PASSWORD_PROPERTIES = packed struct(u32) {
+pub const DOMAIN_PASSWORD_PROPERTIES = bitpack struct(u32) {
     PASSWORD_COMPLEX: u1 = 0,
     PASSWORD_NO_ANON_CHANGE: u1 = 0,
     PASSWORD_NO_CLEAR_CHANGE: u1 = 0,
@@ -1755,7 +1755,7 @@ pub const DOMAIN_LOCKOUT_ADMINS = DOMAIN_PASSWORD_PROPERTIES{ .LOCKOUT_ADMINS = 
 pub const DOMAIN_PASSWORD_STORE_CLEARTEXT = DOMAIN_PASSWORD_PROPERTIES{ .PASSWORD_STORE_CLEARTEXT = 1 };
 pub const DOMAIN_REFUSE_PASSWORD_CHANGE = DOMAIN_PASSWORD_PROPERTIES{ .REFUSE_PASSWORD_CHANGE = 1 };
 
-pub const ENCRYPT_MESSAGE_FN = *const fn(
+pub const ENCRYPT_MESSAGE_FN = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*SecBufferDesc,
@@ -1767,12 +1767,12 @@ pub const ENCRYPTED_CREDENTIALW = extern struct {
     ClearCredentialBlobSize: u32,
 };
 
-pub const ENUMERATE_SECURITY_PACKAGES_FN_A = *const fn(
+pub const ENUMERATE_SECURITY_PACKAGES_FN_A = *const fn (
     param0: ?*u32,
     param1: ?*?*SecPkgInfoA,
 ) callconv(.winapi) HRESULT;
 
-pub const ENUMERATE_SECURITY_PACKAGES_FN_W = *const fn(
+pub const ENUMERATE_SECURITY_PACKAGES_FN_W = *const fn (
     param0: ?*u32,
     param1: ?*?*SecPkgInfoW,
 ) callconv(.winapi) HRESULT;
@@ -1805,7 +1805,7 @@ pub const TlsSignatureAlgorithm_Rsa = eTlsSignatureAlgorithm.Rsa;
 pub const TlsSignatureAlgorithm_Dsa = eTlsSignatureAlgorithm.Dsa;
 pub const TlsSignatureAlgorithm_Ecdsa = eTlsSignatureAlgorithm.Ecdsa;
 
-pub const EXPORT_SECURITY_CONTEXT_FLAGS = packed struct(u32) {
+pub const EXPORT_SECURITY_CONTEXT_FLAGS = bitpack struct(u32) {
     RESET_NEW: u1 = 0,
     DELETE_OLD: u1 = 0,
     TO_KERNEL: u1 = 0,
@@ -1843,7 +1843,7 @@ pub const SECPKG_CONTEXT_EXPORT_RESET_NEW = EXPORT_SECURITY_CONTEXT_FLAGS{ .RESE
 pub const SECPKG_CONTEXT_EXPORT_DELETE_OLD = EXPORT_SECURITY_CONTEXT_FLAGS{ .DELETE_OLD = 1 };
 pub const SECPKG_CONTEXT_EXPORT_TO_KERNEL = EXPORT_SECURITY_CONTEXT_FLAGS{ .TO_KERNEL = 1 };
 
-pub const EXPORT_SECURITY_CONTEXT_FN = *const fn(
+pub const EXPORT_SECURITY_CONTEXT_FN = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*SecBuffer,
@@ -1877,11 +1877,11 @@ pub const NameDnsDomain = EXTENDED_NAME_FORMAT.DnsDomain;
 pub const NameGivenName = EXTENDED_NAME_FORMAT.GivenName;
 pub const NameSurname = EXTENDED_NAME_FORMAT.Surname;
 
-pub const FREE_CONTEXT_BUFFER_FN = *const fn(
+pub const FREE_CONTEXT_BUFFER_FN = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const FREE_CREDENTIALS_HANDLE_FN = *const fn(
+pub const FREE_CREDENTIALS_HANDLE_FN = *const fn (
     param0: ?*SecHandle,
 ) callconv(.winapi) HRESULT;
 
@@ -1890,7 +1890,7 @@ pub const IID_ICcgDomainAuthCredentials = &IID_ICcgDomainAuthCredentials_Value;
 pub const ICcgDomainAuthCredentials = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPasswordCredentials: *const fn(
+        GetPasswordCredentials: *const fn (
             self: *const ICcgDomainAuthCredentials,
             pluginInput: ?[*:0]const u16,
             domainName: ?*?[*:0]u16,
@@ -1900,36 +1900,34 @@ pub const ICcgDomainAuthCredentials = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPasswordCredentials(self: *const ICcgDomainAuthCredentials, pluginInput: ?[*:0]const u16, domainName: ?*?[*:0]u16, username: ?*?[*:0]u16, password: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPasswordCredentials(self: *const ICcgDomainAuthCredentials, pluginInput: ?[*:0]const u16, domainName: ?*?[*:0]u16, username: ?*?[*:0]u16, password: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPasswordCredentials(self, pluginInput, domainName, username, password);
     }
 };
 
-pub const IMPERSONATE_SECURITY_CONTEXT_FN = *const fn(
+pub const IMPERSONATE_SECURITY_CONTEXT_FN = *const fn (
     param0: ?*SecHandle,
 ) callconv(.winapi) HRESULT;
 
-pub const IMPORT_SECURITY_CONTEXT_FN_A = *const fn(
+pub const IMPORT_SECURITY_CONTEXT_FN_A = *const fn (
     param0: ?*i8,
     param1: ?*SecBuffer,
     param2: ?*anyopaque,
     param3: ?*SecHandle,
 ) callconv(.winapi) HRESULT;
 
-pub const IMPORT_SECURITY_CONTEXT_FN_W = *const fn(
+pub const IMPORT_SECURITY_CONTEXT_FN_W = *const fn (
     param0: ?*u16,
     param1: ?*SecBuffer,
     param2: ?*anyopaque,
     param3: ?*SecHandle,
 ) callconv(.winapi) HRESULT;
 
-pub const INIT_SECURITY_INTERFACE_A = *const fn(
-) callconv(.winapi) ?*SecurityFunctionTableA;
+pub const INIT_SECURITY_INTERFACE_A = *const fn () callconv(.winapi) ?*SecurityFunctionTableA;
 
-pub const INIT_SECURITY_INTERFACE_W = *const fn(
-) callconv(.winapi) ?*SecurityFunctionTableW;
+pub const INIT_SECURITY_INTERFACE_W = *const fn () callconv(.winapi) ?*SecurityFunctionTableW;
 
-pub const INITIALIZE_SECURITY_CONTEXT_FN_A = *const fn(
+pub const INITIALIZE_SECURITY_CONTEXT_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecHandle,
     param2: ?*i8,
@@ -1944,7 +1942,7 @@ pub const INITIALIZE_SECURITY_CONTEXT_FN_A = *const fn(
     param11: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const INITIALIZE_SECURITY_CONTEXT_FN_W = *const fn(
+pub const INITIALIZE_SECURITY_CONTEXT_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecHandle,
     param2: ?*u16,
@@ -1959,7 +1957,7 @@ pub const INITIALIZE_SECURITY_CONTEXT_FN_W = *const fn(
     param11: ?*LARGE_INTEGER,
 ) callconv(.winapi) HRESULT;
 
-pub const ISC_REQ_FLAGS = packed struct(u32) {
+pub const ISC_REQ_FLAGS = bitpack struct(u32) {
     DELEGATE: u1 = 0,
     MUTUAL_AUTH: u1 = 0,
     REPLAY_DETECT: u1 = 0,
@@ -2021,7 +2019,7 @@ pub const ISC_REQ_USE_HTTP_STYLE = ISC_REQ_FLAGS{ .USE_HTTP_STYLE = 1 };
 pub const ISC_REQ_UNVERIFIED_TARGET_NAME = ISC_REQ_FLAGS{ .UNVERIFIED_TARGET_NAME = 1 };
 pub const ISC_REQ_CONFIDENTIALITY_ONLY = ISC_REQ_FLAGS{ .CONFIDENTIALITY_ONLY = 1 };
 
-pub const ISC_REQ_HIGH_FLAGS = packed struct(u64) {
+pub const ISC_REQ_HIGH_FLAGS = bitpack struct(u64) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2738,7 +2736,7 @@ pub const KERB_TICKET_CACHE_INFO_EX3 = extern struct {
     KdcCalled: UNICODE_STRING,
 };
 
-pub const KERB_TICKET_FLAGS = packed struct(u32) {
+pub const KERB_TICKET_FLAGS = bitpack struct(u32) {
     reserved1: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2828,75 +2826,75 @@ pub const KSEC_LIST_ENTRY = extern struct {
     Reserved: ?*anyopaque,
 };
 
-pub const KspCompleteTokenFn = *const fn(
+pub const KspCompleteTokenFn = *const fn (
     ContextId: usize,
     Token: ?*SecBufferDesc,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspDeleteContextFn = *const fn(
+pub const KspDeleteContextFn = *const fn (
     ContextId: usize,
     LsaContextId: ?*usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspGetTokenFn = *const fn(
+pub const KspGetTokenFn = *const fn (
     ContextId: usize,
     ImpersonationToken: ?*?HANDLE,
     RawToken: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspInitContextFn = *const fn(
+pub const KspInitContextFn = *const fn (
     ContextId: usize,
     ContextData: ?*SecBuffer,
     NewContextId: ?*usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspInitPackageFn = *const fn(
+pub const KspInitPackageFn = *const fn (
     FunctionTable: ?*SECPKG_KERNEL_FUNCTIONS,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspMakeSignatureFn = *const fn(
+pub const KspMakeSignatureFn = *const fn (
     ContextId: usize,
     fQOP: u32,
     Message: ?*SecBufferDesc,
     MessageSeqNo: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspMapHandleFn = *const fn(
+pub const KspMapHandleFn = *const fn (
     ContextId: usize,
     LsaContextId: ?*usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspQueryAttributesFn = *const fn(
+pub const KspQueryAttributesFn = *const fn (
     ContextId: usize,
     Attribute: u32,
     Buffer: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspSealMessageFn = *const fn(
+pub const KspSealMessageFn = *const fn (
     ContextId: usize,
     fQOP: u32,
     Message: ?*SecBufferDesc,
     MessageSeqNo: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspSerializeAuthDataFn = *const fn(
+pub const KspSerializeAuthDataFn = *const fn (
     pvAuthData: ?*anyopaque,
     Size: ?*u32,
     SerializedData: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspSetPagingModeFn = *const fn(
+pub const KspSetPagingModeFn = *const fn (
     PagingMode: BOOLEAN,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspUnsealMessageFn = *const fn(
+pub const KspUnsealMessageFn = *const fn (
     ContextId: usize,
     Message: ?*SecBufferDesc,
     MessageSeqNo: u32,
     pfQOP: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const KspVerifySignatureFn = *const fn(
+pub const KspVerifySignatureFn = *const fn (
     ContextId: usize,
     Message: ?*SecBufferDesc,
     MessageSeqNo: u32,
@@ -2908,7 +2906,7 @@ pub const LOGON_HOURS = extern struct {
     LogonHours: ?*u8,
 };
 
-pub const LSA_AP_POST_LOGON_USER = *const fn(
+pub const LSA_AP_POST_LOGON_USER = *const fn (
     PostLogonUserInfo: ?*SECPKG_POST_LOGON_USER_INFO,
 ) callconv(.winapi) NTSTATUS;
 
@@ -3158,7 +3156,7 @@ pub const LSA_TRUST_INFORMATION = extern struct {
     Sid: ?PSID,
 };
 
-pub const MAKE_SIGNATURE_FN = *const fn(
+pub const MAKE_SIGNATURE_FN = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*SecBufferDesc,
@@ -3497,7 +3495,7 @@ pub const LOGON_SERVER_TRUST_ACCOUNT = MSV_SUB_AUTHENTICATION_FILTER.SERVER_TRUS
 pub const LOGON_PROFILE_PATH_RETURNED = MSV_SUB_AUTHENTICATION_FILTER.PROFILE_PATH_RETURNED;
 pub const LOGON_RESOURCE_GROUPS = MSV_SUB_AUTHENTICATION_FILTER.RESOURCE_GROUPS;
 
-pub const MSV_SUBAUTH_LOGON_PARAMETER_CONTROL = packed struct(u32) {
+pub const MSV_SUBAUTH_LOGON_PARAMETER_CONTROL = bitpack struct(u32) {
     _0: u1 = 0,
     CLEARTEXT_PASSWORD_ALLOWED: u1 = 0,
     UPDATE_LOGON_STATISTICS: u1 = 0,
@@ -3542,7 +3540,7 @@ pub const MSV1_0_TRY_GUEST_ACCOUNT_ONLY = MSV_SUBAUTH_LOGON_PARAMETER_CONTROL{ .
 pub const MSV1_0_RETURN_PROFILE_PATH = MSV_SUBAUTH_LOGON_PARAMETER_CONTROL{ .RETURN_PROFILE_PATH = 1 };
 pub const MSV1_0_TRY_SPECIFIED_DOMAIN_ONLY = MSV_SUBAUTH_LOGON_PARAMETER_CONTROL{ .TRY_SPECIFIED_DOMAIN_ONLY = 1 };
 
-pub const MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS = packed struct(u32) {
+pub const MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS = bitpack struct(u32) {
     LM_PRESENT: u1 = 0,
     NT_PRESENT: u1 = 0,
     _2: u1 = 0,
@@ -3578,7 +3576,7 @@ pub const MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS = packed struct(u32) {
 };
 pub const MSV1_0_CRED_LM_PRESENT = MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS{ .LM_PRESENT = 1 };
 pub const MSV1_0_CRED_NT_PRESENT = MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS{ .NT_PRESENT = 1 };
-pub const MSV1_0_CRED_VERSION = MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS{ };
+pub const MSV1_0_CRED_VERSION = MSV_SUPPLEMENTAL_CREDENTIAL_FLAGS{};
 
 pub const NEGOTIATE_CALLER_NAME_REQUEST = extern struct {
     MessageType: u32,
@@ -3675,37 +3673,37 @@ pub const PctPublicKey = extern struct {
     pKey: [1]u8,
 };
 
-pub const PKSEC_CREATE_CONTEXT_LIST = *const fn(
+pub const PKSEC_CREATE_CONTEXT_LIST = *const fn (
     Type: KSEC_CONTEXT_TYPE,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PKSEC_DEREFERENCE_LIST_ENTRY = *const fn(
+pub const PKSEC_DEREFERENCE_LIST_ENTRY = *const fn (
     Entry: ?*KSEC_LIST_ENTRY,
     Delete: ?*u8,
 ) callconv(.winapi) void;
 
-pub const PKSEC_INSERT_LIST_ENTRY = *const fn(
+pub const PKSEC_INSERT_LIST_ENTRY = *const fn (
     List: ?*anyopaque,
     Entry: ?*KSEC_LIST_ENTRY,
 ) callconv(.winapi) void;
 
-pub const PKSEC_LOCATE_PKG_BY_ID = *const fn(
+pub const PKSEC_LOCATE_PKG_BY_ID = *const fn (
     PackageId: u32,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PKSEC_REFERENCE_LIST_ENTRY = *const fn(
+pub const PKSEC_REFERENCE_LIST_ENTRY = *const fn (
     Entry: ?*KSEC_LIST_ENTRY,
     Signature: u32,
     RemoveNoRef: BOOLEAN,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PKSEC_SERIALIZE_SCHANNEL_AUTH_DATA = *const fn(
+pub const PKSEC_SERIALIZE_SCHANNEL_AUTH_DATA = *const fn (
     pvAuthData: ?*anyopaque,
     Size: ?*u32,
     SerializedData: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PKSEC_SERIALIZE_WINNT_AUTH_DATA = *const fn(
+pub const PKSEC_SERIALIZE_WINNT_AUTH_DATA = *const fn (
     pvAuthData: ?*anyopaque,
     Size: ?*u32,
     SerializedData: ?*?*anyopaque,
@@ -3738,33 +3736,33 @@ pub const PKU2U_LOGON_SUBMIT_TYPE = enum(i32) {
 };
 pub const Pku2uCertificateS4ULogon = PKU2U_LOGON_SUBMIT_TYPE.n;
 
-pub const PLSA_ADD_CREDENTIAL = *const fn(
+pub const PLSA_ADD_CREDENTIAL = *const fn (
     LogonId: ?*LUID,
     AuthenticationPackage: u32,
     PrimaryKeyValue: ?*STRING,
     Credentials: ?*STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_ALLOCATE_CLIENT_BUFFER = *const fn(
+pub const PLSA_ALLOCATE_CLIENT_BUFFER = *const fn (
     ClientRequest: ?*?*anyopaque,
     LengthRequired: u32,
     ClientBaseAddress: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_ALLOCATE_LSA_HEAP = *const fn(
+pub const PLSA_ALLOCATE_LSA_HEAP = *const fn (
     Length: u32,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PLSA_ALLOCATE_PRIVATE_HEAP = *const fn(
+pub const PLSA_ALLOCATE_PRIVATE_HEAP = *const fn (
     Length: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PLSA_ALLOCATE_SHARED_MEMORY = *const fn(
+pub const PLSA_ALLOCATE_SHARED_MEMORY = *const fn (
     SharedMem: ?*anyopaque,
     Size: u32,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PLSA_AP_CALL_PACKAGE = *const fn(
+pub const PLSA_AP_CALL_PACKAGE = *const fn (
     ClientRequest: ?*?*anyopaque,
     /// parameter "SubmitBufferLength" is the size in bytes
     ProtocolSubmitBuffer: ?*anyopaque,
@@ -3775,7 +3773,7 @@ pub const PLSA_AP_CALL_PACKAGE = *const fn(
     ProtocolStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_CALL_PACKAGE_PASSTHROUGH = *const fn(
+pub const PLSA_AP_CALL_PACKAGE_PASSTHROUGH = *const fn (
     ClientRequest: ?*?*anyopaque,
     /// parameter "SubmitBufferLength" is the size in bytes
     ProtocolSubmitBuffer: ?*anyopaque,
@@ -3786,7 +3784,7 @@ pub const PLSA_AP_CALL_PACKAGE_PASSTHROUGH = *const fn(
     ProtocolStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_INITIALIZE_PACKAGE = *const fn(
+pub const PLSA_AP_INITIALIZE_PACKAGE = *const fn (
     AuthenticationPackageId: u32,
     LsaDispatchTable: ?*LSA_DISPATCH_TABLE,
     Database: ?*STRING,
@@ -3794,11 +3792,11 @@ pub const PLSA_AP_INITIALIZE_PACKAGE = *const fn(
     AuthenticationPackageName: ?*?*STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_LOGON_TERMINATED = *const fn(
+pub const PLSA_AP_LOGON_TERMINATED = *const fn (
     LogonId: ?*LUID,
 ) callconv(.winapi) void;
 
-pub const PLSA_AP_LOGON_USER = *const fn(
+pub const PLSA_AP_LOGON_USER = *const fn (
     ClientRequest: ?*?*anyopaque,
     LogonType: SECURITY_LOGON_TYPE,
     /// parameter "AuthenticationInformationLength" is the size in bytes
@@ -3815,7 +3813,7 @@ pub const PLSA_AP_LOGON_USER = *const fn(
     AuthenticatingAuthority: ?*?*UNICODE_STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_LOGON_USER_EX = *const fn(
+pub const PLSA_AP_LOGON_USER_EX = *const fn (
     ClientRequest: ?*?*anyopaque,
     LogonType: SECURITY_LOGON_TYPE,
     /// parameter "AuthenticationInformationLength" is the size in bytes
@@ -3833,7 +3831,7 @@ pub const PLSA_AP_LOGON_USER_EX = *const fn(
     MachineName: ?*?*UNICODE_STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_LOGON_USER_EX2 = *const fn(
+pub const PLSA_AP_LOGON_USER_EX2 = *const fn (
     ClientRequest: ?*?*anyopaque,
     LogonType: SECURITY_LOGON_TYPE,
     /// parameter "SubmitBufferSize" is the size in bytes
@@ -3853,7 +3851,7 @@ pub const PLSA_AP_LOGON_USER_EX2 = *const fn(
     SupplementalCredentials: ?*?*SECPKG_SUPPLEMENTAL_CRED_ARRAY,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_LOGON_USER_EX3 = *const fn(
+pub const PLSA_AP_LOGON_USER_EX3 = *const fn (
     ClientRequest: ?*?*anyopaque,
     LogonType: SECURITY_LOGON_TYPE,
     /// parameter "SubmitBufferSize" is the size in bytes
@@ -3874,7 +3872,7 @@ pub const PLSA_AP_LOGON_USER_EX3 = *const fn(
     SupplementalCredentials: ?*?*SECPKG_SUPPLEMENTAL_CRED_ARRAY,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_POST_LOGON_USER_SURROGATE = *const fn(
+pub const PLSA_AP_POST_LOGON_USER_SURROGATE = *const fn (
     ClientRequest: ?*?*anyopaque,
     LogonType: SECURITY_LOGON_TYPE,
     /// parameter "SubmitBufferSize" is the size in bytes
@@ -3897,7 +3895,7 @@ pub const PLSA_AP_POST_LOGON_USER_SURROGATE = *const fn(
     SupplementalCredentials: ?*SECPKG_SUPPLEMENTAL_CRED_ARRAY,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AP_PRE_LOGON_USER_SURROGATE = *const fn(
+pub const PLSA_AP_PRE_LOGON_USER_SURROGATE = *const fn (
     ClientRequest: ?*?*anyopaque,
     LogonType: SECURITY_LOGON_TYPE,
     /// parameter "SubmitBufferSize" is the size in bytes
@@ -3908,7 +3906,7 @@ pub const PLSA_AP_PRE_LOGON_USER_SURROGATE = *const fn(
     SubStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AUDIT_ACCOUNT_LOGON = *const fn(
+pub const PLSA_AUDIT_ACCOUNT_LOGON = *const fn (
     AuditId: u32,
     Success: BOOLEAN,
     Source: ?*UNICODE_STRING,
@@ -3917,7 +3915,7 @@ pub const PLSA_AUDIT_ACCOUNT_LOGON = *const fn(
     Status: NTSTATUS,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_AUDIT_LOGON = *const fn(
+pub const PLSA_AUDIT_LOGON = *const fn (
     Status: NTSTATUS,
     SubStatus: NTSTATUS,
     AccountName: ?*UNICODE_STRING,
@@ -3929,7 +3927,7 @@ pub const PLSA_AUDIT_LOGON = *const fn(
     LogonId: ?*LUID,
 ) callconv(.winapi) void;
 
-pub const PLSA_AUDIT_LOGON_EX = *const fn(
+pub const PLSA_AUDIT_LOGON_EX = *const fn (
     Status: NTSTATUS,
     SubStatus: NTSTATUS,
     AccountName: ?*UNICODE_STRING,
@@ -3942,7 +3940,7 @@ pub const PLSA_AUDIT_LOGON_EX = *const fn(
     LogonId: ?*LUID,
 ) callconv(.winapi) void;
 
-pub const PLSA_CALL_PACKAGE = *const fn(
+pub const PLSA_CALL_PACKAGE = *const fn (
     AuthenticationPackage: ?*UNICODE_STRING,
     /// parameter "SubmitBufferLength" is the size in bytes
     ProtocolSubmitBuffer: ?*anyopaque,
@@ -3952,18 +3950,7 @@ pub const PLSA_CALL_PACKAGE = *const fn(
     ProtocolStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CALL_PACKAGE_PASSTHROUGH = *const fn(
-    AuthenticationPackage: ?*UNICODE_STRING,
-    ClientBufferBase: ?*anyopaque,
-    /// parameter "SubmitBufferLength" is the size in bytes
-    ProtocolSubmitBuffer: ?*anyopaque,
-    SubmitBufferLength: u32,
-    ProtocolReturnBuffer: ?*?*anyopaque,
-    ReturnBufferLength: ?*u32,
-    ProtocolStatus: ?*i32,
-) callconv(.winapi) NTSTATUS;
-
-pub const PLSA_CALL_PACKAGEEX = *const fn(
+pub const PLSA_CALL_PACKAGE_PASSTHROUGH = *const fn (
     AuthenticationPackage: ?*UNICODE_STRING,
     ClientBufferBase: ?*anyopaque,
     /// parameter "SubmitBufferLength" is the size in bytes
@@ -3974,23 +3961,34 @@ pub const PLSA_CALL_PACKAGEEX = *const fn(
     ProtocolStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CALLBACK_FUNCTION = *const fn(
+pub const PLSA_CALL_PACKAGEEX = *const fn (
+    AuthenticationPackage: ?*UNICODE_STRING,
+    ClientBufferBase: ?*anyopaque,
+    /// parameter "SubmitBufferLength" is the size in bytes
+    ProtocolSubmitBuffer: ?*anyopaque,
+    SubmitBufferLength: u32,
+    ProtocolReturnBuffer: ?*?*anyopaque,
+    ReturnBufferLength: ?*u32,
+    ProtocolStatus: ?*i32,
+) callconv(.winapi) NTSTATUS;
+
+pub const PLSA_CALLBACK_FUNCTION = *const fn (
     Argument1: usize,
     Argument2: usize,
     InputBuffer: ?*SecBuffer,
     OutputBuffer: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CANCEL_NOTIFICATION = *const fn(
+pub const PLSA_CANCEL_NOTIFICATION = *const fn (
     NotifyHandle: ?HANDLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CHECK_PROTECTED_USER_BY_TOKEN = *const fn(
+pub const PLSA_CHECK_PROTECTED_USER_BY_TOKEN = *const fn (
     UserToken: ?HANDLE,
     ProtectedUser: ?*BOOLEAN,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CLIENT_CALLBACK = *const fn(
+pub const PLSA_CLIENT_CALLBACK = *const fn (
     Callback: ?[*]u8,
     Argument1: usize,
     Argument2: usize,
@@ -3998,11 +3996,11 @@ pub const PLSA_CLIENT_CALLBACK = *const fn(
     Output: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CLOSE_SAM_USER = *const fn(
+pub const PLSA_CLOSE_SAM_USER = *const fn (
     UserHandle: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CONVERT_AUTH_DATA_TO_TOKEN = *const fn(
+pub const PLSA_CONVERT_AUTH_DATA_TO_TOKEN = *const fn (
     UserAuthData: ?*anyopaque,
     UserAuthDataSize: u32,
     ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL,
@@ -4015,7 +4013,7 @@ pub const PLSA_CONVERT_AUTH_DATA_TO_TOKEN = *const fn(
     SubStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_COPY_FROM_CLIENT_BUFFER = *const fn(
+pub const PLSA_COPY_FROM_CLIENT_BUFFER = *const fn (
     ClientRequest: ?*?*anyopaque,
     Length: u32,
     /// parameter "Length" is the size in bytes
@@ -4024,7 +4022,7 @@ pub const PLSA_COPY_FROM_CLIENT_BUFFER = *const fn(
     ClientBaseAddress: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_COPY_TO_CLIENT_BUFFER = *const fn(
+pub const PLSA_COPY_TO_CLIENT_BUFFER = *const fn (
     ClientRequest: ?*?*anyopaque,
     Length: u32,
     /// parameter "Length" is the size in bytes
@@ -4033,7 +4031,7 @@ pub const PLSA_COPY_TO_CLIENT_BUFFER = *const fn(
     BufferToCopy: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CRACK_SINGLE_NAME = *const fn(
+pub const PLSA_CRACK_SINGLE_NAME = *const fn (
     FormatOffered: u32,
     PerformAtGC: BOOLEAN,
     NameInput: ?*UNICODE_STRING,
@@ -4044,16 +4042,16 @@ pub const PLSA_CRACK_SINGLE_NAME = *const fn(
     SubStatus: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CREATE_LOGON_SESSION = *const fn(
+pub const PLSA_CREATE_LOGON_SESSION = *const fn (
     LogonId: ?*LUID,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CREATE_SHARED_MEMORY = *const fn(
+pub const PLSA_CREATE_SHARED_MEMORY = *const fn (
     MaxSize: u32,
     InitialSize: u32,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PLSA_CREATE_THREAD = *const fn(
+pub const PLSA_CREATE_THREAD = *const fn (
     SecurityAttributes: ?*SECURITY_ATTRIBUTES,
     StackSize: u32,
     StartFunction: ?LPTHREAD_START_ROUTINE,
@@ -4062,7 +4060,7 @@ pub const PLSA_CREATE_THREAD = *const fn(
     ThreadId: ?*u32,
 ) callconv(.winapi) ?HANDLE;
 
-pub const PLSA_CREATE_TOKEN = *const fn(
+pub const PLSA_CREATE_TOKEN = *const fn (
     LogonId: ?*LUID,
     TokenSource: ?*TOKEN_SOURCE,
     LogonType: SECURITY_LOGON_TYPE,
@@ -4078,7 +4076,7 @@ pub const PLSA_CREATE_TOKEN = *const fn(
     SubStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_CREATE_TOKEN_EX = *const fn(
+pub const PLSA_CREATE_TOKEN_EX = *const fn (
     LogonId: ?*LUID,
     TokenSource: ?*TOKEN_SOURCE,
     LogonType: SECURITY_LOGON_TYPE,
@@ -4094,26 +4092,26 @@ pub const PLSA_CREATE_TOKEN_EX = *const fn(
     SubStatus: ?*i32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_DELETE_CREDENTIAL = *const fn(
+pub const PLSA_DELETE_CREDENTIAL = *const fn (
     LogonId: ?*LUID,
     AuthenticationPackage: u32,
     PrimaryKeyValue: ?*STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_DELETE_LOGON_SESSION = *const fn(
+pub const PLSA_DELETE_LOGON_SESSION = *const fn (
     LogonId: ?*LUID,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_DELETE_SHARED_MEMORY = *const fn(
+pub const PLSA_DELETE_SHARED_MEMORY = *const fn (
     SharedMem: ?*anyopaque,
 ) callconv(.winapi) BOOLEAN;
 
-pub const PLSA_DUPLICATE_HANDLE = *const fn(
+pub const PLSA_DUPLICATE_HANDLE = *const fn (
     SourceHandle: ?HANDLE,
     DestionationHandle: ?*?HANDLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN = *const fn(
+pub const PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN = *const fn (
     /// parameter "UserAuthDataSize" is the size in bytes
     UserAuthData: ?*u8,
     UserAuthDataSize: u32,
@@ -4122,25 +4120,25 @@ pub const PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN = *const fn(
     ExpandedAuthDataSize: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_FREE_CLIENT_BUFFER = *const fn(
+pub const PLSA_FREE_CLIENT_BUFFER = *const fn (
     ClientRequest: ?*?*anyopaque,
     ClientBaseAddress: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_FREE_LSA_HEAP = *const fn(
+pub const PLSA_FREE_LSA_HEAP = *const fn (
     Base: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PLSA_FREE_PRIVATE_HEAP = *const fn(
+pub const PLSA_FREE_PRIVATE_HEAP = *const fn (
     Base: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PLSA_FREE_SHARED_MEMORY = *const fn(
+pub const PLSA_FREE_SHARED_MEMORY = *const fn (
     SharedMem: ?*anyopaque,
     Memory: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PLSA_GET_APP_MODE_INFO = *const fn(
+pub const PLSA_GET_APP_MODE_INFO = *const fn (
     UserFunction: ?*u32,
     Argument1: ?*usize,
     Argument2: ?*usize,
@@ -4148,7 +4146,7 @@ pub const PLSA_GET_APP_MODE_INFO = *const fn(
     ReturnToLsa: ?*BOOLEAN,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_AUTH_DATA_FOR_USER = *const fn(
+pub const PLSA_GET_AUTH_DATA_FOR_USER = *const fn (
     Name: ?*UNICODE_STRING,
     NameType: SECPKG_NAME_TYPE,
     Prefix: ?*UNICODE_STRING,
@@ -4157,15 +4155,15 @@ pub const PLSA_GET_AUTH_DATA_FOR_USER = *const fn(
     UserFlatName: ?*UNICODE_STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_CALL_INFO = *const fn(
+pub const PLSA_GET_CALL_INFO = *const fn (
     Info: ?*SECPKG_CALL_INFO,
 ) callconv(.winapi) BOOLEAN;
 
-pub const PLSA_GET_CLIENT_INFO = *const fn(
+pub const PLSA_GET_CLIENT_INFO = *const fn (
     ClientInfo: ?*SECPKG_CLIENT_INFO,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_CREDENTIALS = *const fn(
+pub const PLSA_GET_CREDENTIALS = *const fn (
     LogonId: ?*LUID,
     AuthenticationPackage: u32,
     QueryContext: ?*u32,
@@ -4175,11 +4173,11 @@ pub const PLSA_GET_CREDENTIALS = *const fn(
     Credentials: ?*STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_EXTENDED_CALL_FLAGS = *const fn(
+pub const PLSA_GET_EXTENDED_CALL_FLAGS = *const fn (
     Flags: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_SERVICE_ACCOUNT_PASSWORD = *const fn(
+pub const PLSA_GET_SERVICE_ACCOUNT_PASSWORD = *const fn (
     AccountName: ?*UNICODE_STRING,
     DomainName: ?*UNICODE_STRING,
     CredFetch: CRED_FETCH,
@@ -4189,13 +4187,13 @@ pub const PLSA_GET_SERVICE_ACCOUNT_PASSWORD = *const fn(
     FileTimeCurrPwdValidForOutbound: ?*FILETIME,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_USER_AUTH_DATA = *const fn(
+pub const PLSA_GET_USER_AUTH_DATA = *const fn (
     UserHandle: ?*anyopaque,
     UserAuthData: ?*?*u8,
     UserAuthDataSize: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_GET_USER_CREDENTIALS = *const fn(
+pub const PLSA_GET_USER_CREDENTIALS = *const fn (
     UserHandle: ?*anyopaque,
     PrimaryCreds: ?*?*anyopaque,
     PrimaryCredsSize: ?*u32,
@@ -4203,19 +4201,18 @@ pub const PLSA_GET_USER_CREDENTIALS = *const fn(
     SupplementalCredsSize: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_IMPERSONATE_CLIENT = *const fn(
-) callconv(.winapi) NTSTATUS;
+pub const PLSA_IMPERSONATE_CLIENT = *const fn () callconv(.winapi) NTSTATUS;
 
-pub const PLSA_LOCATE_PKG_BY_ID = *const fn(
+pub const PLSA_LOCATE_PKG_BY_ID = *const fn (
     PackgeId: u32,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PLSA_MAP_BUFFER = *const fn(
+pub const PLSA_MAP_BUFFER = *const fn (
     InputBuffer: ?*SecBuffer,
     OutputBuffer: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_OPEN_SAM_USER = *const fn(
+pub const PLSA_OPEN_SAM_USER = *const fn (
     Name: ?*UNICODE_STRING,
     NameType: SECPKG_NAME_TYPE,
     Prefix: ?*UNICODE_STRING,
@@ -4224,24 +4221,24 @@ pub const PLSA_OPEN_SAM_USER = *const fn(
     UserHandle: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_OPEN_TOKEN_BY_LOGON_ID = *const fn(
+pub const PLSA_OPEN_TOKEN_BY_LOGON_ID = *const fn (
     LogonId: ?*LUID,
     RetTokenHandle: ?*?HANDLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_PROTECT_MEMORY = *const fn(
+pub const PLSA_PROTECT_MEMORY = *const fn (
     /// parameter "BufferSize" is the size in bytes
     Buffer: ?*anyopaque,
     BufferSize: u32,
 ) callconv(.winapi) void;
 
-pub const PLSA_QUERY_CLIENT_REQUEST = *const fn(
+pub const PLSA_QUERY_CLIENT_REQUEST = *const fn (
     ClientRequest: ?*?*anyopaque,
     QueryType: u32,
     ReplyBuffer: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_REDIRECTED_LOGON_CALLBACK = *const fn(
+pub const PLSA_REDIRECTED_LOGON_CALLBACK = *const fn (
     RedirectedLogonHandle: ?HANDLE,
     Buffer: ?*anyopaque,
     BufferLength: u32,
@@ -4249,34 +4246,34 @@ pub const PLSA_REDIRECTED_LOGON_CALLBACK = *const fn(
     ReturnBufferLength: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK = *const fn(
+pub const PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK = *const fn (
     RedirectedLogonHandle: ?HANDLE,
 ) callconv(.winapi) void;
 
-pub const PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS = *const fn(
+pub const PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS = *const fn (
     RedirectedLogonHandle: ?HANDLE,
     LogonBuffer: ?*?*u8,
     LogonBufferLength: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_REDIRECTED_LOGON_GET_SUPP_CREDS = *const fn(
+pub const PLSA_REDIRECTED_LOGON_GET_SUPP_CREDS = *const fn (
     RedirectedLogonHandle: ?HANDLE,
     SupplementalCredentials: ?*?*SECPKG_SUPPLEMENTAL_CRED_ARRAY,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_REDIRECTED_LOGON_INIT = *const fn(
+pub const PLSA_REDIRECTED_LOGON_INIT = *const fn (
     RedirectedLogonHandle: ?HANDLE,
     PackageName: ?*const UNICODE_STRING,
     SessionId: u32,
     LogonId: ?*const LUID,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_REGISTER_CALLBACK = *const fn(
+pub const PLSA_REGISTER_CALLBACK = *const fn (
     CallbackId: u32,
     Callback: ?PLSA_CALLBACK_FUNCTION,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_REGISTER_NOTIFICATION = *const fn(
+pub const PLSA_REGISTER_NOTIFICATION = *const fn (
     StartFunction: ?LPTHREAD_START_ROUTINE,
     Parameter: ?*anyopaque,
     NotificationType: u32,
@@ -4286,7 +4283,7 @@ pub const PLSA_REGISTER_NOTIFICATION = *const fn(
     WaitEvent: ?HANDLE,
 ) callconv(.winapi) ?HANDLE;
 
-pub const PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS = *const fn(
+pub const PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS = *const fn (
     LogonId: ?*LUID,
     SupplementalCredSize: u32,
     /// parameter "SupplementalCredSize" is the size in bytes
@@ -4294,7 +4291,7 @@ pub const PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS = *const fn(
     Synchronous: BOOLEAN,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_SET_APP_MODE_INFO = *const fn(
+pub const PLSA_SET_APP_MODE_INFO = *const fn (
     UserFunction: u32,
     Argument1: usize,
     Argument2: usize,
@@ -4302,10 +4299,9 @@ pub const PLSA_SET_APP_MODE_INFO = *const fn(
     ReturnToLsa: BOOLEAN,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PLSA_UNLOAD_PACKAGE = *const fn(
-) callconv(.winapi) NTSTATUS;
+pub const PLSA_UNLOAD_PACKAGE = *const fn () callconv(.winapi) NTSTATUS;
 
-pub const PLSA_UPDATE_PRIMARY_CREDENTIALS = *const fn(
+pub const PLSA_UPDATE_PRIMARY_CREDENTIALS = *const fn (
     PrimaryCredentials: ?*SECPKG_PRIMARY_CRED,
     Credentials: ?*SECPKG_SUPPLEMENTAL_CRED_ARRAY,
 ) callconv(.winapi) NTSTATUS;
@@ -4499,11 +4495,11 @@ pub const POLICY_REPLICA_SOURCE_INFO = extern struct {
     ReplicaAccountName: UNICODE_STRING,
 };
 
-pub const PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE = *const fn(
+pub const PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE = *const fn (
     p: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE = *const fn(
+pub const PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE = *const fn (
     ClearPassword: ?*UNICODE_STRING,
     /// parameter "OldCredentialSize" is the size in bytes
     OldCredentials: ?*anyopaque,
@@ -4517,98 +4513,97 @@ pub const PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE = *const fn(
     NewCredentialSize: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE = *const fn(
+pub const PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE = *const fn (
     Table: ?*SAM_REGISTER_MAPPING_TABLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE = *const fn(
+pub const PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE = *const fn (
     CredentialName: ?*UNICODE_STRING,
 ) callconv(.winapi) BOOLEAN;
 
-pub const PSAM_INIT_NOTIFICATION_ROUTINE = *const fn(
-) callconv(.winapi) BOOLEAN;
+pub const PSAM_INIT_NOTIFICATION_ROUTINE = *const fn () callconv(.winapi) BOOLEAN;
 
-pub const PSAM_PASSWORD_FILTER_ROUTINE = *const fn(
+pub const PSAM_PASSWORD_FILTER_ROUTINE = *const fn (
     AccountName: ?*UNICODE_STRING,
     FullName: ?*UNICODE_STRING,
     Password: ?*UNICODE_STRING,
     SetOperation: BOOLEAN,
 ) callconv(.winapi) BOOLEAN;
 
-pub const PSAM_PASSWORD_NOTIFICATION_ROUTINE = *const fn(
+pub const PSAM_PASSWORD_NOTIFICATION_ROUTINE = *const fn (
     UserName: ?*UNICODE_STRING,
     RelativeId: u32,
     NewPassword: ?*UNICODE_STRING,
 ) callconv(.winapi) NTSTATUS;
 
-pub const QUERY_CONTEXT_ATTRIBUTES_EX_FN_A = *const fn(
+pub const QUERY_CONTEXT_ATTRIBUTES_EX_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
     param3: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_CONTEXT_ATTRIBUTES_EX_FN_W = *const fn(
+pub const QUERY_CONTEXT_ATTRIBUTES_EX_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
     param3: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_CONTEXT_ATTRIBUTES_FN_A = *const fn(
+pub const QUERY_CONTEXT_ATTRIBUTES_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_CONTEXT_ATTRIBUTES_FN_W = *const fn(
+pub const QUERY_CONTEXT_ATTRIBUTES_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A = *const fn(
-    param0: ?*SecHandle,
-    param1: u32,
-    param2: ?*anyopaque,
-    param3: u32,
-) callconv(.winapi) HRESULT;
-
-pub const QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W = *const fn(
+pub const QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
     param3: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_CREDENTIALS_ATTRIBUTES_FN_A = *const fn(
+pub const QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W = *const fn (
+    param0: ?*SecHandle,
+    param1: u32,
+    param2: ?*anyopaque,
+    param3: u32,
+) callconv(.winapi) HRESULT;
+
+pub const QUERY_CREDENTIALS_ATTRIBUTES_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_CREDENTIALS_ATTRIBUTES_FN_W = *const fn(
+pub const QUERY_CREDENTIALS_ATTRIBUTES_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_SECURITY_CONTEXT_TOKEN_FN = *const fn(
+pub const QUERY_SECURITY_CONTEXT_TOKEN_FN = *const fn (
     param0: ?*SecHandle,
     param1: ?*?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_SECURITY_PACKAGE_INFO_FN_A = *const fn(
+pub const QUERY_SECURITY_PACKAGE_INFO_FN_A = *const fn (
     param0: ?*i8,
     param1: ?*?*SecPkgInfoA,
 ) callconv(.winapi) HRESULT;
 
-pub const QUERY_SECURITY_PACKAGE_INFO_FN_W = *const fn(
+pub const QUERY_SECURITY_PACKAGE_INFO_FN_W = *const fn (
     param0: ?*u16,
     param1: ?*?*SecPkgInfoW,
 ) callconv(.winapi) HRESULT;
 
-pub const REVERT_SECURITY_CONTEXT_FN = *const fn(
+pub const REVERT_SECURITY_CONTEXT_FN = *const fn (
     param0: ?*SecHandle,
 ) callconv(.winapi) HRESULT;
 
@@ -4721,7 +4716,7 @@ pub const SCHANNEL_CRED = extern struct {
     dwCredFormat: u32,
 };
 
-pub const SCHANNEL_CRED_FLAGS = packed struct(u32) {
+pub const SCHANNEL_CRED_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     CRED_NO_SYSTEM_MAPPER: u1 = 0,
     CRED_NO_SERVERNAME_CHECK: u1 = 0,
@@ -4785,7 +4780,7 @@ pub const SCHANNEL_SESSION_TOKEN_FLAGS = enum(u32) {
 pub const SSL_SESSION_ENABLE_RECONNECTS = SCHANNEL_SESSION_TOKEN_FLAGS.ENABLE_RECONNECTS;
 pub const SSL_SESSION_DISABLE_RECONNECTS = SCHANNEL_SESSION_TOKEN_FLAGS.DISABLE_RECONNECTS;
 
-pub const SchGetExtensionsOptions = packed struct(u32) {
+pub const SchGetExtensionsOptions = bitpack struct(u32) {
     NO_RECORD_HEADER: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -4819,7 +4814,7 @@ pub const SchGetExtensionsOptions = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const SCH_EXTENSIONS_OPTIONS_NONE = SchGetExtensionsOptions{ };
+pub const SCH_EXTENSIONS_OPTIONS_NONE = SchGetExtensionsOptions{};
 pub const SCH_NO_RECORD_HEADER = SchGetExtensionsOptions{ .NO_RECORD_HEADER = 1 };
 
 pub const SE_ADT_ACCESS_REASON = extern struct {
@@ -4995,7 +4990,7 @@ pub const SEC_FLAGS = extern struct {
     Flags: u64,
 };
 
-pub const SEC_GET_KEY_FN = *const fn(
+pub const SEC_GET_KEY_FN = *const fn (
     Arg: ?*anyopaque,
     Principal: ?*anyopaque,
     KeyVer: u32,
@@ -6268,28 +6263,28 @@ pub const SEND_GENERIC_TLS_EXTENSION = extern struct {
     Buffer: [1]u8,
 };
 
-pub const SET_CONTEXT_ATTRIBUTES_FN_A = *const fn(
+pub const SET_CONTEXT_ATTRIBUTES_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
     param3: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const SET_CONTEXT_ATTRIBUTES_FN_W = *const fn(
+pub const SET_CONTEXT_ATTRIBUTES_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
     param3: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const SET_CREDENTIALS_ATTRIBUTES_FN_A = *const fn(
+pub const SET_CREDENTIALS_ATTRIBUTES_FN_A = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
     param3: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const SET_CREDENTIALS_ATTRIBUTES_FN_W = *const fn(
+pub const SET_CREDENTIALS_ATTRIBUTES_FN_W = *const fn (
     param0: ?*SecHandle,
     param1: u32,
     param2: ?*anyopaque,
@@ -6409,14 +6404,14 @@ pub const SL_REFERRALTYPE_OVERRIDE_SKUID = SLREFERRALTYPE.OVERRIDE_SKUID;
 pub const SL_REFERRALTYPE_OVERRIDE_APPID = SLREFERRALTYPE.OVERRIDE_APPID;
 pub const SL_REFERRALTYPE_BEST_MATCH = SLREFERRALTYPE.BEST_MATCH;
 
-pub const SpAcceptCredentialsFn = *const fn(
+pub const SpAcceptCredentialsFn = *const fn (
     LogonType: SECURITY_LOGON_TYPE,
     AccountName: ?*UNICODE_STRING,
     PrimaryCredentials: ?*SECPKG_PRIMARY_CRED,
     SupplementalCredentials: ?*SECPKG_SUPPLEMENTAL_CRED,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpAcceptLsaModeContextFn = *const fn(
+pub const SpAcceptLsaModeContextFn = *const fn (
     CredentialHandle: usize,
     ContextHandle: usize,
     InputBuffer: ?*SecBufferDesc,
@@ -6430,7 +6425,7 @@ pub const SpAcceptLsaModeContextFn = *const fn(
     ContextData: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpAcquireCredentialsHandleFn = *const fn(
+pub const SpAcquireCredentialsHandleFn = *const fn (
     PrincipalName: ?*UNICODE_STRING,
     CredentialUseFlags: u32,
     LogonId: ?*LUID,
@@ -6441,7 +6436,7 @@ pub const SpAcquireCredentialsHandleFn = *const fn(
     ExpirationTime: ?*LARGE_INTEGER,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpAddCredentialsFn = *const fn(
+pub const SpAddCredentialsFn = *const fn (
     CredentialHandle: usize,
     PrincipalName: ?*UNICODE_STRING,
     Package: ?*UNICODE_STRING,
@@ -6452,12 +6447,12 @@ pub const SpAddCredentialsFn = *const fn(
     ExpirationTime: ?*LARGE_INTEGER,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpApplyControlTokenFn = *const fn(
+pub const SpApplyControlTokenFn = *const fn (
     ContextHandle: usize,
     ControlToken: ?*SecBufferDesc,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpChangeAccountPasswordFn = *const fn(
+pub const SpChangeAccountPasswordFn = *const fn (
     pDomainName: ?*UNICODE_STRING,
     pAccountName: ?*UNICODE_STRING,
     pOldPassword: ?*UNICODE_STRING,
@@ -6466,21 +6461,21 @@ pub const SpChangeAccountPasswordFn = *const fn(
     pOutput: ?*SecBufferDesc,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpCompleteAuthTokenFn = *const fn(
+pub const SpCompleteAuthTokenFn = *const fn (
     ContextHandle: usize,
     InputBuffer: ?*SecBufferDesc,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpDeleteContextFn = *const fn(
+pub const SpDeleteContextFn = *const fn (
     ContextHandle: usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpDeleteCredentialsFn = *const fn(
+pub const SpDeleteCredentialsFn = *const fn (
     CredentialHandle: usize,
     Key: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpExchangeMetaDataFn = *const fn(
+pub const SpExchangeMetaDataFn = *const fn (
     CredentialHandle: usize,
     TargetName: ?*UNICODE_STRING,
     ContextRequirements: u32,
@@ -6490,49 +6485,49 @@ pub const SpExchangeMetaDataFn = *const fn(
     ContextHandle: ?*usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpExportSecurityContextFn = *const fn(
+pub const SpExportSecurityContextFn = *const fn (
     phContext: usize,
     fFlags: u32,
     pPackedContext: ?*SecBuffer,
     pToken: ?*?HANDLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpFormatCredentialsFn = *const fn(
+pub const SpFormatCredentialsFn = *const fn (
     Credentials: ?*SecBuffer,
     FormattedCredentials: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpFreeCredentialsHandleFn = *const fn(
+pub const SpFreeCredentialsHandleFn = *const fn (
     CredentialHandle: usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetContextTokenFn = *const fn(
+pub const SpGetContextTokenFn = *const fn (
     ContextHandle: usize,
     ImpersonationToken: ?*?HANDLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetCredentialsFn = *const fn(
+pub const SpGetCredentialsFn = *const fn (
     CredentialHandle: usize,
     Credentials: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetCredUIContextFn = *const fn(
+pub const SpGetCredUIContextFn = *const fn (
     ContextHandle: usize,
     CredType: ?*Guid,
     FlatCredUIContextLength: ?*u32,
     FlatCredUIContext: ?*?*u8,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetExtendedInformationFn = *const fn(
+pub const SpGetExtendedInformationFn = *const fn (
     Class: SECPKG_EXTENDED_INFORMATION_CLASS,
     ppInformation: ?*?*SECPKG_EXTENDED_INFORMATION,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetInfoFn = *const fn(
+pub const SpGetInfoFn = *const fn (
     PackageInfo: ?*SecPkgInfoA,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetRemoteCredGuardLogonBufferFn = *const fn(
+pub const SpGetRemoteCredGuardLogonBufferFn = *const fn (
     CredHandle: usize,
     ContextHandle: usize,
     TargetName: ?*const UNICODE_STRING,
@@ -6543,7 +6538,7 @@ pub const SpGetRemoteCredGuardLogonBufferFn = *const fn(
     LogonBuffer: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetRemoteCredGuardSupplementalCredsFn = *const fn(
+pub const SpGetRemoteCredGuardSupplementalCredsFn = *const fn (
     CredHandle: usize,
     TargetName: ?*const UNICODE_STRING,
     RedirectedLogonHandle: ?*?HANDLE,
@@ -6553,31 +6548,31 @@ pub const SpGetRemoteCredGuardSupplementalCredsFn = *const fn(
     SupplementalCreds: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetTbalSupplementalCredsFn = *const fn(
+pub const SpGetTbalSupplementalCredsFn = *const fn (
     LogonId: LUID,
     SupplementalCredsSize: ?*u32,
     SupplementalCreds: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpGetUserInfoFn = *const fn(
+pub const SpGetUserInfoFn = *const fn (
     LogonId: ?*LUID,
     Flags: u32,
     UserData: ?*?*SECURITY_USER_DATA,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpImportSecurityContextFn = *const fn(
+pub const SpImportSecurityContextFn = *const fn (
     pPackedContext: ?*SecBuffer,
     Token: ?HANDLE,
     phContext: ?*usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpInitializeFn = *const fn(
+pub const SpInitializeFn = *const fn (
     PackageId: usize,
     Parameters: ?*SECPKG_PARAMETERS,
     FunctionTable: ?*LSA_SECPKG_FUNCTION_TABLE,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpInitLsaModeContextFn = *const fn(
+pub const SpInitLsaModeContextFn = *const fn (
     CredentialHandle: usize,
     ContextHandle: usize,
     TargetName: ?*UNICODE_STRING,
@@ -6592,32 +6587,32 @@ pub const SpInitLsaModeContextFn = *const fn(
     ContextData: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpInitUserModeContextFn = *const fn(
+pub const SpInitUserModeContextFn = *const fn (
     ContextHandle: usize,
     PackedContext: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpInstanceInitFn = *const fn(
+pub const SpInstanceInitFn = *const fn (
     Version: u32,
     FunctionTable: ?*SECPKG_DLL_FUNCTIONS,
     UserFunctions: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpLsaModeInitializeFn = *const fn(
+pub const SpLsaModeInitializeFn = *const fn (
     LsaVersion: u32,
     PackageVersion: ?*u32,
     ppTables: ?*?*SECPKG_FUNCTION_TABLE,
     pcTables: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpMakeSignatureFn = *const fn(
+pub const SpMakeSignatureFn = *const fn (
     ContextHandle: usize,
     QualityOfProtection: u32,
     MessageBuffers: ?*SecBufferDesc,
     MessageSequenceNumber: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpMarshalAttributeDataFn = *const fn(
+pub const SpMarshalAttributeDataFn = *const fn (
     AttributeInfo: u32,
     Attribute: u32,
     AttributeDataSize: u32,
@@ -6627,7 +6622,7 @@ pub const SpMarshalAttributeDataFn = *const fn(
     MarshaledAttributeData: ?*?*u8,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpMarshallSupplementalCredsFn = *const fn(
+pub const SpMarshallSupplementalCredsFn = *const fn (
     CredentialSize: u32,
     /// parameter "CredentialSize" is the size in bytes
     Credentials: ?*u8,
@@ -6635,19 +6630,19 @@ pub const SpMarshallSupplementalCredsFn = *const fn(
     MarshalledCreds: ?*?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpQueryContextAttributesFn = *const fn(
+pub const SpQueryContextAttributesFn = *const fn (
     ContextHandle: usize,
     ContextAttribute: u32,
     Buffer: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpQueryCredentialsAttributesFn = *const fn(
+pub const SpQueryCredentialsAttributesFn = *const fn (
     CredentialHandle: usize,
     CredentialAttribute: u32,
     Buffer: ?*anyopaque,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpQueryMetaDataFn = *const fn(
+pub const SpQueryMetaDataFn = *const fn (
     CredentialHandle: usize,
     TargetName: ?*UNICODE_STRING,
     ContextRequirements: u32,
@@ -6656,19 +6651,19 @@ pub const SpQueryMetaDataFn = *const fn(
     ContextHandle: ?*usize,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpSaveCredentialsFn = *const fn(
+pub const SpSaveCredentialsFn = *const fn (
     CredentialHandle: usize,
     Credentials: ?*SecBuffer,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpSealMessageFn = *const fn(
+pub const SpSealMessageFn = *const fn (
     ContextHandle: usize,
     QualityOfProtection: u32,
     MessageBuffers: ?*SecBufferDesc,
     MessageSequenceNumber: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpSetContextAttributesFn = *const fn(
+pub const SpSetContextAttributesFn = *const fn (
     ContextHandle: usize,
     ContextAttribute: u32,
     /// parameter "BufferSize" is the size in bytes
@@ -6676,7 +6671,7 @@ pub const SpSetContextAttributesFn = *const fn(
     BufferSize: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpSetCredentialsAttributesFn = *const fn(
+pub const SpSetCredentialsAttributesFn = *const fn (
     CredentialHandle: usize,
     CredentialAttribute: u32,
     /// parameter "BufferSize" is the size in bytes
@@ -6684,22 +6679,21 @@ pub const SpSetCredentialsAttributesFn = *const fn(
     BufferSize: u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpSetExtendedInformationFn = *const fn(
+pub const SpSetExtendedInformationFn = *const fn (
     Class: SECPKG_EXTENDED_INFORMATION_CLASS,
     Info: ?*SECPKG_EXTENDED_INFORMATION,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpShutdownFn = *const fn(
-) callconv(.winapi) NTSTATUS;
+pub const SpShutdownFn = *const fn () callconv(.winapi) NTSTATUS;
 
-pub const SpUnsealMessageFn = *const fn(
+pub const SpUnsealMessageFn = *const fn (
     ContextHandle: usize,
     MessageBuffers: ?*SecBufferDesc,
     MessageSequenceNumber: u32,
     QualityOfProtection: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpUpdateCredentialsFn = *const fn(
+pub const SpUpdateCredentialsFn = *const fn (
     ContextHandle: usize,
     CredType: ?*Guid,
     FlatCredUIContextLength: u32,
@@ -6707,14 +6701,14 @@ pub const SpUpdateCredentialsFn = *const fn(
     FlatCredUIContext: ?*u8,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpUserModeInitializeFn = *const fn(
+pub const SpUserModeInitializeFn = *const fn (
     LsaVersion: u32,
     PackageVersion: ?*u32,
     ppTables: ?*?*SECPKG_USER_FUNCTION_TABLE,
     pcTables: ?*u32,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpValidateTargetInfoFn = *const fn(
+pub const SpValidateTargetInfoFn = *const fn (
     ClientRequest: ?*?*anyopaque,
     /// parameter "SubmitBufferLength" is the size in bytes
     ProtocolSubmitBuffer: ?*anyopaque,
@@ -6723,7 +6717,7 @@ pub const SpValidateTargetInfoFn = *const fn(
     TargetInfo: ?*SECPKG_TARGETINFO,
 ) callconv(.winapi) NTSTATUS;
 
-pub const SpVerifySignatureFn = *const fn(
+pub const SpVerifySignatureFn = *const fn (
     ContextHandle: usize,
     MessageBuffers: ?*SecBufferDesc,
     MessageSequenceNumber: u32,
@@ -6735,7 +6729,7 @@ pub const SR_SECURITY_DESCRIPTOR = extern struct {
     SecurityDescriptor: ?*u8,
 };
 
-pub const SSL_CRACK_CERTIFICATE_FN = *const fn(
+pub const SSL_CRACK_CERTIFICATE_FN = *const fn (
     pbCertificate: ?*u8,
     cbCertificate: u32,
     VerifySignature: BOOL,
@@ -6750,21 +6744,21 @@ pub const SSL_CREDENTIAL_CERTIFICATE = extern struct {
     pszPassword: ?[*:0]u8,
 };
 
-pub const SSL_EMPTY_CACHE_FN_A = *const fn(
+pub const SSL_EMPTY_CACHE_FN_A = *const fn (
     pszTargetName: ?[*:0]u8,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const SSL_EMPTY_CACHE_FN_W = *const fn(
+pub const SSL_EMPTY_CACHE_FN_W = *const fn (
     pszTargetName: ?[*:0]u16,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const SSL_FREE_CERTIFICATE_FN = *const fn(
+pub const SSL_FREE_CERTIFICATE_FN = *const fn (
     pCertificate: ?*X509Certificate,
 ) callconv(.winapi) void;
 
-pub const SslGetExtensionsFn = *const fn(
+pub const SslGetExtensionsFn = *const fn (
     clientHello: [*:0]const u8,
     clientHelloByteSize: u32,
     genericExtensions: [*]SCH_EXTENSION_DATA,
@@ -6773,7 +6767,7 @@ pub const SslGetExtensionsFn = *const fn(
     flags: SchGetExtensionsOptions,
 ) callconv(.winapi) HRESULT;
 
-pub const SslGetServerIdentityFn = *const fn(
+pub const SslGetServerIdentityFn = *const fn (
     /// parameter "ClientHelloSize" is the size in bytes
     ClientHello: ?*u8,
     ClientHelloSize: u32,
@@ -7010,7 +7004,7 @@ pub const USER_SESSION_KEY = extern struct {
     data: [2]CYPHER_BLOCK,
 };
 
-pub const VERIFY_SIGNATURE_FN = *const fn(
+pub const VERIFY_SIGNATURE_FN = *const fn (
     param0: ?*SecHandle,
     param1: ?*SecBufferDesc,
     param2: u32,
@@ -7028,255 +7022,611 @@ pub const X509Certificate = extern struct {
     pPublicKey: ?*PctPublicKey,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (40)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const CERT_CONTEXT = @import("../../security/cryptography.zig").CERT_CONTEXT;
-const CREDENTIAL_TARGET_INFORMATIONW = @import("../../security/credentials.zig").CREDENTIAL_TARGET_INFORMATIONW;
-const CREDENTIALW = @import("../../security/credentials.zig").CREDENTIALW;
-const CRYPT_INTEGER_BLOB = @import("../../security/cryptography.zig").CRYPT_INTEGER_BLOB;
-const CYPHER_BLOCK = @import("../../system/password_management.zig").CYPHER_BLOCK;
-const FILETIME = @import("../../foundation.zig").FILETIME;
-const HANDLE = @import("../../foundation.zig").HANDLE;
-const HCERTSTORE = @import("../../security/cryptography.zig").HCERTSTORE;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const HWND = @import("../../foundation.zig").HWND;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../../foundation.zig").LARGE_INTEGER;
-const LIST_ENTRY = @import("../../system/kernel.zig").LIST_ENTRY;
-const LM_OWF_PASSWORD = @import("../../system/password_management.zig").LM_OWF_PASSWORD;
-const LPTHREAD_START_ROUTINE = @import("../../system/threading.zig").LPTHREAD_START_ROUTINE;
-const LUID = @import("../../foundation.zig").LUID;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
-const PSECURITY_DESCRIPTOR = @import("../../security.zig").PSECURITY_DESCRIPTOR;
-const PSID = @import("../../foundation.zig").PSID;
-const QUOTA_LIMITS = @import("../../security.zig").QUOTA_LIMITS;
-const SEC_WINNT_AUTH_IDENTITY_A = @import("../../system/rpc.zig").SEC_WINNT_AUTH_IDENTITY_A;
-const SEC_WINNT_AUTH_IDENTITY_W = @import("../../system/rpc.zig").SEC_WINNT_AUTH_IDENTITY_W;
-const SecHandle = @import("../../security/credentials.zig").SecHandle;
-const SECURITY_ATTRIBUTES = @import("../../security.zig").SECURITY_ATTRIBUTES;
-const SECURITY_IMPERSONATION_LEVEL = @import("../../security.zig").SECURITY_IMPERSONATION_LEVEL;
-const SID_NAME_USE = @import("../../security.zig").SID_NAME_USE;
-const STRING = @import("../../system/kernel.zig").STRING;
-const TOKEN_DEFAULT_DACL = @import("../../security.zig").TOKEN_DEFAULT_DACL;
-const TOKEN_DEVICE_CLAIMS = @import("../../security.zig").TOKEN_DEVICE_CLAIMS;
-const TOKEN_GROUPS = @import("../../security.zig").TOKEN_GROUPS;
-const TOKEN_OWNER = @import("../../security.zig").TOKEN_OWNER;
-const TOKEN_PRIMARY_GROUP = @import("../../security.zig").TOKEN_PRIMARY_GROUP;
-const TOKEN_PRIVILEGES = @import("../../security.zig").TOKEN_PRIVILEGES;
-const TOKEN_SOURCE = @import("../../security.zig").TOKEN_SOURCE;
-const TOKEN_USER = @import("../../security.zig").TOKEN_USER;
-const TOKEN_USER_CLAIMS = @import("../../security.zig").TOKEN_USER_CLAIMS;
-const UNICODE_STRING = @import("../../foundation.zig").UNICODE_STRING;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "ACCEPT_SECURITY_CONTEXT_FN")) { _ = ACCEPT_SECURITY_CONTEXT_FN; }
-    if (@hasDecl(@This(), "ACQUIRE_CREDENTIALS_HANDLE_FN_A")) { _ = ACQUIRE_CREDENTIALS_HANDLE_FN_A; }
-    if (@hasDecl(@This(), "ACQUIRE_CREDENTIALS_HANDLE_FN_W")) { _ = ACQUIRE_CREDENTIALS_HANDLE_FN_W; }
-    if (@hasDecl(@This(), "ADD_CREDENTIALS_FN_A")) { _ = ADD_CREDENTIALS_FN_A; }
-    if (@hasDecl(@This(), "ADD_CREDENTIALS_FN_W")) { _ = ADD_CREDENTIALS_FN_W; }
-    if (@hasDecl(@This(), "APPLY_CONTROL_TOKEN_FN")) { _ = APPLY_CONTROL_TOKEN_FN; }
-    if (@hasDecl(@This(), "CHANGE_PASSWORD_FN_A")) { _ = CHANGE_PASSWORD_FN_A; }
-    if (@hasDecl(@This(), "CHANGE_PASSWORD_FN_W")) { _ = CHANGE_PASSWORD_FN_W; }
-    if (@hasDecl(@This(), "COMPLETE_AUTH_TOKEN_FN")) { _ = COMPLETE_AUTH_TOKEN_FN; }
-    if (@hasDecl(@This(), "CredFreeCredentialsFn")) { _ = CredFreeCredentialsFn; }
-    if (@hasDecl(@This(), "CrediUnmarshalandDecodeStringFn")) { _ = CrediUnmarshalandDecodeStringFn; }
-    if (@hasDecl(@This(), "CredReadDomainCredentialsFn")) { _ = CredReadDomainCredentialsFn; }
-    if (@hasDecl(@This(), "CredReadFn")) { _ = CredReadFn; }
-    if (@hasDecl(@This(), "CredWriteFn")) { _ = CredWriteFn; }
-    if (@hasDecl(@This(), "DECRYPT_MESSAGE_FN")) { _ = DECRYPT_MESSAGE_FN; }
-    if (@hasDecl(@This(), "DELETE_SECURITY_CONTEXT_FN")) { _ = DELETE_SECURITY_CONTEXT_FN; }
-    if (@hasDecl(@This(), "ENCRYPT_MESSAGE_FN")) { _ = ENCRYPT_MESSAGE_FN; }
-    if (@hasDecl(@This(), "ENUMERATE_SECURITY_PACKAGES_FN_A")) { _ = ENUMERATE_SECURITY_PACKAGES_FN_A; }
-    if (@hasDecl(@This(), "ENUMERATE_SECURITY_PACKAGES_FN_W")) { _ = ENUMERATE_SECURITY_PACKAGES_FN_W; }
-    if (@hasDecl(@This(), "EXPORT_SECURITY_CONTEXT_FN")) { _ = EXPORT_SECURITY_CONTEXT_FN; }
-    if (@hasDecl(@This(), "FREE_CONTEXT_BUFFER_FN")) { _ = FREE_CONTEXT_BUFFER_FN; }
-    if (@hasDecl(@This(), "FREE_CREDENTIALS_HANDLE_FN")) { _ = FREE_CREDENTIALS_HANDLE_FN; }
-    if (@hasDecl(@This(), "IMPERSONATE_SECURITY_CONTEXT_FN")) { _ = IMPERSONATE_SECURITY_CONTEXT_FN; }
-    if (@hasDecl(@This(), "IMPORT_SECURITY_CONTEXT_FN_A")) { _ = IMPORT_SECURITY_CONTEXT_FN_A; }
-    if (@hasDecl(@This(), "IMPORT_SECURITY_CONTEXT_FN_W")) { _ = IMPORT_SECURITY_CONTEXT_FN_W; }
-    if (@hasDecl(@This(), "INIT_SECURITY_INTERFACE_A")) { _ = INIT_SECURITY_INTERFACE_A; }
-    if (@hasDecl(@This(), "INIT_SECURITY_INTERFACE_W")) { _ = INIT_SECURITY_INTERFACE_W; }
-    if (@hasDecl(@This(), "INITIALIZE_SECURITY_CONTEXT_FN_A")) { _ = INITIALIZE_SECURITY_CONTEXT_FN_A; }
-    if (@hasDecl(@This(), "INITIALIZE_SECURITY_CONTEXT_FN_W")) { _ = INITIALIZE_SECURITY_CONTEXT_FN_W; }
-    if (@hasDecl(@This(), "KspCompleteTokenFn")) { _ = KspCompleteTokenFn; }
-    if (@hasDecl(@This(), "KspDeleteContextFn")) { _ = KspDeleteContextFn; }
-    if (@hasDecl(@This(), "KspGetTokenFn")) { _ = KspGetTokenFn; }
-    if (@hasDecl(@This(), "KspInitContextFn")) { _ = KspInitContextFn; }
-    if (@hasDecl(@This(), "KspInitPackageFn")) { _ = KspInitPackageFn; }
-    if (@hasDecl(@This(), "KspMakeSignatureFn")) { _ = KspMakeSignatureFn; }
-    if (@hasDecl(@This(), "KspMapHandleFn")) { _ = KspMapHandleFn; }
-    if (@hasDecl(@This(), "KspQueryAttributesFn")) { _ = KspQueryAttributesFn; }
-    if (@hasDecl(@This(), "KspSealMessageFn")) { _ = KspSealMessageFn; }
-    if (@hasDecl(@This(), "KspSerializeAuthDataFn")) { _ = KspSerializeAuthDataFn; }
-    if (@hasDecl(@This(), "KspSetPagingModeFn")) { _ = KspSetPagingModeFn; }
-    if (@hasDecl(@This(), "KspUnsealMessageFn")) { _ = KspUnsealMessageFn; }
-    if (@hasDecl(@This(), "KspVerifySignatureFn")) { _ = KspVerifySignatureFn; }
-    if (@hasDecl(@This(), "LSA_AP_POST_LOGON_USER")) { _ = LSA_AP_POST_LOGON_USER; }
-    if (@hasDecl(@This(), "MAKE_SIGNATURE_FN")) { _ = MAKE_SIGNATURE_FN; }
-    if (@hasDecl(@This(), "PKSEC_CREATE_CONTEXT_LIST")) { _ = PKSEC_CREATE_CONTEXT_LIST; }
-    if (@hasDecl(@This(), "PKSEC_DEREFERENCE_LIST_ENTRY")) { _ = PKSEC_DEREFERENCE_LIST_ENTRY; }
-    if (@hasDecl(@This(), "PKSEC_INSERT_LIST_ENTRY")) { _ = PKSEC_INSERT_LIST_ENTRY; }
-    if (@hasDecl(@This(), "PKSEC_LOCATE_PKG_BY_ID")) { _ = PKSEC_LOCATE_PKG_BY_ID; }
-    if (@hasDecl(@This(), "PKSEC_REFERENCE_LIST_ENTRY")) { _ = PKSEC_REFERENCE_LIST_ENTRY; }
-    if (@hasDecl(@This(), "PKSEC_SERIALIZE_SCHANNEL_AUTH_DATA")) { _ = PKSEC_SERIALIZE_SCHANNEL_AUTH_DATA; }
-    if (@hasDecl(@This(), "PKSEC_SERIALIZE_WINNT_AUTH_DATA")) { _ = PKSEC_SERIALIZE_WINNT_AUTH_DATA; }
-    if (@hasDecl(@This(), "PLSA_ADD_CREDENTIAL")) { _ = PLSA_ADD_CREDENTIAL; }
-    if (@hasDecl(@This(), "PLSA_ALLOCATE_CLIENT_BUFFER")) { _ = PLSA_ALLOCATE_CLIENT_BUFFER; }
-    if (@hasDecl(@This(), "PLSA_ALLOCATE_LSA_HEAP")) { _ = PLSA_ALLOCATE_LSA_HEAP; }
-    if (@hasDecl(@This(), "PLSA_ALLOCATE_PRIVATE_HEAP")) { _ = PLSA_ALLOCATE_PRIVATE_HEAP; }
-    if (@hasDecl(@This(), "PLSA_ALLOCATE_SHARED_MEMORY")) { _ = PLSA_ALLOCATE_SHARED_MEMORY; }
-    if (@hasDecl(@This(), "PLSA_AP_CALL_PACKAGE")) { _ = PLSA_AP_CALL_PACKAGE; }
-    if (@hasDecl(@This(), "PLSA_AP_CALL_PACKAGE_PASSTHROUGH")) { _ = PLSA_AP_CALL_PACKAGE_PASSTHROUGH; }
-    if (@hasDecl(@This(), "PLSA_AP_INITIALIZE_PACKAGE")) { _ = PLSA_AP_INITIALIZE_PACKAGE; }
-    if (@hasDecl(@This(), "PLSA_AP_LOGON_TERMINATED")) { _ = PLSA_AP_LOGON_TERMINATED; }
-    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER")) { _ = PLSA_AP_LOGON_USER; }
-    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER_EX")) { _ = PLSA_AP_LOGON_USER_EX; }
-    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER_EX2")) { _ = PLSA_AP_LOGON_USER_EX2; }
-    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER_EX3")) { _ = PLSA_AP_LOGON_USER_EX3; }
-    if (@hasDecl(@This(), "PLSA_AP_POST_LOGON_USER_SURROGATE")) { _ = PLSA_AP_POST_LOGON_USER_SURROGATE; }
-    if (@hasDecl(@This(), "PLSA_AP_PRE_LOGON_USER_SURROGATE")) { _ = PLSA_AP_PRE_LOGON_USER_SURROGATE; }
-    if (@hasDecl(@This(), "PLSA_AUDIT_ACCOUNT_LOGON")) { _ = PLSA_AUDIT_ACCOUNT_LOGON; }
-    if (@hasDecl(@This(), "PLSA_AUDIT_LOGON")) { _ = PLSA_AUDIT_LOGON; }
-    if (@hasDecl(@This(), "PLSA_AUDIT_LOGON_EX")) { _ = PLSA_AUDIT_LOGON_EX; }
-    if (@hasDecl(@This(), "PLSA_CALL_PACKAGE")) { _ = PLSA_CALL_PACKAGE; }
-    if (@hasDecl(@This(), "PLSA_CALL_PACKAGE_PASSTHROUGH")) { _ = PLSA_CALL_PACKAGE_PASSTHROUGH; }
-    if (@hasDecl(@This(), "PLSA_CALL_PACKAGEEX")) { _ = PLSA_CALL_PACKAGEEX; }
-    if (@hasDecl(@This(), "PLSA_CALLBACK_FUNCTION")) { _ = PLSA_CALLBACK_FUNCTION; }
-    if (@hasDecl(@This(), "PLSA_CANCEL_NOTIFICATION")) { _ = PLSA_CANCEL_NOTIFICATION; }
-    if (@hasDecl(@This(), "PLSA_CHECK_PROTECTED_USER_BY_TOKEN")) { _ = PLSA_CHECK_PROTECTED_USER_BY_TOKEN; }
-    if (@hasDecl(@This(), "PLSA_CLIENT_CALLBACK")) { _ = PLSA_CLIENT_CALLBACK; }
-    if (@hasDecl(@This(), "PLSA_CLOSE_SAM_USER")) { _ = PLSA_CLOSE_SAM_USER; }
-    if (@hasDecl(@This(), "PLSA_CONVERT_AUTH_DATA_TO_TOKEN")) { _ = PLSA_CONVERT_AUTH_DATA_TO_TOKEN; }
-    if (@hasDecl(@This(), "PLSA_COPY_FROM_CLIENT_BUFFER")) { _ = PLSA_COPY_FROM_CLIENT_BUFFER; }
-    if (@hasDecl(@This(), "PLSA_COPY_TO_CLIENT_BUFFER")) { _ = PLSA_COPY_TO_CLIENT_BUFFER; }
-    if (@hasDecl(@This(), "PLSA_CRACK_SINGLE_NAME")) { _ = PLSA_CRACK_SINGLE_NAME; }
-    if (@hasDecl(@This(), "PLSA_CREATE_LOGON_SESSION")) { _ = PLSA_CREATE_LOGON_SESSION; }
-    if (@hasDecl(@This(), "PLSA_CREATE_SHARED_MEMORY")) { _ = PLSA_CREATE_SHARED_MEMORY; }
-    if (@hasDecl(@This(), "PLSA_CREATE_THREAD")) { _ = PLSA_CREATE_THREAD; }
-    if (@hasDecl(@This(), "PLSA_CREATE_TOKEN")) { _ = PLSA_CREATE_TOKEN; }
-    if (@hasDecl(@This(), "PLSA_CREATE_TOKEN_EX")) { _ = PLSA_CREATE_TOKEN_EX; }
-    if (@hasDecl(@This(), "PLSA_DELETE_CREDENTIAL")) { _ = PLSA_DELETE_CREDENTIAL; }
-    if (@hasDecl(@This(), "PLSA_DELETE_LOGON_SESSION")) { _ = PLSA_DELETE_LOGON_SESSION; }
-    if (@hasDecl(@This(), "PLSA_DELETE_SHARED_MEMORY")) { _ = PLSA_DELETE_SHARED_MEMORY; }
-    if (@hasDecl(@This(), "PLSA_DUPLICATE_HANDLE")) { _ = PLSA_DUPLICATE_HANDLE; }
-    if (@hasDecl(@This(), "PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN")) { _ = PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN; }
-    if (@hasDecl(@This(), "PLSA_FREE_CLIENT_BUFFER")) { _ = PLSA_FREE_CLIENT_BUFFER; }
-    if (@hasDecl(@This(), "PLSA_FREE_LSA_HEAP")) { _ = PLSA_FREE_LSA_HEAP; }
-    if (@hasDecl(@This(), "PLSA_FREE_PRIVATE_HEAP")) { _ = PLSA_FREE_PRIVATE_HEAP; }
-    if (@hasDecl(@This(), "PLSA_FREE_SHARED_MEMORY")) { _ = PLSA_FREE_SHARED_MEMORY; }
-    if (@hasDecl(@This(), "PLSA_GET_APP_MODE_INFO")) { _ = PLSA_GET_APP_MODE_INFO; }
-    if (@hasDecl(@This(), "PLSA_GET_AUTH_DATA_FOR_USER")) { _ = PLSA_GET_AUTH_DATA_FOR_USER; }
-    if (@hasDecl(@This(), "PLSA_GET_CALL_INFO")) { _ = PLSA_GET_CALL_INFO; }
-    if (@hasDecl(@This(), "PLSA_GET_CLIENT_INFO")) { _ = PLSA_GET_CLIENT_INFO; }
-    if (@hasDecl(@This(), "PLSA_GET_CREDENTIALS")) { _ = PLSA_GET_CREDENTIALS; }
-    if (@hasDecl(@This(), "PLSA_GET_EXTENDED_CALL_FLAGS")) { _ = PLSA_GET_EXTENDED_CALL_FLAGS; }
-    if (@hasDecl(@This(), "PLSA_GET_SERVICE_ACCOUNT_PASSWORD")) { _ = PLSA_GET_SERVICE_ACCOUNT_PASSWORD; }
-    if (@hasDecl(@This(), "PLSA_GET_USER_AUTH_DATA")) { _ = PLSA_GET_USER_AUTH_DATA; }
-    if (@hasDecl(@This(), "PLSA_GET_USER_CREDENTIALS")) { _ = PLSA_GET_USER_CREDENTIALS; }
-    if (@hasDecl(@This(), "PLSA_IMPERSONATE_CLIENT")) { _ = PLSA_IMPERSONATE_CLIENT; }
-    if (@hasDecl(@This(), "PLSA_LOCATE_PKG_BY_ID")) { _ = PLSA_LOCATE_PKG_BY_ID; }
-    if (@hasDecl(@This(), "PLSA_MAP_BUFFER")) { _ = PLSA_MAP_BUFFER; }
-    if (@hasDecl(@This(), "PLSA_OPEN_SAM_USER")) { _ = PLSA_OPEN_SAM_USER; }
-    if (@hasDecl(@This(), "PLSA_OPEN_TOKEN_BY_LOGON_ID")) { _ = PLSA_OPEN_TOKEN_BY_LOGON_ID; }
-    if (@hasDecl(@This(), "PLSA_PROTECT_MEMORY")) { _ = PLSA_PROTECT_MEMORY; }
-    if (@hasDecl(@This(), "PLSA_QUERY_CLIENT_REQUEST")) { _ = PLSA_QUERY_CLIENT_REQUEST; }
-    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_CALLBACK")) { _ = PLSA_REDIRECTED_LOGON_CALLBACK; }
-    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK")) { _ = PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK; }
-    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS")) { _ = PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS; }
-    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_GET_SUPP_CREDS")) { _ = PLSA_REDIRECTED_LOGON_GET_SUPP_CREDS; }
-    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_INIT")) { _ = PLSA_REDIRECTED_LOGON_INIT; }
-    if (@hasDecl(@This(), "PLSA_REGISTER_CALLBACK")) { _ = PLSA_REGISTER_CALLBACK; }
-    if (@hasDecl(@This(), "PLSA_REGISTER_NOTIFICATION")) { _ = PLSA_REGISTER_NOTIFICATION; }
-    if (@hasDecl(@This(), "PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS")) { _ = PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS; }
-    if (@hasDecl(@This(), "PLSA_SET_APP_MODE_INFO")) { _ = PLSA_SET_APP_MODE_INFO; }
-    if (@hasDecl(@This(), "PLSA_UNLOAD_PACKAGE")) { _ = PLSA_UNLOAD_PACKAGE; }
-    if (@hasDecl(@This(), "PLSA_UPDATE_PRIMARY_CREDENTIALS")) { _ = PLSA_UPDATE_PRIMARY_CREDENTIALS; }
-    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE")) { _ = PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE; }
-    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE")) { _ = PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE; }
-    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE")) { _ = PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE; }
-    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE")) { _ = PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE; }
-    if (@hasDecl(@This(), "PSAM_INIT_NOTIFICATION_ROUTINE")) { _ = PSAM_INIT_NOTIFICATION_ROUTINE; }
-    if (@hasDecl(@This(), "PSAM_PASSWORD_FILTER_ROUTINE")) { _ = PSAM_PASSWORD_FILTER_ROUTINE; }
-    if (@hasDecl(@This(), "PSAM_PASSWORD_NOTIFICATION_ROUTINE")) { _ = PSAM_PASSWORD_NOTIFICATION_ROUTINE; }
-    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_EX_FN_A")) { _ = QUERY_CONTEXT_ATTRIBUTES_EX_FN_A; }
-    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_EX_FN_W")) { _ = QUERY_CONTEXT_ATTRIBUTES_EX_FN_W; }
-    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_FN_A")) { _ = QUERY_CONTEXT_ATTRIBUTES_FN_A; }
-    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_FN_W")) { _ = QUERY_CONTEXT_ATTRIBUTES_FN_W; }
-    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A")) { _ = QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A; }
-    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W")) { _ = QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W; }
-    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_FN_A")) { _ = QUERY_CREDENTIALS_ATTRIBUTES_FN_A; }
-    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_FN_W")) { _ = QUERY_CREDENTIALS_ATTRIBUTES_FN_W; }
-    if (@hasDecl(@This(), "QUERY_SECURITY_CONTEXT_TOKEN_FN")) { _ = QUERY_SECURITY_CONTEXT_TOKEN_FN; }
-    if (@hasDecl(@This(), "QUERY_SECURITY_PACKAGE_INFO_FN_A")) { _ = QUERY_SECURITY_PACKAGE_INFO_FN_A; }
-    if (@hasDecl(@This(), "QUERY_SECURITY_PACKAGE_INFO_FN_W")) { _ = QUERY_SECURITY_PACKAGE_INFO_FN_W; }
-    if (@hasDecl(@This(), "REVERT_SECURITY_CONTEXT_FN")) { _ = REVERT_SECURITY_CONTEXT_FN; }
-    if (@hasDecl(@This(), "SEC_GET_KEY_FN")) { _ = SEC_GET_KEY_FN; }
-    if (@hasDecl(@This(), "SET_CONTEXT_ATTRIBUTES_FN_A")) { _ = SET_CONTEXT_ATTRIBUTES_FN_A; }
-    if (@hasDecl(@This(), "SET_CONTEXT_ATTRIBUTES_FN_W")) { _ = SET_CONTEXT_ATTRIBUTES_FN_W; }
-    if (@hasDecl(@This(), "SET_CREDENTIALS_ATTRIBUTES_FN_A")) { _ = SET_CREDENTIALS_ATTRIBUTES_FN_A; }
-    if (@hasDecl(@This(), "SET_CREDENTIALS_ATTRIBUTES_FN_W")) { _ = SET_CREDENTIALS_ATTRIBUTES_FN_W; }
-    if (@hasDecl(@This(), "SpAcceptCredentialsFn")) { _ = SpAcceptCredentialsFn; }
-    if (@hasDecl(@This(), "SpAcceptLsaModeContextFn")) { _ = SpAcceptLsaModeContextFn; }
-    if (@hasDecl(@This(), "SpAcquireCredentialsHandleFn")) { _ = SpAcquireCredentialsHandleFn; }
-    if (@hasDecl(@This(), "SpAddCredentialsFn")) { _ = SpAddCredentialsFn; }
-    if (@hasDecl(@This(), "SpApplyControlTokenFn")) { _ = SpApplyControlTokenFn; }
-    if (@hasDecl(@This(), "SpChangeAccountPasswordFn")) { _ = SpChangeAccountPasswordFn; }
-    if (@hasDecl(@This(), "SpCompleteAuthTokenFn")) { _ = SpCompleteAuthTokenFn; }
-    if (@hasDecl(@This(), "SpDeleteContextFn")) { _ = SpDeleteContextFn; }
-    if (@hasDecl(@This(), "SpDeleteCredentialsFn")) { _ = SpDeleteCredentialsFn; }
-    if (@hasDecl(@This(), "SpExchangeMetaDataFn")) { _ = SpExchangeMetaDataFn; }
-    if (@hasDecl(@This(), "SpExportSecurityContextFn")) { _ = SpExportSecurityContextFn; }
-    if (@hasDecl(@This(), "SpFormatCredentialsFn")) { _ = SpFormatCredentialsFn; }
-    if (@hasDecl(@This(), "SpFreeCredentialsHandleFn")) { _ = SpFreeCredentialsHandleFn; }
-    if (@hasDecl(@This(), "SpGetContextTokenFn")) { _ = SpGetContextTokenFn; }
-    if (@hasDecl(@This(), "SpGetCredentialsFn")) { _ = SpGetCredentialsFn; }
-    if (@hasDecl(@This(), "SpGetCredUIContextFn")) { _ = SpGetCredUIContextFn; }
-    if (@hasDecl(@This(), "SpGetExtendedInformationFn")) { _ = SpGetExtendedInformationFn; }
-    if (@hasDecl(@This(), "SpGetInfoFn")) { _ = SpGetInfoFn; }
-    if (@hasDecl(@This(), "SpGetRemoteCredGuardLogonBufferFn")) { _ = SpGetRemoteCredGuardLogonBufferFn; }
-    if (@hasDecl(@This(), "SpGetRemoteCredGuardSupplementalCredsFn")) { _ = SpGetRemoteCredGuardSupplementalCredsFn; }
-    if (@hasDecl(@This(), "SpGetTbalSupplementalCredsFn")) { _ = SpGetTbalSupplementalCredsFn; }
-    if (@hasDecl(@This(), "SpGetUserInfoFn")) { _ = SpGetUserInfoFn; }
-    if (@hasDecl(@This(), "SpImportSecurityContextFn")) { _ = SpImportSecurityContextFn; }
-    if (@hasDecl(@This(), "SpInitializeFn")) { _ = SpInitializeFn; }
-    if (@hasDecl(@This(), "SpInitLsaModeContextFn")) { _ = SpInitLsaModeContextFn; }
-    if (@hasDecl(@This(), "SpInitUserModeContextFn")) { _ = SpInitUserModeContextFn; }
-    if (@hasDecl(@This(), "SpInstanceInitFn")) { _ = SpInstanceInitFn; }
-    if (@hasDecl(@This(), "SpLsaModeInitializeFn")) { _ = SpLsaModeInitializeFn; }
-    if (@hasDecl(@This(), "SpMakeSignatureFn")) { _ = SpMakeSignatureFn; }
-    if (@hasDecl(@This(), "SpMarshalAttributeDataFn")) { _ = SpMarshalAttributeDataFn; }
-    if (@hasDecl(@This(), "SpMarshallSupplementalCredsFn")) { _ = SpMarshallSupplementalCredsFn; }
-    if (@hasDecl(@This(), "SpQueryContextAttributesFn")) { _ = SpQueryContextAttributesFn; }
-    if (@hasDecl(@This(), "SpQueryCredentialsAttributesFn")) { _ = SpQueryCredentialsAttributesFn; }
-    if (@hasDecl(@This(), "SpQueryMetaDataFn")) { _ = SpQueryMetaDataFn; }
-    if (@hasDecl(@This(), "SpSaveCredentialsFn")) { _ = SpSaveCredentialsFn; }
-    if (@hasDecl(@This(), "SpSealMessageFn")) { _ = SpSealMessageFn; }
-    if (@hasDecl(@This(), "SpSetContextAttributesFn")) { _ = SpSetContextAttributesFn; }
-    if (@hasDecl(@This(), "SpSetCredentialsAttributesFn")) { _ = SpSetCredentialsAttributesFn; }
-    if (@hasDecl(@This(), "SpSetExtendedInformationFn")) { _ = SpSetExtendedInformationFn; }
-    if (@hasDecl(@This(), "SpShutdownFn")) { _ = SpShutdownFn; }
-    if (@hasDecl(@This(), "SpUnsealMessageFn")) { _ = SpUnsealMessageFn; }
-    if (@hasDecl(@This(), "SpUpdateCredentialsFn")) { _ = SpUpdateCredentialsFn; }
-    if (@hasDecl(@This(), "SpUserModeInitializeFn")) { _ = SpUserModeInitializeFn; }
-    if (@hasDecl(@This(), "SpValidateTargetInfoFn")) { _ = SpValidateTargetInfoFn; }
-    if (@hasDecl(@This(), "SpVerifySignatureFn")) { _ = SpVerifySignatureFn; }
-    if (@hasDecl(@This(), "SSL_CRACK_CERTIFICATE_FN")) { _ = SSL_CRACK_CERTIFICATE_FN; }
-    if (@hasDecl(@This(), "SSL_EMPTY_CACHE_FN_A")) { _ = SSL_EMPTY_CACHE_FN_A; }
-    if (@hasDecl(@This(), "SSL_EMPTY_CACHE_FN_W")) { _ = SSL_EMPTY_CACHE_FN_W; }
-    if (@hasDecl(@This(), "SSL_FREE_CERTIFICATE_FN")) { _ = SSL_FREE_CERTIFICATE_FN; }
-    if (@hasDecl(@This(), "SslGetExtensionsFn")) { _ = SslGetExtensionsFn; }
-    if (@hasDecl(@This(), "SslGetServerIdentityFn")) { _ = SslGetServerIdentityFn; }
-    if (@hasDecl(@This(), "VERIFY_SIGNATURE_FN")) { _ = VERIFY_SIGNATURE_FN; }
+    if (@hasDecl(@This(), "ACCEPT_SECURITY_CONTEXT_FN")) {
+        _ = ACCEPT_SECURITY_CONTEXT_FN;
+    }
+    if (@hasDecl(@This(), "ACQUIRE_CREDENTIALS_HANDLE_FN_A")) {
+        _ = ACQUIRE_CREDENTIALS_HANDLE_FN_A;
+    }
+    if (@hasDecl(@This(), "ACQUIRE_CREDENTIALS_HANDLE_FN_W")) {
+        _ = ACQUIRE_CREDENTIALS_HANDLE_FN_W;
+    }
+    if (@hasDecl(@This(), "ADD_CREDENTIALS_FN_A")) {
+        _ = ADD_CREDENTIALS_FN_A;
+    }
+    if (@hasDecl(@This(), "ADD_CREDENTIALS_FN_W")) {
+        _ = ADD_CREDENTIALS_FN_W;
+    }
+    if (@hasDecl(@This(), "APPLY_CONTROL_TOKEN_FN")) {
+        _ = APPLY_CONTROL_TOKEN_FN;
+    }
+    if (@hasDecl(@This(), "CHANGE_PASSWORD_FN_A")) {
+        _ = CHANGE_PASSWORD_FN_A;
+    }
+    if (@hasDecl(@This(), "CHANGE_PASSWORD_FN_W")) {
+        _ = CHANGE_PASSWORD_FN_W;
+    }
+    if (@hasDecl(@This(), "COMPLETE_AUTH_TOKEN_FN")) {
+        _ = COMPLETE_AUTH_TOKEN_FN;
+    }
+    if (@hasDecl(@This(), "CredFreeCredentialsFn")) {
+        _ = CredFreeCredentialsFn;
+    }
+    if (@hasDecl(@This(), "CrediUnmarshalandDecodeStringFn")) {
+        _ = CrediUnmarshalandDecodeStringFn;
+    }
+    if (@hasDecl(@This(), "CredReadDomainCredentialsFn")) {
+        _ = CredReadDomainCredentialsFn;
+    }
+    if (@hasDecl(@This(), "CredReadFn")) {
+        _ = CredReadFn;
+    }
+    if (@hasDecl(@This(), "CredWriteFn")) {
+        _ = CredWriteFn;
+    }
+    if (@hasDecl(@This(), "DECRYPT_MESSAGE_FN")) {
+        _ = DECRYPT_MESSAGE_FN;
+    }
+    if (@hasDecl(@This(), "DELETE_SECURITY_CONTEXT_FN")) {
+        _ = DELETE_SECURITY_CONTEXT_FN;
+    }
+    if (@hasDecl(@This(), "ENCRYPT_MESSAGE_FN")) {
+        _ = ENCRYPT_MESSAGE_FN;
+    }
+    if (@hasDecl(@This(), "ENUMERATE_SECURITY_PACKAGES_FN_A")) {
+        _ = ENUMERATE_SECURITY_PACKAGES_FN_A;
+    }
+    if (@hasDecl(@This(), "ENUMERATE_SECURITY_PACKAGES_FN_W")) {
+        _ = ENUMERATE_SECURITY_PACKAGES_FN_W;
+    }
+    if (@hasDecl(@This(), "EXPORT_SECURITY_CONTEXT_FN")) {
+        _ = EXPORT_SECURITY_CONTEXT_FN;
+    }
+    if (@hasDecl(@This(), "FREE_CONTEXT_BUFFER_FN")) {
+        _ = FREE_CONTEXT_BUFFER_FN;
+    }
+    if (@hasDecl(@This(), "FREE_CREDENTIALS_HANDLE_FN")) {
+        _ = FREE_CREDENTIALS_HANDLE_FN;
+    }
+    if (@hasDecl(@This(), "IMPERSONATE_SECURITY_CONTEXT_FN")) {
+        _ = IMPERSONATE_SECURITY_CONTEXT_FN;
+    }
+    if (@hasDecl(@This(), "IMPORT_SECURITY_CONTEXT_FN_A")) {
+        _ = IMPORT_SECURITY_CONTEXT_FN_A;
+    }
+    if (@hasDecl(@This(), "IMPORT_SECURITY_CONTEXT_FN_W")) {
+        _ = IMPORT_SECURITY_CONTEXT_FN_W;
+    }
+    if (@hasDecl(@This(), "INIT_SECURITY_INTERFACE_A")) {
+        _ = INIT_SECURITY_INTERFACE_A;
+    }
+    if (@hasDecl(@This(), "INIT_SECURITY_INTERFACE_W")) {
+        _ = INIT_SECURITY_INTERFACE_W;
+    }
+    if (@hasDecl(@This(), "INITIALIZE_SECURITY_CONTEXT_FN_A")) {
+        _ = INITIALIZE_SECURITY_CONTEXT_FN_A;
+    }
+    if (@hasDecl(@This(), "INITIALIZE_SECURITY_CONTEXT_FN_W")) {
+        _ = INITIALIZE_SECURITY_CONTEXT_FN_W;
+    }
+    if (@hasDecl(@This(), "KspCompleteTokenFn")) {
+        _ = KspCompleteTokenFn;
+    }
+    if (@hasDecl(@This(), "KspDeleteContextFn")) {
+        _ = KspDeleteContextFn;
+    }
+    if (@hasDecl(@This(), "KspGetTokenFn")) {
+        _ = KspGetTokenFn;
+    }
+    if (@hasDecl(@This(), "KspInitContextFn")) {
+        _ = KspInitContextFn;
+    }
+    if (@hasDecl(@This(), "KspInitPackageFn")) {
+        _ = KspInitPackageFn;
+    }
+    if (@hasDecl(@This(), "KspMakeSignatureFn")) {
+        _ = KspMakeSignatureFn;
+    }
+    if (@hasDecl(@This(), "KspMapHandleFn")) {
+        _ = KspMapHandleFn;
+    }
+    if (@hasDecl(@This(), "KspQueryAttributesFn")) {
+        _ = KspQueryAttributesFn;
+    }
+    if (@hasDecl(@This(), "KspSealMessageFn")) {
+        _ = KspSealMessageFn;
+    }
+    if (@hasDecl(@This(), "KspSerializeAuthDataFn")) {
+        _ = KspSerializeAuthDataFn;
+    }
+    if (@hasDecl(@This(), "KspSetPagingModeFn")) {
+        _ = KspSetPagingModeFn;
+    }
+    if (@hasDecl(@This(), "KspUnsealMessageFn")) {
+        _ = KspUnsealMessageFn;
+    }
+    if (@hasDecl(@This(), "KspVerifySignatureFn")) {
+        _ = KspVerifySignatureFn;
+    }
+    if (@hasDecl(@This(), "LSA_AP_POST_LOGON_USER")) {
+        _ = LSA_AP_POST_LOGON_USER;
+    }
+    if (@hasDecl(@This(), "MAKE_SIGNATURE_FN")) {
+        _ = MAKE_SIGNATURE_FN;
+    }
+    if (@hasDecl(@This(), "PKSEC_CREATE_CONTEXT_LIST")) {
+        _ = PKSEC_CREATE_CONTEXT_LIST;
+    }
+    if (@hasDecl(@This(), "PKSEC_DEREFERENCE_LIST_ENTRY")) {
+        _ = PKSEC_DEREFERENCE_LIST_ENTRY;
+    }
+    if (@hasDecl(@This(), "PKSEC_INSERT_LIST_ENTRY")) {
+        _ = PKSEC_INSERT_LIST_ENTRY;
+    }
+    if (@hasDecl(@This(), "PKSEC_LOCATE_PKG_BY_ID")) {
+        _ = PKSEC_LOCATE_PKG_BY_ID;
+    }
+    if (@hasDecl(@This(), "PKSEC_REFERENCE_LIST_ENTRY")) {
+        _ = PKSEC_REFERENCE_LIST_ENTRY;
+    }
+    if (@hasDecl(@This(), "PKSEC_SERIALIZE_SCHANNEL_AUTH_DATA")) {
+        _ = PKSEC_SERIALIZE_SCHANNEL_AUTH_DATA;
+    }
+    if (@hasDecl(@This(), "PKSEC_SERIALIZE_WINNT_AUTH_DATA")) {
+        _ = PKSEC_SERIALIZE_WINNT_AUTH_DATA;
+    }
+    if (@hasDecl(@This(), "PLSA_ADD_CREDENTIAL")) {
+        _ = PLSA_ADD_CREDENTIAL;
+    }
+    if (@hasDecl(@This(), "PLSA_ALLOCATE_CLIENT_BUFFER")) {
+        _ = PLSA_ALLOCATE_CLIENT_BUFFER;
+    }
+    if (@hasDecl(@This(), "PLSA_ALLOCATE_LSA_HEAP")) {
+        _ = PLSA_ALLOCATE_LSA_HEAP;
+    }
+    if (@hasDecl(@This(), "PLSA_ALLOCATE_PRIVATE_HEAP")) {
+        _ = PLSA_ALLOCATE_PRIVATE_HEAP;
+    }
+    if (@hasDecl(@This(), "PLSA_ALLOCATE_SHARED_MEMORY")) {
+        _ = PLSA_ALLOCATE_SHARED_MEMORY;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_CALL_PACKAGE")) {
+        _ = PLSA_AP_CALL_PACKAGE;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_CALL_PACKAGE_PASSTHROUGH")) {
+        _ = PLSA_AP_CALL_PACKAGE_PASSTHROUGH;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_INITIALIZE_PACKAGE")) {
+        _ = PLSA_AP_INITIALIZE_PACKAGE;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_LOGON_TERMINATED")) {
+        _ = PLSA_AP_LOGON_TERMINATED;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER")) {
+        _ = PLSA_AP_LOGON_USER;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER_EX")) {
+        _ = PLSA_AP_LOGON_USER_EX;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER_EX2")) {
+        _ = PLSA_AP_LOGON_USER_EX2;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_LOGON_USER_EX3")) {
+        _ = PLSA_AP_LOGON_USER_EX3;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_POST_LOGON_USER_SURROGATE")) {
+        _ = PLSA_AP_POST_LOGON_USER_SURROGATE;
+    }
+    if (@hasDecl(@This(), "PLSA_AP_PRE_LOGON_USER_SURROGATE")) {
+        _ = PLSA_AP_PRE_LOGON_USER_SURROGATE;
+    }
+    if (@hasDecl(@This(), "PLSA_AUDIT_ACCOUNT_LOGON")) {
+        _ = PLSA_AUDIT_ACCOUNT_LOGON;
+    }
+    if (@hasDecl(@This(), "PLSA_AUDIT_LOGON")) {
+        _ = PLSA_AUDIT_LOGON;
+    }
+    if (@hasDecl(@This(), "PLSA_AUDIT_LOGON_EX")) {
+        _ = PLSA_AUDIT_LOGON_EX;
+    }
+    if (@hasDecl(@This(), "PLSA_CALL_PACKAGE")) {
+        _ = PLSA_CALL_PACKAGE;
+    }
+    if (@hasDecl(@This(), "PLSA_CALL_PACKAGE_PASSTHROUGH")) {
+        _ = PLSA_CALL_PACKAGE_PASSTHROUGH;
+    }
+    if (@hasDecl(@This(), "PLSA_CALL_PACKAGEEX")) {
+        _ = PLSA_CALL_PACKAGEEX;
+    }
+    if (@hasDecl(@This(), "PLSA_CALLBACK_FUNCTION")) {
+        _ = PLSA_CALLBACK_FUNCTION;
+    }
+    if (@hasDecl(@This(), "PLSA_CANCEL_NOTIFICATION")) {
+        _ = PLSA_CANCEL_NOTIFICATION;
+    }
+    if (@hasDecl(@This(), "PLSA_CHECK_PROTECTED_USER_BY_TOKEN")) {
+        _ = PLSA_CHECK_PROTECTED_USER_BY_TOKEN;
+    }
+    if (@hasDecl(@This(), "PLSA_CLIENT_CALLBACK")) {
+        _ = PLSA_CLIENT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PLSA_CLOSE_SAM_USER")) {
+        _ = PLSA_CLOSE_SAM_USER;
+    }
+    if (@hasDecl(@This(), "PLSA_CONVERT_AUTH_DATA_TO_TOKEN")) {
+        _ = PLSA_CONVERT_AUTH_DATA_TO_TOKEN;
+    }
+    if (@hasDecl(@This(), "PLSA_COPY_FROM_CLIENT_BUFFER")) {
+        _ = PLSA_COPY_FROM_CLIENT_BUFFER;
+    }
+    if (@hasDecl(@This(), "PLSA_COPY_TO_CLIENT_BUFFER")) {
+        _ = PLSA_COPY_TO_CLIENT_BUFFER;
+    }
+    if (@hasDecl(@This(), "PLSA_CRACK_SINGLE_NAME")) {
+        _ = PLSA_CRACK_SINGLE_NAME;
+    }
+    if (@hasDecl(@This(), "PLSA_CREATE_LOGON_SESSION")) {
+        _ = PLSA_CREATE_LOGON_SESSION;
+    }
+    if (@hasDecl(@This(), "PLSA_CREATE_SHARED_MEMORY")) {
+        _ = PLSA_CREATE_SHARED_MEMORY;
+    }
+    if (@hasDecl(@This(), "PLSA_CREATE_THREAD")) {
+        _ = PLSA_CREATE_THREAD;
+    }
+    if (@hasDecl(@This(), "PLSA_CREATE_TOKEN")) {
+        _ = PLSA_CREATE_TOKEN;
+    }
+    if (@hasDecl(@This(), "PLSA_CREATE_TOKEN_EX")) {
+        _ = PLSA_CREATE_TOKEN_EX;
+    }
+    if (@hasDecl(@This(), "PLSA_DELETE_CREDENTIAL")) {
+        _ = PLSA_DELETE_CREDENTIAL;
+    }
+    if (@hasDecl(@This(), "PLSA_DELETE_LOGON_SESSION")) {
+        _ = PLSA_DELETE_LOGON_SESSION;
+    }
+    if (@hasDecl(@This(), "PLSA_DELETE_SHARED_MEMORY")) {
+        _ = PLSA_DELETE_SHARED_MEMORY;
+    }
+    if (@hasDecl(@This(), "PLSA_DUPLICATE_HANDLE")) {
+        _ = PLSA_DUPLICATE_HANDLE;
+    }
+    if (@hasDecl(@This(), "PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN")) {
+        _ = PLSA_EXPAND_AUTH_DATA_FOR_DOMAIN;
+    }
+    if (@hasDecl(@This(), "PLSA_FREE_CLIENT_BUFFER")) {
+        _ = PLSA_FREE_CLIENT_BUFFER;
+    }
+    if (@hasDecl(@This(), "PLSA_FREE_LSA_HEAP")) {
+        _ = PLSA_FREE_LSA_HEAP;
+    }
+    if (@hasDecl(@This(), "PLSA_FREE_PRIVATE_HEAP")) {
+        _ = PLSA_FREE_PRIVATE_HEAP;
+    }
+    if (@hasDecl(@This(), "PLSA_FREE_SHARED_MEMORY")) {
+        _ = PLSA_FREE_SHARED_MEMORY;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_APP_MODE_INFO")) {
+        _ = PLSA_GET_APP_MODE_INFO;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_AUTH_DATA_FOR_USER")) {
+        _ = PLSA_GET_AUTH_DATA_FOR_USER;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_CALL_INFO")) {
+        _ = PLSA_GET_CALL_INFO;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_CLIENT_INFO")) {
+        _ = PLSA_GET_CLIENT_INFO;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_CREDENTIALS")) {
+        _ = PLSA_GET_CREDENTIALS;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_EXTENDED_CALL_FLAGS")) {
+        _ = PLSA_GET_EXTENDED_CALL_FLAGS;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_SERVICE_ACCOUNT_PASSWORD")) {
+        _ = PLSA_GET_SERVICE_ACCOUNT_PASSWORD;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_USER_AUTH_DATA")) {
+        _ = PLSA_GET_USER_AUTH_DATA;
+    }
+    if (@hasDecl(@This(), "PLSA_GET_USER_CREDENTIALS")) {
+        _ = PLSA_GET_USER_CREDENTIALS;
+    }
+    if (@hasDecl(@This(), "PLSA_IMPERSONATE_CLIENT")) {
+        _ = PLSA_IMPERSONATE_CLIENT;
+    }
+    if (@hasDecl(@This(), "PLSA_LOCATE_PKG_BY_ID")) {
+        _ = PLSA_LOCATE_PKG_BY_ID;
+    }
+    if (@hasDecl(@This(), "PLSA_MAP_BUFFER")) {
+        _ = PLSA_MAP_BUFFER;
+    }
+    if (@hasDecl(@This(), "PLSA_OPEN_SAM_USER")) {
+        _ = PLSA_OPEN_SAM_USER;
+    }
+    if (@hasDecl(@This(), "PLSA_OPEN_TOKEN_BY_LOGON_ID")) {
+        _ = PLSA_OPEN_TOKEN_BY_LOGON_ID;
+    }
+    if (@hasDecl(@This(), "PLSA_PROTECT_MEMORY")) {
+        _ = PLSA_PROTECT_MEMORY;
+    }
+    if (@hasDecl(@This(), "PLSA_QUERY_CLIENT_REQUEST")) {
+        _ = PLSA_QUERY_CLIENT_REQUEST;
+    }
+    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_CALLBACK")) {
+        _ = PLSA_REDIRECTED_LOGON_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK")) {
+        _ = PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS")) {
+        _ = PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS;
+    }
+    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_GET_SUPP_CREDS")) {
+        _ = PLSA_REDIRECTED_LOGON_GET_SUPP_CREDS;
+    }
+    if (@hasDecl(@This(), "PLSA_REDIRECTED_LOGON_INIT")) {
+        _ = PLSA_REDIRECTED_LOGON_INIT;
+    }
+    if (@hasDecl(@This(), "PLSA_REGISTER_CALLBACK")) {
+        _ = PLSA_REGISTER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PLSA_REGISTER_NOTIFICATION")) {
+        _ = PLSA_REGISTER_NOTIFICATION;
+    }
+    if (@hasDecl(@This(), "PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS")) {
+        _ = PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS;
+    }
+    if (@hasDecl(@This(), "PLSA_SET_APP_MODE_INFO")) {
+        _ = PLSA_SET_APP_MODE_INFO;
+    }
+    if (@hasDecl(@This(), "PLSA_UNLOAD_PACKAGE")) {
+        _ = PLSA_UNLOAD_PACKAGE;
+    }
+    if (@hasDecl(@This(), "PLSA_UPDATE_PRIMARY_CREDENTIALS")) {
+        _ = PLSA_UPDATE_PRIMARY_CREDENTIALS;
+    }
+    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE")) {
+        _ = PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE")) {
+        _ = PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE")) {
+        _ = PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE")) {
+        _ = PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSAM_INIT_NOTIFICATION_ROUTINE")) {
+        _ = PSAM_INIT_NOTIFICATION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSAM_PASSWORD_FILTER_ROUTINE")) {
+        _ = PSAM_PASSWORD_FILTER_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSAM_PASSWORD_NOTIFICATION_ROUTINE")) {
+        _ = PSAM_PASSWORD_NOTIFICATION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_EX_FN_A")) {
+        _ = QUERY_CONTEXT_ATTRIBUTES_EX_FN_A;
+    }
+    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_EX_FN_W")) {
+        _ = QUERY_CONTEXT_ATTRIBUTES_EX_FN_W;
+    }
+    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_FN_A")) {
+        _ = QUERY_CONTEXT_ATTRIBUTES_FN_A;
+    }
+    if (@hasDecl(@This(), "QUERY_CONTEXT_ATTRIBUTES_FN_W")) {
+        _ = QUERY_CONTEXT_ATTRIBUTES_FN_W;
+    }
+    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A")) {
+        _ = QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A;
+    }
+    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W")) {
+        _ = QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W;
+    }
+    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_FN_A")) {
+        _ = QUERY_CREDENTIALS_ATTRIBUTES_FN_A;
+    }
+    if (@hasDecl(@This(), "QUERY_CREDENTIALS_ATTRIBUTES_FN_W")) {
+        _ = QUERY_CREDENTIALS_ATTRIBUTES_FN_W;
+    }
+    if (@hasDecl(@This(), "QUERY_SECURITY_CONTEXT_TOKEN_FN")) {
+        _ = QUERY_SECURITY_CONTEXT_TOKEN_FN;
+    }
+    if (@hasDecl(@This(), "QUERY_SECURITY_PACKAGE_INFO_FN_A")) {
+        _ = QUERY_SECURITY_PACKAGE_INFO_FN_A;
+    }
+    if (@hasDecl(@This(), "QUERY_SECURITY_PACKAGE_INFO_FN_W")) {
+        _ = QUERY_SECURITY_PACKAGE_INFO_FN_W;
+    }
+    if (@hasDecl(@This(), "REVERT_SECURITY_CONTEXT_FN")) {
+        _ = REVERT_SECURITY_CONTEXT_FN;
+    }
+    if (@hasDecl(@This(), "SEC_GET_KEY_FN")) {
+        _ = SEC_GET_KEY_FN;
+    }
+    if (@hasDecl(@This(), "SET_CONTEXT_ATTRIBUTES_FN_A")) {
+        _ = SET_CONTEXT_ATTRIBUTES_FN_A;
+    }
+    if (@hasDecl(@This(), "SET_CONTEXT_ATTRIBUTES_FN_W")) {
+        _ = SET_CONTEXT_ATTRIBUTES_FN_W;
+    }
+    if (@hasDecl(@This(), "SET_CREDENTIALS_ATTRIBUTES_FN_A")) {
+        _ = SET_CREDENTIALS_ATTRIBUTES_FN_A;
+    }
+    if (@hasDecl(@This(), "SET_CREDENTIALS_ATTRIBUTES_FN_W")) {
+        _ = SET_CREDENTIALS_ATTRIBUTES_FN_W;
+    }
+    if (@hasDecl(@This(), "SpAcceptCredentialsFn")) {
+        _ = SpAcceptCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpAcceptLsaModeContextFn")) {
+        _ = SpAcceptLsaModeContextFn;
+    }
+    if (@hasDecl(@This(), "SpAcquireCredentialsHandleFn")) {
+        _ = SpAcquireCredentialsHandleFn;
+    }
+    if (@hasDecl(@This(), "SpAddCredentialsFn")) {
+        _ = SpAddCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpApplyControlTokenFn")) {
+        _ = SpApplyControlTokenFn;
+    }
+    if (@hasDecl(@This(), "SpChangeAccountPasswordFn")) {
+        _ = SpChangeAccountPasswordFn;
+    }
+    if (@hasDecl(@This(), "SpCompleteAuthTokenFn")) {
+        _ = SpCompleteAuthTokenFn;
+    }
+    if (@hasDecl(@This(), "SpDeleteContextFn")) {
+        _ = SpDeleteContextFn;
+    }
+    if (@hasDecl(@This(), "SpDeleteCredentialsFn")) {
+        _ = SpDeleteCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpExchangeMetaDataFn")) {
+        _ = SpExchangeMetaDataFn;
+    }
+    if (@hasDecl(@This(), "SpExportSecurityContextFn")) {
+        _ = SpExportSecurityContextFn;
+    }
+    if (@hasDecl(@This(), "SpFormatCredentialsFn")) {
+        _ = SpFormatCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpFreeCredentialsHandleFn")) {
+        _ = SpFreeCredentialsHandleFn;
+    }
+    if (@hasDecl(@This(), "SpGetContextTokenFn")) {
+        _ = SpGetContextTokenFn;
+    }
+    if (@hasDecl(@This(), "SpGetCredentialsFn")) {
+        _ = SpGetCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpGetCredUIContextFn")) {
+        _ = SpGetCredUIContextFn;
+    }
+    if (@hasDecl(@This(), "SpGetExtendedInformationFn")) {
+        _ = SpGetExtendedInformationFn;
+    }
+    if (@hasDecl(@This(), "SpGetInfoFn")) {
+        _ = SpGetInfoFn;
+    }
+    if (@hasDecl(@This(), "SpGetRemoteCredGuardLogonBufferFn")) {
+        _ = SpGetRemoteCredGuardLogonBufferFn;
+    }
+    if (@hasDecl(@This(), "SpGetRemoteCredGuardSupplementalCredsFn")) {
+        _ = SpGetRemoteCredGuardSupplementalCredsFn;
+    }
+    if (@hasDecl(@This(), "SpGetTbalSupplementalCredsFn")) {
+        _ = SpGetTbalSupplementalCredsFn;
+    }
+    if (@hasDecl(@This(), "SpGetUserInfoFn")) {
+        _ = SpGetUserInfoFn;
+    }
+    if (@hasDecl(@This(), "SpImportSecurityContextFn")) {
+        _ = SpImportSecurityContextFn;
+    }
+    if (@hasDecl(@This(), "SpInitializeFn")) {
+        _ = SpInitializeFn;
+    }
+    if (@hasDecl(@This(), "SpInitLsaModeContextFn")) {
+        _ = SpInitLsaModeContextFn;
+    }
+    if (@hasDecl(@This(), "SpInitUserModeContextFn")) {
+        _ = SpInitUserModeContextFn;
+    }
+    if (@hasDecl(@This(), "SpInstanceInitFn")) {
+        _ = SpInstanceInitFn;
+    }
+    if (@hasDecl(@This(), "SpLsaModeInitializeFn")) {
+        _ = SpLsaModeInitializeFn;
+    }
+    if (@hasDecl(@This(), "SpMakeSignatureFn")) {
+        _ = SpMakeSignatureFn;
+    }
+    if (@hasDecl(@This(), "SpMarshalAttributeDataFn")) {
+        _ = SpMarshalAttributeDataFn;
+    }
+    if (@hasDecl(@This(), "SpMarshallSupplementalCredsFn")) {
+        _ = SpMarshallSupplementalCredsFn;
+    }
+    if (@hasDecl(@This(), "SpQueryContextAttributesFn")) {
+        _ = SpQueryContextAttributesFn;
+    }
+    if (@hasDecl(@This(), "SpQueryCredentialsAttributesFn")) {
+        _ = SpQueryCredentialsAttributesFn;
+    }
+    if (@hasDecl(@This(), "SpQueryMetaDataFn")) {
+        _ = SpQueryMetaDataFn;
+    }
+    if (@hasDecl(@This(), "SpSaveCredentialsFn")) {
+        _ = SpSaveCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpSealMessageFn")) {
+        _ = SpSealMessageFn;
+    }
+    if (@hasDecl(@This(), "SpSetContextAttributesFn")) {
+        _ = SpSetContextAttributesFn;
+    }
+    if (@hasDecl(@This(), "SpSetCredentialsAttributesFn")) {
+        _ = SpSetCredentialsAttributesFn;
+    }
+    if (@hasDecl(@This(), "SpSetExtendedInformationFn")) {
+        _ = SpSetExtendedInformationFn;
+    }
+    if (@hasDecl(@This(), "SpShutdownFn")) {
+        _ = SpShutdownFn;
+    }
+    if (@hasDecl(@This(), "SpUnsealMessageFn")) {
+        _ = SpUnsealMessageFn;
+    }
+    if (@hasDecl(@This(), "SpUpdateCredentialsFn")) {
+        _ = SpUpdateCredentialsFn;
+    }
+    if (@hasDecl(@This(), "SpUserModeInitializeFn")) {
+        _ = SpUserModeInitializeFn;
+    }
+    if (@hasDecl(@This(), "SpValidateTargetInfoFn")) {
+        _ = SpValidateTargetInfoFn;
+    }
+    if (@hasDecl(@This(), "SpVerifySignatureFn")) {
+        _ = SpVerifySignatureFn;
+    }
+    if (@hasDecl(@This(), "SSL_CRACK_CERTIFICATE_FN")) {
+        _ = SSL_CRACK_CERTIFICATE_FN;
+    }
+    if (@hasDecl(@This(), "SSL_EMPTY_CACHE_FN_A")) {
+        _ = SSL_EMPTY_CACHE_FN_A;
+    }
+    if (@hasDecl(@This(), "SSL_EMPTY_CACHE_FN_W")) {
+        _ = SSL_EMPTY_CACHE_FN_W;
+    }
+    if (@hasDecl(@This(), "SSL_FREE_CERTIFICATE_FN")) {
+        _ = SSL_FREE_CERTIFICATE_FN;
+    }
+    if (@hasDecl(@This(), "SslGetExtensionsFn")) {
+        _ = SslGetExtensionsFn;
+    }
+    if (@hasDecl(@This(), "SslGetServerIdentityFn")) {
+        _ = SslGetServerIdentityFn;
+    }
+    if (@hasDecl(@This(), "VERIFY_SIGNATURE_FN")) {
+        _ = VERIFY_SIGNATURE_FN;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -7289,4 +7639,44 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (1)
 //--------------------------------------------------------------------------------
+
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const FILETIME = @import("../../foundation.zig").FILETIME;
+const HANDLE = @import("../../foundation.zig").HANDLE;
+const HWND = @import("../../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../../foundation.zig").LARGE_INTEGER;
+const LUID = @import("../../foundation.zig").LUID;
+const PSID = @import("../../foundation.zig").PSID;
+const UNICODE_STRING = @import("../../foundation.zig").UNICODE_STRING;
+const PSECURITY_DESCRIPTOR = @import("../../security.zig").PSECURITY_DESCRIPTOR;
+const QUOTA_LIMITS = @import("../../security.zig").QUOTA_LIMITS;
+const SECURITY_ATTRIBUTES = @import("../../security.zig").SECURITY_ATTRIBUTES;
+const SECURITY_IMPERSONATION_LEVEL = @import("../../security.zig").SECURITY_IMPERSONATION_LEVEL;
+const SID_NAME_USE = @import("../../security.zig").SID_NAME_USE;
+const TOKEN_DEFAULT_DACL = @import("../../security.zig").TOKEN_DEFAULT_DACL;
+const TOKEN_DEVICE_CLAIMS = @import("../../security.zig").TOKEN_DEVICE_CLAIMS;
+const TOKEN_GROUPS = @import("../../security.zig").TOKEN_GROUPS;
+const TOKEN_OWNER = @import("../../security.zig").TOKEN_OWNER;
+const TOKEN_PRIMARY_GROUP = @import("../../security.zig").TOKEN_PRIMARY_GROUP;
+const TOKEN_PRIVILEGES = @import("../../security.zig").TOKEN_PRIVILEGES;
+const TOKEN_SOURCE = @import("../../security.zig").TOKEN_SOURCE;
+const TOKEN_USER = @import("../../security.zig").TOKEN_USER;
+const TOKEN_USER_CLAIMS = @import("../../security.zig").TOKEN_USER_CLAIMS;
+const CREDENTIAL_TARGET_INFORMATIONW = @import("../../security/credentials.zig").CREDENTIAL_TARGET_INFORMATIONW;
+const CREDENTIALW = @import("../../security/credentials.zig").CREDENTIALW;
+const SecHandle = @import("../../security/credentials.zig").SecHandle;
+const CERT_CONTEXT = @import("../../security/cryptography.zig").CERT_CONTEXT;
+const CRYPT_INTEGER_BLOB = @import("../../security/cryptography.zig").CRYPT_INTEGER_BLOB;
+const HCERTSTORE = @import("../../security/cryptography.zig").HCERTSTORE;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const LIST_ENTRY = @import("../../system/kernel.zig").LIST_ENTRY;
+const STRING = @import("../../system/kernel.zig").STRING;
+const CYPHER_BLOCK = @import("../../system/password_management.zig").CYPHER_BLOCK;
+const LM_OWF_PASSWORD = @import("../../system/password_management.zig").LM_OWF_PASSWORD;
+const SEC_WINNT_AUTH_IDENTITY_A = @import("../../system/rpc.zig").SEC_WINNT_AUTH_IDENTITY_A;
+const SEC_WINNT_AUTH_IDENTITY_W = @import("../../system/rpc.zig").SEC_WINNT_AUTH_IDENTITY_W;
+const LPTHREAD_START_ROUTINE = @import("../../system/threading.zig").LPTHREAD_START_ROUTINE;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
 pub const provider = @import("identity/provider.zig");

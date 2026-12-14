@@ -6,6 +6,10 @@
 //--------------------------------------------------------------------------------
 // Section: Types (31)
 //--------------------------------------------------------------------------------
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const PRJ_CALLBACK_DATA = extern struct {
     Size: u32,
     Flags: PRJ_CALLBACK_DATA_FLAGS,
@@ -38,7 +42,7 @@ pub const PRJ_CALLBACKS = extern struct {
     CancelCommandCallback: ?PRJ_CANCEL_COMMAND_CB,
 };
 
-pub const PRJ_CANCEL_COMMAND_CB = *const fn(
+pub const PRJ_CANCEL_COMMAND_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
 ) callconv(.winapi) void;
 
@@ -64,7 +68,7 @@ pub const PRJ_COMPLETE_COMMAND_TYPE_ENUMERATION = PRJ_COMPLETE_COMMAND_TYPE.ENUM
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const PRJ_DIR_ENTRY_BUFFER_HANDLE = isize;
 
-pub const PRJ_END_DIRECTORY_ENUMERATION_CB = *const fn(
+pub const PRJ_END_DIRECTORY_ENUMERATION_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
     enumerationId: ?*const Guid,
 ) callconv(.winapi) HRESULT;
@@ -94,7 +98,7 @@ pub const PRJ_FILE_BASIC_INFO = extern struct {
     FileAttributes: u32,
 };
 
-pub const PRJ_FILE_STATE = packed struct(u32) {
+pub const PRJ_FILE_STATE = bitpack struct(u32) {
     PLACEHOLDER: u1 = 0,
     HYDRATED_PLACEHOLDER: u1 = 0,
     DIRTY_PLACEHOLDER: u1 = 0,
@@ -134,20 +138,20 @@ pub const PRJ_FILE_STATE_DIRTY_PLACEHOLDER = PRJ_FILE_STATE{ .DIRTY_PLACEHOLDER 
 pub const PRJ_FILE_STATE_FULL = PRJ_FILE_STATE{ .FULL = 1 };
 pub const PRJ_FILE_STATE_TOMBSTONE = PRJ_FILE_STATE{ .TOMBSTONE = 1 };
 
-pub const PRJ_GET_DIRECTORY_ENUMERATION_CB = *const fn(
+pub const PRJ_GET_DIRECTORY_ENUMERATION_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
     enumerationId: ?*const Guid,
     searchExpression: ?[*:0]const u16,
     dirEntryBufferHandle: PRJ_DIR_ENTRY_BUFFER_HANDLE,
 ) callconv(.winapi) HRESULT;
 
-pub const PRJ_GET_FILE_DATA_CB = *const fn(
+pub const PRJ_GET_FILE_DATA_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
     byteOffset: u64,
     length: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const PRJ_GET_PLACEHOLDER_INFO_CB = *const fn(
+pub const PRJ_GET_PLACEHOLDER_INFO_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
 ) callconv(.winapi) HRESULT;
 
@@ -181,7 +185,7 @@ pub const PRJ_NOTIFICATION_FILE_HANDLE_CLOSED_FILE_MODIFIED = PRJ_NOTIFICATION.F
 pub const PRJ_NOTIFICATION_FILE_HANDLE_CLOSED_FILE_DELETED = PRJ_NOTIFICATION.FILE_HANDLE_CLOSED_FILE_DELETED;
 pub const PRJ_NOTIFICATION_FILE_PRE_CONVERT_TO_FULL = PRJ_NOTIFICATION.FILE_PRE_CONVERT_TO_FULL;
 
-pub const PRJ_NOTIFICATION_CB = *const fn(
+pub const PRJ_NOTIFICATION_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
     isDirectory: BOOLEAN,
     notification: PRJ_NOTIFICATION,
@@ -206,7 +210,7 @@ pub const PRJ_NOTIFICATION_PARAMETERS = extern union {
     },
 };
 
-pub const PRJ_NOTIFY_TYPES = packed struct(u32) {
+pub const PRJ_NOTIFY_TYPES = bitpack struct(u32) {
     SUPPRESS_NOTIFICATIONS: u1 = 0,
     FILE_OPENED: u1 = 0,
     NEW_FILE_CREATED: u1 = 0,
@@ -240,7 +244,7 @@ pub const PRJ_NOTIFY_TYPES = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PRJ_NOTIFY_NONE = PRJ_NOTIFY_TYPES{ };
+pub const PRJ_NOTIFY_NONE = PRJ_NOTIFY_TYPES{};
 pub const PRJ_NOTIFY_SUPPRESS_NOTIFICATIONS = PRJ_NOTIFY_TYPES{ .SUPPRESS_NOTIFICATIONS = 1 };
 pub const PRJ_NOTIFY_FILE_OPENED = PRJ_NOTIFY_TYPES{ .FILE_OPENED = 1 };
 pub const PRJ_NOTIFY_NEW_FILE_CREATED = PRJ_NOTIFY_TYPES{ .NEW_FILE_CREATED = 1 };
@@ -317,16 +321,16 @@ pub const PRJ_PLACEHOLDER_VERSION_INFO = extern struct {
     ContentID: [128]u8,
 };
 
-pub const PRJ_QUERY_FILE_NAME_CB = *const fn(
+pub const PRJ_QUERY_FILE_NAME_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
 ) callconv(.winapi) HRESULT;
 
-pub const PRJ_START_DIRECTORY_ENUMERATION_CB = *const fn(
+pub const PRJ_START_DIRECTORY_ENUMERATION_CB = *const fn (
     callbackData: ?*const PRJ_CALLBACK_DATA,
     enumerationId: ?*const Guid,
 ) callconv(.winapi) HRESULT;
 
-pub const PRJ_STARTVIRTUALIZING_FLAGS = packed struct(u32) {
+pub const PRJ_STARTVIRTUALIZING_FLAGS = bitpack struct(u32) {
     USE_NEGATIVE_PATH_CACHE: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -360,7 +364,7 @@ pub const PRJ_STARTVIRTUALIZING_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PRJ_FLAG_NONE = PRJ_STARTVIRTUALIZING_FLAGS{ };
+pub const PRJ_FLAG_NONE = PRJ_STARTVIRTUALIZING_FLAGS{};
 pub const PRJ_FLAG_USE_NEGATIVE_PATH_CACHE = PRJ_STARTVIRTUALIZING_FLAGS{ .USE_NEGATIVE_PATH_CACHE = 1 };
 
 pub const PRJ_STARTVIRTUALIZING_OPTIONS = extern struct {
@@ -371,7 +375,7 @@ pub const PRJ_STARTVIRTUALIZING_OPTIONS = extern struct {
     NotificationMappingsCount: u32,
 };
 
-pub const PRJ_UPDATE_FAILURE_CAUSES = packed struct(u32) {
+pub const PRJ_UPDATE_FAILURE_CAUSES = bitpack struct(u32) {
     DIRTY_METADATA: u1 = 0,
     DIRTY_DATA: u1 = 0,
     TOMBSTONE: u1 = 0,
@@ -405,13 +409,13 @@ pub const PRJ_UPDATE_FAILURE_CAUSES = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PRJ_UPDATE_FAILURE_CAUSE_NONE = PRJ_UPDATE_FAILURE_CAUSES{ };
+pub const PRJ_UPDATE_FAILURE_CAUSE_NONE = PRJ_UPDATE_FAILURE_CAUSES{};
 pub const PRJ_UPDATE_FAILURE_CAUSE_DIRTY_METADATA = PRJ_UPDATE_FAILURE_CAUSES{ .DIRTY_METADATA = 1 };
 pub const PRJ_UPDATE_FAILURE_CAUSE_DIRTY_DATA = PRJ_UPDATE_FAILURE_CAUSES{ .DIRTY_DATA = 1 };
 pub const PRJ_UPDATE_FAILURE_CAUSE_TOMBSTONE = PRJ_UPDATE_FAILURE_CAUSES{ .TOMBSTONE = 1 };
 pub const PRJ_UPDATE_FAILURE_CAUSE_READ_ONLY = PRJ_UPDATE_FAILURE_CAUSES{ .READ_ONLY = 1 };
 
-pub const PRJ_UPDATE_TYPES = packed struct(u32) {
+pub const PRJ_UPDATE_TYPES = bitpack struct(u32) {
     ALLOW_DIRTY_METADATA: u1 = 0,
     ALLOW_DIRTY_DATA: u1 = 0,
     ALLOW_TOMBSTONE: u1 = 0,
@@ -445,7 +449,7 @@ pub const PRJ_UPDATE_TYPES = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PRJ_UPDATE_NONE = PRJ_UPDATE_TYPES{ };
+pub const PRJ_UPDATE_NONE = PRJ_UPDATE_TYPES{};
 pub const PRJ_UPDATE_ALLOW_DIRTY_METADATA = PRJ_UPDATE_TYPES{ .ALLOW_DIRTY_METADATA = 1 };
 pub const PRJ_UPDATE_ALLOW_DIRTY_DATA = PRJ_UPDATE_TYPES{ .ALLOW_DIRTY_DATA = 1 };
 pub const PRJ_UPDATE_ALLOW_TOMBSTONE = PRJ_UPDATE_TYPES{ .ALLOW_TOMBSTONE = 1 };
@@ -459,29 +463,40 @@ pub const PRJ_VIRTUALIZATION_INSTANCE_INFO = extern struct {
     WriteAlignment: u32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOLEAN = u8;
-const HRESULT = @import("../zig.zig").HRESULT;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PRJ_CANCEL_COMMAND_CB")) { _ = PRJ_CANCEL_COMMAND_CB; }
-    if (@hasDecl(@This(), "PRJ_END_DIRECTORY_ENUMERATION_CB")) { _ = PRJ_END_DIRECTORY_ENUMERATION_CB; }
-    if (@hasDecl(@This(), "PRJ_GET_DIRECTORY_ENUMERATION_CB")) { _ = PRJ_GET_DIRECTORY_ENUMERATION_CB; }
-    if (@hasDecl(@This(), "PRJ_GET_FILE_DATA_CB")) { _ = PRJ_GET_FILE_DATA_CB; }
-    if (@hasDecl(@This(), "PRJ_GET_PLACEHOLDER_INFO_CB")) { _ = PRJ_GET_PLACEHOLDER_INFO_CB; }
-    if (@hasDecl(@This(), "PRJ_NOTIFICATION_CB")) { _ = PRJ_NOTIFICATION_CB; }
-    if (@hasDecl(@This(), "PRJ_QUERY_FILE_NAME_CB")) { _ = PRJ_QUERY_FILE_NAME_CB; }
-    if (@hasDecl(@This(), "PRJ_START_DIRECTORY_ENUMERATION_CB")) { _ = PRJ_START_DIRECTORY_ENUMERATION_CB; }
+    if (@hasDecl(@This(), "PRJ_CANCEL_COMMAND_CB")) {
+        _ = PRJ_CANCEL_COMMAND_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_END_DIRECTORY_ENUMERATION_CB")) {
+        _ = PRJ_END_DIRECTORY_ENUMERATION_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_GET_DIRECTORY_ENUMERATION_CB")) {
+        _ = PRJ_GET_DIRECTORY_ENUMERATION_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_GET_FILE_DATA_CB")) {
+        _ = PRJ_GET_FILE_DATA_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_GET_PLACEHOLDER_INFO_CB")) {
+        _ = PRJ_GET_PLACEHOLDER_INFO_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_NOTIFICATION_CB")) {
+        _ = PRJ_NOTIFICATION_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_QUERY_FILE_NAME_CB")) {
+        _ = PRJ_QUERY_FILE_NAME_CB;
+    }
+    if (@hasDecl(@This(), "PRJ_START_DIRECTORY_ENUMERATION_CB")) {
+        _ = PRJ_START_DIRECTORY_ENUMERATION_CB;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

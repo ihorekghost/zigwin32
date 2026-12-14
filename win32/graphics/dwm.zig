@@ -2,6 +2,9 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (20)
 //--------------------------------------------------------------------------------
+const RECT = @import("../foundation.zig").RECT;
+const HRGN = @import("../graphics/gdi.zig").HRGN;
+
 pub const c_DwmMaxAdapters = @as(u32, 16);
 pub const c_DwmMaxMonitors = @as(u32, 16);
 pub const c_DwmMaxQueuedBuffers = @as(u32, 8);
@@ -44,7 +47,7 @@ pub const DWM_PRESENT_PARAMETERS = extern struct {
     eSampling: DWM_SOURCE_FRAME_SAMPLING align(1),
 };
 
-pub const DWM_SHOWCONTACT = packed struct(u32) {
+pub const DWM_SHOWCONTACT = bitpack struct(u32) {
     DOWN: u1 = 0,
     UP: u1 = 0,
     DRAG: u1 = 0,
@@ -83,7 +86,7 @@ pub const DWMSC_UP = DWM_SHOWCONTACT{ .UP = 1 };
 pub const DWMSC_DRAG = DWM_SHOWCONTACT{ .DRAG = 1 };
 pub const DWMSC_HOLD = DWM_SHOWCONTACT{ .HOLD = 1 };
 pub const DWMSC_PENBARREL = DWM_SHOWCONTACT{ .PENBARREL = 1 };
-pub const DWMSC_NONE = DWM_SHOWCONTACT{ };
+pub const DWMSC_NONE = DWM_SHOWCONTACT{};
 pub const DWMSC_ALL = DWM_SHOWCONTACT{
     .DOWN = 1,
     .UP = 1,
@@ -128,7 +131,7 @@ pub const DWM_SOURCE_FRAME_SAMPLING_POINT = DWM_SOURCE_FRAME_SAMPLING.POINT;
 pub const DWM_SOURCE_FRAME_SAMPLING_COVERAGE = DWM_SOURCE_FRAME_SAMPLING.COVERAGE;
 pub const DWM_SOURCE_FRAME_SAMPLING_LAST = DWM_SOURCE_FRAME_SAMPLING.LAST;
 
-pub const DWM_TAB_WINDOW_REQUIREMENTS = packed struct(u32) {
+pub const DWM_TAB_WINDOW_REQUIREMENTS = bitpack struct(u32) {
     IMPLEMENTED_BY_SYSTEM: u1 = 0,
     WINDOW_RELATIONSHIP: u1 = 0,
     WINDOW_STYLES: u1 = 0,
@@ -162,7 +165,7 @@ pub const DWM_TAB_WINDOW_REQUIREMENTS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DWMTWR_NONE = DWM_TAB_WINDOW_REQUIREMENTS{ };
+pub const DWMTWR_NONE = DWM_TAB_WINDOW_REQUIREMENTS{};
 pub const DWMTWR_IMPLEMENTED_BY_SYSTEM = DWM_TAB_WINDOW_REQUIREMENTS{ .IMPLEMENTED_BY_SYSTEM = 1 };
 pub const DWMTWR_WINDOW_RELATIONSHIP = DWM_TAB_WINDOW_REQUIREMENTS{ .WINDOW_RELATIONSHIP = 1 };
 pub const DWMTWR_WINDOW_STYLES = DWM_TAB_WINDOW_REQUIREMENTS{ .WINDOW_STYLES = 1 };
@@ -356,18 +359,13 @@ pub const UNSIGNED_RATIO = extern struct {
     uiDenominator: u32 align(1),
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (3)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HRGN = @import("../graphics/gdi.zig").HRGN;
-const RECT = @import("../foundation.zig").RECT;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

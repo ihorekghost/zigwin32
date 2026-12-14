@@ -2,6 +2,15 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (1509)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const VER_PLATFORM = @import("../system/diagnostics/debug.zig").VER_PLATFORM;
+const HIMAGELIST = @import("../ui/controls.zig").HIMAGELIST;
+const HPROPSHEETPAGE = @import("../ui/controls.zig").HPROPSHEETPAGE;
+const Guid = @import("../zig.zig").Guid;
+
 pub const ALLOC_LOG_CONF = @as(u32, 2);
 pub const BASIC_LOG_CONF = @as(u32, 0);
 pub const BOOT_LOG_CONF = @as(u32, 3);
@@ -1535,10 +1544,6 @@ pub const BUSNUMBER_RESOURCE = extern struct {
     BusNumber_Data: [1]BUSNUMBER_RANGE align(1),
 };
 
-
-
-
-
 pub const CM_NOTIFY_ACTION = enum(i32) {
     DEVICEINTERFACEARRIVAL = 0,
     DEVICEINTERFACEREMOVAL = 1,
@@ -1612,8 +1617,6 @@ pub const CM_NOTIFY_FILTER_TYPE_DEVICEINTERFACE = CM_NOTIFY_FILTER_TYPE.DEVICEIN
 pub const CM_NOTIFY_FILTER_TYPE_DEVICEHANDLE = CM_NOTIFY_FILTER_TYPE.DEVICEHANDLE;
 pub const CM_NOTIFY_FILTER_TYPE_DEVICEINSTANCE = CM_NOTIFY_FILTER_TYPE.DEVICEINSTANCE;
 pub const CM_NOTIFY_FILTER_TYPE_MAX = CM_NOTIFY_FILTER_TYPE.MAX;
-
-
 
 pub const CONFIGRET = enum(u32) {
     CR_SUCCESS = 0,
@@ -1831,20 +1834,8 @@ pub const DMA_RESOURCE = extern struct {
     DMA_Data: [1]DMA_RANGE align(1),
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HCMNOTIFICATION = *opaque{};
+pub const HCMNOTIFICATION = *opaque {};
 
 // TODO: this type has a FreeFunc 'SetupDiDestroyDeviceInfoList', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
@@ -1861,8 +1852,6 @@ pub const HWPROFILEINFO_W = extern struct {
     HWPI_szFriendlyName: [80]u16 align(1),
     HWPI_dwFlags: u32 align(1),
 };
-
-
 
 pub const IO_DES = extern struct {
     IOD_Count: u32 align(1),
@@ -2004,7 +1993,7 @@ pub const PCCARD_RESOURCE = extern struct {
     PcCard_Header: PCCARD_DES align(1),
 };
 
-pub const PCM_NOTIFY_CALLBACK = *const fn(
+pub const PCM_NOTIFY_CALLBACK = *const fn (
     hNotify: ?HCMNOTIFICATION,
     Context: ?*anyopaque,
     Action: CM_NOTIFY_ACTION,
@@ -2013,7 +2002,7 @@ pub const PCM_NOTIFY_CALLBACK = *const fn(
     EventDataSize: u32,
 ) callconv(.winapi) u32;
 
-pub const PDETECT_PROGRESS_NOTIFY = *const fn(
+pub const PDETECT_PROGRESS_NOTIFY = *const fn (
     ProgressNotifyParam: ?*anyopaque,
     DetectComplete: u32,
 ) callconv(.winapi) BOOL;
@@ -2049,21 +2038,21 @@ pub const PNP_VetoLegacyDriver = PNP_VETO_TYPE.LegacyDriver;
 pub const PNP_VetoInsufficientRights = PNP_VETO_TYPE.InsufficientRights;
 pub const PNP_VetoAlreadyRemoved = PNP_VETO_TYPE.AlreadyRemoved;
 
-pub const PSP_DETSIG_CMPPROC = *const fn(
+pub const PSP_DETSIG_CMPPROC = *const fn (
     DeviceInfoSet: HDEVINFO,
     NewDeviceData: ?*SP_DEVINFO_DATA,
     ExistingDeviceData: ?*SP_DEVINFO_DATA,
     CompareContext: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PSP_FILE_CALLBACK_A = *const fn(
+pub const PSP_FILE_CALLBACK_A = *const fn (
     Context: ?*anyopaque,
     Notification: u32,
     Param1: usize,
     Param2: usize,
 ) callconv(.winapi) u32;
 
-pub const PSP_FILE_CALLBACK_W = *const fn(
+pub const PSP_FILE_CALLBACK_W = *const fn (
     Context: ?*anyopaque,
     Notification: u32,
     Param1: usize,
@@ -2099,29 +2088,7 @@ pub const SetupFileLogDiskDescription = SetupFileLogInfo.DiskDescription;
 pub const SetupFileLogOtherInfo = SetupFileLogInfo.OtherInfo;
 pub const SetupFileLogMax = SetupFileLogInfo.Max;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-pub const SP_COPY_STYLE = packed struct(u32) {
+pub const SP_COPY_STYLE = bitpack struct(u32) {
     DELETESOURCE: u1 = 0,
     REPLACEONLY: u1 = 0,
     NEWER_OR_SAME: u1 = 0,
@@ -2185,54 +2152,6 @@ pub const SP_COPY_IN_USE_TRY_RENAME = SP_COPY_STYLE{ .IN_USE_TRY_RENAME = 1 };
 pub const SP_COPY_INBOX_INF = SP_COPY_STYLE{ .INBOX_INF = 1 };
 pub const SP_COPY_HARDLINK = SP_COPY_STYLE{ .HARDLINK = 1 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 pub const SP_INF_STYLE = enum(u32) {
     NONE = 0,
     OLDNT = 1,
@@ -2242,30 +2161,10 @@ pub const INF_STYLE_NONE = SP_INF_STYLE.NONE;
 pub const INF_STYLE_OLDNT = SP_INF_STYLE.OLDNT;
 pub const INF_STYLE_WIN4 = SP_INF_STYLE.WIN4;
 
-
-
-
-
-
-
-
-
 pub const SP_POWERMESSAGEWAKE_PARAMS_A = extern struct {
     ClassInstallHeader: SP_CLASSINSTALL_HEADER,
     PowerMessageWake: [512]u8,
 };
-
-
-
-
-
-
-
-
-
-
-
-
 
 pub const SP_SELECTDEVICE_PARAMS_A = extern struct {
     ClassInstallHeader: SP_CLASSINSTALL_HEADER,
@@ -2276,19 +2175,13 @@ pub const SP_SELECTDEVICE_PARAMS_A = extern struct {
     Reserved: [2]u8,
 };
 
-
-
 pub const SP_TROUBLESHOOTER_PARAMS_A = extern struct {
     ClassInstallHeader: SP_CLASSINSTALL_HEADER,
     ChmFile: [260]u8,
     HtmlTroubleShooter: [260]u8,
 };
 
-
-
-
-
-pub const CABINET_INFO_A = switch(@import("../zig.zig").arch) {
+pub const CABINET_INFO_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         CabinetPath: ?[*:0]const u8,
         CabinetFile: ?[*:0]const u8,
@@ -2304,7 +2197,7 @@ pub const CABINET_INFO_A = switch(@import("../zig.zig").arch) {
         CabinetNumber: u16 align(1),
     },
 };
-pub const CABINET_INFO_W = switch(@import("../zig.zig").arch) {
+pub const CABINET_INFO_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         CabinetPath: ?[*:0]const u16,
         CabinetFile: ?[*:0]const u16,
@@ -2320,7 +2213,7 @@ pub const CABINET_INFO_W = switch(@import("../zig.zig").arch) {
         CabinetNumber: u16 align(1),
     },
 };
-pub const COINSTALLER_CONTEXT_DATA = switch(@import("../zig.zig").arch) {
+pub const COINSTALLER_CONTEXT_DATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         PostProcessing: BOOL,
         InstallResult: u32,
@@ -2332,7 +2225,7 @@ pub const COINSTALLER_CONTEXT_DATA = switch(@import("../zig.zig").arch) {
         PrivateData: ?*anyopaque align(1),
     },
 };
-pub const FILE_IN_CABINET_INFO_A = switch(@import("../zig.zig").arch) {
+pub const FILE_IN_CABINET_INFO_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         NameInCabinet: ?[*:0]const u8,
         FileSize: u32,
@@ -2352,7 +2245,7 @@ pub const FILE_IN_CABINET_INFO_A = switch(@import("../zig.zig").arch) {
         FullTargetName: [260]u8 align(1),
     },
 };
-pub const FILE_IN_CABINET_INFO_W = switch(@import("../zig.zig").arch) {
+pub const FILE_IN_CABINET_INFO_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         NameInCabinet: ?[*:0]const u16,
         FileSize: u32,
@@ -2372,7 +2265,7 @@ pub const FILE_IN_CABINET_INFO_W = switch(@import("../zig.zig").arch) {
         FullTargetName: [260]u16 align(1),
     },
 };
-pub const FILEPATHS_A = switch(@import("../zig.zig").arch) {
+pub const FILEPATHS_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Target: ?[*:0]const u8,
         Source: ?[*:0]const u8,
@@ -2386,7 +2279,7 @@ pub const FILEPATHS_A = switch(@import("../zig.zig").arch) {
         Flags: u32 align(1),
     },
 };
-pub const FILEPATHS_SIGNERINFO_A = switch(@import("../zig.zig").arch) {
+pub const FILEPATHS_SIGNERINFO_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Target: ?[*:0]const u8,
         Source: ?[*:0]const u8,
@@ -2406,7 +2299,7 @@ pub const FILEPATHS_SIGNERINFO_A = switch(@import("../zig.zig").arch) {
         CatalogFile: ?[*:0]const u8 align(1),
     },
 };
-pub const FILEPATHS_SIGNERINFO_W = switch(@import("../zig.zig").arch) {
+pub const FILEPATHS_SIGNERINFO_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Target: ?[*:0]const u16,
         Source: ?[*:0]const u16,
@@ -2426,7 +2319,7 @@ pub const FILEPATHS_SIGNERINFO_W = switch(@import("../zig.zig").arch) {
         CatalogFile: ?[*:0]const u16 align(1),
     },
 };
-pub const FILEPATHS_W = switch(@import("../zig.zig").arch) {
+pub const FILEPATHS_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Target: ?[*:0]const u16,
         Source: ?[*:0]const u16,
@@ -2440,7 +2333,7 @@ pub const FILEPATHS_W = switch(@import("../zig.zig").arch) {
         Flags: u32 align(1),
     },
 };
-pub const INFCONTEXT = switch(@import("../zig.zig").arch) {
+pub const INFCONTEXT = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Inf: ?*anyopaque,
         CurrentInf: ?*anyopaque,
@@ -2454,7 +2347,7 @@ pub const INFCONTEXT = switch(@import("../zig.zig").arch) {
         Line: u32 align(1),
     },
 };
-pub const SOURCE_MEDIA_A = switch(@import("../zig.zig").arch) {
+pub const SOURCE_MEDIA_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Reserved: ?[*:0]const u8,
         Tagfile: ?[*:0]const u8,
@@ -2472,7 +2365,7 @@ pub const SOURCE_MEDIA_A = switch(@import("../zig.zig").arch) {
         Flags: u32 align(1),
     },
 };
-pub const SOURCE_MEDIA_W = switch(@import("../zig.zig").arch) {
+pub const SOURCE_MEDIA_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Reserved: ?[*:0]const u16,
         Tagfile: ?[*:0]const u16,
@@ -2490,7 +2383,7 @@ pub const SOURCE_MEDIA_W = switch(@import("../zig.zig").arch) {
         Flags: u32 align(1),
     },
 };
-pub const SP_ALTPLATFORM_INFO_V1 = switch(@import("../zig.zig").arch) {
+pub const SP_ALTPLATFORM_INFO_V1 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         Platform: VER_PLATFORM,
@@ -2508,7 +2401,7 @@ pub const SP_ALTPLATFORM_INFO_V1 = switch(@import("../zig.zig").arch) {
         Reserved: u16 align(1),
     },
 };
-pub const SP_ALTPLATFORM_INFO_V2 = switch(@import("../zig.zig").arch) {
+pub const SP_ALTPLATFORM_INFO_V2 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         Platform: VER_PLATFORM,
@@ -2536,7 +2429,7 @@ pub const SP_ALTPLATFORM_INFO_V2 = switch(@import("../zig.zig").arch) {
         FirstValidatedMinorVersion: u32 align(1),
     },
 };
-pub const SP_ALTPLATFORM_INFO_V3 = switch(@import("../zig.zig").arch) {
+pub const SP_ALTPLATFORM_INFO_V3 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         Platform: u32,
@@ -2570,7 +2463,7 @@ pub const SP_ALTPLATFORM_INFO_V3 = switch(@import("../zig.zig").arch) {
         BuildNumber: u32 align(1),
     },
 };
-pub const SP_BACKUP_QUEUE_PARAMS_V1_A = switch(@import("../zig.zig").arch) {
+pub const SP_BACKUP_QUEUE_PARAMS_V1_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         FullInfPath: [260]u8,
@@ -2582,7 +2475,7 @@ pub const SP_BACKUP_QUEUE_PARAMS_V1_A = switch(@import("../zig.zig").arch) {
         FilenameOffset: i32 align(1),
     },
 };
-pub const SP_BACKUP_QUEUE_PARAMS_V1_W = switch(@import("../zig.zig").arch) {
+pub const SP_BACKUP_QUEUE_PARAMS_V1_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         FullInfPath: [260]u16,
@@ -2594,7 +2487,7 @@ pub const SP_BACKUP_QUEUE_PARAMS_V1_W = switch(@import("../zig.zig").arch) {
         FilenameOffset: i32 align(1),
     },
 };
-pub const SP_BACKUP_QUEUE_PARAMS_V2_A = switch(@import("../zig.zig").arch) {
+pub const SP_BACKUP_QUEUE_PARAMS_V2_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         FullInfPath: [260]u8,
@@ -2608,7 +2501,7 @@ pub const SP_BACKUP_QUEUE_PARAMS_V2_A = switch(@import("../zig.zig").arch) {
         ReinstallInstance: [260]u8 align(1),
     },
 };
-pub const SP_BACKUP_QUEUE_PARAMS_V2_W = switch(@import("../zig.zig").arch) {
+pub const SP_BACKUP_QUEUE_PARAMS_V2_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         FullInfPath: [260]u16,
@@ -2622,7 +2515,7 @@ pub const SP_BACKUP_QUEUE_PARAMS_V2_W = switch(@import("../zig.zig").arch) {
         ReinstallInstance: [260]u16 align(1),
     },
 };
-pub const SP_CLASSIMAGELIST_DATA = switch(@import("../zig.zig").arch) {
+pub const SP_CLASSIMAGELIST_DATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         ImageList: ?HIMAGELIST,
@@ -2634,7 +2527,7 @@ pub const SP_CLASSIMAGELIST_DATA = switch(@import("../zig.zig").arch) {
         Reserved: usize align(1),
     },
 };
-pub const SP_CLASSINSTALL_HEADER = switch(@import("../zig.zig").arch) {
+pub const SP_CLASSINSTALL_HEADER = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         InstallFunction: u32,
@@ -2644,7 +2537,7 @@ pub const SP_CLASSINSTALL_HEADER = switch(@import("../zig.zig").arch) {
         InstallFunction: u32 align(1),
     },
 };
-pub const SP_DETECTDEVICE_PARAMS = switch(@import("../zig.zig").arch) {
+pub const SP_DETECTDEVICE_PARAMS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         DetectProgressNotify: ?PDETECT_PROGRESS_NOTIFY,
@@ -2656,7 +2549,7 @@ pub const SP_DETECTDEVICE_PARAMS = switch(@import("../zig.zig").arch) {
         ProgressNotifyParam: ?*anyopaque align(1),
     },
 };
-pub const SP_DEVICE_INTERFACE_DATA = switch(@import("../zig.zig").arch) {
+pub const SP_DEVICE_INTERFACE_DATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         InterfaceClassGuid: Guid,
@@ -2670,7 +2563,7 @@ pub const SP_DEVICE_INTERFACE_DATA = switch(@import("../zig.zig").arch) {
         Reserved: usize align(1),
     },
 };
-pub const SP_DEVICE_INTERFACE_DETAIL_DATA_A = switch(@import("../zig.zig").arch) {
+pub const SP_DEVICE_INTERFACE_DETAIL_DATA_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         DevicePath: [1]u8,
@@ -2680,7 +2573,7 @@ pub const SP_DEVICE_INTERFACE_DETAIL_DATA_A = switch(@import("../zig.zig").arch)
         DevicePath: [1]u8 align(1),
     },
 };
-pub const SP_DEVICE_INTERFACE_DETAIL_DATA_W = switch(@import("../zig.zig").arch) {
+pub const SP_DEVICE_INTERFACE_DETAIL_DATA_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         DevicePath: [1]u16,
@@ -2690,7 +2583,7 @@ pub const SP_DEVICE_INTERFACE_DETAIL_DATA_W = switch(@import("../zig.zig").arch)
         DevicePath: [1]u16 align(1),
     },
 };
-pub const SP_DEVINFO_DATA = switch(@import("../zig.zig").arch) {
+pub const SP_DEVINFO_DATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         ClassGuid: Guid,
@@ -2704,7 +2597,7 @@ pub const SP_DEVINFO_DATA = switch(@import("../zig.zig").arch) {
         Reserved: usize align(1),
     },
 };
-pub const SP_DEVINFO_LIST_DETAIL_DATA_A = switch(@import("../zig.zig").arch) {
+pub const SP_DEVINFO_LIST_DETAIL_DATA_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         ClassGuid: Guid,
@@ -2718,7 +2611,7 @@ pub const SP_DEVINFO_LIST_DETAIL_DATA_A = switch(@import("../zig.zig").arch) {
         RemoteMachineName: [263]u8 align(1),
     },
 };
-pub const SP_DEVINFO_LIST_DETAIL_DATA_W = switch(@import("../zig.zig").arch) {
+pub const SP_DEVINFO_LIST_DETAIL_DATA_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         ClassGuid: Guid,
@@ -2732,7 +2625,7 @@ pub const SP_DEVINFO_LIST_DETAIL_DATA_W = switch(@import("../zig.zig").arch) {
         RemoteMachineName: [263]u16 align(1),
     },
 };
-pub const SP_DEVINSTALL_PARAMS_A = switch(@import("../zig.zig").arch) {
+pub const SP_DEVINSTALL_PARAMS_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         Flags: u32,
@@ -2758,7 +2651,7 @@ pub const SP_DEVINSTALL_PARAMS_A = switch(@import("../zig.zig").arch) {
         DriverPath: [260]u8 align(1),
     },
 };
-pub const SP_DEVINSTALL_PARAMS_W = switch(@import("../zig.zig").arch) {
+pub const SP_DEVINSTALL_PARAMS_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         Flags: u32,
@@ -2784,7 +2677,7 @@ pub const SP_DEVINSTALL_PARAMS_W = switch(@import("../zig.zig").arch) {
         DriverPath: [260]u16 align(1),
     },
 };
-pub const SP_DRVINFO_DATA_V1_A = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINFO_DATA_V1_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         DriverType: u32,
@@ -2802,7 +2695,7 @@ pub const SP_DRVINFO_DATA_V1_A = switch(@import("../zig.zig").arch) {
         ProviderName: [256]u8 align(1),
     },
 };
-pub const SP_DRVINFO_DATA_V1_W = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINFO_DATA_V1_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         DriverType: u32,
@@ -2820,7 +2713,7 @@ pub const SP_DRVINFO_DATA_V1_W = switch(@import("../zig.zig").arch) {
         ProviderName: [256]u16 align(1),
     },
 };
-pub const SP_DRVINFO_DATA_V2_A = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINFO_DATA_V2_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         DriverType: u32,
@@ -2842,7 +2735,7 @@ pub const SP_DRVINFO_DATA_V2_A = switch(@import("../zig.zig").arch) {
         DriverVersion: u64 align(1),
     },
 };
-pub const SP_DRVINFO_DATA_V2_W = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINFO_DATA_V2_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         DriverType: u32,
@@ -2864,7 +2757,7 @@ pub const SP_DRVINFO_DATA_V2_W = switch(@import("../zig.zig").arch) {
         DriverVersion: u64 align(1),
     },
 };
-pub const SP_DRVINFO_DETAIL_DATA_A = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINFO_DETAIL_DATA_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         InfDate: FILETIME,
@@ -2888,7 +2781,7 @@ pub const SP_DRVINFO_DETAIL_DATA_A = switch(@import("../zig.zig").arch) {
         HardwareID: [1]u8 align(1),
     },
 };
-pub const SP_DRVINFO_DETAIL_DATA_W = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINFO_DETAIL_DATA_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         InfDate: FILETIME,
@@ -2912,7 +2805,7 @@ pub const SP_DRVINFO_DETAIL_DATA_W = switch(@import("../zig.zig").arch) {
         HardwareID: [1]u16 align(1),
     },
 };
-pub const SP_DRVINSTALL_PARAMS = switch(@import("../zig.zig").arch) {
+pub const SP_DRVINSTALL_PARAMS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         Rank: u32,
@@ -2928,7 +2821,7 @@ pub const SP_DRVINSTALL_PARAMS = switch(@import("../zig.zig").arch) {
         Reserved: u32 align(1),
     },
 };
-pub const SP_ENABLECLASS_PARAMS = switch(@import("../zig.zig").arch) {
+pub const SP_ENABLECLASS_PARAMS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         ClassGuid: Guid,
@@ -2940,7 +2833,7 @@ pub const SP_ENABLECLASS_PARAMS = switch(@import("../zig.zig").arch) {
         EnableMessage: u32 align(1),
     },
 };
-pub const SP_FILE_COPY_PARAMS_A = switch(@import("../zig.zig").arch) {
+pub const SP_FILE_COPY_PARAMS_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         QueueHandle: ?*anyopaque,
@@ -2970,7 +2863,7 @@ pub const SP_FILE_COPY_PARAMS_A = switch(@import("../zig.zig").arch) {
         SecurityDescriptor: ?[*:0]const u8 align(1),
     },
 };
-pub const SP_FILE_COPY_PARAMS_W = switch(@import("../zig.zig").arch) {
+pub const SP_FILE_COPY_PARAMS_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         QueueHandle: ?*anyopaque,
@@ -3000,7 +2893,7 @@ pub const SP_FILE_COPY_PARAMS_W = switch(@import("../zig.zig").arch) {
         SecurityDescriptor: ?[*:0]const u16 align(1),
     },
 };
-pub const SP_INF_INFORMATION = switch(@import("../zig.zig").arch) {
+pub const SP_INF_INFORMATION = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         InfStyle: SP_INF_STYLE,
         InfCount: u32,
@@ -3012,7 +2905,7 @@ pub const SP_INF_INFORMATION = switch(@import("../zig.zig").arch) {
         VersionData: [1]u8 align(1),
     },
 };
-pub const SP_INF_SIGNER_INFO_V1_A = switch(@import("../zig.zig").arch) {
+pub const SP_INF_SIGNER_INFO_V1_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         CatalogFile: [260]u8,
@@ -3026,7 +2919,7 @@ pub const SP_INF_SIGNER_INFO_V1_A = switch(@import("../zig.zig").arch) {
         DigitalSignerVersion: [260]u8 align(1),
     },
 };
-pub const SP_INF_SIGNER_INFO_V1_W = switch(@import("../zig.zig").arch) {
+pub const SP_INF_SIGNER_INFO_V1_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         CatalogFile: [260]u16,
@@ -3040,7 +2933,7 @@ pub const SP_INF_SIGNER_INFO_V1_W = switch(@import("../zig.zig").arch) {
         DigitalSignerVersion: [260]u16 align(1),
     },
 };
-pub const SP_INF_SIGNER_INFO_V2_A = switch(@import("../zig.zig").arch) {
+pub const SP_INF_SIGNER_INFO_V2_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         CatalogFile: [260]u8,
@@ -3056,7 +2949,7 @@ pub const SP_INF_SIGNER_INFO_V2_A = switch(@import("../zig.zig").arch) {
         SignerScore: u32 align(1),
     },
 };
-pub const SP_INF_SIGNER_INFO_V2_W = switch(@import("../zig.zig").arch) {
+pub const SP_INF_SIGNER_INFO_V2_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         CatalogFile: [260]u16,
@@ -3072,7 +2965,7 @@ pub const SP_INF_SIGNER_INFO_V2_W = switch(@import("../zig.zig").arch) {
         SignerScore: u32 align(1),
     },
 };
-pub const SP_INSTALLWIZARD_DATA = switch(@import("../zig.zig").arch) {
+pub const SP_INSTALLWIZARD_DATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         Flags: u32,
@@ -3094,7 +2987,7 @@ pub const SP_INSTALLWIZARD_DATA = switch(@import("../zig.zig").arch) {
         hwndWizardDlg: ?HWND align(1),
     },
 };
-pub const SP_NEWDEVICEWIZARD_DATA = switch(@import("../zig.zig").arch) {
+pub const SP_NEWDEVICEWIZARD_DATA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         Flags: u32,
@@ -3110,7 +3003,7 @@ pub const SP_NEWDEVICEWIZARD_DATA = switch(@import("../zig.zig").arch) {
         hwndWizardDlg: ?HWND align(1),
     },
 };
-pub const SP_ORIGINAL_FILE_INFO_A = switch(@import("../zig.zig").arch) {
+pub const SP_ORIGINAL_FILE_INFO_A = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         OriginalInfName: [260]u8,
@@ -3122,7 +3015,7 @@ pub const SP_ORIGINAL_FILE_INFO_A = switch(@import("../zig.zig").arch) {
         OriginalCatalogName: [260]u8 align(1),
     },
 };
-pub const SP_ORIGINAL_FILE_INFO_W = switch(@import("../zig.zig").arch) {
+pub const SP_ORIGINAL_FILE_INFO_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         OriginalInfName: [260]u16,
@@ -3134,7 +3027,7 @@ pub const SP_ORIGINAL_FILE_INFO_W = switch(@import("../zig.zig").arch) {
         OriginalCatalogName: [260]u16 align(1),
     },
 };
-pub const SP_POWERMESSAGEWAKE_PARAMS_W = switch(@import("../zig.zig").arch) {
+pub const SP_POWERMESSAGEWAKE_PARAMS_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         PowerMessageWake: [512]u16,
@@ -3144,7 +3037,7 @@ pub const SP_POWERMESSAGEWAKE_PARAMS_W = switch(@import("../zig.zig").arch) {
         PowerMessageWake: [512]u16 align(1),
     },
 };
-pub const SP_PROPCHANGE_PARAMS = switch(@import("../zig.zig").arch) {
+pub const SP_PROPCHANGE_PARAMS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         StateChange: u32,
@@ -3158,7 +3051,7 @@ pub const SP_PROPCHANGE_PARAMS = switch(@import("../zig.zig").arch) {
         HwProfile: u32 align(1),
     },
 };
-pub const SP_PROPSHEETPAGE_REQUEST = switch(@import("../zig.zig").arch) {
+pub const SP_PROPSHEETPAGE_REQUEST = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         PageRequested: u32,
@@ -3172,7 +3065,7 @@ pub const SP_PROPSHEETPAGE_REQUEST = switch(@import("../zig.zig").arch) {
         DeviceInfoData: ?*SP_DEVINFO_DATA align(1),
     },
 };
-pub const SP_REGISTER_CONTROL_STATUSA = switch(@import("../zig.zig").arch) {
+pub const SP_REGISTER_CONTROL_STATUSA = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         FileName: ?[*:0]const u8,
@@ -3186,7 +3079,7 @@ pub const SP_REGISTER_CONTROL_STATUSA = switch(@import("../zig.zig").arch) {
         FailureCode: u32 align(1),
     },
 };
-pub const SP_REGISTER_CONTROL_STATUSW = switch(@import("../zig.zig").arch) {
+pub const SP_REGISTER_CONTROL_STATUSW = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         cbSize: u32,
         FileName: ?[*:0]const u16,
@@ -3200,7 +3093,7 @@ pub const SP_REGISTER_CONTROL_STATUSW = switch(@import("../zig.zig").arch) {
         FailureCode: u32 align(1),
     },
 };
-pub const SP_REMOVEDEVICE_PARAMS = switch(@import("../zig.zig").arch) {
+pub const SP_REMOVEDEVICE_PARAMS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         Scope: u32,
@@ -3212,7 +3105,7 @@ pub const SP_REMOVEDEVICE_PARAMS = switch(@import("../zig.zig").arch) {
         HwProfile: u32 align(1),
     },
 };
-pub const SP_SELECTDEVICE_PARAMS_W = switch(@import("../zig.zig").arch) {
+pub const SP_SELECTDEVICE_PARAMS_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         Title: [60]u16,
@@ -3228,7 +3121,7 @@ pub const SP_SELECTDEVICE_PARAMS_W = switch(@import("../zig.zig").arch) {
         SubTitle: [256]u16 align(1),
     },
 };
-pub const SP_TROUBLESHOOTER_PARAMS_W = switch(@import("../zig.zig").arch) {
+pub const SP_TROUBLESHOOTER_PARAMS_W = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         ChmFile: [260]u16,
@@ -3240,7 +3133,7 @@ pub const SP_TROUBLESHOOTER_PARAMS_W = switch(@import("../zig.zig").arch) {
         HtmlTroubleShooter: [260]u16 align(1),
     },
 };
-pub const SP_UNREMOVEDEVICE_PARAMS = switch(@import("../zig.zig").arch) {
+pub const SP_UNREMOVEDEVICE_PARAMS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         ClassInstallHeader: SP_CLASSINSTALL_HEADER,
         Scope: u32,
@@ -3256,28 +3149,30 @@ pub const SP_UNREMOVEDEVICE_PARAMS = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (10)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HIMAGELIST = @import("../ui/controls.zig").HIMAGELIST;
-const HPROPSHEETPAGE = @import("../ui/controls.zig").HPROPSHEETPAGE;
-const HWND = @import("../foundation.zig").HWND;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+
 const LPARAM = isize;
-const VER_PLATFORM = @import("../system/diagnostics/debug.zig").VER_PLATFORM;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PCM_NOTIFY_CALLBACK")) { _ = PCM_NOTIFY_CALLBACK; }
-    if (@hasDecl(@This(), "PDETECT_PROGRESS_NOTIFY")) { _ = PDETECT_PROGRESS_NOTIFY; }
-    if (@hasDecl(@This(), "PSP_DETSIG_CMPPROC")) { _ = PSP_DETSIG_CMPPROC; }
-    if (@hasDecl(@This(), "PSP_FILE_CALLBACK_A")) { _ = PSP_FILE_CALLBACK_A; }
-    if (@hasDecl(@This(), "PSP_FILE_CALLBACK_W")) { _ = PSP_FILE_CALLBACK_W; }
+    if (@hasDecl(@This(), "PCM_NOTIFY_CALLBACK")) {
+        _ = PCM_NOTIFY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PDETECT_PROGRESS_NOTIFY")) {
+        _ = PDETECT_PROGRESS_NOTIFY;
+    }
+    if (@hasDecl(@This(), "PSP_DETSIG_CMPPROC")) {
+        _ = PSP_DETSIG_CMPPROC;
+    }
+    if (@hasDecl(@This(), "PSP_FILE_CALLBACK_A")) {
+        _ = PSP_FILE_CALLBACK_A;
+    }
+    if (@hasDecl(@This(), "PSP_FILE_CALLBACK_W")) {
+        _ = PSP_FILE_CALLBACK_W;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

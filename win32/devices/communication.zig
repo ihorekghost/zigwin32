@@ -2,6 +2,8 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (92)
 //--------------------------------------------------------------------------------
+const Guid = @import("../zig.zig").Guid;
+
 pub const MAXLENGTH_NAI = @as(u32, 72);
 pub const MAXLENGTH_UICCDATASTORE = @as(u32, 10);
 pub const MDM_ANALOG_RLP_OFF = @as(u32, 1);
@@ -98,7 +100,7 @@ pub const SID_3GPP_SUPSVCMODEL = Guid.initString("d7d08e07-d767-4478-b14a-eecc87
 //--------------------------------------------------------------------------------
 // Section: Types (20)
 //--------------------------------------------------------------------------------
-pub const CLEAR_COMM_ERROR_FLAGS = packed struct(u32) {
+pub const CLEAR_COMM_ERROR_FLAGS = bitpack struct(u32) {
     RXOVER: u1 = 0,
     OVERRUN: u1 = 0,
     RXPARITY: u1 = 0,
@@ -138,7 +140,7 @@ pub const CE_OVERRUN = CLEAR_COMM_ERROR_FLAGS{ .OVERRUN = 1 };
 pub const CE_RXOVER = CLEAR_COMM_ERROR_FLAGS{ .RXOVER = 1 };
 pub const CE_RXPARITY = CLEAR_COMM_ERROR_FLAGS{ .RXPARITY = 1 };
 
-pub const COMM_EVENT_MASK = packed struct(u32) {
+pub const COMM_EVENT_MASK = bitpack struct(u32) {
     RXCHAR: u1 = 0,
     RXFLAG: u1 = 0,
     TXEMPTY: u1 = 0,
@@ -218,7 +220,7 @@ pub const COMMPROP = extern struct {
     wcProvChar: [1]u16,
 };
 
-pub const COMMPROP_STOP_PARITY = packed struct(u16) {
+pub const COMMPROP_STOP_PARITY = bitpack struct(u16) {
     STOPBITS_10: u1 = 0,
     STOPBITS_15: u1 = 0,
     STOPBITS_20: u1 = 0,
@@ -327,7 +329,7 @@ pub const MDMVOL_HIGH = MODEM_SPEAKER_VOLUME.HIGH;
 pub const MDMVOL_LOW = MODEM_SPEAKER_VOLUME.LOW;
 pub const MDMVOL_MEDIUM = MODEM_SPEAKER_VOLUME.MEDIUM;
 
-pub const MODEM_STATUS_FLAGS = packed struct(u32) {
+pub const MODEM_STATUS_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -389,7 +391,7 @@ pub const MODEMDEVCAPS = extern struct {
     abVariablePortion: [1]u8,
 };
 
-pub const MODEMDEVCAPS_DIAL_OPTIONS = packed struct(u32) {
+pub const MODEMDEVCAPS_DIAL_OPTIONS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -427,7 +429,7 @@ pub const DIALOPTION_BILLING = MODEMDEVCAPS_DIAL_OPTIONS{ .BILLING = 1 };
 pub const DIALOPTION_DIALTONE = MODEMDEVCAPS_DIAL_OPTIONS{ .DIALTONE = 1 };
 pub const DIALOPTION_QUIET = MODEMDEVCAPS_DIAL_OPTIONS{ .QUIET = 1 };
 
-pub const MODEMDEVCAPS_SPEAKER_MODE = packed struct(u32) {
+pub const MODEMDEVCAPS_SPEAKER_MODE = bitpack struct(u32) {
     OFF: u1 = 0,
     DIAL: u1 = 0,
     ON: u1 = 0,
@@ -466,7 +468,7 @@ pub const MDMSPKRFLAG_DIAL = MODEMDEVCAPS_SPEAKER_MODE{ .DIAL = 1 };
 pub const MDMSPKRFLAG_OFF = MODEMDEVCAPS_SPEAKER_MODE{ .OFF = 1 };
 pub const MDMSPKRFLAG_ON = MODEMDEVCAPS_SPEAKER_MODE{ .ON = 1 };
 
-pub const MODEMDEVCAPS_SPEAKER_VOLUME = packed struct(u32) {
+pub const MODEMDEVCAPS_SPEAKER_VOLUME = bitpack struct(u32) {
     LOW: u1 = 0,
     MEDIUM: u1 = 0,
     HIGH: u1 = 0,
@@ -530,7 +532,7 @@ pub const MDMSPKR_DIAL = MODEMSETTINGS_SPEAKER_MODE.DIAL;
 pub const MDMSPKR_OFF = MODEMSETTINGS_SPEAKER_MODE.OFF;
 pub const MDMSPKR_ON = MODEMSETTINGS_SPEAKER_MODE.ON;
 
-pub const PURGE_COMM_FLAGS = packed struct(u32) {
+pub const PURGE_COMM_FLAGS = bitpack struct(u32) {
     TXABORT: u1 = 0,
     RXABORT: u1 = 0,
     TXCLEAR: u1 = 0,
@@ -569,16 +571,12 @@ pub const PURGE_RXCLEAR = PURGE_COMM_FLAGS{ .RXCLEAR = 1 };
 pub const PURGE_TXABORT = PURGE_COMM_FLAGS{ .TXABORT = 1 };
 pub const PURGE_TXCLEAR = PURGE_COMM_FLAGS{ .TXCLEAR = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (1)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

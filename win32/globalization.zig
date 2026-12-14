@@ -2,6 +2,19 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (879)
 //--------------------------------------------------------------------------------
+const AXESLISTA = @import("graphics/gdi.zig").AXESLISTA;
+const AXESLISTW = @import("graphics/gdi.zig").AXESLISTW;
+const HDC = @import("graphics/gdi.zig").HDC;
+const HFONT = @import("graphics/gdi.zig").HFONT;
+const NEWTEXTMETRICA = @import("graphics/gdi.zig").NEWTEXTMETRICA;
+const NEWTEXTMETRICW = @import("graphics/gdi.zig").NEWTEXTMETRICW;
+const Guid = @import("zig.zig").Guid;
+const HRESULT = @import("zig.zig").HRESULT;
+const HWND = @import("foundation.zig").HWND;
+const IEnumString = @import("system/com.zig").IEnumString;
+const IStream = @import("system/com.zig").IStream;
+const IUnknown = @import("system/com.zig").IUnknown;
+
 pub const ALL_SERVICE_TYPES = @as(u32, 0);
 pub const ALL_SERVICES = @as(u32, 0);
 pub const C1_ALPHA = @as(u32, 256);
@@ -885,28 +898,28 @@ pub const WC_SEPCHARS = @as(u32, 32);
 //--------------------------------------------------------------------------------
 // Section: Types (359)
 //--------------------------------------------------------------------------------
-pub const CALINFO_ENUMPROCA = *const fn(
+pub const CALINFO_ENUMPROCA = *const fn (
     param0: ?[*:0]u8,
 ) callconv(.winapi) BOOL;
 
-pub const CALINFO_ENUMPROCEXA = *const fn(
+pub const CALINFO_ENUMPROCEXA = *const fn (
     param0: ?[*:0]u8,
     param1: u32,
 ) callconv(.winapi) BOOL;
 
-pub const CALINFO_ENUMPROCEXEX = *const fn(
+pub const CALINFO_ENUMPROCEXEX = *const fn (
     param0: ?[*:0]u16,
     param1: u32,
     param2: ?[*:0]u16,
     param3: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const CALINFO_ENUMPROCEXW = *const fn(
+pub const CALINFO_ENUMPROCEXW = *const fn (
     param0: ?[*:0]u16,
     param1: u32,
 ) callconv(.winapi) BOOL;
 
-pub const CALINFO_ENUMPROCW = *const fn(
+pub const CALINFO_ENUMPROCW = *const fn (
     param0: ?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
@@ -925,15 +938,15 @@ pub const CLSID_CMLangString = &CLSID_CMLangString_Value;
 const CLSID_CMultiLanguage_Value = Guid.initString("275c23e2-3747-11d0-9fea-00aa003f8646");
 pub const CLSID_CMultiLanguage = &CLSID_CMultiLanguage_Value;
 
-pub const CODEPAGE_ENUMPROCA = *const fn(
+pub const CODEPAGE_ENUMPROCA = *const fn (
     param0: ?[*:0]u8,
 ) callconv(.winapi) BOOL;
 
-pub const CODEPAGE_ENUMPROCW = *const fn(
+pub const CODEPAGE_ENUMPROCW = *const fn (
     param0: ?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
-pub const COMPARE_STRING_FLAGS = packed struct(u32) {
+pub const COMPARE_STRING_FLAGS = bitpack struct(u32) {
     NORM_IGNORECASE: u1 = 0,
     NORM_IGNORENONSPACE: u1 = 0,
     NORM_IGNORESYMBOLS: u1 = 0,
@@ -1035,27 +1048,27 @@ pub const CURRENCYFMTW = extern struct {
     lpCurrencySymbol: ?[*:0]u16,
 };
 
-pub const DATEFMT_ENUMPROCA = *const fn(
+pub const DATEFMT_ENUMPROCA = *const fn (
     param0: ?[*:0]u8,
 ) callconv(.winapi) BOOL;
 
-pub const DATEFMT_ENUMPROCEXA = *const fn(
+pub const DATEFMT_ENUMPROCEXA = *const fn (
     param0: ?[*:0]u8,
     param1: u32,
 ) callconv(.winapi) BOOL;
 
-pub const DATEFMT_ENUMPROCEXEX = *const fn(
+pub const DATEFMT_ENUMPROCEXEX = *const fn (
     param0: ?[*:0]u16,
     param1: u32,
     param2: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const DATEFMT_ENUMPROCEXW = *const fn(
+pub const DATEFMT_ENUMPROCEXW = *const fn (
     param0: ?[*:0]u16,
     param1: u32,
 ) callconv(.winapi) BOOL;
 
-pub const DATEFMT_ENUMPROCW = *const fn(
+pub const DATEFMT_ENUMPROCW = *const fn (
     param0: ?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
@@ -1125,7 +1138,7 @@ pub const FILEMUIINFO = extern struct {
     abBuffer: [8]u8,
 };
 
-pub const FOLD_STRING_MAP_FLAGS = packed struct(u32) {
+pub const FOLD_STRING_MAP_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1170,12 +1183,12 @@ pub const FONTSIGNATURE = extern struct {
     fsCsb: [2]u32,
 };
 
-pub const GEO_ENUMNAMEPROC = *const fn(
+pub const GEO_ENUMNAMEPROC = *const fn (
     param0: ?[*:0]u16,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const GEO_ENUMPROC = *const fn(
+pub const GEO_ENUMPROC = *const fn (
     param0: i32,
 ) callconv(.winapi) BOOL;
 
@@ -1185,20 +1198,20 @@ pub const GOFFSET = extern struct {
 };
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HIMC = *opaque{};
+pub const HIMC = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HIMCC = *opaque{};
+pub const HIMCC = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HSAVEDUILANGUAGES = *opaque{};
+pub const HSAVEDUILANGUAGES = *opaque {};
 
 const IID_IComprehensiveSpellCheckProvider_Value = Guid.initString("0c58f8de-8e94-479e-9717-70c42c4ad2c3");
 pub const IID_IComprehensiveSpellCheckProvider = &IID_IComprehensiveSpellCheckProvider_Value;
 pub const IComprehensiveSpellCheckProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ComprehensiveCheck: *const fn(
+        ComprehensiveCheck: *const fn (
             self: *const IComprehensiveSpellCheckProvider,
             text: ?[*:0]const u16,
             value: ?*?*IEnumSpellingError,
@@ -1206,7 +1219,7 @@ pub const IComprehensiveSpellCheckProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ComprehensiveCheck(self: *const IComprehensiveSpellCheckProvider, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) callconv(.@"inline") HRESULT {
+    pub inline fn ComprehensiveCheck(self: *const IComprehensiveSpellCheckProvider, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) HRESULT {
         return self.vtable.ComprehensiveCheck(self, text, value);
     }
 };
@@ -1216,36 +1229,36 @@ pub const IID_IEnumCodePage = &IID_IEnumCodePage_Value;
 pub const IEnumCodePage = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumCodePage,
             ppEnum: ?*?*IEnumCodePage,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumCodePage,
             celt: u32,
             rgelt: ?*MIMECPINFO,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumCodePage,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumCodePage,
             celt: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Clone(self: *const IEnumCodePage, ppEnum: ?*?*IEnumCodePage) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumCodePage, ppEnum: ?*?*IEnumCodePage) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
-    pub fn Next(self: *const IEnumCodePage, celt: u32, rgelt: ?*MIMECPINFO, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumCodePage, celt: u32, rgelt: ?*MIMECPINFO, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Reset(self: *const IEnumCodePage) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumCodePage) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Skip(self: *const IEnumCodePage, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumCodePage, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
 };
@@ -1255,36 +1268,36 @@ pub const IID_IEnumRfc1766 = &IID_IEnumRfc1766_Value;
 pub const IEnumRfc1766 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumRfc1766,
             ppEnum: ?*?*IEnumRfc1766,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumRfc1766,
             celt: u32,
             rgelt: ?*RFC1766INFO,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumRfc1766,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumRfc1766,
             celt: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Clone(self: *const IEnumRfc1766, ppEnum: ?*?*IEnumRfc1766) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumRfc1766, ppEnum: ?*?*IEnumRfc1766) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
-    pub fn Next(self: *const IEnumRfc1766, celt: u32, rgelt: ?*RFC1766INFO, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumRfc1766, celt: u32, rgelt: ?*RFC1766INFO, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Reset(self: *const IEnumRfc1766) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumRfc1766) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Skip(self: *const IEnumRfc1766, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumRfc1766, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
 };
@@ -1294,36 +1307,36 @@ pub const IID_IEnumScript = &IID_IEnumScript_Value;
 pub const IEnumScript = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumScript,
             ppEnum: ?*?*IEnumScript,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumScript,
             celt: u32,
             rgelt: ?*SCRIPTINFO,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumScript,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumScript,
             celt: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Clone(self: *const IEnumScript, ppEnum: ?*?*IEnumScript) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumScript, ppEnum: ?*?*IEnumScript) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
-    pub fn Next(self: *const IEnumScript, celt: u32, rgelt: ?*SCRIPTINFO, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumScript, celt: u32, rgelt: ?*SCRIPTINFO, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Reset(self: *const IEnumScript) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumScript) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Skip(self: *const IEnumScript, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumScript, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
 };
@@ -1334,14 +1347,14 @@ pub const IID_IEnumSpellingError = &IID_IEnumSpellingError_Value;
 pub const IEnumSpellingError = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumSpellingError,
             value: ?*?*ISpellingError,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumSpellingError, value: ?*?*ISpellingError) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumSpellingError, value: ?*?*ISpellingError) HRESULT {
         return self.vtable.Next(self, value);
     }
 };
@@ -1351,12 +1364,12 @@ pub const IID_IMLangCodePages = &IID_IMLangCodePages_Value;
 pub const IMLangCodePages = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCharCodePages: *const fn(
+        GetCharCodePages: *const fn (
             self: *const IMLangCodePages,
             chSrc: u16,
             pdwCodePages: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetStrCodePages: *const fn(
+        GetStrCodePages: *const fn (
             self: *const IMLangCodePages,
             pszSrc: [*:0]const u16,
             cchSrc: i32,
@@ -1364,12 +1377,12 @@ pub const IMLangCodePages = extern union {
             pdwCodePages: ?*u32,
             pcchCodePages: ?*i32,
         ) callconv(.winapi) HRESULT,
-        CodePageToCodePages: *const fn(
+        CodePageToCodePages: *const fn (
             self: *const IMLangCodePages,
             uCodePage: u32,
             pdwCodePages: ?*u32,
         ) callconv(.winapi) HRESULT,
-        CodePagesToCodePage: *const fn(
+        CodePagesToCodePage: *const fn (
             self: *const IMLangCodePages,
             dwCodePages: u32,
             uDefaultCodePage: u32,
@@ -1378,16 +1391,16 @@ pub const IMLangCodePages = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCharCodePages(self: *const IMLangCodePages, chSrc: u16, pdwCodePages: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCharCodePages(self: *const IMLangCodePages, chSrc: u16, pdwCodePages: ?*u32) HRESULT {
         return self.vtable.GetCharCodePages(self, chSrc, pdwCodePages);
     }
-    pub fn GetStrCodePages(self: *const IMLangCodePages, pszSrc: [*:0]const u16, cchSrc: i32, dwPriorityCodePages: u32, pdwCodePages: ?*u32, pcchCodePages: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStrCodePages(self: *const IMLangCodePages, pszSrc: [*:0]const u16, cchSrc: i32, dwPriorityCodePages: u32, pdwCodePages: ?*u32, pcchCodePages: ?*i32) HRESULT {
         return self.vtable.GetStrCodePages(self, pszSrc, cchSrc, dwPriorityCodePages, pdwCodePages, pcchCodePages);
     }
-    pub fn CodePageToCodePages(self: *const IMLangCodePages, uCodePage: u32, pdwCodePages: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CodePageToCodePages(self: *const IMLangCodePages, uCodePage: u32, pdwCodePages: ?*u32) HRESULT {
         return self.vtable.CodePageToCodePages(self, uCodePage, pdwCodePages);
     }
-    pub fn CodePagesToCodePage(self: *const IMLangCodePages, dwCodePages: u32, uDefaultCodePage: u32, puCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CodePagesToCodePage(self: *const IMLangCodePages, dwCodePages: u32, uDefaultCodePage: u32, puCodePage: ?*u32) HRESULT {
         return self.vtable.CodePagesToCodePage(self, dwCodePages, uDefaultCodePage, puCodePage);
     }
 };
@@ -1397,25 +1410,25 @@ pub const IID_IMLangConvertCharset = &IID_IMLangConvertCharset_Value;
 pub const IMLangConvertCharset = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IMLangConvertCharset,
             uiSrcCodePage: u32,
             uiDstCodePage: u32,
             dwProperty: u32,
         ) callconv(.winapi) HRESULT,
-        GetSourceCodePage: *const fn(
+        GetSourceCodePage: *const fn (
             self: *const IMLangConvertCharset,
             puiSrcCodePage: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetDestinationCodePage: *const fn(
+        GetDestinationCodePage: *const fn (
             self: *const IMLangConvertCharset,
             puiDstCodePage: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IMLangConvertCharset,
             pdwProperty: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DoConversion: *const fn(
+        DoConversion: *const fn (
             self: *const IMLangConvertCharset,
             /// parameter "pcSrcSize" is the size in bytes
             pSrcStr: ?*u8,
@@ -1424,7 +1437,7 @@ pub const IMLangConvertCharset = extern union {
             pDstStr: ?*u8,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DoConversionToUnicode: *const fn(
+        DoConversionToUnicode: *const fn (
             self: *const IMLangConvertCharset,
             /// parameter "pcSrcSize" is the size in bytes
             pSrcStr: ?[*:0]u8,
@@ -1432,7 +1445,7 @@ pub const IMLangConvertCharset = extern union {
             pDstStr: [*:0]u16,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DoConversionFromUnicode: *const fn(
+        DoConversionFromUnicode: *const fn (
             self: *const IMLangConvertCharset,
             pSrcStr: [*:0]u16,
             pcSrcSize: ?*u32,
@@ -1443,25 +1456,25 @@ pub const IMLangConvertCharset = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IMLangConvertCharset, uiSrcCodePage: u32, uiDstCodePage: u32, dwProperty: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IMLangConvertCharset, uiSrcCodePage: u32, uiDstCodePage: u32, dwProperty: u32) HRESULT {
         return self.vtable.Initialize(self, uiSrcCodePage, uiDstCodePage, dwProperty);
     }
-    pub fn GetSourceCodePage(self: *const IMLangConvertCharset, puiSrcCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSourceCodePage(self: *const IMLangConvertCharset, puiSrcCodePage: ?*u32) HRESULT {
         return self.vtable.GetSourceCodePage(self, puiSrcCodePage);
     }
-    pub fn GetDestinationCodePage(self: *const IMLangConvertCharset, puiDstCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDestinationCodePage(self: *const IMLangConvertCharset, puiDstCodePage: ?*u32) HRESULT {
         return self.vtable.GetDestinationCodePage(self, puiDstCodePage);
     }
-    pub fn GetProperty(self: *const IMLangConvertCharset, pdwProperty: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IMLangConvertCharset, pdwProperty: ?*u32) HRESULT {
         return self.vtable.GetProperty(self, pdwProperty);
     }
-    pub fn DoConversion(self: *const IMLangConvertCharset, pSrcStr: ?*u8, pcSrcSize: ?*u32, pDstStr: ?*u8, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn DoConversion(self: *const IMLangConvertCharset, pSrcStr: ?*u8, pcSrcSize: ?*u32, pDstStr: ?*u8, pcDstSize: ?*u32) HRESULT {
         return self.vtable.DoConversion(self, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn DoConversionToUnicode(self: *const IMLangConvertCharset, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: [*:0]u16, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn DoConversionToUnicode(self: *const IMLangConvertCharset, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: [*:0]u16, pcDstSize: ?*u32) HRESULT {
         return self.vtable.DoConversionToUnicode(self, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn DoConversionFromUnicode(self: *const IMLangConvertCharset, pSrcStr: [*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn DoConversionFromUnicode(self: *const IMLangConvertCharset, pSrcStr: [*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32) HRESULT {
         return self.vtable.DoConversionFromUnicode(self, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
 };
@@ -1471,40 +1484,40 @@ pub const IID_IMLangFontLink = &IID_IMLangFontLink_Value;
 pub const IMLangFontLink = extern union {
     pub const VTable = extern struct {
         base: IMLangCodePages.VTable,
-        GetFontCodePages: *const fn(
+        GetFontCodePages: *const fn (
             self: *const IMLangFontLink,
             hDC: ?HDC,
             hFont: ?HFONT,
             pdwCodePages: ?*u32,
         ) callconv(.winapi) HRESULT,
-        MapFont: *const fn(
+        MapFont: *const fn (
             self: *const IMLangFontLink,
             hDC: ?HDC,
             dwCodePages: u32,
             hSrcFont: ?HFONT,
             phDestFont: ?*?HFONT,
         ) callconv(.winapi) HRESULT,
-        ReleaseFont: *const fn(
+        ReleaseFont: *const fn (
             self: *const IMLangFontLink,
             hFont: ?HFONT,
         ) callconv(.winapi) HRESULT,
-        ResetFontMapping: *const fn(
+        ResetFontMapping: *const fn (
             self: *const IMLangFontLink,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IMLangCodePages: IMLangCodePages,
     IUnknown: IUnknown,
-    pub fn GetFontCodePages(self: *const IMLangFontLink, hDC: ?HDC, hFont: ?HFONT, pdwCodePages: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFontCodePages(self: *const IMLangFontLink, hDC: ?HDC, hFont: ?HFONT, pdwCodePages: ?*u32) HRESULT {
         return self.vtable.GetFontCodePages(self, hDC, hFont, pdwCodePages);
     }
-    pub fn MapFont(self: *const IMLangFontLink, hDC: ?HDC, dwCodePages: u32, hSrcFont: ?HFONT, phDestFont: ?*?HFONT) callconv(.@"inline") HRESULT {
+    pub inline fn MapFont(self: *const IMLangFontLink, hDC: ?HDC, dwCodePages: u32, hSrcFont: ?HFONT, phDestFont: ?*?HFONT) HRESULT {
         return self.vtable.MapFont(self, hDC, dwCodePages, hSrcFont, phDestFont);
     }
-    pub fn ReleaseFont(self: *const IMLangFontLink, hFont: ?HFONT) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseFont(self: *const IMLangFontLink, hFont: ?HFONT) HRESULT {
         return self.vtable.ReleaseFont(self, hFont);
     }
-    pub fn ResetFontMapping(self: *const IMLangFontLink) callconv(.@"inline") HRESULT {
+    pub inline fn ResetFontMapping(self: *const IMLangFontLink) HRESULT {
         return self.vtable.ResetFontMapping(self);
     }
 };
@@ -1514,40 +1527,40 @@ pub const IID_IMLangFontLink2 = &IID_IMLangFontLink2_Value;
 pub const IMLangFontLink2 = extern union {
     pub const VTable = extern struct {
         base: IMLangCodePages.VTable,
-        GetFontCodePages: *const fn(
+        GetFontCodePages: *const fn (
             self: *const IMLangFontLink2,
             hDC: ?HDC,
             hFont: ?HFONT,
             pdwCodePages: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ReleaseFont: *const fn(
+        ReleaseFont: *const fn (
             self: *const IMLangFontLink2,
             hFont: ?HFONT,
         ) callconv(.winapi) HRESULT,
-        ResetFontMapping: *const fn(
+        ResetFontMapping: *const fn (
             self: *const IMLangFontLink2,
         ) callconv(.winapi) HRESULT,
-        MapFont: *const fn(
+        MapFont: *const fn (
             self: *const IMLangFontLink2,
             hDC: ?HDC,
             dwCodePages: u32,
             chSrc: u16,
             pFont: ?*?HFONT,
         ) callconv(.winapi) HRESULT,
-        GetFontUnicodeRanges: *const fn(
+        GetFontUnicodeRanges: *const fn (
             self: *const IMLangFontLink2,
             hDC: ?HDC,
             puiRanges: ?*u32,
             pUranges: ?*UNICODERANGE,
         ) callconv(.winapi) HRESULT,
-        GetScriptFontInfo: *const fn(
+        GetScriptFontInfo: *const fn (
             self: *const IMLangFontLink2,
             sid: u8,
             dwFlags: u32,
             puiFonts: ?*u32,
             pScriptFont: ?*SCRIPTFONTINFO,
         ) callconv(.winapi) HRESULT,
-        CodePageToScriptID: *const fn(
+        CodePageToScriptID: *const fn (
             self: *const IMLangFontLink2,
             uiCodePage: u32,
             pSid: ?*u8,
@@ -1556,25 +1569,25 @@ pub const IMLangFontLink2 = extern union {
     vtable: *const VTable,
     IMLangCodePages: IMLangCodePages,
     IUnknown: IUnknown,
-    pub fn GetFontCodePages(self: *const IMLangFontLink2, hDC: ?HDC, hFont: ?HFONT, pdwCodePages: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFontCodePages(self: *const IMLangFontLink2, hDC: ?HDC, hFont: ?HFONT, pdwCodePages: ?*u32) HRESULT {
         return self.vtable.GetFontCodePages(self, hDC, hFont, pdwCodePages);
     }
-    pub fn ReleaseFont(self: *const IMLangFontLink2, hFont: ?HFONT) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseFont(self: *const IMLangFontLink2, hFont: ?HFONT) HRESULT {
         return self.vtable.ReleaseFont(self, hFont);
     }
-    pub fn ResetFontMapping(self: *const IMLangFontLink2) callconv(.@"inline") HRESULT {
+    pub inline fn ResetFontMapping(self: *const IMLangFontLink2) HRESULT {
         return self.vtable.ResetFontMapping(self);
     }
-    pub fn MapFont(self: *const IMLangFontLink2, hDC: ?HDC, dwCodePages: u32, chSrc: u16, pFont: ?*?HFONT) callconv(.@"inline") HRESULT {
+    pub inline fn MapFont(self: *const IMLangFontLink2, hDC: ?HDC, dwCodePages: u32, chSrc: u16, pFont: ?*?HFONT) HRESULT {
         return self.vtable.MapFont(self, hDC, dwCodePages, chSrc, pFont);
     }
-    pub fn GetFontUnicodeRanges(self: *const IMLangFontLink2, hDC: ?HDC, puiRanges: ?*u32, pUranges: ?*UNICODERANGE) callconv(.@"inline") HRESULT {
+    pub inline fn GetFontUnicodeRanges(self: *const IMLangFontLink2, hDC: ?HDC, puiRanges: ?*u32, pUranges: ?*UNICODERANGE) HRESULT {
         return self.vtable.GetFontUnicodeRanges(self, hDC, puiRanges, pUranges);
     }
-    pub fn GetScriptFontInfo(self: *const IMLangFontLink2, sid: u8, dwFlags: u32, puiFonts: ?*u32, pScriptFont: ?*SCRIPTFONTINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetScriptFontInfo(self: *const IMLangFontLink2, sid: u8, dwFlags: u32, puiFonts: ?*u32, pScriptFont: ?*SCRIPTFONTINFO) HRESULT {
         return self.vtable.GetScriptFontInfo(self, sid, dwFlags, puiFonts, pScriptFont);
     }
-    pub fn CodePageToScriptID(self: *const IMLangFontLink2, uiCodePage: u32, pSid: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn CodePageToScriptID(self: *const IMLangFontLink2, uiCodePage: u32, pSid: ?*u8) HRESULT {
         return self.vtable.CodePageToScriptID(self, uiCodePage, pSid);
     }
 };
@@ -1584,7 +1597,7 @@ pub const IID_IMLangLineBreakConsole = &IID_IMLangLineBreakConsole_Value;
 pub const IMLangLineBreakConsole = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        BreakLineML: *const fn(
+        BreakLineML: *const fn (
             self: *const IMLangLineBreakConsole,
             pSrcMLStr: ?*IMLangString,
             lSrcPos: i32,
@@ -1594,7 +1607,7 @@ pub const IMLangLineBreakConsole = extern union {
             plLineLen: ?*i32,
             plSkipLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        BreakLineW: *const fn(
+        BreakLineW: *const fn (
             self: *const IMLangLineBreakConsole,
             locale: u32,
             pszSrc: [*:0]const u16,
@@ -1603,7 +1616,7 @@ pub const IMLangLineBreakConsole = extern union {
             pcchLine: ?*i32,
             pcchSkip: ?*i32,
         ) callconv(.winapi) HRESULT,
-        BreakLineA: *const fn(
+        BreakLineA: *const fn (
             self: *const IMLangLineBreakConsole,
             locale: u32,
             uCodePage: u32,
@@ -1616,13 +1629,13 @@ pub const IMLangLineBreakConsole = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn BreakLineML(self: *const IMLangLineBreakConsole, pSrcMLStr: ?*IMLangString, lSrcPos: i32, lSrcLen: i32, cMinColumns: i32, cMaxColumns: i32, plLineLen: ?*i32, plSkipLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn BreakLineML(self: *const IMLangLineBreakConsole, pSrcMLStr: ?*IMLangString, lSrcPos: i32, lSrcLen: i32, cMinColumns: i32, cMaxColumns: i32, plLineLen: ?*i32, plSkipLen: ?*i32) HRESULT {
         return self.vtable.BreakLineML(self, pSrcMLStr, lSrcPos, lSrcLen, cMinColumns, cMaxColumns, plLineLen, plSkipLen);
     }
-    pub fn BreakLineW(self: *const IMLangLineBreakConsole, locale: u32, pszSrc: [*:0]const u16, cchSrc: i32, cMaxColumns: i32, pcchLine: ?*i32, pcchSkip: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn BreakLineW(self: *const IMLangLineBreakConsole, locale: u32, pszSrc: [*:0]const u16, cchSrc: i32, cMaxColumns: i32, pcchLine: ?*i32, pcchSkip: ?*i32) HRESULT {
         return self.vtable.BreakLineW(self, locale, pszSrc, cchSrc, cMaxColumns, pcchLine, pcchSkip);
     }
-    pub fn BreakLineA(self: *const IMLangLineBreakConsole, locale: u32, uCodePage: u32, pszSrc: [*:0]const u8, cchSrc: i32, cMaxColumns: i32, pcchLine: ?*i32, pcchSkip: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn BreakLineA(self: *const IMLangLineBreakConsole, locale: u32, uCodePage: u32, pszSrc: [*:0]const u8, cchSrc: i32, cMaxColumns: i32, pcchLine: ?*i32, pcchSkip: ?*i32) HRESULT {
         return self.vtable.BreakLineA(self, locale, uCodePage, pszSrc, cchSrc, cMaxColumns, pcchLine, pcchSkip);
     }
 };
@@ -1632,15 +1645,15 @@ pub const IID_IMLangString = &IID_IMLangString_Value;
 pub const IMLangString = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Sync: *const fn(
+        Sync: *const fn (
             self: *const IMLangString,
             fNoAccess: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetLength: *const fn(
+        GetLength: *const fn (
             self: *const IMLangString,
             plLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetMLStr: *const fn(
+        SetMLStr: *const fn (
             self: *const IMLangString,
             lDestPos: i32,
             lDestLen: i32,
@@ -1648,7 +1661,7 @@ pub const IMLangString = extern union {
             lSrcPos: i32,
             lSrcLen: i32,
         ) callconv(.winapi) HRESULT,
-        GetMLStr: *const fn(
+        GetMLStr: *const fn (
             self: *const IMLangString,
             lSrcPos: i32,
             lSrcLen: i32,
@@ -1662,16 +1675,16 @@ pub const IMLangString = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Sync(self: *const IMLangString, fNoAccess: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Sync(self: *const IMLangString, fNoAccess: BOOL) HRESULT {
         return self.vtable.Sync(self, fNoAccess);
     }
-    pub fn GetLength(self: *const IMLangString, plLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLength(self: *const IMLangString, plLen: ?*i32) HRESULT {
         return self.vtable.GetLength(self, plLen);
     }
-    pub fn SetMLStr(self: *const IMLangString, lDestPos: i32, lDestLen: i32, pSrcMLStr: ?*IUnknown, lSrcPos: i32, lSrcLen: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetMLStr(self: *const IMLangString, lDestPos: i32, lDestLen: i32, pSrcMLStr: ?*IUnknown, lSrcPos: i32, lSrcLen: i32) HRESULT {
         return self.vtable.SetMLStr(self, lDestPos, lDestLen, pSrcMLStr, lSrcPos, lSrcLen);
     }
-    pub fn GetMLStr(self: *const IMLangString, lSrcPos: i32, lSrcLen: i32, pUnkOuter: ?*IUnknown, dwClsContext: u32, piid: ?*const Guid, ppDestMLStr: ?*?*IUnknown, plDestPos: ?*i32, plDestLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetMLStr(self: *const IMLangString, lSrcPos: i32, lSrcLen: i32, pUnkOuter: ?*IUnknown, dwClsContext: u32, piid: ?*const Guid, ppDestMLStr: ?*?*IUnknown, plDestPos: ?*i32, plDestLen: ?*i32) HRESULT {
         return self.vtable.GetMLStr(self, lSrcPos, lSrcLen, pUnkOuter, dwClsContext, piid, ppDestMLStr, plDestPos, plDestLen);
     }
 };
@@ -1681,7 +1694,7 @@ pub const IID_IMLangStringAStr = &IID_IMLangStringAStr_Value;
 pub const IMLangStringAStr = extern union {
     pub const VTable = extern struct {
         base: IMLangString.VTable,
-        SetAStr: *const fn(
+        SetAStr: *const fn (
             self: *const IMLangStringAStr,
             lDestPos: i32,
             lDestLen: i32,
@@ -1691,7 +1704,7 @@ pub const IMLangStringAStr = extern union {
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetStrBufA: *const fn(
+        SetStrBufA: *const fn (
             self: *const IMLangStringAStr,
             lDestPos: i32,
             lDestLen: i32,
@@ -1700,7 +1713,7 @@ pub const IMLangStringAStr = extern union {
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetAStr: *const fn(
+        GetAStr: *const fn (
             self: *const IMLangStringAStr,
             lSrcPos: i32,
             lSrcLen: i32,
@@ -1711,7 +1724,7 @@ pub const IMLangStringAStr = extern union {
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetStrBufA: *const fn(
+        GetStrBufA: *const fn (
             self: *const IMLangStringAStr,
             lSrcPos: i32,
             lSrcMaxLen: i32,
@@ -1719,7 +1732,7 @@ pub const IMLangStringAStr = extern union {
             ppDestBuf: ?*?*IMLangStringBufA,
             plDestLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        LockAStr: *const fn(
+        LockAStr: *const fn (
             self: *const IMLangStringAStr,
             lSrcPos: i32,
             lSrcLen: i32,
@@ -1731,20 +1744,20 @@ pub const IMLangStringAStr = extern union {
             pcchDest: ?*i32,
             plDestLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        UnlockAStr: *const fn(
+        UnlockAStr: *const fn (
             self: *const IMLangStringAStr,
             pszSrc: [*:0]const u8,
             cchSrc: i32,
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetLocale: *const fn(
+        SetLocale: *const fn (
             self: *const IMLangStringAStr,
             lDestPos: i32,
             lDestLen: i32,
             locale: u32,
         ) callconv(.winapi) HRESULT,
-        GetLocale: *const fn(
+        GetLocale: *const fn (
             self: *const IMLangStringAStr,
             lSrcPos: i32,
             lSrcMaxLen: i32,
@@ -1756,28 +1769,28 @@ pub const IMLangStringAStr = extern union {
     vtable: *const VTable,
     IMLangString: IMLangString,
     IUnknown: IUnknown,
-    pub fn SetAStr(self: *const IMLangStringAStr, lDestPos: i32, lDestLen: i32, uCodePage: u32, pszSrc: [*:0]const u8, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetAStr(self: *const IMLangStringAStr, lDestPos: i32, lDestLen: i32, uCodePage: u32, pszSrc: [*:0]const u8, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.SetAStr(self, lDestPos, lDestLen, uCodePage, pszSrc, cchSrc, pcchActual, plActualLen);
     }
-    pub fn SetStrBufA(self: *const IMLangStringAStr, lDestPos: i32, lDestLen: i32, uCodePage: u32, pSrcBuf: ?*IMLangStringBufA, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetStrBufA(self: *const IMLangStringAStr, lDestPos: i32, lDestLen: i32, uCodePage: u32, pSrcBuf: ?*IMLangStringBufA, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.SetStrBufA(self, lDestPos, lDestLen, uCodePage, pSrcBuf, pcchActual, plActualLen);
     }
-    pub fn GetAStr(self: *const IMLangStringAStr, lSrcPos: i32, lSrcLen: i32, uCodePageIn: u32, puCodePageOut: ?*u32, pszDest: ?[*:0]u8, cchDest: i32, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetAStr(self: *const IMLangStringAStr, lSrcPos: i32, lSrcLen: i32, uCodePageIn: u32, puCodePageOut: ?*u32, pszDest: ?[*:0]u8, cchDest: i32, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.GetAStr(self, lSrcPos, lSrcLen, uCodePageIn, puCodePageOut, pszDest, cchDest, pcchActual, plActualLen);
     }
-    pub fn GetStrBufA(self: *const IMLangStringAStr, lSrcPos: i32, lSrcMaxLen: i32, puDestCodePage: ?*u32, ppDestBuf: ?*?*IMLangStringBufA, plDestLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStrBufA(self: *const IMLangStringAStr, lSrcPos: i32, lSrcMaxLen: i32, puDestCodePage: ?*u32, ppDestBuf: ?*?*IMLangStringBufA, plDestLen: ?*i32) HRESULT {
         return self.vtable.GetStrBufA(self, lSrcPos, lSrcMaxLen, puDestCodePage, ppDestBuf, plDestLen);
     }
-    pub fn LockAStr(self: *const IMLangStringAStr, lSrcPos: i32, lSrcLen: i32, lFlags: i32, uCodePageIn: u32, cchRequest: i32, puCodePageOut: ?*u32, ppszDest: ?*?[*:0]u8, pcchDest: ?*i32, plDestLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn LockAStr(self: *const IMLangStringAStr, lSrcPos: i32, lSrcLen: i32, lFlags: i32, uCodePageIn: u32, cchRequest: i32, puCodePageOut: ?*u32, ppszDest: ?*?[*:0]u8, pcchDest: ?*i32, plDestLen: ?*i32) HRESULT {
         return self.vtable.LockAStr(self, lSrcPos, lSrcLen, lFlags, uCodePageIn, cchRequest, puCodePageOut, ppszDest, pcchDest, plDestLen);
     }
-    pub fn UnlockAStr(self: *const IMLangStringAStr, pszSrc: [*:0]const u8, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn UnlockAStr(self: *const IMLangStringAStr, pszSrc: [*:0]const u8, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.UnlockAStr(self, pszSrc, cchSrc, pcchActual, plActualLen);
     }
-    pub fn SetLocale(self: *const IMLangStringAStr, lDestPos: i32, lDestLen: i32, locale: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetLocale(self: *const IMLangStringAStr, lDestPos: i32, lDestLen: i32, locale: u32) HRESULT {
         return self.vtable.SetLocale(self, lDestPos, lDestLen, locale);
     }
-    pub fn GetLocale(self: *const IMLangStringAStr, lSrcPos: i32, lSrcMaxLen: i32, plocale: ?*u32, plLocalePos: ?*i32, plLocaleLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLocale(self: *const IMLangStringAStr, lSrcPos: i32, lSrcMaxLen: i32, plocale: ?*u32, plLocalePos: ?*i32, plLocaleLen: ?*i32) HRESULT {
         return self.vtable.GetLocale(self, lSrcPos, lSrcMaxLen, plocale, plLocalePos, plLocaleLen);
     }
 };
@@ -1787,31 +1800,31 @@ pub const IID_IMLangStringBufA = &IID_IMLangStringBufA_Value;
 pub const IMLangStringBufA = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetStatus: *const fn(
+        GetStatus: *const fn (
             self: *const IMLangStringBufA,
             plFlags: ?*i32,
             pcchBuf: ?*i32,
         ) callconv(.winapi) HRESULT,
-        LockBuf: *const fn(
+        LockBuf: *const fn (
             self: *const IMLangStringBufA,
             cchOffset: i32,
             cchMaxLock: i32,
             ppszBuf: ?*?*u8,
             pcchBuf: ?*i32,
         ) callconv(.winapi) HRESULT,
-        UnlockBuf: *const fn(
+        UnlockBuf: *const fn (
             self: *const IMLangStringBufA,
             pszBuf: ?[*:0]const u8,
             cchOffset: i32,
             cchWrite: i32,
         ) callconv(.winapi) HRESULT,
-        Insert: *const fn(
+        Insert: *const fn (
             self: *const IMLangStringBufA,
             cchOffset: i32,
             cchMaxInsert: i32,
             pcchActual: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IMLangStringBufA,
             cchOffset: i32,
             cchDelete: i32,
@@ -1819,19 +1832,19 @@ pub const IMLangStringBufA = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetStatus(self: *const IMLangStringBufA, plFlags: ?*i32, pcchBuf: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStatus(self: *const IMLangStringBufA, plFlags: ?*i32, pcchBuf: ?*i32) HRESULT {
         return self.vtable.GetStatus(self, plFlags, pcchBuf);
     }
-    pub fn LockBuf(self: *const IMLangStringBufA, cchOffset: i32, cchMaxLock: i32, ppszBuf: ?*?*u8, pcchBuf: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn LockBuf(self: *const IMLangStringBufA, cchOffset: i32, cchMaxLock: i32, ppszBuf: ?*?*u8, pcchBuf: ?*i32) HRESULT {
         return self.vtable.LockBuf(self, cchOffset, cchMaxLock, ppszBuf, pcchBuf);
     }
-    pub fn UnlockBuf(self: *const IMLangStringBufA, pszBuf: ?[*:0]const u8, cchOffset: i32, cchWrite: i32) callconv(.@"inline") HRESULT {
+    pub inline fn UnlockBuf(self: *const IMLangStringBufA, pszBuf: ?[*:0]const u8, cchOffset: i32, cchWrite: i32) HRESULT {
         return self.vtable.UnlockBuf(self, pszBuf, cchOffset, cchWrite);
     }
-    pub fn Insert(self: *const IMLangStringBufA, cchOffset: i32, cchMaxInsert: i32, pcchActual: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Insert(self: *const IMLangStringBufA, cchOffset: i32, cchMaxInsert: i32, pcchActual: ?*i32) HRESULT {
         return self.vtable.Insert(self, cchOffset, cchMaxInsert, pcchActual);
     }
-    pub fn Delete(self: *const IMLangStringBufA, cchOffset: i32, cchDelete: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IMLangStringBufA, cchOffset: i32, cchDelete: i32) HRESULT {
         return self.vtable.Delete(self, cchOffset, cchDelete);
     }
 };
@@ -1841,31 +1854,31 @@ pub const IID_IMLangStringBufW = &IID_IMLangStringBufW_Value;
 pub const IMLangStringBufW = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetStatus: *const fn(
+        GetStatus: *const fn (
             self: *const IMLangStringBufW,
             plFlags: ?*i32,
             pcchBuf: ?*i32,
         ) callconv(.winapi) HRESULT,
-        LockBuf: *const fn(
+        LockBuf: *const fn (
             self: *const IMLangStringBufW,
             cchOffset: i32,
             cchMaxLock: i32,
             ppszBuf: ?*?*u16,
             pcchBuf: ?*i32,
         ) callconv(.winapi) HRESULT,
-        UnlockBuf: *const fn(
+        UnlockBuf: *const fn (
             self: *const IMLangStringBufW,
             pszBuf: ?[*:0]const u16,
             cchOffset: i32,
             cchWrite: i32,
         ) callconv(.winapi) HRESULT,
-        Insert: *const fn(
+        Insert: *const fn (
             self: *const IMLangStringBufW,
             cchOffset: i32,
             cchMaxInsert: i32,
             pcchActual: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IMLangStringBufW,
             cchOffset: i32,
             cchDelete: i32,
@@ -1873,19 +1886,19 @@ pub const IMLangStringBufW = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetStatus(self: *const IMLangStringBufW, plFlags: ?*i32, pcchBuf: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStatus(self: *const IMLangStringBufW, plFlags: ?*i32, pcchBuf: ?*i32) HRESULT {
         return self.vtable.GetStatus(self, plFlags, pcchBuf);
     }
-    pub fn LockBuf(self: *const IMLangStringBufW, cchOffset: i32, cchMaxLock: i32, ppszBuf: ?*?*u16, pcchBuf: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn LockBuf(self: *const IMLangStringBufW, cchOffset: i32, cchMaxLock: i32, ppszBuf: ?*?*u16, pcchBuf: ?*i32) HRESULT {
         return self.vtable.LockBuf(self, cchOffset, cchMaxLock, ppszBuf, pcchBuf);
     }
-    pub fn UnlockBuf(self: *const IMLangStringBufW, pszBuf: ?[*:0]const u16, cchOffset: i32, cchWrite: i32) callconv(.@"inline") HRESULT {
+    pub inline fn UnlockBuf(self: *const IMLangStringBufW, pszBuf: ?[*:0]const u16, cchOffset: i32, cchWrite: i32) HRESULT {
         return self.vtable.UnlockBuf(self, pszBuf, cchOffset, cchWrite);
     }
-    pub fn Insert(self: *const IMLangStringBufW, cchOffset: i32, cchMaxInsert: i32, pcchActual: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Insert(self: *const IMLangStringBufW, cchOffset: i32, cchMaxInsert: i32, pcchActual: ?*i32) HRESULT {
         return self.vtable.Insert(self, cchOffset, cchMaxInsert, pcchActual);
     }
-    pub fn Delete(self: *const IMLangStringBufW, cchOffset: i32, cchDelete: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IMLangStringBufW, cchOffset: i32, cchDelete: i32) HRESULT {
         return self.vtable.Delete(self, cchOffset, cchDelete);
     }
 };
@@ -1895,7 +1908,7 @@ pub const IID_IMLangStringWStr = &IID_IMLangStringWStr_Value;
 pub const IMLangStringWStr = extern union {
     pub const VTable = extern struct {
         base: IMLangString.VTable,
-        SetWStr: *const fn(
+        SetWStr: *const fn (
             self: *const IMLangStringWStr,
             lDestPos: i32,
             lDestLen: i32,
@@ -1904,7 +1917,7 @@ pub const IMLangStringWStr = extern union {
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetStrBufW: *const fn(
+        SetStrBufW: *const fn (
             self: *const IMLangStringWStr,
             lDestPos: i32,
             lDestLen: i32,
@@ -1912,7 +1925,7 @@ pub const IMLangStringWStr = extern union {
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetWStr: *const fn(
+        GetWStr: *const fn (
             self: *const IMLangStringWStr,
             lSrcPos: i32,
             lSrcLen: i32,
@@ -1921,14 +1934,14 @@ pub const IMLangStringWStr = extern union {
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetStrBufW: *const fn(
+        GetStrBufW: *const fn (
             self: *const IMLangStringWStr,
             lSrcPos: i32,
             lSrcMaxLen: i32,
             ppDestBuf: ?*?*IMLangStringBufW,
             plDestLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        LockWStr: *const fn(
+        LockWStr: *const fn (
             self: *const IMLangStringWStr,
             lSrcPos: i32,
             lSrcLen: i32,
@@ -1938,20 +1951,20 @@ pub const IMLangStringWStr = extern union {
             pcchDest: ?*i32,
             plDestLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        UnlockWStr: *const fn(
+        UnlockWStr: *const fn (
             self: *const IMLangStringWStr,
             pszSrc: [*:0]const u16,
             cchSrc: i32,
             pcchActual: ?*i32,
             plActualLen: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetLocale: *const fn(
+        SetLocale: *const fn (
             self: *const IMLangStringWStr,
             lDestPos: i32,
             lDestLen: i32,
             locale: u32,
         ) callconv(.winapi) HRESULT,
-        GetLocale: *const fn(
+        GetLocale: *const fn (
             self: *const IMLangStringWStr,
             lSrcPos: i32,
             lSrcMaxLen: i32,
@@ -1963,28 +1976,28 @@ pub const IMLangStringWStr = extern union {
     vtable: *const VTable,
     IMLangString: IMLangString,
     IUnknown: IUnknown,
-    pub fn SetWStr(self: *const IMLangStringWStr, lDestPos: i32, lDestLen: i32, pszSrc: [*:0]const u16, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetWStr(self: *const IMLangStringWStr, lDestPos: i32, lDestLen: i32, pszSrc: [*:0]const u16, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.SetWStr(self, lDestPos, lDestLen, pszSrc, cchSrc, pcchActual, plActualLen);
     }
-    pub fn SetStrBufW(self: *const IMLangStringWStr, lDestPos: i32, lDestLen: i32, pSrcBuf: ?*IMLangStringBufW, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetStrBufW(self: *const IMLangStringWStr, lDestPos: i32, lDestLen: i32, pSrcBuf: ?*IMLangStringBufW, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.SetStrBufW(self, lDestPos, lDestLen, pSrcBuf, pcchActual, plActualLen);
     }
-    pub fn GetWStr(self: *const IMLangStringWStr, lSrcPos: i32, lSrcLen: i32, pszDest: ?[*:0]u16, cchDest: i32, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetWStr(self: *const IMLangStringWStr, lSrcPos: i32, lSrcLen: i32, pszDest: ?[*:0]u16, cchDest: i32, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.GetWStr(self, lSrcPos, lSrcLen, pszDest, cchDest, pcchActual, plActualLen);
     }
-    pub fn GetStrBufW(self: *const IMLangStringWStr, lSrcPos: i32, lSrcMaxLen: i32, ppDestBuf: ?*?*IMLangStringBufW, plDestLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStrBufW(self: *const IMLangStringWStr, lSrcPos: i32, lSrcMaxLen: i32, ppDestBuf: ?*?*IMLangStringBufW, plDestLen: ?*i32) HRESULT {
         return self.vtable.GetStrBufW(self, lSrcPos, lSrcMaxLen, ppDestBuf, plDestLen);
     }
-    pub fn LockWStr(self: *const IMLangStringWStr, lSrcPos: i32, lSrcLen: i32, lFlags: i32, cchRequest: i32, ppszDest: ?*?[*:0]u16, pcchDest: ?*i32, plDestLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn LockWStr(self: *const IMLangStringWStr, lSrcPos: i32, lSrcLen: i32, lFlags: i32, cchRequest: i32, ppszDest: ?*?[*:0]u16, pcchDest: ?*i32, plDestLen: ?*i32) HRESULT {
         return self.vtable.LockWStr(self, lSrcPos, lSrcLen, lFlags, cchRequest, ppszDest, pcchDest, plDestLen);
     }
-    pub fn UnlockWStr(self: *const IMLangStringWStr, pszSrc: [*:0]const u16, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn UnlockWStr(self: *const IMLangStringWStr, pszSrc: [*:0]const u16, cchSrc: i32, pcchActual: ?*i32, plActualLen: ?*i32) HRESULT {
         return self.vtable.UnlockWStr(self, pszSrc, cchSrc, pcchActual, plActualLen);
     }
-    pub fn SetLocale(self: *const IMLangStringWStr, lDestPos: i32, lDestLen: i32, locale: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetLocale(self: *const IMLangStringWStr, lDestPos: i32, lDestLen: i32, locale: u32) HRESULT {
         return self.vtable.SetLocale(self, lDestPos, lDestLen, locale);
     }
-    pub fn GetLocale(self: *const IMLangStringWStr, lSrcPos: i32, lSrcMaxLen: i32, plocale: ?*u32, plLocalePos: ?*i32, plLocaleLen: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLocale(self: *const IMLangStringWStr, lSrcPos: i32, lSrcMaxLen: i32, plocale: ?*u32, plLocalePos: ?*i32, plLocaleLen: ?*i32) HRESULT {
         return self.vtable.GetLocale(self, lSrcPos, lSrcMaxLen, plocale, plLocalePos, plLocaleLen);
     }
 };
@@ -1994,36 +2007,36 @@ pub const IID_IMultiLanguage = &IID_IMultiLanguage_Value;
 pub const IMultiLanguage = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetNumberOfCodePageInfo: *const fn(
+        GetNumberOfCodePageInfo: *const fn (
             self: *const IMultiLanguage,
             pcCodePage: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetCodePageInfo: *const fn(
+        GetCodePageInfo: *const fn (
             self: *const IMultiLanguage,
             uiCodePage: u32,
             pCodePageInfo: ?*MIMECPINFO,
         ) callconv(.winapi) HRESULT,
-        GetFamilyCodePage: *const fn(
+        GetFamilyCodePage: *const fn (
             self: *const IMultiLanguage,
             uiCodePage: u32,
             puiFamilyCodePage: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumCodePages: *const fn(
+        EnumCodePages: *const fn (
             self: *const IMultiLanguage,
             grfFlags: u32,
             ppEnumCodePage: ?*?*IEnumCodePage,
         ) callconv(.winapi) HRESULT,
-        GetCharsetInfo: *const fn(
+        GetCharsetInfo: *const fn (
             self: *const IMultiLanguage,
             Charset: ?BSTR,
             pCharsetInfo: ?*MIMECSETINFO,
         ) callconv(.winapi) HRESULT,
-        IsConvertible: *const fn(
+        IsConvertible: *const fn (
             self: *const IMultiLanguage,
             dwSrcEncoding: u32,
             dwDstEncoding: u32,
         ) callconv(.winapi) HRESULT,
-        ConvertString: *const fn(
+        ConvertString: *const fn (
             self: *const IMultiLanguage,
             pdwMode: ?*u32,
             dwSrcEncoding: u32,
@@ -2035,7 +2048,7 @@ pub const IMultiLanguage = extern union {
             pDstStr: ?*u8,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ConvertStringToUnicode: *const fn(
+        ConvertStringToUnicode: *const fn (
             self: *const IMultiLanguage,
             pdwMode: ?*u32,
             dwEncoding: u32,
@@ -2045,7 +2058,7 @@ pub const IMultiLanguage = extern union {
             pDstStr: ?[*:0]u16,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ConvertStringFromUnicode: *const fn(
+        ConvertStringFromUnicode: *const fn (
             self: *const IMultiLanguage,
             pdwMode: ?*u32,
             dwEncoding: u32,
@@ -2055,29 +2068,29 @@ pub const IMultiLanguage = extern union {
             pDstStr: ?[*:0]u8,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ConvertStringReset: *const fn(
+        ConvertStringReset: *const fn (
             self: *const IMultiLanguage,
         ) callconv(.winapi) HRESULT,
-        GetRfc1766FromLcid: *const fn(
+        GetRfc1766FromLcid: *const fn (
             self: *const IMultiLanguage,
             Locale: u32,
             pbstrRfc1766: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetLcidFromRfc1766: *const fn(
+        GetLcidFromRfc1766: *const fn (
             self: *const IMultiLanguage,
             pLocale: ?*u32,
             bstrRfc1766: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        EnumRfc1766: *const fn(
+        EnumRfc1766: *const fn (
             self: *const IMultiLanguage,
             ppEnumRfc1766: ?*?*IEnumRfc1766,
         ) callconv(.winapi) HRESULT,
-        GetRfc1766Info: *const fn(
+        GetRfc1766Info: *const fn (
             self: *const IMultiLanguage,
             Locale: u32,
             pRfc1766Info: ?*RFC1766INFO,
         ) callconv(.winapi) HRESULT,
-        CreateConvertCharset: *const fn(
+        CreateConvertCharset: *const fn (
             self: *const IMultiLanguage,
             uiSrcCodePage: u32,
             uiDstCodePage: u32,
@@ -2087,49 +2100,49 @@ pub const IMultiLanguage = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetNumberOfCodePageInfo(self: *const IMultiLanguage, pcCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNumberOfCodePageInfo(self: *const IMultiLanguage, pcCodePage: ?*u32) HRESULT {
         return self.vtable.GetNumberOfCodePageInfo(self, pcCodePage);
     }
-    pub fn GetCodePageInfo(self: *const IMultiLanguage, uiCodePage: u32, pCodePageInfo: ?*MIMECPINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetCodePageInfo(self: *const IMultiLanguage, uiCodePage: u32, pCodePageInfo: ?*MIMECPINFO) HRESULT {
         return self.vtable.GetCodePageInfo(self, uiCodePage, pCodePageInfo);
     }
-    pub fn GetFamilyCodePage(self: *const IMultiLanguage, uiCodePage: u32, puiFamilyCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFamilyCodePage(self: *const IMultiLanguage, uiCodePage: u32, puiFamilyCodePage: ?*u32) HRESULT {
         return self.vtable.GetFamilyCodePage(self, uiCodePage, puiFamilyCodePage);
     }
-    pub fn EnumCodePages(self: *const IMultiLanguage, grfFlags: u32, ppEnumCodePage: ?*?*IEnumCodePage) callconv(.@"inline") HRESULT {
+    pub inline fn EnumCodePages(self: *const IMultiLanguage, grfFlags: u32, ppEnumCodePage: ?*?*IEnumCodePage) HRESULT {
         return self.vtable.EnumCodePages(self, grfFlags, ppEnumCodePage);
     }
-    pub fn GetCharsetInfo(self: *const IMultiLanguage, Charset: ?BSTR, pCharsetInfo: ?*MIMECSETINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetCharsetInfo(self: *const IMultiLanguage, Charset: ?BSTR, pCharsetInfo: ?*MIMECSETINFO) HRESULT {
         return self.vtable.GetCharsetInfo(self, Charset, pCharsetInfo);
     }
-    pub fn IsConvertible(self: *const IMultiLanguage, dwSrcEncoding: u32, dwDstEncoding: u32) callconv(.@"inline") HRESULT {
+    pub inline fn IsConvertible(self: *const IMultiLanguage, dwSrcEncoding: u32, dwDstEncoding: u32) HRESULT {
         return self.vtable.IsConvertible(self, dwSrcEncoding, dwDstEncoding);
     }
-    pub fn ConvertString(self: *const IMultiLanguage, pdwMode: ?*u32, dwSrcEncoding: u32, dwDstEncoding: u32, pSrcStr: ?*u8, pcSrcSize: ?*u32, pDstStr: ?*u8, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertString(self: *const IMultiLanguage, pdwMode: ?*u32, dwSrcEncoding: u32, dwDstEncoding: u32, pSrcStr: ?*u8, pcSrcSize: ?*u32, pDstStr: ?*u8, pcDstSize: ?*u32) HRESULT {
         return self.vtable.ConvertString(self, pdwMode, dwSrcEncoding, dwDstEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn ConvertStringToUnicode(self: *const IMultiLanguage, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: ?[*:0]u16, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringToUnicode(self: *const IMultiLanguage, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: ?[*:0]u16, pcDstSize: ?*u32) HRESULT {
         return self.vtable.ConvertStringToUnicode(self, pdwMode, dwEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn ConvertStringFromUnicode(self: *const IMultiLanguage, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringFromUnicode(self: *const IMultiLanguage, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32) HRESULT {
         return self.vtable.ConvertStringFromUnicode(self, pdwMode, dwEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn ConvertStringReset(self: *const IMultiLanguage) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringReset(self: *const IMultiLanguage) HRESULT {
         return self.vtable.ConvertStringReset(self);
     }
-    pub fn GetRfc1766FromLcid(self: *const IMultiLanguage, Locale: u32, pbstrRfc1766: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetRfc1766FromLcid(self: *const IMultiLanguage, Locale: u32, pbstrRfc1766: ?*?BSTR) HRESULT {
         return self.vtable.GetRfc1766FromLcid(self, Locale, pbstrRfc1766);
     }
-    pub fn GetLcidFromRfc1766(self: *const IMultiLanguage, pLocale: ?*u32, bstrRfc1766: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetLcidFromRfc1766(self: *const IMultiLanguage, pLocale: ?*u32, bstrRfc1766: ?BSTR) HRESULT {
         return self.vtable.GetLcidFromRfc1766(self, pLocale, bstrRfc1766);
     }
-    pub fn EnumRfc1766(self: *const IMultiLanguage, ppEnumRfc1766: ?*?*IEnumRfc1766) callconv(.@"inline") HRESULT {
+    pub inline fn EnumRfc1766(self: *const IMultiLanguage, ppEnumRfc1766: ?*?*IEnumRfc1766) HRESULT {
         return self.vtable.EnumRfc1766(self, ppEnumRfc1766);
     }
-    pub fn GetRfc1766Info(self: *const IMultiLanguage, Locale: u32, pRfc1766Info: ?*RFC1766INFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetRfc1766Info(self: *const IMultiLanguage, Locale: u32, pRfc1766Info: ?*RFC1766INFO) HRESULT {
         return self.vtable.GetRfc1766Info(self, Locale, pRfc1766Info);
     }
-    pub fn CreateConvertCharset(self: *const IMultiLanguage, uiSrcCodePage: u32, uiDstCodePage: u32, dwProperty: u32, ppMLangConvertCharset: ?*?*IMLangConvertCharset) callconv(.@"inline") HRESULT {
+    pub inline fn CreateConvertCharset(self: *const IMultiLanguage, uiSrcCodePage: u32, uiDstCodePage: u32, dwProperty: u32, ppMLangConvertCharset: ?*?*IMLangConvertCharset) HRESULT {
         return self.vtable.CreateConvertCharset(self, uiSrcCodePage, uiDstCodePage, dwProperty, ppMLangConvertCharset);
     }
 };
@@ -2139,38 +2152,38 @@ pub const IID_IMultiLanguage2 = &IID_IMultiLanguage2_Value;
 pub const IMultiLanguage2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetNumberOfCodePageInfo: *const fn(
+        GetNumberOfCodePageInfo: *const fn (
             self: *const IMultiLanguage2,
             pcCodePage: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetCodePageInfo: *const fn(
+        GetCodePageInfo: *const fn (
             self: *const IMultiLanguage2,
             uiCodePage: u32,
             LangId: u16,
             pCodePageInfo: ?*MIMECPINFO,
         ) callconv(.winapi) HRESULT,
-        GetFamilyCodePage: *const fn(
+        GetFamilyCodePage: *const fn (
             self: *const IMultiLanguage2,
             uiCodePage: u32,
             puiFamilyCodePage: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumCodePages: *const fn(
+        EnumCodePages: *const fn (
             self: *const IMultiLanguage2,
             grfFlags: u32,
             LangId: u16,
             ppEnumCodePage: ?*?*IEnumCodePage,
         ) callconv(.winapi) HRESULT,
-        GetCharsetInfo: *const fn(
+        GetCharsetInfo: *const fn (
             self: *const IMultiLanguage2,
             Charset: ?BSTR,
             pCharsetInfo: ?*MIMECSETINFO,
         ) callconv(.winapi) HRESULT,
-        IsConvertible: *const fn(
+        IsConvertible: *const fn (
             self: *const IMultiLanguage2,
             dwSrcEncoding: u32,
             dwDstEncoding: u32,
         ) callconv(.winapi) HRESULT,
-        ConvertString: *const fn(
+        ConvertString: *const fn (
             self: *const IMultiLanguage2,
             pdwMode: ?*u32,
             dwSrcEncoding: u32,
@@ -2182,7 +2195,7 @@ pub const IMultiLanguage2 = extern union {
             pDstStr: ?*u8,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ConvertStringToUnicode: *const fn(
+        ConvertStringToUnicode: *const fn (
             self: *const IMultiLanguage2,
             pdwMode: ?*u32,
             dwEncoding: u32,
@@ -2192,7 +2205,7 @@ pub const IMultiLanguage2 = extern union {
             pDstStr: ?[*:0]u16,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ConvertStringFromUnicode: *const fn(
+        ConvertStringFromUnicode: *const fn (
             self: *const IMultiLanguage2,
             pdwMode: ?*u32,
             dwEncoding: u32,
@@ -2202,38 +2215,38 @@ pub const IMultiLanguage2 = extern union {
             pDstStr: ?[*:0]u8,
             pcDstSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ConvertStringReset: *const fn(
+        ConvertStringReset: *const fn (
             self: *const IMultiLanguage2,
         ) callconv(.winapi) HRESULT,
-        GetRfc1766FromLcid: *const fn(
+        GetRfc1766FromLcid: *const fn (
             self: *const IMultiLanguage2,
             Locale: u32,
             pbstrRfc1766: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetLcidFromRfc1766: *const fn(
+        GetLcidFromRfc1766: *const fn (
             self: *const IMultiLanguage2,
             pLocale: ?*u32,
             bstrRfc1766: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        EnumRfc1766: *const fn(
+        EnumRfc1766: *const fn (
             self: *const IMultiLanguage2,
             LangId: u16,
             ppEnumRfc1766: ?*?*IEnumRfc1766,
         ) callconv(.winapi) HRESULT,
-        GetRfc1766Info: *const fn(
+        GetRfc1766Info: *const fn (
             self: *const IMultiLanguage2,
             Locale: u32,
             LangId: u16,
             pRfc1766Info: ?*RFC1766INFO,
         ) callconv(.winapi) HRESULT,
-        CreateConvertCharset: *const fn(
+        CreateConvertCharset: *const fn (
             self: *const IMultiLanguage2,
             uiSrcCodePage: u32,
             uiDstCodePage: u32,
             dwProperty: u32,
             ppMLangConvertCharset: ?*?*IMLangConvertCharset,
         ) callconv(.winapi) HRESULT,
-        ConvertStringInIStream: *const fn(
+        ConvertStringInIStream: *const fn (
             self: *const IMultiLanguage2,
             pdwMode: ?*u32,
             dwFlag: u32,
@@ -2243,7 +2256,7 @@ pub const IMultiLanguage2 = extern union {
             pstmIn: ?*IStream,
             pstmOut: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        ConvertStringToUnicodeEx: *const fn(
+        ConvertStringToUnicodeEx: *const fn (
             self: *const IMultiLanguage2,
             pdwMode: ?*u32,
             dwEncoding: u32,
@@ -2255,7 +2268,7 @@ pub const IMultiLanguage2 = extern union {
             dwFlag: u32,
             lpFallBack: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        ConvertStringFromUnicodeEx: *const fn(
+        ConvertStringFromUnicodeEx: *const fn (
             self: *const IMultiLanguage2,
             pdwMode: ?*u32,
             dwEncoding: u32,
@@ -2267,7 +2280,7 @@ pub const IMultiLanguage2 = extern union {
             dwFlag: u32,
             lpFallBack: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        DetectCodepageInIStream: *const fn(
+        DetectCodepageInIStream: *const fn (
             self: *const IMultiLanguage2,
             dwFlag: u32,
             dwPrefWinCodePage: u32,
@@ -2275,7 +2288,7 @@ pub const IMultiLanguage2 = extern union {
             lpEncoding: ?*DetectEncodingInfo,
             pnScores: ?*i32,
         ) callconv(.winapi) HRESULT,
-        DetectInputCodepage: *const fn(
+        DetectInputCodepage: *const fn (
             self: *const IMultiLanguage2,
             dwFlag: u32,
             dwPrefWinCodePage: u32,
@@ -2285,37 +2298,37 @@ pub const IMultiLanguage2 = extern union {
             lpEncoding: ?*DetectEncodingInfo,
             pnScores: ?*i32,
         ) callconv(.winapi) HRESULT,
-        ValidateCodePage: *const fn(
+        ValidateCodePage: *const fn (
             self: *const IMultiLanguage2,
             uiCodePage: u32,
             hwnd: ?HWND,
         ) callconv(.winapi) HRESULT,
-        GetCodePageDescription: *const fn(
+        GetCodePageDescription: *const fn (
             self: *const IMultiLanguage2,
             uiCodePage: u32,
             lcid: u32,
             lpWideCharStr: [*:0]u16,
             cchWideChar: i32,
         ) callconv(.winapi) HRESULT,
-        IsCodePageInstallable: *const fn(
+        IsCodePageInstallable: *const fn (
             self: *const IMultiLanguage2,
             uiCodePage: u32,
         ) callconv(.winapi) HRESULT,
-        SetMimeDBSource: *const fn(
+        SetMimeDBSource: *const fn (
             self: *const IMultiLanguage2,
             dwSource: MIMECONTF,
         ) callconv(.winapi) HRESULT,
-        GetNumberOfScripts: *const fn(
+        GetNumberOfScripts: *const fn (
             self: *const IMultiLanguage2,
             pnScripts: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumScripts: *const fn(
+        EnumScripts: *const fn (
             self: *const IMultiLanguage2,
             dwFlags: u32,
             LangId: u16,
             ppEnumScript: ?*?*IEnumScript,
         ) callconv(.winapi) HRESULT,
-        ValidateCodePageEx: *const fn(
+        ValidateCodePageEx: *const fn (
             self: *const IMultiLanguage2,
             uiCodePage: u32,
             hwnd: ?HWND,
@@ -2324,85 +2337,85 @@ pub const IMultiLanguage2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetNumberOfCodePageInfo(self: *const IMultiLanguage2, pcCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNumberOfCodePageInfo(self: *const IMultiLanguage2, pcCodePage: ?*u32) HRESULT {
         return self.vtable.GetNumberOfCodePageInfo(self, pcCodePage);
     }
-    pub fn GetCodePageInfo(self: *const IMultiLanguage2, uiCodePage: u32, LangId: u16, pCodePageInfo: ?*MIMECPINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetCodePageInfo(self: *const IMultiLanguage2, uiCodePage: u32, LangId: u16, pCodePageInfo: ?*MIMECPINFO) HRESULT {
         return self.vtable.GetCodePageInfo(self, uiCodePage, LangId, pCodePageInfo);
     }
-    pub fn GetFamilyCodePage(self: *const IMultiLanguage2, uiCodePage: u32, puiFamilyCodePage: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFamilyCodePage(self: *const IMultiLanguage2, uiCodePage: u32, puiFamilyCodePage: ?*u32) HRESULT {
         return self.vtable.GetFamilyCodePage(self, uiCodePage, puiFamilyCodePage);
     }
-    pub fn EnumCodePages(self: *const IMultiLanguage2, grfFlags: u32, LangId: u16, ppEnumCodePage: ?*?*IEnumCodePage) callconv(.@"inline") HRESULT {
+    pub inline fn EnumCodePages(self: *const IMultiLanguage2, grfFlags: u32, LangId: u16, ppEnumCodePage: ?*?*IEnumCodePage) HRESULT {
         return self.vtable.EnumCodePages(self, grfFlags, LangId, ppEnumCodePage);
     }
-    pub fn GetCharsetInfo(self: *const IMultiLanguage2, Charset: ?BSTR, pCharsetInfo: ?*MIMECSETINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetCharsetInfo(self: *const IMultiLanguage2, Charset: ?BSTR, pCharsetInfo: ?*MIMECSETINFO) HRESULT {
         return self.vtable.GetCharsetInfo(self, Charset, pCharsetInfo);
     }
-    pub fn IsConvertible(self: *const IMultiLanguage2, dwSrcEncoding: u32, dwDstEncoding: u32) callconv(.@"inline") HRESULT {
+    pub inline fn IsConvertible(self: *const IMultiLanguage2, dwSrcEncoding: u32, dwDstEncoding: u32) HRESULT {
         return self.vtable.IsConvertible(self, dwSrcEncoding, dwDstEncoding);
     }
-    pub fn ConvertString(self: *const IMultiLanguage2, pdwMode: ?*u32, dwSrcEncoding: u32, dwDstEncoding: u32, pSrcStr: ?*u8, pcSrcSize: ?*u32, pDstStr: ?*u8, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertString(self: *const IMultiLanguage2, pdwMode: ?*u32, dwSrcEncoding: u32, dwDstEncoding: u32, pSrcStr: ?*u8, pcSrcSize: ?*u32, pDstStr: ?*u8, pcDstSize: ?*u32) HRESULT {
         return self.vtable.ConvertString(self, pdwMode, dwSrcEncoding, dwDstEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn ConvertStringToUnicode(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: ?[*:0]u16, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringToUnicode(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: ?[*:0]u16, pcDstSize: ?*u32) HRESULT {
         return self.vtable.ConvertStringToUnicode(self, pdwMode, dwEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn ConvertStringFromUnicode(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringFromUnicode(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32) HRESULT {
         return self.vtable.ConvertStringFromUnicode(self, pdwMode, dwEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize);
     }
-    pub fn ConvertStringReset(self: *const IMultiLanguage2) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringReset(self: *const IMultiLanguage2) HRESULT {
         return self.vtable.ConvertStringReset(self);
     }
-    pub fn GetRfc1766FromLcid(self: *const IMultiLanguage2, Locale: u32, pbstrRfc1766: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetRfc1766FromLcid(self: *const IMultiLanguage2, Locale: u32, pbstrRfc1766: ?*?BSTR) HRESULT {
         return self.vtable.GetRfc1766FromLcid(self, Locale, pbstrRfc1766);
     }
-    pub fn GetLcidFromRfc1766(self: *const IMultiLanguage2, pLocale: ?*u32, bstrRfc1766: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetLcidFromRfc1766(self: *const IMultiLanguage2, pLocale: ?*u32, bstrRfc1766: ?BSTR) HRESULT {
         return self.vtable.GetLcidFromRfc1766(self, pLocale, bstrRfc1766);
     }
-    pub fn EnumRfc1766(self: *const IMultiLanguage2, LangId: u16, ppEnumRfc1766: ?*?*IEnumRfc1766) callconv(.@"inline") HRESULT {
+    pub inline fn EnumRfc1766(self: *const IMultiLanguage2, LangId: u16, ppEnumRfc1766: ?*?*IEnumRfc1766) HRESULT {
         return self.vtable.EnumRfc1766(self, LangId, ppEnumRfc1766);
     }
-    pub fn GetRfc1766Info(self: *const IMultiLanguage2, Locale: u32, LangId: u16, pRfc1766Info: ?*RFC1766INFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetRfc1766Info(self: *const IMultiLanguage2, Locale: u32, LangId: u16, pRfc1766Info: ?*RFC1766INFO) HRESULT {
         return self.vtable.GetRfc1766Info(self, Locale, LangId, pRfc1766Info);
     }
-    pub fn CreateConvertCharset(self: *const IMultiLanguage2, uiSrcCodePage: u32, uiDstCodePage: u32, dwProperty: u32, ppMLangConvertCharset: ?*?*IMLangConvertCharset) callconv(.@"inline") HRESULT {
+    pub inline fn CreateConvertCharset(self: *const IMultiLanguage2, uiSrcCodePage: u32, uiDstCodePage: u32, dwProperty: u32, ppMLangConvertCharset: ?*?*IMLangConvertCharset) HRESULT {
         return self.vtable.CreateConvertCharset(self, uiSrcCodePage, uiDstCodePage, dwProperty, ppMLangConvertCharset);
     }
-    pub fn ConvertStringInIStream(self: *const IMultiLanguage2, pdwMode: ?*u32, dwFlag: u32, lpFallBack: ?[*:0]u16, dwSrcEncoding: u32, dwDstEncoding: u32, pstmIn: ?*IStream, pstmOut: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringInIStream(self: *const IMultiLanguage2, pdwMode: ?*u32, dwFlag: u32, lpFallBack: ?[*:0]u16, dwSrcEncoding: u32, dwDstEncoding: u32, pstmIn: ?*IStream, pstmOut: ?*IStream) HRESULT {
         return self.vtable.ConvertStringInIStream(self, pdwMode, dwFlag, lpFallBack, dwSrcEncoding, dwDstEncoding, pstmIn, pstmOut);
     }
-    pub fn ConvertStringToUnicodeEx(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: [*:0]u16, pcDstSize: ?*u32, dwFlag: u32, lpFallBack: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringToUnicodeEx(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*u32, pDstStr: [*:0]u16, pcDstSize: ?*u32, dwFlag: u32, lpFallBack: ?[*:0]u16) HRESULT {
         return self.vtable.ConvertStringToUnicodeEx(self, pdwMode, dwEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize, dwFlag, lpFallBack);
     }
-    pub fn ConvertStringFromUnicodeEx(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: [*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32, dwFlag: u32, lpFallBack: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertStringFromUnicodeEx(self: *const IMultiLanguage2, pdwMode: ?*u32, dwEncoding: u32, pSrcStr: [*:0]u16, pcSrcSize: ?*u32, pDstStr: ?[*:0]u8, pcDstSize: ?*u32, dwFlag: u32, lpFallBack: ?[*:0]u16) HRESULT {
         return self.vtable.ConvertStringFromUnicodeEx(self, pdwMode, dwEncoding, pSrcStr, pcSrcSize, pDstStr, pcDstSize, dwFlag, lpFallBack);
     }
-    pub fn DetectCodepageInIStream(self: *const IMultiLanguage2, dwFlag: u32, dwPrefWinCodePage: u32, pstmIn: ?*IStream, lpEncoding: ?*DetectEncodingInfo, pnScores: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn DetectCodepageInIStream(self: *const IMultiLanguage2, dwFlag: u32, dwPrefWinCodePage: u32, pstmIn: ?*IStream, lpEncoding: ?*DetectEncodingInfo, pnScores: ?*i32) HRESULT {
         return self.vtable.DetectCodepageInIStream(self, dwFlag, dwPrefWinCodePage, pstmIn, lpEncoding, pnScores);
     }
-    pub fn DetectInputCodepage(self: *const IMultiLanguage2, dwFlag: u32, dwPrefWinCodePage: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*i32, lpEncoding: ?*DetectEncodingInfo, pnScores: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn DetectInputCodepage(self: *const IMultiLanguage2, dwFlag: u32, dwPrefWinCodePage: u32, pSrcStr: ?[*:0]u8, pcSrcSize: ?*i32, lpEncoding: ?*DetectEncodingInfo, pnScores: ?*i32) HRESULT {
         return self.vtable.DetectInputCodepage(self, dwFlag, dwPrefWinCodePage, pSrcStr, pcSrcSize, lpEncoding, pnScores);
     }
-    pub fn ValidateCodePage(self: *const IMultiLanguage2, uiCodePage: u32, hwnd: ?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn ValidateCodePage(self: *const IMultiLanguage2, uiCodePage: u32, hwnd: ?HWND) HRESULT {
         return self.vtable.ValidateCodePage(self, uiCodePage, hwnd);
     }
-    pub fn GetCodePageDescription(self: *const IMultiLanguage2, uiCodePage: u32, lcid: u32, lpWideCharStr: [*:0]u16, cchWideChar: i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCodePageDescription(self: *const IMultiLanguage2, uiCodePage: u32, lcid: u32, lpWideCharStr: [*:0]u16, cchWideChar: i32) HRESULT {
         return self.vtable.GetCodePageDescription(self, uiCodePage, lcid, lpWideCharStr, cchWideChar);
     }
-    pub fn IsCodePageInstallable(self: *const IMultiLanguage2, uiCodePage: u32) callconv(.@"inline") HRESULT {
+    pub inline fn IsCodePageInstallable(self: *const IMultiLanguage2, uiCodePage: u32) HRESULT {
         return self.vtable.IsCodePageInstallable(self, uiCodePage);
     }
-    pub fn SetMimeDBSource(self: *const IMultiLanguage2, dwSource: MIMECONTF) callconv(.@"inline") HRESULT {
+    pub inline fn SetMimeDBSource(self: *const IMultiLanguage2, dwSource: MIMECONTF) HRESULT {
         return self.vtable.SetMimeDBSource(self, dwSource);
     }
-    pub fn GetNumberOfScripts(self: *const IMultiLanguage2, pnScripts: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNumberOfScripts(self: *const IMultiLanguage2, pnScripts: ?*u32) HRESULT {
         return self.vtable.GetNumberOfScripts(self, pnScripts);
     }
-    pub fn EnumScripts(self: *const IMultiLanguage2, dwFlags: u32, LangId: u16, ppEnumScript: ?*?*IEnumScript) callconv(.@"inline") HRESULT {
+    pub inline fn EnumScripts(self: *const IMultiLanguage2, dwFlags: u32, LangId: u16, ppEnumScript: ?*?*IEnumScript) HRESULT {
         return self.vtable.EnumScripts(self, dwFlags, LangId, ppEnumScript);
     }
-    pub fn ValidateCodePageEx(self: *const IMultiLanguage2, uiCodePage: u32, hwnd: ?HWND, dwfIODControl: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ValidateCodePageEx(self: *const IMultiLanguage2, uiCodePage: u32, hwnd: ?HWND, dwfIODControl: u32) HRESULT {
         return self.vtable.ValidateCodePageEx(self, uiCodePage, hwnd, dwfIODControl);
     }
 };
@@ -2412,7 +2425,7 @@ pub const IID_IMultiLanguage3 = &IID_IMultiLanguage3_Value;
 pub const IMultiLanguage3 = extern union {
     pub const VTable = extern struct {
         base: IMultiLanguage2.VTable,
-        DetectOutboundCodePage: *const fn(
+        DetectOutboundCodePage: *const fn (
             self: *const IMultiLanguage3,
             dwFlags: u32,
             lpWideCharStr: [*:0]const u16,
@@ -2423,7 +2436,7 @@ pub const IMultiLanguage3 = extern union {
             pnDetectedCodePages: ?*u32,
             lpSpecialChar: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        DetectOutboundCodePageInIStream: *const fn(
+        DetectOutboundCodePageInIStream: *const fn (
             self: *const IMultiLanguage3,
             dwFlags: u32,
             pStrIn: ?*IStream,
@@ -2437,10 +2450,10 @@ pub const IMultiLanguage3 = extern union {
     vtable: *const VTable,
     IMultiLanguage2: IMultiLanguage2,
     IUnknown: IUnknown,
-    pub fn DetectOutboundCodePage(self: *const IMultiLanguage3, dwFlags: u32, lpWideCharStr: [*:0]const u16, cchWideChar: u32, puiPreferredCodePages: ?[*]const u32, nPreferredCodePages: u32, puiDetectedCodePages: [*]u32, pnDetectedCodePages: ?*u32, lpSpecialChar: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DetectOutboundCodePage(self: *const IMultiLanguage3, dwFlags: u32, lpWideCharStr: [*:0]const u16, cchWideChar: u32, puiPreferredCodePages: ?[*]const u32, nPreferredCodePages: u32, puiDetectedCodePages: [*]u32, pnDetectedCodePages: ?*u32, lpSpecialChar: ?[*:0]const u16) HRESULT {
         return self.vtable.DetectOutboundCodePage(self, dwFlags, lpWideCharStr, cchWideChar, puiPreferredCodePages, nPreferredCodePages, puiDetectedCodePages, pnDetectedCodePages, lpSpecialChar);
     }
-    pub fn DetectOutboundCodePageInIStream(self: *const IMultiLanguage3, dwFlags: u32, pStrIn: ?*IStream, puiPreferredCodePages: ?[*]const u32, nPreferredCodePages: u32, puiDetectedCodePages: [*]u32, pnDetectedCodePages: ?*u32, lpSpecialChar: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DetectOutboundCodePageInIStream(self: *const IMultiLanguage3, dwFlags: u32, pStrIn: ?*IStream, puiPreferredCodePages: ?[*]const u32, nPreferredCodePages: u32, puiDetectedCodePages: [*]u32, pnDetectedCodePages: ?*u32, lpSpecialChar: ?[*:0]const u16) HRESULT {
         return self.vtable.DetectOutboundCodePageInIStream(self, dwFlags, pStrIn, puiPreferredCodePages, nPreferredCodePages, puiDetectedCodePages, pnDetectedCodePages, lpSpecialChar);
     }
 };
@@ -2452,43 +2465,43 @@ pub const IOptionDescription = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Id: *const fn(
+        get_Id: *const fn (
             self: *const IOptionDescription,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Heading: *const fn(
+        get_Heading: *const fn (
             self: *const IOptionDescription,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IOptionDescription,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Labels: *const fn(
+        get_Labels: *const fn (
             self: *const IOptionDescription,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Id(self: *const IOptionDescription, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Id(self: *const IOptionDescription, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_Id(self, value);
     }
-    pub fn get_Heading(self: *const IOptionDescription, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Heading(self: *const IOptionDescription, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_Heading(self, value);
     }
-    pub fn get_Description(self: *const IOptionDescription, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IOptionDescription, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_Description(self, value);
     }
-    pub fn get_Labels(self: *const IOptionDescription, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn get_Labels(self: *const IOptionDescription, value: ?*?*IEnumString) HRESULT {
         return self.vtable.get_Labels(self, value);
     }
 };
 
-pub const IS_TEXT_UNICODE_RESULT = packed struct(u32) {
+pub const IS_TEXT_UNICODE_RESULT = bitpack struct(u32) {
     ASCII16: u1 = 0,
     STATISTICS: u1 = 0,
     CONTROLS: u1 = 0,
@@ -2572,68 +2585,68 @@ pub const ISpellChecker = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LanguageTag: *const fn(
+        get_LanguageTag: *const fn (
             self: *const ISpellChecker,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        Check: *const fn(
+        Check: *const fn (
             self: *const ISpellChecker,
             text: ?[*:0]const u16,
             value: ?*?*IEnumSpellingError,
         ) callconv(.winapi) HRESULT,
-        Suggest: *const fn(
+        Suggest: *const fn (
             self: *const ISpellChecker,
             word: ?[*:0]const u16,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ISpellChecker,
             word: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Ignore: *const fn(
+        Ignore: *const fn (
             self: *const ISpellChecker,
             word: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        AutoCorrect: *const fn(
+        AutoCorrect: *const fn (
             self: *const ISpellChecker,
             from: ?[*:0]const u16,
             to: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetOptionValue: *const fn(
+        GetOptionValue: *const fn (
             self: *const ISpellChecker,
             optionId: ?[*:0]const u16,
             value: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OptionIds: *const fn(
+        get_OptionIds: *const fn (
             self: *const ISpellChecker,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Id: *const fn(
+        get_Id: *const fn (
             self: *const ISpellChecker,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalizedName: *const fn(
+        get_LocalizedName: *const fn (
             self: *const ISpellChecker,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        add_SpellCheckerChanged: *const fn(
+        add_SpellCheckerChanged: *const fn (
             self: *const ISpellChecker,
             handler: ?*ISpellCheckerChangedEventHandler,
             eventCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        remove_SpellCheckerChanged: *const fn(
+        remove_SpellCheckerChanged: *const fn (
             self: *const ISpellChecker,
             eventCookie: u32,
         ) callconv(.winapi) HRESULT,
-        GetOptionDescription: *const fn(
+        GetOptionDescription: *const fn (
             self: *const ISpellChecker,
             optionId: ?[*:0]const u16,
             value: ?*?*IOptionDescription,
         ) callconv(.winapi) HRESULT,
-        ComprehensiveCheck: *const fn(
+        ComprehensiveCheck: *const fn (
             self: *const ISpellChecker,
             text: ?[*:0]const u16,
             value: ?*?*IEnumSpellingError,
@@ -2641,46 +2654,46 @@ pub const ISpellChecker = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_LanguageTag(self: *const ISpellChecker, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_LanguageTag(self: *const ISpellChecker, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_LanguageTag(self, value);
     }
-    pub fn Check(self: *const ISpellChecker, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) callconv(.@"inline") HRESULT {
+    pub inline fn Check(self: *const ISpellChecker, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) HRESULT {
         return self.vtable.Check(self, text, value);
     }
-    pub fn Suggest(self: *const ISpellChecker, word: ?[*:0]const u16, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn Suggest(self: *const ISpellChecker, word: ?[*:0]const u16, value: ?*?*IEnumString) HRESULT {
         return self.vtable.Suggest(self, word, value);
     }
-    pub fn Add(self: *const ISpellChecker, word: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ISpellChecker, word: ?[*:0]const u16) HRESULT {
         return self.vtable.Add(self, word);
     }
-    pub fn Ignore(self: *const ISpellChecker, word: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Ignore(self: *const ISpellChecker, word: ?[*:0]const u16) HRESULT {
         return self.vtable.Ignore(self, word);
     }
-    pub fn AutoCorrect(self: *const ISpellChecker, from: ?[*:0]const u16, to: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn AutoCorrect(self: *const ISpellChecker, from: ?[*:0]const u16, to: ?[*:0]const u16) HRESULT {
         return self.vtable.AutoCorrect(self, from, to);
     }
-    pub fn GetOptionValue(self: *const ISpellChecker, optionId: ?[*:0]const u16, value: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionValue(self: *const ISpellChecker, optionId: ?[*:0]const u16, value: ?*u8) HRESULT {
         return self.vtable.GetOptionValue(self, optionId, value);
     }
-    pub fn get_OptionIds(self: *const ISpellChecker, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn get_OptionIds(self: *const ISpellChecker, value: ?*?*IEnumString) HRESULT {
         return self.vtable.get_OptionIds(self, value);
     }
-    pub fn get_Id(self: *const ISpellChecker, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Id(self: *const ISpellChecker, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_Id(self, value);
     }
-    pub fn get_LocalizedName(self: *const ISpellChecker, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalizedName(self: *const ISpellChecker, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_LocalizedName(self, value);
     }
-    pub fn add_SpellCheckerChanged(self: *const ISpellChecker, handler: ?*ISpellCheckerChangedEventHandler, eventCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn add_SpellCheckerChanged(self: *const ISpellChecker, handler: ?*ISpellCheckerChangedEventHandler, eventCookie: ?*u32) HRESULT {
         return self.vtable.add_SpellCheckerChanged(self, handler, eventCookie);
     }
-    pub fn remove_SpellCheckerChanged(self: *const ISpellChecker, eventCookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn remove_SpellCheckerChanged(self: *const ISpellChecker, eventCookie: u32) HRESULT {
         return self.vtable.remove_SpellCheckerChanged(self, eventCookie);
     }
-    pub fn GetOptionDescription(self: *const ISpellChecker, optionId: ?[*:0]const u16, value: ?*?*IOptionDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionDescription(self: *const ISpellChecker, optionId: ?[*:0]const u16, value: ?*?*IOptionDescription) HRESULT {
         return self.vtable.GetOptionDescription(self, optionId, value);
     }
-    pub fn ComprehensiveCheck(self: *const ISpellChecker, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) callconv(.@"inline") HRESULT {
+    pub inline fn ComprehensiveCheck(self: *const ISpellChecker, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) HRESULT {
         return self.vtable.ComprehensiveCheck(self, text, value);
     }
 };
@@ -2691,7 +2704,7 @@ pub const IID_ISpellChecker2 = &IID_ISpellChecker2_Value;
 pub const ISpellChecker2 = extern union {
     pub const VTable = extern struct {
         base: ISpellChecker.VTable,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISpellChecker2,
             word: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
@@ -2699,7 +2712,7 @@ pub const ISpellChecker2 = extern union {
     vtable: *const VTable,
     ISpellChecker: ISpellChecker,
     IUnknown: IUnknown,
-    pub fn Remove(self: *const ISpellChecker2, word: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISpellChecker2, word: ?[*:0]const u16) HRESULT {
         return self.vtable.Remove(self, word);
     }
 };
@@ -2710,14 +2723,14 @@ pub const IID_ISpellCheckerChangedEventHandler = &IID_ISpellCheckerChangedEventH
 pub const ISpellCheckerChangedEventHandler = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Invoke: *const fn(
+        Invoke: *const fn (
             self: *const ISpellCheckerChangedEventHandler,
             sender: ?*ISpellChecker,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Invoke(self: *const ISpellCheckerChangedEventHandler, sender: ?*ISpellChecker) callconv(.@"inline") HRESULT {
+    pub inline fn Invoke(self: *const ISpellCheckerChangedEventHandler, sender: ?*ISpellChecker) HRESULT {
         return self.vtable.Invoke(self, sender);
     }
 };
@@ -2729,16 +2742,16 @@ pub const ISpellCheckerFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupportedLanguages: *const fn(
+        get_SupportedLanguages: *const fn (
             self: *const ISpellCheckerFactory,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
-        IsSupported: *const fn(
+        IsSupported: *const fn (
             self: *const ISpellCheckerFactory,
             languageTag: ?[*:0]const u16,
             value: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        CreateSpellChecker: *const fn(
+        CreateSpellChecker: *const fn (
             self: *const ISpellCheckerFactory,
             languageTag: ?[*:0]const u16,
             value: ?*?*ISpellChecker,
@@ -2746,13 +2759,13 @@ pub const ISpellCheckerFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_SupportedLanguages(self: *const ISpellCheckerFactory, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupportedLanguages(self: *const ISpellCheckerFactory, value: ?*?*IEnumString) HRESULT {
         return self.vtable.get_SupportedLanguages(self, value);
     }
-    pub fn IsSupported(self: *const ISpellCheckerFactory, languageTag: ?[*:0]const u16, value: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsSupported(self: *const ISpellCheckerFactory, languageTag: ?[*:0]const u16, value: ?*BOOL) HRESULT {
         return self.vtable.IsSupported(self, languageTag, value);
     }
-    pub fn CreateSpellChecker(self: *const ISpellCheckerFactory, languageTag: ?[*:0]const u16, value: ?*?*ISpellChecker) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSpellChecker(self: *const ISpellCheckerFactory, languageTag: ?[*:0]const u16, value: ?*?*ISpellChecker) HRESULT {
         return self.vtable.CreateSpellChecker(self, languageTag, value);
     }
 };
@@ -2764,51 +2777,51 @@ pub const ISpellCheckProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LanguageTag: *const fn(
+        get_LanguageTag: *const fn (
             self: *const ISpellCheckProvider,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        Check: *const fn(
+        Check: *const fn (
             self: *const ISpellCheckProvider,
             text: ?[*:0]const u16,
             value: ?*?*IEnumSpellingError,
         ) callconv(.winapi) HRESULT,
-        Suggest: *const fn(
+        Suggest: *const fn (
             self: *const ISpellCheckProvider,
             word: ?[*:0]const u16,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
-        GetOptionValue: *const fn(
+        GetOptionValue: *const fn (
             self: *const ISpellCheckProvider,
             optionId: ?[*:0]const u16,
             value: ?*u8,
         ) callconv(.winapi) HRESULT,
-        SetOptionValue: *const fn(
+        SetOptionValue: *const fn (
             self: *const ISpellCheckProvider,
             optionId: ?[*:0]const u16,
             value: u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OptionIds: *const fn(
+        get_OptionIds: *const fn (
             self: *const ISpellCheckProvider,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Id: *const fn(
+        get_Id: *const fn (
             self: *const ISpellCheckProvider,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LocalizedName: *const fn(
+        get_LocalizedName: *const fn (
             self: *const ISpellCheckProvider,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetOptionDescription: *const fn(
+        GetOptionDescription: *const fn (
             self: *const ISpellCheckProvider,
             optionId: ?[*:0]const u16,
             value: ?*?*IOptionDescription,
         ) callconv(.winapi) HRESULT,
-        InitializeWordlist: *const fn(
+        InitializeWordlist: *const fn (
             self: *const ISpellCheckProvider,
             wordlistType: WORDLIST_TYPE,
             words: ?*IEnumString,
@@ -2816,34 +2829,34 @@ pub const ISpellCheckProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_LanguageTag(self: *const ISpellCheckProvider, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_LanguageTag(self: *const ISpellCheckProvider, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_LanguageTag(self, value);
     }
-    pub fn Check(self: *const ISpellCheckProvider, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) callconv(.@"inline") HRESULT {
+    pub inline fn Check(self: *const ISpellCheckProvider, text: ?[*:0]const u16, value: ?*?*IEnumSpellingError) HRESULT {
         return self.vtable.Check(self, text, value);
     }
-    pub fn Suggest(self: *const ISpellCheckProvider, word: ?[*:0]const u16, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn Suggest(self: *const ISpellCheckProvider, word: ?[*:0]const u16, value: ?*?*IEnumString) HRESULT {
         return self.vtable.Suggest(self, word, value);
     }
-    pub fn GetOptionValue(self: *const ISpellCheckProvider, optionId: ?[*:0]const u16, value: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionValue(self: *const ISpellCheckProvider, optionId: ?[*:0]const u16, value: ?*u8) HRESULT {
         return self.vtable.GetOptionValue(self, optionId, value);
     }
-    pub fn SetOptionValue(self: *const ISpellCheckProvider, optionId: ?[*:0]const u16, value: u8) callconv(.@"inline") HRESULT {
+    pub inline fn SetOptionValue(self: *const ISpellCheckProvider, optionId: ?[*:0]const u16, value: u8) HRESULT {
         return self.vtable.SetOptionValue(self, optionId, value);
     }
-    pub fn get_OptionIds(self: *const ISpellCheckProvider, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn get_OptionIds(self: *const ISpellCheckProvider, value: ?*?*IEnumString) HRESULT {
         return self.vtable.get_OptionIds(self, value);
     }
-    pub fn get_Id(self: *const ISpellCheckProvider, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Id(self: *const ISpellCheckProvider, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_Id(self, value);
     }
-    pub fn get_LocalizedName(self: *const ISpellCheckProvider, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_LocalizedName(self: *const ISpellCheckProvider, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_LocalizedName(self, value);
     }
-    pub fn GetOptionDescription(self: *const ISpellCheckProvider, optionId: ?[*:0]const u16, value: ?*?*IOptionDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionDescription(self: *const ISpellCheckProvider, optionId: ?[*:0]const u16, value: ?*?*IOptionDescription) HRESULT {
         return self.vtable.GetOptionDescription(self, optionId, value);
     }
-    pub fn InitializeWordlist(self: *const ISpellCheckProvider, wordlistType: WORDLIST_TYPE, words: ?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeWordlist(self: *const ISpellCheckProvider, wordlistType: WORDLIST_TYPE, words: ?*IEnumString) HRESULT {
         return self.vtable.InitializeWordlist(self, wordlistType, words);
     }
 };
@@ -2855,16 +2868,16 @@ pub const ISpellCheckProviderFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupportedLanguages: *const fn(
+        get_SupportedLanguages: *const fn (
             self: *const ISpellCheckProviderFactory,
             value: ?*?*IEnumString,
         ) callconv(.winapi) HRESULT,
-        IsSupported: *const fn(
+        IsSupported: *const fn (
             self: *const ISpellCheckProviderFactory,
             languageTag: ?[*:0]const u16,
             value: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        CreateSpellCheckProvider: *const fn(
+        CreateSpellCheckProvider: *const fn (
             self: *const ISpellCheckProviderFactory,
             languageTag: ?[*:0]const u16,
             value: ?*?*ISpellCheckProvider,
@@ -2872,13 +2885,13 @@ pub const ISpellCheckProviderFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_SupportedLanguages(self: *const ISpellCheckProviderFactory, value: ?*?*IEnumString) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupportedLanguages(self: *const ISpellCheckProviderFactory, value: ?*?*IEnumString) HRESULT {
         return self.vtable.get_SupportedLanguages(self, value);
     }
-    pub fn IsSupported(self: *const ISpellCheckProviderFactory, languageTag: ?[*:0]const u16, value: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsSupported(self: *const ISpellCheckProviderFactory, languageTag: ?[*:0]const u16, value: ?*BOOL) HRESULT {
         return self.vtable.IsSupported(self, languageTag, value);
     }
-    pub fn CreateSpellCheckProvider(self: *const ISpellCheckProviderFactory, languageTag: ?[*:0]const u16, value: ?*?*ISpellCheckProvider) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSpellCheckProvider(self: *const ISpellCheckProviderFactory, languageTag: ?[*:0]const u16, value: ?*?*ISpellCheckProvider) HRESULT {
         return self.vtable.CreateSpellCheckProvider(self, languageTag, value);
     }
 };
@@ -2890,38 +2903,38 @@ pub const ISpellingError = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StartIndex: *const fn(
+        get_StartIndex: *const fn (
             self: *const ISpellingError,
             value: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Length: *const fn(
+        get_Length: *const fn (
             self: *const ISpellingError,
             value: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CorrectiveAction: *const fn(
+        get_CorrectiveAction: *const fn (
             self: *const ISpellingError,
             value: ?*CORRECTIVE_ACTION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Replacement: *const fn(
+        get_Replacement: *const fn (
             self: *const ISpellingError,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_StartIndex(self: *const ISpellingError, value: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartIndex(self: *const ISpellingError, value: ?*u32) HRESULT {
         return self.vtable.get_StartIndex(self, value);
     }
-    pub fn get_Length(self: *const ISpellingError, value: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Length(self: *const ISpellingError, value: ?*u32) HRESULT {
         return self.vtable.get_Length(self, value);
     }
-    pub fn get_CorrectiveAction(self: *const ISpellingError, value: ?*CORRECTIVE_ACTION) callconv(.@"inline") HRESULT {
+    pub inline fn get_CorrectiveAction(self: *const ISpellingError, value: ?*CORRECTIVE_ACTION) HRESULT {
         return self.vtable.get_CorrectiveAction(self, value);
     }
-    pub fn get_Replacement(self: *const ISpellingError, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Replacement(self: *const ISpellingError, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.get_Replacement(self, value);
     }
 };
@@ -2932,12 +2945,12 @@ pub const IID_IUserDictionariesRegistrar = &IID_IUserDictionariesRegistrar_Value
 pub const IUserDictionariesRegistrar = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterUserDictionary: *const fn(
+        RegisterUserDictionary: *const fn (
             self: *const IUserDictionariesRegistrar,
             dictionaryPath: ?[*:0]const u16,
             languageTag: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        UnregisterUserDictionary: *const fn(
+        UnregisterUserDictionary: *const fn (
             self: *const IUserDictionariesRegistrar,
             dictionaryPath: ?[*:0]const u16,
             languageTag: ?[*:0]const u16,
@@ -2945,29 +2958,29 @@ pub const IUserDictionariesRegistrar = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterUserDictionary(self: *const IUserDictionariesRegistrar, dictionaryPath: ?[*:0]const u16, languageTag: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterUserDictionary(self: *const IUserDictionariesRegistrar, dictionaryPath: ?[*:0]const u16, languageTag: ?[*:0]const u16) HRESULT {
         return self.vtable.RegisterUserDictionary(self, dictionaryPath, languageTag);
     }
-    pub fn UnregisterUserDictionary(self: *const IUserDictionariesRegistrar, dictionaryPath: ?[*:0]const u16, languageTag: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn UnregisterUserDictionary(self: *const IUserDictionariesRegistrar, dictionaryPath: ?[*:0]const u16, languageTag: ?[*:0]const u16) HRESULT {
         return self.vtable.UnregisterUserDictionary(self, dictionaryPath, languageTag);
     }
 };
 
-pub const LANGGROUPLOCALE_ENUMPROCA = *const fn(
+pub const LANGGROUPLOCALE_ENUMPROCA = *const fn (
     param0: u32,
     param1: u32,
     param2: ?[*:0]u8,
     param3: isize,
 ) callconv(.winapi) BOOL;
 
-pub const LANGGROUPLOCALE_ENUMPROCW = *const fn(
+pub const LANGGROUPLOCALE_ENUMPROCW = *const fn (
     param0: u32,
     param1: u32,
     param2: ?[*:0]u16,
     param3: isize,
 ) callconv(.winapi) BOOL;
 
-pub const LANGUAGEGROUP_ENUMPROCA = *const fn(
+pub const LANGUAGEGROUP_ENUMPROCA = *const fn (
     param0: u32,
     param1: ?[*:0]u8,
     param2: ?[*:0]u8,
@@ -2975,7 +2988,7 @@ pub const LANGUAGEGROUP_ENUMPROCA = *const fn(
     param4: isize,
 ) callconv(.winapi) BOOL;
 
-pub const LANGUAGEGROUP_ENUMPROCW = *const fn(
+pub const LANGUAGEGROUP_ENUMPROCW = *const fn (
     param0: u32,
     param1: ?[*:0]u16,
     param2: ?[*:0]u16,
@@ -2983,17 +2996,17 @@ pub const LANGUAGEGROUP_ENUMPROCW = *const fn(
     param4: isize,
 ) callconv(.winapi) BOOL;
 
-pub const LOCALE_ENUMPROCA = *const fn(
+pub const LOCALE_ENUMPROCA = *const fn (
     param0: ?[*:0]u8,
 ) callconv(.winapi) BOOL;
 
-pub const LOCALE_ENUMPROCEX = *const fn(
+pub const LOCALE_ENUMPROCEX = *const fn (
     param0: ?[*:0]u16,
     param1: u32,
     param2: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const LOCALE_ENUMPROCW = *const fn(
+pub const LOCALE_ENUMPROCW = *const fn (
     param0: ?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
@@ -3193,7 +3206,7 @@ pub const MLSTR_FLAGS = enum(i32) {
 pub const MLSTR_READ = MLSTR_FLAGS.READ;
 pub const MLSTR_WRITE = MLSTR_FLAGS.WRITE;
 
-pub const MULTI_BYTE_TO_WIDE_CHAR_FLAGS = packed struct(u32) {
+pub const MULTI_BYTE_TO_WIDE_CHAR_FLAGS = bitpack struct(u32) {
     PRECOMPOSED: u1 = 0,
     COMPOSITE: u1 = 0,
     USEGLYPHCHARS: u1 = 0,
@@ -3294,7 +3307,7 @@ pub const OPENTYPE_FEATURE_RECORD = extern struct {
     lParameter: i32,
 };
 
-pub const PFN_MAPPINGCALLBACKPROC = *const fn(
+pub const PFN_MAPPINGCALLBACKPROC = *const fn (
     pBag: ?*MAPPING_PROPERTY_BAG,
     data: ?*anyopaque,
     dwDataSize: u32,
@@ -3591,7 +3604,7 @@ pub const TEXTRANGE_PROPERTIES = extern struct {
     cotfRecords: i32,
 };
 
-pub const TIME_FORMAT_FLAGS = packed struct(u32) {
+pub const TIME_FORMAT_FLAGS = bitpack struct(u32) {
     NOMINUTESORSECONDS: u1 = 0,
     NOSECONDS: u1 = 0,
     NOTIMEMARKER: u1 = 0,
@@ -3630,16 +3643,16 @@ pub const TIME_NOSECONDS = TIME_FORMAT_FLAGS{ .NOSECONDS = 1 };
 pub const TIME_NOTIMEMARKER = TIME_FORMAT_FLAGS{ .NOTIMEMARKER = 1 };
 pub const TIME_FORCE24HOURFORMAT = TIME_FORMAT_FLAGS{ .FORCE24HOURFORMAT = 1 };
 
-pub const TIMEFMT_ENUMPROCA = *const fn(
+pub const TIMEFMT_ENUMPROCA = *const fn (
     param0: ?[*:0]u8,
 ) callconv(.winapi) BOOL;
 
-pub const TIMEFMT_ENUMPROCEX = *const fn(
+pub const TIMEFMT_ENUMPROCEX = *const fn (
     param0: ?[*:0]u16,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const TIMEFMT_ENUMPROCW = *const fn(
+pub const TIMEFMT_ENUMPROCW = *const fn (
     param0: ?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
@@ -3678,7 +3691,7 @@ pub const UBiDi = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const UBiDiClassCallback = *const fn(
+pub const UBiDiClassCallback = *const fn (
     context: ?*const anyopaque,
     c: i32,
 ) callconv(.winapi) UCharDirection;
@@ -4685,7 +4698,7 @@ pub const U_LEFT_TO_RIGHT_ISOLATE = UCharDirection.LEFT_TO_RIGHT_ISOLATE;
 pub const U_RIGHT_TO_LEFT_ISOLATE = UCharDirection.RIGHT_TO_LEFT_ISOLATE;
 pub const U_POP_DIRECTIONAL_ISOLATE = UCharDirection.POP_DIRECTIONAL_ISOLATE;
 
-pub const UCharEnumTypeRange = *const fn(
+pub const UCharEnumTypeRange = *const fn (
     context: ?*const anyopaque,
     start: i32,
     limit: i32,
@@ -4712,25 +4725,25 @@ pub const UCharIterator = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorCurrent = *const fn() callconv(.winapi) void;
+pub const UCharIteratorCurrent = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorGetIndex = *const fn() callconv(.winapi) void;
+pub const UCharIteratorGetIndex = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorGetState = *const fn() callconv(.winapi) void;
+pub const UCharIteratorGetState = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorHasNext = *const fn() callconv(.winapi) void;
+pub const UCharIteratorHasNext = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorHasPrevious = *const fn() callconv(.winapi) void;
+pub const UCharIteratorHasPrevious = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorMove = *const fn() callconv(.winapi) void;
+pub const UCharIteratorMove = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorNext = *const fn() callconv(.winapi) void;
+pub const UCharIteratorNext = *const fn () callconv(.winapi) void;
 
 pub const UCharIteratorOrigin = enum(i32) {
     START = 0,
@@ -4746,13 +4759,13 @@ pub const UITER_ZERO = UCharIteratorOrigin.ZERO;
 pub const UITER_LENGTH = UCharIteratorOrigin.LENGTH;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorPrevious = *const fn() callconv(.winapi) void;
+pub const UCharIteratorPrevious = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorReserved = *const fn() callconv(.winapi) void;
+pub const UCharIteratorReserved = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UCharIteratorSetState = *const fn() callconv(.winapi) void;
+pub const UCharIteratorSetState = *const fn () callconv(.winapi) void;
 
 pub const UCharNameChoice = enum(i32) {
     UNICODE_CHAR_NAME = 0,
@@ -4902,7 +4915,7 @@ pub const UCNV_RESET = UConverterCallbackReason.RESET;
 pub const UCNV_CLOSE = UConverterCallbackReason.CLOSE;
 pub const UCNV_CLONE = UConverterCallbackReason.CLONE;
 
-pub const UConverterFromUCallback = *const fn(
+pub const UConverterFromUCallback = *const fn (
     context: ?*const anyopaque,
     args: ?*UConverterFromUnicodeArgs,
     codeUnits: ?*const u16,
@@ -4934,7 +4947,7 @@ pub const UConverterSelector = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const UConverterToUCallback = *const fn(
+pub const UConverterToUCallback = *const fn (
     context: ?*const anyopaque,
     args: ?*UConverterToUnicodeArgs,
     codeUnits: ?[*:0]const u8,
@@ -5051,7 +5064,7 @@ pub const UCPMAP_RANGE_NORMAL = UCPMapRangeOption.NORMAL;
 pub const UCPMAP_RANGE_FIXED_LEAD_SURROGATES = UCPMapRangeOption.FIXED_LEAD_SURROGATES;
 pub const UCPMAP_RANGE_FIXED_ALL_SURROGATES = UCPMapRangeOption.FIXED_ALL_SURROGATES;
 
-pub const UCPMapValueFilter = *const fn(
+pub const UCPMapValueFilter = *const fn (
     context: ?*const anyopaque,
     value: u32,
 ) callconv(.winapi) u32;
@@ -5579,7 +5592,7 @@ pub const U_EA_FULLWIDTH = UEastAsianWidth.FULLWIDTH;
 pub const U_EA_NARROW = UEastAsianWidth.NARROW;
 pub const U_EA_WIDE = UEastAsianWidth.WIDE;
 
-pub const UEnumCharNamesFn = *const fn(
+pub const UEnumCharNamesFn = *const fn (
     context: ?*anyopaque,
     code: i32,
     nameChoice: UCharNameChoice,
@@ -6052,12 +6065,12 @@ pub const UIDNAInfo = extern struct {
     reservedI3: i32,
 };
 
-pub const UILANGUAGE_ENUMPROCA = *const fn(
+pub const UILANGUAGE_ENUMPROCA = *const fn (
     param0: ?[*:0]u8,
     param1: isize,
 ) callconv(.winapi) BOOL;
 
-pub const UILANGUAGE_ENUMPROCW = *const fn(
+pub const UILANGUAGE_ENUMPROCW = *const fn (
     param0: ?[*:0]u16,
     param1: isize,
 ) callconv(.winapi) BOOL;
@@ -6608,17 +6621,17 @@ pub const UMS_SI = UMeasurementSystem.SI;
 pub const UMS_US = UMeasurementSystem.US;
 pub const UMS_UK = UMeasurementSystem.UK;
 
-pub const UMemAllocFn = *const fn(
+pub const UMemAllocFn = *const fn (
     context: ?*const anyopaque,
     size: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const UMemFreeFn = *const fn(
+pub const UMemFreeFn = *const fn (
     context: ?*const anyopaque,
     mem: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const UMemReallocFn = *const fn(
+pub const UMemReallocFn = *const fn (
     context: ?*const anyopaque,
     mem: ?*anyopaque,
     size: usize,
@@ -6681,7 +6694,7 @@ pub const UMutableCPTrie = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const UNESCAPE_CHAR_AT = *const fn(
+pub const UNESCAPE_CHAR_AT = *const fn (
     offset: i32,
     context: ?*anyopaque,
 ) callconv(.winapi) u16;
@@ -7343,12 +7356,12 @@ pub const UPropertyNameChoice = enum(i32) {
 pub const U_SHORT_PROPERTY_NAME = UPropertyNameChoice.SHORT_PROPERTY_NAME;
 pub const U_LONG_PROPERTY_NAME = UPropertyNameChoice.LONG_PROPERTY_NAME;
 
-pub const URegexFindProgressCallback = *const fn(
+pub const URegexFindProgressCallback = *const fn (
     context: ?*const anyopaque,
     matchIndex: i64,
 ) callconv(.winapi) i8;
 
-pub const URegexMatchCallback = *const fn(
+pub const URegexMatchCallback = *const fn (
     context: ?*const anyopaque,
     steps: i32,
 ) callconv(.winapi) i8;
@@ -8029,7 +8042,7 @@ pub const USPOOF_HIDDEN_OVERLAY = USpoofChecks.HIDDEN_OVERLAY;
 pub const USPOOF_ALL_CHECKS = USpoofChecks.ALL_CHECKS;
 pub const USPOOF_AUX_INFO = USpoofChecks.AUX_INFO;
 
-pub const UStringCaseMapper = *const fn(
+pub const UStringCaseMapper = *const fn (
     csm: ?*const UCaseMap,
     dest: ?*u16,
     destCapacity: i32,
@@ -8132,19 +8145,19 @@ pub const UText = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextAccess = *const fn() callconv(.winapi) void;
+pub const UTextAccess = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextClone = *const fn() callconv(.winapi) void;
+pub const UTextClone = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextClose = *const fn() callconv(.winapi) void;
+pub const UTextClose = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextCopy = *const fn() callconv(.winapi) void;
+pub const UTextCopy = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextExtract = *const fn() callconv(.winapi) void;
+pub const UTextExtract = *const fn () callconv(.winapi) void;
 
 pub const UTextFuncs = extern struct {
     tableSize: i32,
@@ -8166,16 +8179,16 @@ pub const UTextFuncs = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextMapNativeIndexToUTF16 = *const fn() callconv(.winapi) void;
+pub const UTextMapNativeIndexToUTF16 = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextMapOffsetToNative = *const fn() callconv(.winapi) void;
+pub const UTextMapOffsetToNative = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextNativeLength = *const fn() callconv(.winapi) void;
+pub const UTextNativeLength = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const UTextReplace = *const fn() callconv(.winapi) void;
+pub const UTextReplace = *const fn () callconv(.winapi) void;
 
 pub const UTimeScaleValue = enum(i32) {
     UNITS_VALUE = 0,
@@ -8300,7 +8313,7 @@ pub const UCAL_TZ_TRANSITION_NEXT_INCLUSIVE = UTimeZoneTransitionType.NEXT_INCLU
 pub const UCAL_TZ_TRANSITION_PREVIOUS = UTimeZoneTransitionType.PREVIOUS;
 pub const UCAL_TZ_TRANSITION_PREVIOUS_INCLUSIVE = UTimeZoneTransitionType.PREVIOUS_INCLUSIVE;
 
-pub const UTraceData = *const fn(
+pub const UTraceData = *const fn (
     context: ?*const anyopaque,
     fnNumber: i32,
     level: i32,
@@ -8308,12 +8321,12 @@ pub const UTraceData = *const fn(
     args: ?*i8,
 ) callconv(.winapi) void;
 
-pub const UTraceEntry = *const fn(
+pub const UTraceEntry = *const fn (
     context: ?*const anyopaque,
     fnNumber: i32,
 ) callconv(.winapi) void;
 
-pub const UTraceExit = *const fn(
+pub const UTraceExit = *const fn (
     context: ?*const anyopaque,
     fnNumber: i32,
     fmt: ?[*:0]const u8,
@@ -8500,75 +8513,148 @@ pub const WORDLIST_TYPE_ADD = WORDLIST_TYPE.ADD;
 pub const WORDLIST_TYPE_EXCLUDE = WORDLIST_TYPE.EXCLUDE;
 pub const WORDLIST_TYPE_AUTOCORRECT = WORDLIST_TYPE.AUTOCORRECT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (15)
 //--------------------------------------------------------------------------------
-const Guid = @import("zig.zig").Guid;
-const AXESLISTA = @import("graphics/gdi.zig").AXESLISTA;
-const AXESLISTW = @import("graphics/gdi.zig").AXESLISTW;
+
 const BOOL = i32;
 const BSTR = *u16;
-const HDC = @import("graphics/gdi.zig").HDC;
-const HFONT = @import("graphics/gdi.zig").HFONT;
-const HRESULT = @import("zig.zig").HRESULT;
-const HWND = @import("foundation.zig").HWND;
-const IEnumString = @import("system/com.zig").IEnumString;
-const IStream = @import("system/com.zig").IStream;
-const IUnknown = @import("system/com.zig").IUnknown;
+
 const LPARAM = isize;
-const NEWTEXTMETRICA = @import("graphics/gdi.zig").NEWTEXTMETRICA;
-const NEWTEXTMETRICW = @import("graphics/gdi.zig").NEWTEXTMETRICW;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CALINFO_ENUMPROCA")) { _ = CALINFO_ENUMPROCA; }
-    if (@hasDecl(@This(), "CALINFO_ENUMPROCEXA")) { _ = CALINFO_ENUMPROCEXA; }
-    if (@hasDecl(@This(), "CALINFO_ENUMPROCEXEX")) { _ = CALINFO_ENUMPROCEXEX; }
-    if (@hasDecl(@This(), "CALINFO_ENUMPROCEXW")) { _ = CALINFO_ENUMPROCEXW; }
-    if (@hasDecl(@This(), "CALINFO_ENUMPROCW")) { _ = CALINFO_ENUMPROCW; }
-    if (@hasDecl(@This(), "CODEPAGE_ENUMPROCA")) { _ = CODEPAGE_ENUMPROCA; }
-    if (@hasDecl(@This(), "CODEPAGE_ENUMPROCW")) { _ = CODEPAGE_ENUMPROCW; }
-    if (@hasDecl(@This(), "DATEFMT_ENUMPROCA")) { _ = DATEFMT_ENUMPROCA; }
-    if (@hasDecl(@This(), "DATEFMT_ENUMPROCEXA")) { _ = DATEFMT_ENUMPROCEXA; }
-    if (@hasDecl(@This(), "DATEFMT_ENUMPROCEXEX")) { _ = DATEFMT_ENUMPROCEXEX; }
-    if (@hasDecl(@This(), "DATEFMT_ENUMPROCEXW")) { _ = DATEFMT_ENUMPROCEXW; }
-    if (@hasDecl(@This(), "DATEFMT_ENUMPROCW")) { _ = DATEFMT_ENUMPROCW; }
-    if (@hasDecl(@This(), "GEO_ENUMNAMEPROC")) { _ = GEO_ENUMNAMEPROC; }
-    if (@hasDecl(@This(), "GEO_ENUMPROC")) { _ = GEO_ENUMPROC; }
-    if (@hasDecl(@This(), "LANGGROUPLOCALE_ENUMPROCA")) { _ = LANGGROUPLOCALE_ENUMPROCA; }
-    if (@hasDecl(@This(), "LANGGROUPLOCALE_ENUMPROCW")) { _ = LANGGROUPLOCALE_ENUMPROCW; }
-    if (@hasDecl(@This(), "LANGUAGEGROUP_ENUMPROCA")) { _ = LANGUAGEGROUP_ENUMPROCA; }
-    if (@hasDecl(@This(), "LANGUAGEGROUP_ENUMPROCW")) { _ = LANGUAGEGROUP_ENUMPROCW; }
-    if (@hasDecl(@This(), "LOCALE_ENUMPROCA")) { _ = LOCALE_ENUMPROCA; }
-    if (@hasDecl(@This(), "LOCALE_ENUMPROCEX")) { _ = LOCALE_ENUMPROCEX; }
-    if (@hasDecl(@This(), "LOCALE_ENUMPROCW")) { _ = LOCALE_ENUMPROCW; }
-    if (@hasDecl(@This(), "PFN_MAPPINGCALLBACKPROC")) { _ = PFN_MAPPINGCALLBACKPROC; }
-    if (@hasDecl(@This(), "TIMEFMT_ENUMPROCA")) { _ = TIMEFMT_ENUMPROCA; }
-    if (@hasDecl(@This(), "TIMEFMT_ENUMPROCEX")) { _ = TIMEFMT_ENUMPROCEX; }
-    if (@hasDecl(@This(), "TIMEFMT_ENUMPROCW")) { _ = TIMEFMT_ENUMPROCW; }
-    if (@hasDecl(@This(), "UBiDiClassCallback")) { _ = UBiDiClassCallback; }
-    if (@hasDecl(@This(), "UCharEnumTypeRange")) { _ = UCharEnumTypeRange; }
-    if (@hasDecl(@This(), "UConverterFromUCallback")) { _ = UConverterFromUCallback; }
-    if (@hasDecl(@This(), "UConverterToUCallback")) { _ = UConverterToUCallback; }
-    if (@hasDecl(@This(), "UCPMapValueFilter")) { _ = UCPMapValueFilter; }
-    if (@hasDecl(@This(), "UEnumCharNamesFn")) { _ = UEnumCharNamesFn; }
-    if (@hasDecl(@This(), "UILANGUAGE_ENUMPROCA")) { _ = UILANGUAGE_ENUMPROCA; }
-    if (@hasDecl(@This(), "UILANGUAGE_ENUMPROCW")) { _ = UILANGUAGE_ENUMPROCW; }
-    if (@hasDecl(@This(), "UMemAllocFn")) { _ = UMemAllocFn; }
-    if (@hasDecl(@This(), "UMemFreeFn")) { _ = UMemFreeFn; }
-    if (@hasDecl(@This(), "UMemReallocFn")) { _ = UMemReallocFn; }
-    if (@hasDecl(@This(), "UNESCAPE_CHAR_AT")) { _ = UNESCAPE_CHAR_AT; }
-    if (@hasDecl(@This(), "URegexFindProgressCallback")) { _ = URegexFindProgressCallback; }
-    if (@hasDecl(@This(), "URegexMatchCallback")) { _ = URegexMatchCallback; }
-    if (@hasDecl(@This(), "UStringCaseMapper")) { _ = UStringCaseMapper; }
-    if (@hasDecl(@This(), "UTraceData")) { _ = UTraceData; }
-    if (@hasDecl(@This(), "UTraceEntry")) { _ = UTraceEntry; }
-    if (@hasDecl(@This(), "UTraceExit")) { _ = UTraceExit; }
+    if (@hasDecl(@This(), "CALINFO_ENUMPROCA")) {
+        _ = CALINFO_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "CALINFO_ENUMPROCEXA")) {
+        _ = CALINFO_ENUMPROCEXA;
+    }
+    if (@hasDecl(@This(), "CALINFO_ENUMPROCEXEX")) {
+        _ = CALINFO_ENUMPROCEXEX;
+    }
+    if (@hasDecl(@This(), "CALINFO_ENUMPROCEXW")) {
+        _ = CALINFO_ENUMPROCEXW;
+    }
+    if (@hasDecl(@This(), "CALINFO_ENUMPROCW")) {
+        _ = CALINFO_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "CODEPAGE_ENUMPROCA")) {
+        _ = CODEPAGE_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "CODEPAGE_ENUMPROCW")) {
+        _ = CODEPAGE_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "DATEFMT_ENUMPROCA")) {
+        _ = DATEFMT_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "DATEFMT_ENUMPROCEXA")) {
+        _ = DATEFMT_ENUMPROCEXA;
+    }
+    if (@hasDecl(@This(), "DATEFMT_ENUMPROCEXEX")) {
+        _ = DATEFMT_ENUMPROCEXEX;
+    }
+    if (@hasDecl(@This(), "DATEFMT_ENUMPROCEXW")) {
+        _ = DATEFMT_ENUMPROCEXW;
+    }
+    if (@hasDecl(@This(), "DATEFMT_ENUMPROCW")) {
+        _ = DATEFMT_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "GEO_ENUMNAMEPROC")) {
+        _ = GEO_ENUMNAMEPROC;
+    }
+    if (@hasDecl(@This(), "GEO_ENUMPROC")) {
+        _ = GEO_ENUMPROC;
+    }
+    if (@hasDecl(@This(), "LANGGROUPLOCALE_ENUMPROCA")) {
+        _ = LANGGROUPLOCALE_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "LANGGROUPLOCALE_ENUMPROCW")) {
+        _ = LANGGROUPLOCALE_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "LANGUAGEGROUP_ENUMPROCA")) {
+        _ = LANGUAGEGROUP_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "LANGUAGEGROUP_ENUMPROCW")) {
+        _ = LANGUAGEGROUP_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "LOCALE_ENUMPROCA")) {
+        _ = LOCALE_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "LOCALE_ENUMPROCEX")) {
+        _ = LOCALE_ENUMPROCEX;
+    }
+    if (@hasDecl(@This(), "LOCALE_ENUMPROCW")) {
+        _ = LOCALE_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "PFN_MAPPINGCALLBACKPROC")) {
+        _ = PFN_MAPPINGCALLBACKPROC;
+    }
+    if (@hasDecl(@This(), "TIMEFMT_ENUMPROCA")) {
+        _ = TIMEFMT_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "TIMEFMT_ENUMPROCEX")) {
+        _ = TIMEFMT_ENUMPROCEX;
+    }
+    if (@hasDecl(@This(), "TIMEFMT_ENUMPROCW")) {
+        _ = TIMEFMT_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "UBiDiClassCallback")) {
+        _ = UBiDiClassCallback;
+    }
+    if (@hasDecl(@This(), "UCharEnumTypeRange")) {
+        _ = UCharEnumTypeRange;
+    }
+    if (@hasDecl(@This(), "UConverterFromUCallback")) {
+        _ = UConverterFromUCallback;
+    }
+    if (@hasDecl(@This(), "UConverterToUCallback")) {
+        _ = UConverterToUCallback;
+    }
+    if (@hasDecl(@This(), "UCPMapValueFilter")) {
+        _ = UCPMapValueFilter;
+    }
+    if (@hasDecl(@This(), "UEnumCharNamesFn")) {
+        _ = UEnumCharNamesFn;
+    }
+    if (@hasDecl(@This(), "UILANGUAGE_ENUMPROCA")) {
+        _ = UILANGUAGE_ENUMPROCA;
+    }
+    if (@hasDecl(@This(), "UILANGUAGE_ENUMPROCW")) {
+        _ = UILANGUAGE_ENUMPROCW;
+    }
+    if (@hasDecl(@This(), "UMemAllocFn")) {
+        _ = UMemAllocFn;
+    }
+    if (@hasDecl(@This(), "UMemFreeFn")) {
+        _ = UMemFreeFn;
+    }
+    if (@hasDecl(@This(), "UMemReallocFn")) {
+        _ = UMemReallocFn;
+    }
+    if (@hasDecl(@This(), "UNESCAPE_CHAR_AT")) {
+        _ = UNESCAPE_CHAR_AT;
+    }
+    if (@hasDecl(@This(), "URegexFindProgressCallback")) {
+        _ = URegexFindProgressCallback;
+    }
+    if (@hasDecl(@This(), "URegexMatchCallback")) {
+        _ = URegexMatchCallback;
+    }
+    if (@hasDecl(@This(), "UStringCaseMapper")) {
+        _ = UStringCaseMapper;
+    }
+    if (@hasDecl(@This(), "UTraceData")) {
+        _ = UTraceData;
+    }
+    if (@hasDecl(@This(), "UTraceEntry")) {
+        _ = UTraceEntry;
+    }
+    if (@hasDecl(@This(), "UTraceExit")) {
+        _ = UTraceExit;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

@@ -2,6 +2,22 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (1313)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const HWND = @import("../foundation.zig").HWND;
+const POINT = @import("../foundation.zig").POINT;
+const RECT = @import("../foundation.zig").RECT;
+const SIZE = @import("../foundation.zig").SIZE;
+const BLENDFUNCTION = @import("../graphics/gdi.zig").BLENDFUNCTION;
+const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
+const HBRUSH = @import("../graphics/gdi.zig").HBRUSH;
+const HDC = @import("../graphics/gdi.zig").HDC;
+const LOGFONTA = @import("../graphics/gdi.zig").LOGFONTA;
+const LOGFONTW = @import("../graphics/gdi.zig").LOGFONTW;
+const HELPINFO = @import("../ui/shell.zig").HELPINFO;
+const COLORREF = @import("../zig.zig").COLORREF;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const __WARNING_BANNED_API_USAGE = @as(u32, 28719);
 pub const __WARNING_CYCLOMATIC_COMPLEXITY = @as(u32, 28734);
 pub const __WARNING_DEREF_NULL_PTR = @as(u32, 6011);
@@ -1325,7 +1341,7 @@ pub const ACCEL = extern struct {
     cmd: u16,
 };
 
-pub const ACCEL_VIRT_FLAGS = packed struct(u8) {
+pub const ACCEL_VIRT_FLAGS = bitpack struct(u8) {
     VIRTKEY: u1 = 0,
     NOINVERT: u1 = 0,
     SHIFT: u1 = 0,
@@ -1353,7 +1369,7 @@ pub const ALTTABINFO = extern struct {
     ptStart: POINT,
 };
 
-pub const ANIMATE_WINDOW_FLAGS = packed struct(u32) {
+pub const ANIMATE_WINDOW_FLAGS = bitpack struct(u32) {
     HOR_POSITIVE: u1 = 0,
     HOR_NEGATIVE: u1 = 0,
     VER_POSITIVE: u1 = 0,
@@ -1408,7 +1424,7 @@ pub const AUDIODESCRIPTION = extern struct {
     Locale: u32,
 };
 
-pub const CASCADE_WINDOWS_HOW = packed struct(u32) {
+pub const CASCADE_WINDOWS_HOW = bitpack struct(u32) {
     _0: u1 = 0,
     SKIPDISABLED: u1 = 0,
     ZORDER: u1 = 0,
@@ -1531,7 +1547,7 @@ pub const CURSORSHAPE = extern struct {
     BitsPixel: u8,
 };
 
-pub const CWP_FLAGS = packed struct(u32) {
+pub const CWP_FLAGS = bitpack struct(u32) {
     SKIPINVISIBLE: u1 = 0,
     SKIPDISABLED: u1 = 0,
     SKIPTRANSPARENT: u1 = 0,
@@ -1565,7 +1581,7 @@ pub const CWP_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const CWP_ALL = CWP_FLAGS{ };
+pub const CWP_ALL = CWP_FLAGS{};
 pub const CWP_SKIPINVISIBLE = CWP_FLAGS{ .SKIPINVISIBLE = 1 };
 pub const CWP_SKIPDISABLED = CWP_FLAGS{ .SKIPDISABLED = 1 };
 pub const CWP_SKIPTRANSPARENT = CWP_FLAGS{ .SKIPTRANSPARENT = 1 };
@@ -1593,7 +1609,7 @@ pub const DEBUGHOOKINFO = extern struct {
     code: i32,
 };
 
-pub const DI_FLAGS = packed struct(u32) {
+pub const DI_FLAGS = bitpack struct(u32) {
     MASK: u1 = 0,
     IMAGE: u1 = 0,
     COMPAT: u1 = 0,
@@ -1647,7 +1663,7 @@ pub const DLGITEMTEMPLATE = extern struct {
     id: u16 align(2),
 };
 
-pub const DLGPROC = *const fn(
+pub const DLGPROC = *const fn (
     param0: HWND,
     param1: u32,
     param2: WPARAM,
@@ -1696,7 +1712,7 @@ pub const FLASHWINFO = extern struct {
     dwTimeout: u32,
 };
 
-pub const FLASHWINFO_FLAGS = packed struct(u32) {
+pub const FLASHWINFO_FLAGS = bitpack struct(u32) {
     CAPTION: u1 = 0,
     TRAY: u1 = 0,
     TIMER: u1 = 0,
@@ -1735,7 +1751,7 @@ pub const FLASHW_ALL = FLASHWINFO_FLAGS{
     .TRAY = 1,
 };
 pub const FLASHW_CAPTION = FLASHWINFO_FLAGS{ .CAPTION = 1 };
-pub const FLASHW_STOP = FLASHWINFO_FLAGS{ };
+pub const FLASHW_STOP = FLASHWINFO_FLAGS{};
 pub const FLASHW_TIMER = FLASHWINFO_FLAGS{ .TIMER = 1 };
 pub const FLASHW_TIMERNOFG = FLASHWINFO_FLAGS{
     .TIMER = 1,
@@ -1807,7 +1823,7 @@ pub const GCLP_HMODULE = GET_CLASS_LONG_INDEX.L_HMODULE;
 pub const GCLP_MENUNAME = GET_CLASS_LONG_INDEX.L_MENUNAME;
 pub const GCLP_WNDPROC = GET_CLASS_LONG_INDEX.L_WNDPROC;
 
-pub const GET_MENU_DEFAULT_ITEM_FLAGS = packed struct(u32) {
+pub const GET_MENU_DEFAULT_ITEM_FLAGS = bitpack struct(u32) {
     USEDISABLED: u1 = 0,
     GOINTOPOPUPS: u1 = 0,
     _2: u1 = 0,
@@ -1873,7 +1889,7 @@ pub const GUITHREADINFO = extern struct {
     rcCaret: RECT,
 };
 
-pub const GUITHREADINFO_FLAGS = packed struct(u32) {
+pub const GUITHREADINFO_FLAGS = bitpack struct(u32) {
     CARETBLINKING: u1 = 0,
     INMOVESIZE: u1 = 0,
     INMENUMODE: u1 = 0,
@@ -1915,7 +1931,7 @@ pub const GUI_SYSTEMMENUMODE = GUITHREADINFO_FLAGS{ .SYSTEMMENUMODE = 1 };
 
 // TODO: this type has a FreeFunc 'DestroyAcceleratorTable', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HACCEL = *opaque{};
+pub const HACCEL = *opaque {};
 
 pub const HANDEDNESS = enum(i32) {
     LEFT = 0,
@@ -1943,17 +1959,17 @@ pub const HDWP = isize;
 
 // TODO: this type has a FreeFunc 'UnhookWindowsHookEx', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HHOOK = *opaque{};
+pub const HHOOK = *opaque {};
 
 // TODO: this type has a FreeFunc 'DestroyIcon', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HICON = *opaque{};
+pub const HICON = *opaque {};
 
 // TODO: this type has a FreeFunc 'DestroyMenu', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HMENU = *opaque{};
+pub const HMENU = *opaque {};
 
-pub const HOOKPROC = *const fn(
+pub const HOOKPROC = *const fn (
     code: i32,
     wParam: WPARAM,
     lParam: LPARAM,
@@ -2007,7 +2023,7 @@ pub const ICONMETRICSW = extern struct {
     lfFont: LOGFONTW,
 };
 
-pub const IMAGE_FLAGS = packed struct(u32) {
+pub const IMAGE_FLAGS = bitpack struct(u32) {
     MONOCHROME: u1 = 0,
     _1: u1 = 0,
     COPYRETURNORG: u1 = 0,
@@ -2042,7 +2058,7 @@ pub const IMAGE_FLAGS = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const LR_CREATEDIBSECTION = IMAGE_FLAGS{ .CREATEDIBSECTION = 1 };
-pub const LR_DEFAULTCOLOR = IMAGE_FLAGS{ };
+pub const LR_DEFAULTCOLOR = IMAGE_FLAGS{};
 pub const LR_DEFAULTSIZE = IMAGE_FLAGS{ .DEFAULTSIZE = 1 };
 pub const LR_LOADFROMFILE = IMAGE_FLAGS{ .LOADFROMFILE = 1 };
 pub const LR_LOADMAP3DCOLORS = IMAGE_FLAGS{ .LOADMAP3DCOLORS = 1 };
@@ -2067,7 +2083,7 @@ pub const KBDLLHOOKSTRUCT = extern struct {
     dwExtraInfo: usize,
 };
 
-pub const KBDLLHOOKSTRUCT_FLAGS = packed struct(u32) {
+pub const KBDLLHOOKSTRUCT_FLAGS = bitpack struct(u32) {
     EXTENDED: u1 = 0,
     LOWER_IL_INJECTED: u1 = 0,
     _2: u1 = 0,
@@ -2107,7 +2123,7 @@ pub const LLKHF_UP = KBDLLHOOKSTRUCT_FLAGS{ .UP = 1 };
 pub const LLKHF_INJECTED = KBDLLHOOKSTRUCT_FLAGS{ .INJECTED = 1 };
 pub const LLKHF_LOWER_IL_INJECTED = KBDLLHOOKSTRUCT_FLAGS{ .LOWER_IL_INJECTED = 1 };
 
-pub const LAYERED_WINDOW_ATTRIBUTES_FLAGS = packed struct(u32) {
+pub const LAYERED_WINDOW_ATTRIBUTES_FLAGS = bitpack struct(u32) {
     COLORKEY: u1 = 0,
     ALPHA: u1 = 0,
     _2: u1 = 0,
@@ -2174,7 +2190,7 @@ pub const MDINEXTMENU = extern struct {
     hwndNext: ?HWND,
 };
 
-pub const MENU_ITEM_FLAGS = packed struct(u32) {
+pub const MENU_ITEM_FLAGS = bitpack struct(u32) {
     GRAYED: u1 = 0,
     DISABLED: u1 = 0,
     BITMAP: u1 = 0,
@@ -2214,27 +2230,27 @@ pub const MENU_ITEM_FLAGS = packed struct(u32) {
     // RIGHTJUSTIFY (bit index 14) conflicts with HELP
     // END (bit index 7) conflicts with CHANGE
 };
-pub const MF_BYCOMMAND = MENU_ITEM_FLAGS{ };
+pub const MF_BYCOMMAND = MENU_ITEM_FLAGS{};
 pub const MF_BYPOSITION = MENU_ITEM_FLAGS{ .BYPOSITION = 1 };
 pub const MF_BITMAP = MENU_ITEM_FLAGS{ .BITMAP = 1 };
 pub const MF_CHECKED = MENU_ITEM_FLAGS{ .CHECKED = 1 };
 pub const MF_DISABLED = MENU_ITEM_FLAGS{ .DISABLED = 1 };
-pub const MF_ENABLED = MENU_ITEM_FLAGS{ };
+pub const MF_ENABLED = MENU_ITEM_FLAGS{};
 pub const MF_GRAYED = MENU_ITEM_FLAGS{ .GRAYED = 1 };
 pub const MF_MENUBARBREAK = MENU_ITEM_FLAGS{ .MENUBARBREAK = 1 };
 pub const MF_MENUBREAK = MENU_ITEM_FLAGS{ .MENUBREAK = 1 };
 pub const MF_OWNERDRAW = MENU_ITEM_FLAGS{ .OWNERDRAW = 1 };
 pub const MF_POPUP = MENU_ITEM_FLAGS{ .POPUP = 1 };
 pub const MF_SEPARATOR = MENU_ITEM_FLAGS{ .SEPARATOR = 1 };
-pub const MF_STRING = MENU_ITEM_FLAGS{ };
-pub const MF_UNCHECKED = MENU_ITEM_FLAGS{ };
-pub const MF_INSERT = MENU_ITEM_FLAGS{ };
+pub const MF_STRING = MENU_ITEM_FLAGS{};
+pub const MF_UNCHECKED = MENU_ITEM_FLAGS{};
+pub const MF_INSERT = MENU_ITEM_FLAGS{};
 pub const MF_CHANGE = MENU_ITEM_FLAGS{ .CHANGE = 1 };
 pub const MF_APPEND = MENU_ITEM_FLAGS{ .OWNERDRAW = 1 };
 pub const MF_DELETE = MENU_ITEM_FLAGS{ .DELETE = 1 };
 pub const MF_REMOVE = MENU_ITEM_FLAGS{ .REMOVE = 1 };
 pub const MF_USECHECKBITMAPS = MENU_ITEM_FLAGS{ .DELETE = 1 };
-pub const MF_UNHILITE = MENU_ITEM_FLAGS{ };
+pub const MF_UNHILITE = MENU_ITEM_FLAGS{};
 pub const MF_HILITE = MENU_ITEM_FLAGS{ .CHANGE = 1 };
 pub const MF_DEFAULT = MENU_ITEM_FLAGS{ .REMOVE = 1 };
 pub const MF_SYSMENU = MENU_ITEM_FLAGS{ .SYSMENU = 1 };
@@ -2243,7 +2259,7 @@ pub const MF_RIGHTJUSTIFY = MENU_ITEM_FLAGS{ .HELP = 1 };
 pub const MF_MOUSESELECT = MENU_ITEM_FLAGS{ .MOUSESELECT = 1 };
 pub const MF_END = MENU_ITEM_FLAGS{ .CHANGE = 1 };
 
-pub const MENU_ITEM_MASK = packed struct(u32) {
+pub const MENU_ITEM_MASK = bitpack struct(u32) {
     STATE: u1 = 0,
     ID: u1 = 0,
     SUBMENU: u1 = 0,
@@ -2287,7 +2303,7 @@ pub const MIIM_STRING = MENU_ITEM_MASK{ .STRING = 1 };
 pub const MIIM_SUBMENU = MENU_ITEM_MASK{ .SUBMENU = 1 };
 pub const MIIM_TYPE = MENU_ITEM_MASK{ .TYPE = 1 };
 
-pub const MENU_ITEM_STATE = packed struct(u32) {
+pub const MENU_ITEM_STATE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2331,12 +2347,12 @@ pub const MFS_DISABLED = MENU_ITEM_STATE{
 };
 pub const MFS_CHECKED = MENU_ITEM_STATE{ .CHECKED = 1 };
 pub const MFS_HILITE = MENU_ITEM_STATE{ .HILITE = 1 };
-pub const MFS_ENABLED = MENU_ITEM_STATE{ };
-pub const MFS_UNCHECKED = MENU_ITEM_STATE{ };
-pub const MFS_UNHILITE = MENU_ITEM_STATE{ };
+pub const MFS_ENABLED = MENU_ITEM_STATE{};
+pub const MFS_UNCHECKED = MENU_ITEM_STATE{};
+pub const MFS_UNHILITE = MENU_ITEM_STATE{};
 pub const MFS_DEFAULT = MENU_ITEM_STATE{ .DEFAULT = 1 };
 
-pub const MENU_ITEM_TYPE = packed struct(u32) {
+pub const MENU_ITEM_TYPE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     BITMAP: u1 = 0,
@@ -2378,7 +2394,7 @@ pub const MFT_RADIOCHECK = MENU_ITEM_TYPE{ .RADIOCHECK = 1 };
 pub const MFT_RIGHTJUSTIFY = MENU_ITEM_TYPE{ .RIGHTJUSTIFY = 1 };
 pub const MFT_RIGHTORDER = MENU_ITEM_TYPE{ .RIGHTORDER = 1 };
 pub const MFT_SEPARATOR = MENU_ITEM_TYPE{ .SEPARATOR = 1 };
-pub const MFT_STRING = MENU_ITEM_TYPE{ };
+pub const MFT_STRING = MENU_ITEM_TYPE{};
 
 pub const MENUBARINFO = extern struct {
     cbSize: u32,
@@ -2413,7 +2429,7 @@ pub const MENUINFO = extern struct {
     dwMenuData: usize,
 };
 
-pub const MENUINFO_MASK = packed struct(u32) {
+pub const MENUINFO_MASK = bitpack struct(u32) {
     MAXHEIGHT: u1 = 0,
     BACKGROUND: u1 = 0,
     HELPID: u1 = 0,
@@ -2454,7 +2470,7 @@ pub const MIM_MAXHEIGHT = MENUINFO_MASK{ .MAXHEIGHT = 1 };
 pub const MIM_MENUDATA = MENUINFO_MASK{ .MENUDATA = 1 };
 pub const MIM_STYLE = MENUINFO_MASK{ .STYLE = 1 };
 
-pub const MENUINFO_STYLE = packed struct(u32) {
+pub const MENUINFO_STYLE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2582,7 +2598,7 @@ pub const IDCONTINUE = MESSAGEBOX_RESULT.CONTINUE;
 pub const IDASYNC = MESSAGEBOX_RESULT.ASYNC;
 pub const IDTIMEOUT = MESSAGEBOX_RESULT.TIMEOUT;
 
-pub const MESSAGEBOX_STYLE = packed struct(u32) {
+pub const MESSAGEBOX_STYLE = bitpack struct(u32) {
     OKCANCEL: u1 = 0,
     ABORTRETRYIGNORE: u1 = 0,
     YESNO: u1 = 0,
@@ -2626,7 +2642,7 @@ pub const MB_CANCELTRYCONTINUE = MESSAGEBOX_STYLE{
     .YESNO = 1,
 };
 pub const MB_HELP = MESSAGEBOX_STYLE{ .HELP = 1 };
-pub const MB_OK = MESSAGEBOX_STYLE{ };
+pub const MB_OK = MESSAGEBOX_STYLE{};
 pub const MB_OKCANCEL = MESSAGEBOX_STYLE{ .OKCANCEL = 1 };
 pub const MB_RETRYCANCEL = MESSAGEBOX_STYLE{
     .OKCANCEL = 1,
@@ -2652,14 +2668,14 @@ pub const MB_ICONWARNING = MESSAGEBOX_STYLE{
 pub const MB_ICONERROR = MESSAGEBOX_STYLE{ .ICONHAND = 1 };
 pub const MB_ICONINFORMATION = MESSAGEBOX_STYLE{ .ICONASTERISK = 1 };
 pub const MB_ICONSTOP = MESSAGEBOX_STYLE{ .ICONHAND = 1 };
-pub const MB_DEFBUTTON1 = MESSAGEBOX_STYLE{ };
+pub const MB_DEFBUTTON1 = MESSAGEBOX_STYLE{};
 pub const MB_DEFBUTTON2 = MESSAGEBOX_STYLE{ .DEFBUTTON2 = 1 };
 pub const MB_DEFBUTTON3 = MESSAGEBOX_STYLE{ .DEFBUTTON3 = 1 };
 pub const MB_DEFBUTTON4 = MESSAGEBOX_STYLE{
     .DEFBUTTON2 = 1,
     .DEFBUTTON3 = 1,
 };
-pub const MB_APPLMODAL = MESSAGEBOX_STYLE{ };
+pub const MB_APPLMODAL = MESSAGEBOX_STYLE{};
 pub const MB_SYSTEMMODAL = MESSAGEBOX_STYLE{ .SYSTEMMODAL = 1 };
 pub const MB_TASKMODAL = MESSAGEBOX_STYLE{ .TASKMODAL = 1 };
 pub const MB_NOFOCUS = MESSAGEBOX_STYLE{ .NOFOCUS = 1 };
@@ -2811,7 +2827,7 @@ pub const MSG = extern struct {
     pt: POINT,
 };
 
-pub const MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS = packed struct(u32) {
+pub const MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS = bitpack struct(u32) {
     WAITALL: u1 = 0,
     ALERTABLE: u1 = 0,
     INPUTAVAILABLE: u1 = 0,
@@ -2845,12 +2861,12 @@ pub const MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const MWMO_NONE = MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS{ };
+pub const MWMO_NONE = MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS{};
 pub const MWMO_ALERTABLE = MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS{ .ALERTABLE = 1 };
 pub const MWMO_INPUTAVAILABLE = MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS{ .INPUTAVAILABLE = 1 };
 pub const MWMO_WAITALL = MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS{ .WAITALL = 1 };
 
-pub const MSGBOXCALLBACK = *const fn(
+pub const MSGBOXCALLBACK = *const fn (
     lpHelpInfo: ?*HELPINFO,
 ) callconv(.winapi) void;
 
@@ -2899,12 +2915,12 @@ pub const MSLLHOOKSTRUCT = extern struct {
     dwExtraInfo: usize,
 };
 
-pub const NAMEENUMPROCA = *const fn(
+pub const NAMEENUMPROCA = *const fn (
     param0: ?[*:0]u8,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const NAMEENUMPROCW = *const fn(
+pub const NAMEENUMPROCW = *const fn (
     param0: ?[*:0]u16,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
@@ -2983,7 +2999,7 @@ pub const OBJID_SOUND = OBJECT_IDENTIFIER.SOUND;
 pub const OBJID_QUERYCLASSNAMEIDX = OBJECT_IDENTIFIER.QUERYCLASSNAMEIDX;
 pub const OBJID_NATIVEOM = OBJECT_IDENTIFIER.NATIVEOM;
 
-pub const PEEK_MESSAGE_REMOVE_TYPE = packed struct(u32) {
+pub const PEEK_MESSAGE_REMOVE_TYPE = bitpack struct(u32) {
     REMOVE: u1 = 0,
     NOYIELD: u1 = 0,
     _2: u1 = 0,
@@ -3017,7 +3033,7 @@ pub const PEEK_MESSAGE_REMOVE_TYPE = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PM_NOREMOVE = PEEK_MESSAGE_REMOVE_TYPE{ };
+pub const PM_NOREMOVE = PEEK_MESSAGE_REMOVE_TYPE{};
 pub const PM_REMOVE = PEEK_MESSAGE_REMOVE_TYPE{ .REMOVE = 1 };
 pub const PM_NOYIELD = PEEK_MESSAGE_REMOVE_TYPE{ .NOYIELD = 1 };
 pub const PM_QS_INPUT = PEEK_MESSAGE_REMOVE_TYPE{
@@ -3047,37 +3063,37 @@ pub const PT_PEN = POINTER_INPUT_TYPE.PEN;
 pub const PT_MOUSE = POINTER_INPUT_TYPE.MOUSE;
 pub const PT_TOUCHPAD = POINTER_INPUT_TYPE.TOUCHPAD;
 
-pub const PREGISTERCLASSNAMEW = *const fn(
+pub const PREGISTERCLASSNAMEW = *const fn (
     param0: ?[*:0]const u16,
 ) callconv(.winapi) BOOLEAN;
 
-pub const PROPENUMPROCA = *const fn(
+pub const PROPENUMPROCA = *const fn (
     param0: HWND,
     param1: ?[*:0]const u8,
     param2: ?HANDLE,
 ) callconv(.winapi) BOOL;
 
-pub const PROPENUMPROCEXA = *const fn(
+pub const PROPENUMPROCEXA = *const fn (
     param0: HWND,
     param1: ?[*:0]u8,
     param2: ?HANDLE,
     param3: usize,
 ) callconv(.winapi) BOOL;
 
-pub const PROPENUMPROCEXW = *const fn(
+pub const PROPENUMPROCEXW = *const fn (
     param0: HWND,
     param1: ?[*:0]u16,
     param2: ?HANDLE,
     param3: usize,
 ) callconv(.winapi) BOOL;
 
-pub const PROPENUMPROCW = *const fn(
+pub const PROPENUMPROCW = *const fn (
     param0: HWND,
     param1: ?[*:0]const u16,
     param2: ?HANDLE,
 ) callconv(.winapi) BOOL;
 
-pub const QUEUE_STATUS_FLAGS = packed struct(u32) {
+pub const QUEUE_STATUS_FLAGS = bitpack struct(u32) {
     KEY: u1 = 0,
     MOUSEMOVE: u1 = 0,
     MOUSEBUTTON: u1 = 0,
@@ -3153,7 +3169,7 @@ pub const QS_RAWINPUT = QUEUE_STATUS_FLAGS{ .RAWINPUT = 1 };
 pub const QS_SENDMESSAGE = QUEUE_STATUS_FLAGS{ .SENDMESSAGE = 1 };
 pub const QS_TIMER = QUEUE_STATUS_FLAGS{ .TIMER = 1 };
 
-pub const SCROLL_WINDOW_FLAGS = packed struct(u32) {
+pub const SCROLL_WINDOW_FLAGS = bitpack struct(u32) {
     SCROLLCHILDREN: u1 = 0,
     INVALIDATE: u1 = 0,
     ERASE: u1 = 0,
@@ -3225,7 +3241,7 @@ pub const SB_RIGHT = SCROLLBAR_COMMAND.RIGHT;
 pub const SB_BOTTOM = SCROLLBAR_COMMAND.RIGHT;
 pub const SB_ENDSCROLL = SCROLLBAR_COMMAND.ENDSCROLL;
 
-pub const SCROLLBAR_CONSTANTS = packed struct(u32) {
+pub const SCROLLBAR_CONSTANTS = bitpack struct(u32) {
     VERT: u1 = 0,
     CTL: u1 = 0,
     _2: u1 = 0,
@@ -3260,7 +3276,7 @@ pub const SCROLLBAR_CONSTANTS = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const SB_CTL = SCROLLBAR_CONSTANTS{ .CTL = 1 };
-pub const SB_HORZ = SCROLLBAR_CONSTANTS{ };
+pub const SB_HORZ = SCROLLBAR_CONSTANTS{};
 pub const SB_VERT = SCROLLBAR_CONSTANTS{ .VERT = 1 };
 pub const SB_BOTH = SCROLLBAR_CONSTANTS{
     .VERT = 1,
@@ -3287,7 +3303,7 @@ pub const SCROLLINFO = extern struct {
     nTrackPos: i32,
 };
 
-pub const SCROLLINFO_MASK = packed struct(u32) {
+pub const SCROLLINFO_MASK = bitpack struct(u32) {
     RANGE: u1 = 0,
     PAGE: u1 = 0,
     POS: u1 = 0,
@@ -3333,7 +3349,7 @@ pub const SIF_POS = SCROLLINFO_MASK{ .POS = 1 };
 pub const SIF_RANGE = SCROLLINFO_MASK{ .RANGE = 1 };
 pub const SIF_TRACKPOS = SCROLLINFO_MASK{ .TRACKPOS = 1 };
 
-pub const SEND_MESSAGE_TIMEOUT_FLAGS = packed struct(u32) {
+pub const SEND_MESSAGE_TIMEOUT_FLAGS = bitpack struct(u32) {
     BLOCK: u1 = 0,
     ABORTIFHUNG: u1 = 0,
     _2: u1 = 0,
@@ -3369,18 +3385,18 @@ pub const SEND_MESSAGE_TIMEOUT_FLAGS = packed struct(u32) {
 };
 pub const SMTO_ABORTIFHUNG = SEND_MESSAGE_TIMEOUT_FLAGS{ .ABORTIFHUNG = 1 };
 pub const SMTO_BLOCK = SEND_MESSAGE_TIMEOUT_FLAGS{ .BLOCK = 1 };
-pub const SMTO_NORMAL = SEND_MESSAGE_TIMEOUT_FLAGS{ };
+pub const SMTO_NORMAL = SEND_MESSAGE_TIMEOUT_FLAGS{};
 pub const SMTO_NOTIMEOUTIFNOTHUNG = SEND_MESSAGE_TIMEOUT_FLAGS{ .NOTIMEOUTIFNOTHUNG = 1 };
 pub const SMTO_ERRORONEXIT = SEND_MESSAGE_TIMEOUT_FLAGS{ .ERRORONEXIT = 1 };
 
-pub const SENDASYNCPROC = *const fn(
+pub const SENDASYNCPROC = *const fn (
     param0: HWND,
     param1: u32,
     param2: usize,
     param3: LRESULT,
 ) callconv(.winapi) void;
 
-pub const SET_WINDOW_POS_FLAGS = packed struct(u32) {
+pub const SET_WINDOW_POS_FLAGS = bitpack struct(u32) {
     NOSIZE: u1 = 0,
     NOMOVE: u1 = 0,
     NOZORDER: u1 = 0,
@@ -3710,7 +3726,7 @@ pub const SM_TABLETPC = SYSTEM_METRICS_INDEX.TABLETPC;
 pub const SM_XVIRTUALSCREEN = SYSTEM_METRICS_INDEX.XVIRTUALSCREEN;
 pub const SM_YVIRTUALSCREEN = SYSTEM_METRICS_INDEX.YVIRTUALSCREEN;
 
-pub const SYSTEM_PARAMETERS_INFO_ACTION = packed struct(u32) {
+pub const SYSTEM_PARAMETERS_INFO_ACTION = bitpack struct(u32) {
     GETBEEP: u1 = 0,
     SETBEEP: u1 = 0,
     SETMOUSE: u1 = 0,
@@ -5069,7 +5085,7 @@ pub const SPI_SETHANDEDNESS = SYSTEM_PARAMETERS_INFO_ACTION{
     .GETFOREGROUNDLOCKTIMEOUT = 1,
 };
 
-pub const SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS = packed struct(u32) {
+pub const SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS = bitpack struct(u32) {
     UPDATEINIFILE: u1 = 0,
     SENDCHANGE: u1 = 0,
     _2: u1 = 0,
@@ -5115,7 +5131,7 @@ pub const TILE_WINDOWS_HOW = enum(u32) {
 pub const MDITILE_HORIZONTAL = TILE_WINDOWS_HOW.HORIZONTAL;
 pub const MDITILE_VERTICAL = TILE_WINDOWS_HOW.VERTICAL;
 
-pub const TIMERPROC = *const fn(
+pub const TIMERPROC = *const fn (
     param0: HWND,
     param1: u32,
     param2: usize,
@@ -5147,7 +5163,7 @@ pub const TPMPARAMS = extern struct {
     rcExclude: RECT,
 };
 
-pub const TRACK_POPUP_MENU_FLAGS = packed struct(u32) {
+pub const TRACK_POPUP_MENU_FLAGS = bitpack struct(u32) {
     RECURSE: u1 = 0,
     RIGHTBUTTON: u1 = 0,
     CENTERALIGN: u1 = 0,
@@ -5181,15 +5197,15 @@ pub const TRACK_POPUP_MENU_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const TPM_LEFTBUTTON = TRACK_POPUP_MENU_FLAGS{ };
+pub const TPM_LEFTBUTTON = TRACK_POPUP_MENU_FLAGS{};
 pub const TPM_RIGHTBUTTON = TRACK_POPUP_MENU_FLAGS{ .RIGHTBUTTON = 1 };
-pub const TPM_LEFTALIGN = TRACK_POPUP_MENU_FLAGS{ };
+pub const TPM_LEFTALIGN = TRACK_POPUP_MENU_FLAGS{};
 pub const TPM_CENTERALIGN = TRACK_POPUP_MENU_FLAGS{ .CENTERALIGN = 1 };
 pub const TPM_RIGHTALIGN = TRACK_POPUP_MENU_FLAGS{ .RIGHTALIGN = 1 };
-pub const TPM_TOPALIGN = TRACK_POPUP_MENU_FLAGS{ };
+pub const TPM_TOPALIGN = TRACK_POPUP_MENU_FLAGS{};
 pub const TPM_VCENTERALIGN = TRACK_POPUP_MENU_FLAGS{ .VCENTERALIGN = 1 };
 pub const TPM_BOTTOMALIGN = TRACK_POPUP_MENU_FLAGS{ .BOTTOMALIGN = 1 };
-pub const TPM_HORIZONTAL = TRACK_POPUP_MENU_FLAGS{ };
+pub const TPM_HORIZONTAL = TRACK_POPUP_MENU_FLAGS{};
 pub const TPM_VERTICAL = TRACK_POPUP_MENU_FLAGS{ .VERTICAL = 1 };
 pub const TPM_NONOTIFY = TRACK_POPUP_MENU_FLAGS{ .NONOTIFY = 1 };
 pub const TPM_RETURNCMD = TRACK_POPUP_MENU_FLAGS{ .RETURNCMD = 1 };
@@ -5235,7 +5251,7 @@ pub const WDA_NONE = WINDOW_DISPLAY_AFFINITY.NONE;
 pub const WDA_MONITOR = WINDOW_DISPLAY_AFFINITY.MONITOR;
 pub const WDA_EXCLUDEFROMCAPTURE = WINDOW_DISPLAY_AFFINITY.EXCLUDEFROMCAPTURE;
 
-pub const WINDOW_EX_STYLE = packed struct(u32) {
+pub const WINDOW_EX_STYLE = bitpack struct(u32) {
     DLGMODALFRAME: u1 = 0,
     _1: u1 = 0,
     NOPARENTNOTIFY: u1 = 0,
@@ -5280,11 +5296,11 @@ pub const WS_EX_WINDOWEDGE = WINDOW_EX_STYLE{ .WINDOWEDGE = 1 };
 pub const WS_EX_CLIENTEDGE = WINDOW_EX_STYLE{ .CLIENTEDGE = 1 };
 pub const WS_EX_CONTEXTHELP = WINDOW_EX_STYLE{ .CONTEXTHELP = 1 };
 pub const WS_EX_RIGHT = WINDOW_EX_STYLE{ .RIGHT = 1 };
-pub const WS_EX_LEFT = WINDOW_EX_STYLE{ };
+pub const WS_EX_LEFT = WINDOW_EX_STYLE{};
 pub const WS_EX_RTLREADING = WINDOW_EX_STYLE{ .RTLREADING = 1 };
-pub const WS_EX_LTRREADING = WINDOW_EX_STYLE{ };
+pub const WS_EX_LTRREADING = WINDOW_EX_STYLE{};
 pub const WS_EX_LEFTSCROLLBAR = WINDOW_EX_STYLE{ .LEFTSCROLLBAR = 1 };
-pub const WS_EX_RIGHTSCROLLBAR = WINDOW_EX_STYLE{ };
+pub const WS_EX_RIGHTSCROLLBAR = WINDOW_EX_STYLE{};
 pub const WS_EX_CONTROLPARENT = WINDOW_EX_STYLE{ .CONTROLPARENT = 1 };
 pub const WS_EX_STATICEDGE = WINDOW_EX_STYLE{ .STATICEDGE = 1 };
 pub const WS_EX_APPWINDOW = WINDOW_EX_STYLE{ .APPWINDOW = 1 };
@@ -5312,7 +5328,7 @@ pub const WINDOW_LONG_PTR_INDEX = enum(i32) {
     _STYLE = -16,
     P_USERDATA = -21,
     P_WNDPROC = -4,
-_,
+    _,
     pub const _HINSTANCE = .P_HINSTANCE;
     pub const _ID = .P_ID;
     pub const _USERDATA = .P_USERDATA;
@@ -5342,10 +5358,10 @@ _,
     ) !void {
         _ = fmt;
         _ = options;
-        try writer.print("{s}({})", .{self.value.tagName() orelse "?", @intFromEnum(self.value)});
+        try writer.print("{s}({})", .{ self.value.tagName() orelse "?", @backingInt(self.value) });
     }
     fn formatNew(self: WINDOW_LONG_PTR_INDEX, writer: *@import("std").Io.Writer) error{WriteFailed}!void {
-        try writer.print("{s}({})", .{self.value.tagName() orelse "?", @intFromEnum(self.value)});
+        try writer.print("{s}({})", .{ self.value.tagName() orelse "?", @backingInt(self.value) });
     }
 };
 pub const GWL_EXSTYLE = WINDOW_LONG_PTR_INDEX._EXSTYLE;
@@ -5370,7 +5386,7 @@ pub const MSGFLT_ALLOW = WINDOW_MESSAGE_FILTER_ACTION.ALLOW;
 pub const MSGFLT_DISALLOW = WINDOW_MESSAGE_FILTER_ACTION.DISALLOW;
 pub const MSGFLT_RESET = WINDOW_MESSAGE_FILTER_ACTION.RESET;
 
-pub const WINDOW_STYLE = packed struct(u32) {
+pub const WINDOW_STYLE = bitpack struct(u32) {
     ACTIVECAPTION: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5409,7 +5425,7 @@ pub const WINDOW_STYLE = packed struct(u32) {
     // SIZEBOX (bit index 18) conflicts with THICKFRAME
     // CHILDWINDOW (bit index 30) conflicts with CHILD
 };
-pub const WS_OVERLAPPED = WINDOW_STYLE{ };
+pub const WS_OVERLAPPED = WINDOW_STYLE{};
 pub const WS_POPUP = WINDOW_STYLE{ .POPUP = 1 };
 pub const WS_CHILD = WINDOW_STYLE{ .CHILD = 1 };
 pub const WS_MINIMIZE = WINDOW_STYLE{ .MINIMIZE = 1 };
@@ -5432,7 +5448,7 @@ pub const WS_GROUP = WINDOW_STYLE{ .GROUP = 1 };
 pub const WS_TABSTOP = WINDOW_STYLE{ .TABSTOP = 1 };
 pub const WS_MINIMIZEBOX = WINDOW_STYLE{ .GROUP = 1 };
 pub const WS_MAXIMIZEBOX = WINDOW_STYLE{ .TABSTOP = 1 };
-pub const WS_TILED = WINDOW_STYLE{ };
+pub const WS_TILED = WINDOW_STYLE{};
 pub const WS_ICONIC = WINDOW_STYLE{ .MINIMIZE = 1 };
 pub const WS_SIZEBOX = WINDOW_STYLE{ .THICKFRAME = 1 };
 pub const WS_TILEDWINDOW = WINDOW_STYLE{
@@ -5481,7 +5497,7 @@ pub const WINDOWPLACEMENT = extern struct {
     rcNormalPosition: RECT,
 };
 
-pub const WINDOWPLACEMENT_FLAGS = packed struct(u32) {
+pub const WINDOWPLACEMENT_FLAGS = bitpack struct(u32) {
     SETMINPOSITION: u1 = 0,
     RESTORETOMAXIMIZED: u1 = 0,
     ASYNCWINDOWPLACEMENT: u1 = 0,
@@ -5562,7 +5578,7 @@ pub const WH_MSGFILTER = WINDOWS_HOOK_ID.MSGFILTER;
 pub const WH_SHELL = WINDOWS_HOOK_ID.SHELL;
 pub const WH_SYSMSGFILTER = WINDOWS_HOOK_ID.SYSMSGFILTER;
 
-pub const WNDCLASS_STYLES = packed struct(u32) {
+pub const WNDCLASS_STYLES = bitpack struct(u32) {
     VREDRAW: u1 = 0,
     HREDRAW: u1 = 0,
     _2: u1 = 0,
@@ -5666,63 +5682,76 @@ pub const WNDCLASSW = extern struct {
     lpszClassName: ?[*:0]const u16,
 };
 
-pub const WNDENUMPROC = *const fn(
+pub const WNDENUMPROC = *const fn (
     param0: HWND,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const WNDPROC = *const fn(
+pub const WNDPROC = *const fn (
     param0: HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) LRESULT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (20)
 //--------------------------------------------------------------------------------
-const BLENDFUNCTION = @import("../graphics/gdi.zig").BLENDFUNCTION;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const COLORREF = @import("../zig.zig").COLORREF;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
-const HBRUSH = @import("../graphics/gdi.zig").HBRUSH;
-const HDC = @import("../graphics/gdi.zig").HDC;
-const HELPINFO = @import("../ui/shell.zig").HELPINFO;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const LOGFONTA = @import("../graphics/gdi.zig").LOGFONTA;
-const LOGFONTW = @import("../graphics/gdi.zig").LOGFONTW;
+
 const LPARAM = isize;
 const LRESULT = isize;
-const POINT = @import("../foundation.zig").POINT;
-const RECT = @import("../foundation.zig").RECT;
-const SIZE = @import("../foundation.zig").SIZE;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "DLGPROC")) { _ = DLGPROC; }
-    if (@hasDecl(@This(), "HOOKPROC")) { _ = HOOKPROC; }
-    if (@hasDecl(@This(), "MSGBOXCALLBACK")) { _ = MSGBOXCALLBACK; }
-    if (@hasDecl(@This(), "NAMEENUMPROCA")) { _ = NAMEENUMPROCA; }
-    if (@hasDecl(@This(), "NAMEENUMPROCW")) { _ = NAMEENUMPROCW; }
-    if (@hasDecl(@This(), "PREGISTERCLASSNAMEW")) { _ = PREGISTERCLASSNAMEW; }
-    if (@hasDecl(@This(), "PROPENUMPROCA")) { _ = PROPENUMPROCA; }
-    if (@hasDecl(@This(), "PROPENUMPROCEXA")) { _ = PROPENUMPROCEXA; }
-    if (@hasDecl(@This(), "PROPENUMPROCEXW")) { _ = PROPENUMPROCEXW; }
-    if (@hasDecl(@This(), "PROPENUMPROCW")) { _ = PROPENUMPROCW; }
-    if (@hasDecl(@This(), "SENDASYNCPROC")) { _ = SENDASYNCPROC; }
-    if (@hasDecl(@This(), "TIMERPROC")) { _ = TIMERPROC; }
-    if (@hasDecl(@This(), "WNDENUMPROC")) { _ = WNDENUMPROC; }
-    if (@hasDecl(@This(), "WNDPROC")) { _ = WNDPROC; }
+    if (@hasDecl(@This(), "DLGPROC")) {
+        _ = DLGPROC;
+    }
+    if (@hasDecl(@This(), "HOOKPROC")) {
+        _ = HOOKPROC;
+    }
+    if (@hasDecl(@This(), "MSGBOXCALLBACK")) {
+        _ = MSGBOXCALLBACK;
+    }
+    if (@hasDecl(@This(), "NAMEENUMPROCA")) {
+        _ = NAMEENUMPROCA;
+    }
+    if (@hasDecl(@This(), "NAMEENUMPROCW")) {
+        _ = NAMEENUMPROCW;
+    }
+    if (@hasDecl(@This(), "PREGISTERCLASSNAMEW")) {
+        _ = PREGISTERCLASSNAMEW;
+    }
+    if (@hasDecl(@This(), "PROPENUMPROCA")) {
+        _ = PROPENUMPROCA;
+    }
+    if (@hasDecl(@This(), "PROPENUMPROCEXA")) {
+        _ = PROPENUMPROCEXA;
+    }
+    if (@hasDecl(@This(), "PROPENUMPROCEXW")) {
+        _ = PROPENUMPROCEXW;
+    }
+    if (@hasDecl(@This(), "PROPENUMPROCW")) {
+        _ = PROPENUMPROCW;
+    }
+    if (@hasDecl(@This(), "SENDASYNCPROC")) {
+        _ = SENDASYNCPROC;
+    }
+    if (@hasDecl(@This(), "TIMERPROC")) {
+        _ = TIMERPROC;
+    }
+    if (@hasDecl(@This(), "WNDENUMPROC")) {
+        _ = WNDENUMPROC;
+    }
+    if (@hasDecl(@This(), "WNDPROC")) {
+        _ = WNDPROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

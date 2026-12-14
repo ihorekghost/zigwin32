@@ -6,6 +6,11 @@
 //--------------------------------------------------------------------------------
 // Section: Types (29)
 //--------------------------------------------------------------------------------
+const DXGI_FORMAT = @import("../../graphics/dxgi/common.zig").DXGI_FORMAT;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE = enum(u32) {
     NEAREST_NEIGHBOR = 0,
     LINEAR = 1,
@@ -177,7 +182,7 @@ pub const D2D1_FILL_MODE_ALTERNATE = D2D1_FILL_MODE.ALTERNATE;
 pub const D2D1_FILL_MODE_WINDING = D2D1_FILL_MODE.WINDING;
 pub const D2D1_FILL_MODE_FORCE_DWORD = D2D1_FILL_MODE.FORCE_DWORD;
 
-pub const D2D1_PATH_SEGMENT = packed struct(u32) {
+pub const D2D1_PATH_SEGMENT = bitpack struct(u32) {
     FORCE_UNSTROKED: u1 = 0,
     FORCE_ROUND_LINE_JOIN: u1 = 0,
     _2: u1 = 0,
@@ -211,7 +216,7 @@ pub const D2D1_PATH_SEGMENT = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const D2D1_PATH_SEGMENT_NONE = D2D1_PATH_SEGMENT{ };
+pub const D2D1_PATH_SEGMENT_NONE = D2D1_PATH_SEGMENT{};
 pub const D2D1_PATH_SEGMENT_FORCE_UNSTROKED = D2D1_PATH_SEGMENT{ .FORCE_UNSTROKED = 1 };
 pub const D2D1_PATH_SEGMENT_FORCE_ROUND_LINE_JOIN = D2D1_PATH_SEGMENT{ .FORCE_ROUND_LINE_JOIN = 1 };
 pub const D2D1_PATH_SEGMENT_FORCE_DWORD = D2D1_PATH_SEGMENT{
@@ -423,75 +428,68 @@ pub const IID_ID2D1SimplifiedGeometrySink = &IID_ID2D1SimplifiedGeometrySink_Val
 pub const ID2D1SimplifiedGeometrySink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetFillMode: *const fn(
+        SetFillMode: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
             fillMode: D2D1_FILL_MODE,
         ) callconv(.winapi) void,
-        SetSegmentFlags: *const fn(
+        SetSegmentFlags: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
             vertexFlags: D2D1_PATH_SEGMENT,
         ) callconv(.winapi) void,
-        BeginFigure: *const fn(
+        BeginFigure: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
             startPoint: D2D_POINT_2F,
             figureBegin: D2D1_FIGURE_BEGIN,
         ) callconv(.winapi) void,
-        AddLines: *const fn(
+        AddLines: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
             points: [*]const D2D_POINT_2F,
             pointsCount: u32,
         ) callconv(.winapi) void,
-        AddBeziers: *const fn(
+        AddBeziers: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
             beziers: [*]const D2D1_BEZIER_SEGMENT,
             beziersCount: u32,
         ) callconv(.winapi) void,
-        EndFigure: *const fn(
+        EndFigure: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
             figureEnd: D2D1_FIGURE_END,
         ) callconv(.winapi) void,
-        Close: *const fn(
+        Close: *const fn (
             self: *const ID2D1SimplifiedGeometrySink,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetFillMode(self: *const ID2D1SimplifiedGeometrySink, fillMode: D2D1_FILL_MODE) callconv(.@"inline") void {
+    pub inline fn SetFillMode(self: *const ID2D1SimplifiedGeometrySink, fillMode: D2D1_FILL_MODE) void {
         return self.vtable.SetFillMode(self, fillMode);
     }
-    pub fn SetSegmentFlags(self: *const ID2D1SimplifiedGeometrySink, vertexFlags: D2D1_PATH_SEGMENT) callconv(.@"inline") void {
+    pub inline fn SetSegmentFlags(self: *const ID2D1SimplifiedGeometrySink, vertexFlags: D2D1_PATH_SEGMENT) void {
         return self.vtable.SetSegmentFlags(self, vertexFlags);
     }
-    pub fn BeginFigure(self: *const ID2D1SimplifiedGeometrySink, startPoint: D2D_POINT_2F, figureBegin: D2D1_FIGURE_BEGIN) callconv(.@"inline") void {
+    pub inline fn BeginFigure(self: *const ID2D1SimplifiedGeometrySink, startPoint: D2D_POINT_2F, figureBegin: D2D1_FIGURE_BEGIN) void {
         return self.vtable.BeginFigure(self, startPoint, figureBegin);
     }
-    pub fn AddLines(self: *const ID2D1SimplifiedGeometrySink, points: [*]const D2D_POINT_2F, pointsCount: u32) callconv(.@"inline") void {
+    pub inline fn AddLines(self: *const ID2D1SimplifiedGeometrySink, points: [*]const D2D_POINT_2F, pointsCount: u32) void {
         return self.vtable.AddLines(self, points, pointsCount);
     }
-    pub fn AddBeziers(self: *const ID2D1SimplifiedGeometrySink, beziers: [*]const D2D1_BEZIER_SEGMENT, beziersCount: u32) callconv(.@"inline") void {
+    pub inline fn AddBeziers(self: *const ID2D1SimplifiedGeometrySink, beziers: [*]const D2D1_BEZIER_SEGMENT, beziersCount: u32) void {
         return self.vtable.AddBeziers(self, beziers, beziersCount);
     }
-    pub fn EndFigure(self: *const ID2D1SimplifiedGeometrySink, figureEnd: D2D1_FIGURE_END) callconv(.@"inline") void {
+    pub inline fn EndFigure(self: *const ID2D1SimplifiedGeometrySink, figureEnd: D2D1_FIGURE_END) void {
         return self.vtable.EndFigure(self, figureEnd);
     }
-    pub fn Close(self: *const ID2D1SimplifiedGeometrySink) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const ID2D1SimplifiedGeometrySink) HRESULT {
         return self.vtable.Close(self);
     }
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
-const DXGI_FORMAT = @import("../../graphics/dxgi/common.zig").DXGI_FORMAT;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const IUnknown = @import("../../system/com.zig").IUnknown;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

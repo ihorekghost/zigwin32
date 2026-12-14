@@ -2,6 +2,12 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (22)
 //--------------------------------------------------------------------------------
+const IStream = @import("../../system/com.zig").IStream;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const IUri = @import("../../system/com.zig").IUri;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const PACKAGE_DEPENDENCY_RANK_DEFAULT = @as(u32, 0);
 pub const PACKAGE_FILTER_ALL_LOADED = @as(u32, 0);
 pub const PACKAGE_FILTER_BUNDLE = @as(u32, 128);
@@ -123,7 +129,7 @@ pub const APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE = enum(i32) {
 pub const APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE_APPLICATION = APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE.APPLICATION;
 pub const APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE_RESOURCE = APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE.RESOURCE;
 
-pub const APPX_CAPABILITIES = packed struct(u32) {
+pub const APPX_CAPABILITIES = bitpack struct(u32) {
     INTERNET_CLIENT: u1 = 0,
     INTERNET_CLIENT_SERVER: u1 = 0,
     PRIVATE_NETWORK_CLIENT_SERVER: u1 = 0,
@@ -203,7 +209,7 @@ pub const APPX_ENCRYPTED_EXEMPTIONS = extern struct {
     plainTextFiles: ?*?[*:0]u16,
 };
 
-pub const APPX_ENCRYPTED_PACKAGE_OPTIONS = packed struct(u32) {
+pub const APPX_ENCRYPTED_PACKAGE_OPTIONS = bitpack struct(u32) {
     DIFFUSION: u1 = 0,
     PAGE_HASHING: u1 = 0,
     _2: u1 = 0,
@@ -237,7 +243,7 @@ pub const APPX_ENCRYPTED_PACKAGE_OPTIONS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const APPX_ENCRYPTED_PACKAGE_OPTION_NONE = APPX_ENCRYPTED_PACKAGE_OPTIONS{ };
+pub const APPX_ENCRYPTED_PACKAGE_OPTION_NONE = APPX_ENCRYPTED_PACKAGE_OPTIONS{};
 pub const APPX_ENCRYPTED_PACKAGE_OPTION_DIFFUSION = APPX_ENCRYPTED_PACKAGE_OPTIONS{ .DIFFUSION = 1 };
 pub const APPX_ENCRYPTED_PACKAGE_OPTION_PAGE_HASHING = APPX_ENCRYPTED_PACKAGE_OPTIONS{ .PAGE_HASHING = 1 };
 
@@ -305,7 +311,7 @@ pub const APPX_PACKAGE_ARCHITECTURE2_ARM64 = APPX_PACKAGE_ARCHITECTURE2.ARM64;
 pub const APPX_PACKAGE_ARCHITECTURE2_X86_ON_ARM64 = APPX_PACKAGE_ARCHITECTURE2.X86_ON_ARM64;
 pub const APPX_PACKAGE_ARCHITECTURE2_UNKNOWN = APPX_PACKAGE_ARCHITECTURE2.UNKNOWN;
 
-pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS = packed struct(u32) {
+pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS = bitpack struct(u32) {
     SKIP_VALIDATION: u1 = 0,
     LOCALIZED: u1 = 0,
     _2: u1 = 0,
@@ -339,7 +345,7 @@ pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS = packed struct(u3
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTION_NONE = APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS{ };
+pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTION_NONE = APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS{};
 pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTION_SKIP_VALIDATION = APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS{ .SKIP_VALIDATION = 1 };
 pub const APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTION_LOCALIZED = APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS{ .LOCALIZED = 1 };
 
@@ -412,22 +418,22 @@ pub const IID_IAppxBlockMapBlock = &IID_IAppxBlockMapBlock_Value;
 pub const IAppxBlockMapBlock = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetHash: *const fn(
+        GetHash: *const fn (
             self: *const IAppxBlockMapBlock,
             bufferSize: ?*u32,
             buffer: ?*?*u8,
         ) callconv(.winapi) HRESULT,
-        GetCompressedSize: *const fn(
+        GetCompressedSize: *const fn (
             self: *const IAppxBlockMapBlock,
             size: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetHash(self: *const IAppxBlockMapBlock, bufferSize: ?*u32, buffer: ?*?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn GetHash(self: *const IAppxBlockMapBlock, bufferSize: ?*u32, buffer: ?*?*u8) HRESULT {
         return self.vtable.GetHash(self, bufferSize, buffer);
     }
-    pub fn GetCompressedSize(self: *const IAppxBlockMapBlock, size: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCompressedSize(self: *const IAppxBlockMapBlock, size: ?*u32) HRESULT {
         return self.vtable.GetCompressedSize(self, size);
     }
 };
@@ -438,28 +444,28 @@ pub const IID_IAppxBlockMapBlocksEnumerator = &IID_IAppxBlockMapBlocksEnumerator
 pub const IAppxBlockMapBlocksEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxBlockMapBlocksEnumerator,
             block: ?*?*IAppxBlockMapBlock,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxBlockMapBlocksEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxBlockMapBlocksEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxBlockMapBlocksEnumerator, block: ?*?*IAppxBlockMapBlock) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxBlockMapBlocksEnumerator, block: ?*?*IAppxBlockMapBlock) HRESULT {
         return self.vtable.GetCurrent(self, block);
     }
-    pub fn GetHasCurrent(self: *const IAppxBlockMapBlocksEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxBlockMapBlocksEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxBlockMapBlocksEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxBlockMapBlocksEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -470,23 +476,23 @@ pub const IID_IAppxBlockMapFile = &IID_IAppxBlockMapFile_Value;
 pub const IAppxBlockMapFile = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetBlocks: *const fn(
+        GetBlocks: *const fn (
             self: *const IAppxBlockMapFile,
             blocks: ?*?*IAppxBlockMapBlocksEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetLocalFileHeaderSize: *const fn(
+        GetLocalFileHeaderSize: *const fn (
             self: *const IAppxBlockMapFile,
             lfhSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxBlockMapFile,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetUncompressedSize: *const fn(
+        GetUncompressedSize: *const fn (
             self: *const IAppxBlockMapFile,
             size: ?*u64,
         ) callconv(.winapi) HRESULT,
-        ValidateFileHash: *const fn(
+        ValidateFileHash: *const fn (
             self: *const IAppxBlockMapFile,
             fileStream: ?*IStream,
             isValid: ?*BOOL,
@@ -494,19 +500,19 @@ pub const IAppxBlockMapFile = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetBlocks(self: *const IAppxBlockMapFile, blocks: ?*?*IAppxBlockMapBlocksEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetBlocks(self: *const IAppxBlockMapFile, blocks: ?*?*IAppxBlockMapBlocksEnumerator) HRESULT {
         return self.vtable.GetBlocks(self, blocks);
     }
-    pub fn GetLocalFileHeaderSize(self: *const IAppxBlockMapFile, lfhSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLocalFileHeaderSize(self: *const IAppxBlockMapFile, lfhSize: ?*u32) HRESULT {
         return self.vtable.GetLocalFileHeaderSize(self, lfhSize);
     }
-    pub fn GetName(self: *const IAppxBlockMapFile, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxBlockMapFile, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetUncompressedSize(self: *const IAppxBlockMapFile, size: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetUncompressedSize(self: *const IAppxBlockMapFile, size: ?*u64) HRESULT {
         return self.vtable.GetUncompressedSize(self, size);
     }
-    pub fn ValidateFileHash(self: *const IAppxBlockMapFile, fileStream: ?*IStream, isValid: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn ValidateFileHash(self: *const IAppxBlockMapFile, fileStream: ?*IStream, isValid: ?*BOOL) HRESULT {
         return self.vtable.ValidateFileHash(self, fileStream, isValid);
     }
 };
@@ -517,28 +523,28 @@ pub const IID_IAppxBlockMapFilesEnumerator = &IID_IAppxBlockMapFilesEnumerator_V
 pub const IAppxBlockMapFilesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxBlockMapFilesEnumerator,
             file: ?*?*IAppxBlockMapFile,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxBlockMapFilesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxBlockMapFilesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxBlockMapFilesEnumerator, file: ?*?*IAppxBlockMapFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxBlockMapFilesEnumerator, file: ?*?*IAppxBlockMapFile) HRESULT {
         return self.vtable.GetCurrent(self, file);
     }
-    pub fn GetHasCurrent(self: *const IAppxBlockMapFilesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxBlockMapFilesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxBlockMapFilesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxBlockMapFilesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasCurrent);
     }
 };
@@ -549,36 +555,36 @@ pub const IID_IAppxBlockMapReader = &IID_IAppxBlockMapReader_Value;
 pub const IAppxBlockMapReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetFile: *const fn(
+        GetFile: *const fn (
             self: *const IAppxBlockMapReader,
             filename: ?[*:0]const u16,
             file: ?*?*IAppxBlockMapFile,
         ) callconv(.winapi) HRESULT,
-        GetFiles: *const fn(
+        GetFiles: *const fn (
             self: *const IAppxBlockMapReader,
             enumerator: ?*?*IAppxBlockMapFilesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetHashMethod: *const fn(
+        GetHashMethod: *const fn (
             self: *const IAppxBlockMapReader,
             hashMethod: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        GetStream: *const fn(
+        GetStream: *const fn (
             self: *const IAppxBlockMapReader,
             blockMapStream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetFile(self: *const IAppxBlockMapReader, filename: ?[*:0]const u16, file: ?*?*IAppxBlockMapFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetFile(self: *const IAppxBlockMapReader, filename: ?[*:0]const u16, file: ?*?*IAppxBlockMapFile) HRESULT {
         return self.vtable.GetFile(self, filename, file);
     }
-    pub fn GetFiles(self: *const IAppxBlockMapReader, enumerator: ?*?*IAppxBlockMapFilesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetFiles(self: *const IAppxBlockMapReader, enumerator: ?*?*IAppxBlockMapFilesEnumerator) HRESULT {
         return self.vtable.GetFiles(self, enumerator);
     }
-    pub fn GetHashMethod(self: *const IAppxBlockMapReader, hashMethod: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetHashMethod(self: *const IAppxBlockMapReader, hashMethod: ?*?*IUri) HRESULT {
         return self.vtable.GetHashMethod(self, hashMethod);
     }
-    pub fn GetStream(self: *const IAppxBlockMapReader, blockMapStream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetStream(self: *const IAppxBlockMapReader, blockMapStream: ?*?*IStream) HRESULT {
         return self.vtable.GetStream(self, blockMapStream);
     }
 };
@@ -589,18 +595,18 @@ pub const IID_IAppxBundleFactory = &IID_IAppxBundleFactory_Value;
 pub const IAppxBundleFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateBundleWriter: *const fn(
+        CreateBundleWriter: *const fn (
             self: *const IAppxBundleFactory,
             outputStream: ?*IStream,
             bundleVersion: u64,
             bundleWriter: ?*?*IAppxBundleWriter,
         ) callconv(.winapi) HRESULT,
-        CreateBundleReader: *const fn(
+        CreateBundleReader: *const fn (
             self: *const IAppxBundleFactory,
             inputStream: ?*IStream,
             bundleReader: ?*?*IAppxBundleReader,
         ) callconv(.winapi) HRESULT,
-        CreateBundleManifestReader: *const fn(
+        CreateBundleManifestReader: *const fn (
             self: *const IAppxBundleFactory,
             inputStream: ?*IStream,
             manifestReader: ?*?*IAppxBundleManifestReader,
@@ -608,13 +614,13 @@ pub const IAppxBundleFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateBundleWriter(self: *const IAppxBundleFactory, outputStream: ?*IStream, bundleVersion: u64, bundleWriter: ?*?*IAppxBundleWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateBundleWriter(self: *const IAppxBundleFactory, outputStream: ?*IStream, bundleVersion: u64, bundleWriter: ?*?*IAppxBundleWriter) HRESULT {
         return self.vtable.CreateBundleWriter(self, outputStream, bundleVersion, bundleWriter);
     }
-    pub fn CreateBundleReader(self: *const IAppxBundleFactory, inputStream: ?*IStream, bundleReader: ?*?*IAppxBundleReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateBundleReader(self: *const IAppxBundleFactory, inputStream: ?*IStream, bundleReader: ?*?*IAppxBundleReader) HRESULT {
         return self.vtable.CreateBundleReader(self, inputStream, bundleReader);
     }
-    pub fn CreateBundleManifestReader(self: *const IAppxBundleFactory, inputStream: ?*IStream, manifestReader: ?*?*IAppxBundleManifestReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateBundleManifestReader(self: *const IAppxBundleFactory, inputStream: ?*IStream, manifestReader: ?*?*IAppxBundleManifestReader) HRESULT {
         return self.vtable.CreateBundleManifestReader(self, inputStream, manifestReader);
     }
 };
@@ -625,28 +631,28 @@ pub const IID_IAppxBundleManifestOptionalBundleInfo = &IID_IAppxBundleManifestOp
 pub const IAppxBundleManifestOptionalBundleInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPackageId: *const fn(
+        GetPackageId: *const fn (
             self: *const IAppxBundleManifestOptionalBundleInfo,
             packageId: ?*?*IAppxManifestPackageId,
         ) callconv(.winapi) HRESULT,
-        GetFileName: *const fn(
+        GetFileName: *const fn (
             self: *const IAppxBundleManifestOptionalBundleInfo,
             fileName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPackageInfoItems: *const fn(
+        GetPackageInfoItems: *const fn (
             self: *const IAppxBundleManifestOptionalBundleInfo,
             packageInfoItems: ?*?*IAppxBundleManifestPackageInfoEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPackageId(self: *const IAppxBundleManifestOptionalBundleInfo, packageId: ?*?*IAppxManifestPackageId) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageId(self: *const IAppxBundleManifestOptionalBundleInfo, packageId: ?*?*IAppxManifestPackageId) HRESULT {
         return self.vtable.GetPackageId(self, packageId);
     }
-    pub fn GetFileName(self: *const IAppxBundleManifestOptionalBundleInfo, fileName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetFileName(self: *const IAppxBundleManifestOptionalBundleInfo, fileName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetFileName(self, fileName);
     }
-    pub fn GetPackageInfoItems(self: *const IAppxBundleManifestOptionalBundleInfo, packageInfoItems: ?*?*IAppxBundleManifestPackageInfoEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageInfoItems(self: *const IAppxBundleManifestOptionalBundleInfo, packageInfoItems: ?*?*IAppxBundleManifestPackageInfoEnumerator) HRESULT {
         return self.vtable.GetPackageInfoItems(self, packageInfoItems);
     }
 };
@@ -657,28 +663,28 @@ pub const IID_IAppxBundleManifestOptionalBundleInfoEnumerator = &IID_IAppxBundle
 pub const IAppxBundleManifestOptionalBundleInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxBundleManifestOptionalBundleInfoEnumerator,
             optionalBundle: ?*?*IAppxBundleManifestOptionalBundleInfo,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxBundleManifestOptionalBundleInfoEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxBundleManifestOptionalBundleInfoEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxBundleManifestOptionalBundleInfoEnumerator, optionalBundle: ?*?*IAppxBundleManifestOptionalBundleInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxBundleManifestOptionalBundleInfoEnumerator, optionalBundle: ?*?*IAppxBundleManifestOptionalBundleInfo) HRESULT {
         return self.vtable.GetCurrent(self, optionalBundle);
     }
-    pub fn GetHasCurrent(self: *const IAppxBundleManifestOptionalBundleInfoEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxBundleManifestOptionalBundleInfoEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxBundleManifestOptionalBundleInfoEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxBundleManifestOptionalBundleInfoEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -689,49 +695,49 @@ pub const IID_IAppxBundleManifestPackageInfo = &IID_IAppxBundleManifestPackageIn
 pub const IAppxBundleManifestPackageInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPackageType: *const fn(
+        GetPackageType: *const fn (
             self: *const IAppxBundleManifestPackageInfo,
             packageType: ?*APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE,
         ) callconv(.winapi) HRESULT,
-        GetPackageId: *const fn(
+        GetPackageId: *const fn (
             self: *const IAppxBundleManifestPackageInfo,
             packageId: ?*?*IAppxManifestPackageId,
         ) callconv(.winapi) HRESULT,
-        GetFileName: *const fn(
+        GetFileName: *const fn (
             self: *const IAppxBundleManifestPackageInfo,
             fileName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetOffset: *const fn(
+        GetOffset: *const fn (
             self: *const IAppxBundleManifestPackageInfo,
             offset: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetSize: *const fn(
+        GetSize: *const fn (
             self: *const IAppxBundleManifestPackageInfo,
             size: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetResources: *const fn(
+        GetResources: *const fn (
             self: *const IAppxBundleManifestPackageInfo,
             resources: ?*?*IAppxManifestQualifiedResourcesEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPackageType(self: *const IAppxBundleManifestPackageInfo, packageType: ?*APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageType(self: *const IAppxBundleManifestPackageInfo, packageType: ?*APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE) HRESULT {
         return self.vtable.GetPackageType(self, packageType);
     }
-    pub fn GetPackageId(self: *const IAppxBundleManifestPackageInfo, packageId: ?*?*IAppxManifestPackageId) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageId(self: *const IAppxBundleManifestPackageInfo, packageId: ?*?*IAppxManifestPackageId) HRESULT {
         return self.vtable.GetPackageId(self, packageId);
     }
-    pub fn GetFileName(self: *const IAppxBundleManifestPackageInfo, fileName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetFileName(self: *const IAppxBundleManifestPackageInfo, fileName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetFileName(self, fileName);
     }
-    pub fn GetOffset(self: *const IAppxBundleManifestPackageInfo, offset: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetOffset(self: *const IAppxBundleManifestPackageInfo, offset: ?*u64) HRESULT {
         return self.vtable.GetOffset(self, offset);
     }
-    pub fn GetSize(self: *const IAppxBundleManifestPackageInfo, size: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetSize(self: *const IAppxBundleManifestPackageInfo, size: ?*u64) HRESULT {
         return self.vtable.GetSize(self, size);
     }
-    pub fn GetResources(self: *const IAppxBundleManifestPackageInfo, resources: ?*?*IAppxManifestQualifiedResourcesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetResources(self: *const IAppxBundleManifestPackageInfo, resources: ?*?*IAppxManifestQualifiedResourcesEnumerator) HRESULT {
         return self.vtable.GetResources(self, resources);
     }
 };
@@ -742,28 +748,28 @@ pub const IID_IAppxBundleManifestPackageInfo2 = &IID_IAppxBundleManifestPackageI
 pub const IAppxBundleManifestPackageInfo2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIsPackageReference: *const fn(
+        GetIsPackageReference: *const fn (
             self: *const IAppxBundleManifestPackageInfo2,
             isPackageReference: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetIsNonQualifiedResourcePackage: *const fn(
+        GetIsNonQualifiedResourcePackage: *const fn (
             self: *const IAppxBundleManifestPackageInfo2,
             isNonQualifiedResourcePackage: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetIsDefaultApplicablePackage: *const fn(
+        GetIsDefaultApplicablePackage: *const fn (
             self: *const IAppxBundleManifestPackageInfo2,
             isDefaultApplicablePackage: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIsPackageReference(self: *const IAppxBundleManifestPackageInfo2, isPackageReference: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsPackageReference(self: *const IAppxBundleManifestPackageInfo2, isPackageReference: ?*BOOL) HRESULT {
         return self.vtable.GetIsPackageReference(self, isPackageReference);
     }
-    pub fn GetIsNonQualifiedResourcePackage(self: *const IAppxBundleManifestPackageInfo2, isNonQualifiedResourcePackage: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsNonQualifiedResourcePackage(self: *const IAppxBundleManifestPackageInfo2, isNonQualifiedResourcePackage: ?*BOOL) HRESULT {
         return self.vtable.GetIsNonQualifiedResourcePackage(self, isNonQualifiedResourcePackage);
     }
-    pub fn GetIsDefaultApplicablePackage(self: *const IAppxBundleManifestPackageInfo2, isDefaultApplicablePackage: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsDefaultApplicablePackage(self: *const IAppxBundleManifestPackageInfo2, isDefaultApplicablePackage: ?*BOOL) HRESULT {
         return self.vtable.GetIsDefaultApplicablePackage(self, isDefaultApplicablePackage);
     }
 };
@@ -773,14 +779,14 @@ pub const IID_IAppxBundleManifestPackageInfo3 = &IID_IAppxBundleManifestPackageI
 pub const IAppxBundleManifestPackageInfo3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetTargetDeviceFamilies: *const fn(
+        GetTargetDeviceFamilies: *const fn (
             self: *const IAppxBundleManifestPackageInfo3,
             targetDeviceFamilies: ?*?*IAppxManifestTargetDeviceFamiliesEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetTargetDeviceFamilies(self: *const IAppxBundleManifestPackageInfo3, targetDeviceFamilies: ?*?*IAppxManifestTargetDeviceFamiliesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetTargetDeviceFamilies(self: *const IAppxBundleManifestPackageInfo3, targetDeviceFamilies: ?*?*IAppxManifestTargetDeviceFamiliesEnumerator) HRESULT {
         return self.vtable.GetTargetDeviceFamilies(self, targetDeviceFamilies);
     }
 };
@@ -790,14 +796,14 @@ pub const IID_IAppxBundleManifestPackageInfo4 = &IID_IAppxBundleManifestPackageI
 pub const IAppxBundleManifestPackageInfo4 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIsStub: *const fn(
+        GetIsStub: *const fn (
             self: *const IAppxBundleManifestPackageInfo4,
             isStub: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIsStub(self: *const IAppxBundleManifestPackageInfo4, isStub: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsStub(self: *const IAppxBundleManifestPackageInfo4, isStub: ?*BOOL) HRESULT {
         return self.vtable.GetIsStub(self, isStub);
     }
 };
@@ -808,28 +814,28 @@ pub const IID_IAppxBundleManifestPackageInfoEnumerator = &IID_IAppxBundleManifes
 pub const IAppxBundleManifestPackageInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxBundleManifestPackageInfoEnumerator,
             packageInfo: ?*?*IAppxBundleManifestPackageInfo,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxBundleManifestPackageInfoEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxBundleManifestPackageInfoEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxBundleManifestPackageInfoEnumerator, packageInfo: ?*?*IAppxBundleManifestPackageInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxBundleManifestPackageInfoEnumerator, packageInfo: ?*?*IAppxBundleManifestPackageInfo) HRESULT {
         return self.vtable.GetCurrent(self, packageInfo);
     }
-    pub fn GetHasCurrent(self: *const IAppxBundleManifestPackageInfoEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxBundleManifestPackageInfoEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxBundleManifestPackageInfoEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxBundleManifestPackageInfoEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -840,28 +846,28 @@ pub const IID_IAppxBundleManifestReader = &IID_IAppxBundleManifestReader_Value;
 pub const IAppxBundleManifestReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPackageId: *const fn(
+        GetPackageId: *const fn (
             self: *const IAppxBundleManifestReader,
             packageId: ?*?*IAppxManifestPackageId,
         ) callconv(.winapi) HRESULT,
-        GetPackageInfoItems: *const fn(
+        GetPackageInfoItems: *const fn (
             self: *const IAppxBundleManifestReader,
             packageInfoItems: ?*?*IAppxBundleManifestPackageInfoEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetStream: *const fn(
+        GetStream: *const fn (
             self: *const IAppxBundleManifestReader,
             manifestStream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPackageId(self: *const IAppxBundleManifestReader, packageId: ?*?*IAppxManifestPackageId) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageId(self: *const IAppxBundleManifestReader, packageId: ?*?*IAppxManifestPackageId) HRESULT {
         return self.vtable.GetPackageId(self, packageId);
     }
-    pub fn GetPackageInfoItems(self: *const IAppxBundleManifestReader, packageInfoItems: ?*?*IAppxBundleManifestPackageInfoEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageInfoItems(self: *const IAppxBundleManifestReader, packageInfoItems: ?*?*IAppxBundleManifestPackageInfoEnumerator) HRESULT {
         return self.vtable.GetPackageInfoItems(self, packageInfoItems);
     }
-    pub fn GetStream(self: *const IAppxBundleManifestReader, manifestStream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetStream(self: *const IAppxBundleManifestReader, manifestStream: ?*?*IStream) HRESULT {
         return self.vtable.GetStream(self, manifestStream);
     }
 };
@@ -872,14 +878,14 @@ pub const IID_IAppxBundleManifestReader2 = &IID_IAppxBundleManifestReader2_Value
 pub const IAppxBundleManifestReader2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetOptionalBundles: *const fn(
+        GetOptionalBundles: *const fn (
             self: *const IAppxBundleManifestReader2,
             optionalBundles: ?*?*IAppxBundleManifestOptionalBundleInfoEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetOptionalBundles(self: *const IAppxBundleManifestReader2, optionalBundles: ?*?*IAppxBundleManifestOptionalBundleInfoEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionalBundles(self: *const IAppxBundleManifestReader2, optionalBundles: ?*?*IAppxBundleManifestOptionalBundleInfoEnumerator) HRESULT {
         return self.vtable.GetOptionalBundles(self, optionalBundles);
     }
 };
@@ -890,24 +896,24 @@ pub const IID_IAppxBundleReader = &IID_IAppxBundleReader_Value;
 pub const IAppxBundleReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetFootprintFile: *const fn(
+        GetFootprintFile: *const fn (
             self: *const IAppxBundleReader,
             fileType: APPX_BUNDLE_FOOTPRINT_FILE_TYPE,
             footprintFile: ?*?*IAppxFile,
         ) callconv(.winapi) HRESULT,
-        GetBlockMap: *const fn(
+        GetBlockMap: *const fn (
             self: *const IAppxBundleReader,
             blockMapReader: ?*?*IAppxBlockMapReader,
         ) callconv(.winapi) HRESULT,
-        GetManifest: *const fn(
+        GetManifest: *const fn (
             self: *const IAppxBundleReader,
             manifestReader: ?*?*IAppxBundleManifestReader,
         ) callconv(.winapi) HRESULT,
-        GetPayloadPackages: *const fn(
+        GetPayloadPackages: *const fn (
             self: *const IAppxBundleReader,
             payloadPackages: ?*?*IAppxFilesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetPayloadPackage: *const fn(
+        GetPayloadPackage: *const fn (
             self: *const IAppxBundleReader,
             fileName: ?[*:0]const u16,
             payloadPackage: ?*?*IAppxFile,
@@ -915,19 +921,19 @@ pub const IAppxBundleReader = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetFootprintFile(self: *const IAppxBundleReader, fileType: APPX_BUNDLE_FOOTPRINT_FILE_TYPE, footprintFile: ?*?*IAppxFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetFootprintFile(self: *const IAppxBundleReader, fileType: APPX_BUNDLE_FOOTPRINT_FILE_TYPE, footprintFile: ?*?*IAppxFile) HRESULT {
         return self.vtable.GetFootprintFile(self, fileType, footprintFile);
     }
-    pub fn GetBlockMap(self: *const IAppxBundleReader, blockMapReader: ?*?*IAppxBlockMapReader) callconv(.@"inline") HRESULT {
+    pub inline fn GetBlockMap(self: *const IAppxBundleReader, blockMapReader: ?*?*IAppxBlockMapReader) HRESULT {
         return self.vtable.GetBlockMap(self, blockMapReader);
     }
-    pub fn GetManifest(self: *const IAppxBundleReader, manifestReader: ?*?*IAppxBundleManifestReader) callconv(.@"inline") HRESULT {
+    pub inline fn GetManifest(self: *const IAppxBundleReader, manifestReader: ?*?*IAppxBundleManifestReader) HRESULT {
         return self.vtable.GetManifest(self, manifestReader);
     }
-    pub fn GetPayloadPackages(self: *const IAppxBundleReader, payloadPackages: ?*?*IAppxFilesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetPayloadPackages(self: *const IAppxBundleReader, payloadPackages: ?*?*IAppxFilesEnumerator) HRESULT {
         return self.vtable.GetPayloadPackages(self, payloadPackages);
     }
-    pub fn GetPayloadPackage(self: *const IAppxBundleReader, fileName: ?[*:0]const u16, payloadPackage: ?*?*IAppxFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetPayloadPackage(self: *const IAppxBundleReader, fileName: ?[*:0]const u16, payloadPackage: ?*?*IAppxFile) HRESULT {
         return self.vtable.GetPayloadPackage(self, fileName, payloadPackage);
     }
 };
@@ -938,21 +944,21 @@ pub const IID_IAppxBundleWriter = &IID_IAppxBundleWriter_Value;
 pub const IAppxBundleWriter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadPackage: *const fn(
+        AddPayloadPackage: *const fn (
             self: *const IAppxBundleWriter,
             fileName: ?[*:0]const u16,
             packageStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxBundleWriter,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadPackage(self: *const IAppxBundleWriter, fileName: ?[*:0]const u16, packageStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadPackage(self: *const IAppxBundleWriter, fileName: ?[*:0]const u16, packageStream: ?*IStream) HRESULT {
         return self.vtable.AddPayloadPackage(self, fileName, packageStream);
     }
-    pub fn Close(self: *const IAppxBundleWriter) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxBundleWriter) HRESULT {
         return self.vtable.Close(self);
     }
 };
@@ -963,7 +969,7 @@ pub const IID_IAppxBundleWriter2 = &IID_IAppxBundleWriter2_Value;
 pub const IAppxBundleWriter2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddExternalPackageReference: *const fn(
+        AddExternalPackageReference: *const fn (
             self: *const IAppxBundleWriter2,
             fileName: ?[*:0]const u16,
             inputStream: ?*IStream,
@@ -971,7 +977,7 @@ pub const IAppxBundleWriter2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddExternalPackageReference(self: *const IAppxBundleWriter2, fileName: ?[*:0]const u16, inputStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddExternalPackageReference(self: *const IAppxBundleWriter2, fileName: ?[*:0]const u16, inputStream: ?*IStream) HRESULT {
         return self.vtable.AddExternalPackageReference(self, fileName, inputStream);
     }
 };
@@ -982,22 +988,22 @@ pub const IID_IAppxBundleWriter3 = &IID_IAppxBundleWriter3_Value;
 pub const IAppxBundleWriter3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPackageReference: *const fn(
+        AddPackageReference: *const fn (
             self: *const IAppxBundleWriter3,
             fileName: ?[*:0]const u16,
             inputStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxBundleWriter3,
             hashMethodString: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPackageReference(self: *const IAppxBundleWriter3, fileName: ?[*:0]const u16, inputStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddPackageReference(self: *const IAppxBundleWriter3, fileName: ?[*:0]const u16, inputStream: ?*IStream) HRESULT {
         return self.vtable.AddPackageReference(self, fileName, inputStream);
     }
-    pub fn Close(self: *const IAppxBundleWriter3, hashMethodString: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxBundleWriter3, hashMethodString: ?[*:0]const u16) HRESULT {
         return self.vtable.Close(self, hashMethodString);
     }
 };
@@ -1008,19 +1014,19 @@ pub const IID_IAppxBundleWriter4 = &IID_IAppxBundleWriter4_Value;
 pub const IAppxBundleWriter4 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadPackage: *const fn(
+        AddPayloadPackage: *const fn (
             self: *const IAppxBundleWriter4,
             fileName: ?[*:0]const u16,
             packageStream: ?*IStream,
             isDefaultApplicablePackage: BOOL,
         ) callconv(.winapi) HRESULT,
-        AddPackageReference: *const fn(
+        AddPackageReference: *const fn (
             self: *const IAppxBundleWriter4,
             fileName: ?[*:0]const u16,
             inputStream: ?*IStream,
             isDefaultApplicablePackage: BOOL,
         ) callconv(.winapi) HRESULT,
-        AddExternalPackageReference: *const fn(
+        AddExternalPackageReference: *const fn (
             self: *const IAppxBundleWriter4,
             fileName: ?[*:0]const u16,
             inputStream: ?*IStream,
@@ -1029,13 +1035,13 @@ pub const IAppxBundleWriter4 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadPackage(self: *const IAppxBundleWriter4, fileName: ?[*:0]const u16, packageStream: ?*IStream, isDefaultApplicablePackage: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadPackage(self: *const IAppxBundleWriter4, fileName: ?[*:0]const u16, packageStream: ?*IStream, isDefaultApplicablePackage: BOOL) HRESULT {
         return self.vtable.AddPayloadPackage(self, fileName, packageStream, isDefaultApplicablePackage);
     }
-    pub fn AddPackageReference(self: *const IAppxBundleWriter4, fileName: ?[*:0]const u16, inputStream: ?*IStream, isDefaultApplicablePackage: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn AddPackageReference(self: *const IAppxBundleWriter4, fileName: ?[*:0]const u16, inputStream: ?*IStream, isDefaultApplicablePackage: BOOL) HRESULT {
         return self.vtable.AddPackageReference(self, fileName, inputStream, isDefaultApplicablePackage);
     }
-    pub fn AddExternalPackageReference(self: *const IAppxBundleWriter4, fileName: ?[*:0]const u16, inputStream: ?*IStream, isDefaultApplicablePackage: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn AddExternalPackageReference(self: *const IAppxBundleWriter4, fileName: ?[*:0]const u16, inputStream: ?*IStream, isDefaultApplicablePackage: BOOL) HRESULT {
         return self.vtable.AddExternalPackageReference(self, fileName, inputStream, isDefaultApplicablePackage);
     }
 };
@@ -1046,21 +1052,21 @@ pub const IID_IAppxContentGroup = &IID_IAppxContentGroup_Value;
 pub const IAppxContentGroup = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxContentGroup,
             groupName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetFiles: *const fn(
+        GetFiles: *const fn (
             self: *const IAppxContentGroup,
             enumerator: ?*?*IAppxContentGroupFilesEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxContentGroup, groupName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxContentGroup, groupName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, groupName);
     }
-    pub fn GetFiles(self: *const IAppxContentGroup, enumerator: ?*?*IAppxContentGroupFilesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetFiles(self: *const IAppxContentGroup, enumerator: ?*?*IAppxContentGroupFilesEnumerator) HRESULT {
         return self.vtable.GetFiles(self, enumerator);
     }
 };
@@ -1071,28 +1077,28 @@ pub const IID_IAppxContentGroupFilesEnumerator = &IID_IAppxContentGroupFilesEnum
 pub const IAppxContentGroupFilesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxContentGroupFilesEnumerator,
             file: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxContentGroupFilesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxContentGroupFilesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxContentGroupFilesEnumerator, file: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxContentGroupFilesEnumerator, file: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCurrent(self, file);
     }
-    pub fn GetHasCurrent(self: *const IAppxContentGroupFilesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxContentGroupFilesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxContentGroupFilesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxContentGroupFilesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1103,21 +1109,21 @@ pub const IID_IAppxContentGroupMapReader = &IID_IAppxContentGroupMapReader_Value
 pub const IAppxContentGroupMapReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetRequiredGroup: *const fn(
+        GetRequiredGroup: *const fn (
             self: *const IAppxContentGroupMapReader,
             requiredGroup: ?*?*IAppxContentGroup,
         ) callconv(.winapi) HRESULT,
-        GetAutomaticGroups: *const fn(
+        GetAutomaticGroups: *const fn (
             self: *const IAppxContentGroupMapReader,
             automaticGroupsEnumerator: ?*?*IAppxContentGroupsEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetRequiredGroup(self: *const IAppxContentGroupMapReader, requiredGroup: ?*?*IAppxContentGroup) callconv(.@"inline") HRESULT {
+    pub inline fn GetRequiredGroup(self: *const IAppxContentGroupMapReader, requiredGroup: ?*?*IAppxContentGroup) HRESULT {
         return self.vtable.GetRequiredGroup(self, requiredGroup);
     }
-    pub fn GetAutomaticGroups(self: *const IAppxContentGroupMapReader, automaticGroupsEnumerator: ?*?*IAppxContentGroupsEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetAutomaticGroups(self: *const IAppxContentGroupMapReader, automaticGroupsEnumerator: ?*?*IAppxContentGroupsEnumerator) HRESULT {
         return self.vtable.GetAutomaticGroups(self, automaticGroupsEnumerator);
     }
 };
@@ -1128,27 +1134,27 @@ pub const IID_IAppxContentGroupMapWriter = &IID_IAppxContentGroupMapWriter_Value
 pub const IAppxContentGroupMapWriter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddAutomaticGroup: *const fn(
+        AddAutomaticGroup: *const fn (
             self: *const IAppxContentGroupMapWriter,
             groupName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        AddAutomaticFile: *const fn(
+        AddAutomaticFile: *const fn (
             self: *const IAppxContentGroupMapWriter,
             fileName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxContentGroupMapWriter,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddAutomaticGroup(self: *const IAppxContentGroupMapWriter, groupName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn AddAutomaticGroup(self: *const IAppxContentGroupMapWriter, groupName: ?[*:0]const u16) HRESULT {
         return self.vtable.AddAutomaticGroup(self, groupName);
     }
-    pub fn AddAutomaticFile(self: *const IAppxContentGroupMapWriter, fileName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn AddAutomaticFile(self: *const IAppxContentGroupMapWriter, fileName: ?[*:0]const u16) HRESULT {
         return self.vtable.AddAutomaticFile(self, fileName);
     }
-    pub fn Close(self: *const IAppxContentGroupMapWriter) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxContentGroupMapWriter) HRESULT {
         return self.vtable.Close(self);
     }
 };
@@ -1159,28 +1165,28 @@ pub const IID_IAppxContentGroupsEnumerator = &IID_IAppxContentGroupsEnumerator_V
 pub const IAppxContentGroupsEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxContentGroupsEnumerator,
             stream: ?*?*IAppxContentGroup,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxContentGroupsEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxContentGroupsEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxContentGroupsEnumerator, stream: ?*?*IAppxContentGroup) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxContentGroupsEnumerator, stream: ?*?*IAppxContentGroup) HRESULT {
         return self.vtable.GetCurrent(self, stream);
     }
-    pub fn GetHasCurrent(self: *const IAppxContentGroupsEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxContentGroupsEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxContentGroupsEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxContentGroupsEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1191,21 +1197,21 @@ pub const IID_IAppxEncryptedBundleWriter = &IID_IAppxEncryptedBundleWriter_Value
 pub const IAppxEncryptedBundleWriter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadPackageEncrypted: *const fn(
+        AddPayloadPackageEncrypted: *const fn (
             self: *const IAppxEncryptedBundleWriter,
             fileName: ?[*:0]const u16,
             packageStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxEncryptedBundleWriter,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadPackageEncrypted(self: *const IAppxEncryptedBundleWriter, fileName: ?[*:0]const u16, packageStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadPackageEncrypted(self: *const IAppxEncryptedBundleWriter, fileName: ?[*:0]const u16, packageStream: ?*IStream) HRESULT {
         return self.vtable.AddPayloadPackageEncrypted(self, fileName, packageStream);
     }
-    pub fn Close(self: *const IAppxEncryptedBundleWriter) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxEncryptedBundleWriter) HRESULT {
         return self.vtable.Close(self);
     }
 };
@@ -1216,7 +1222,7 @@ pub const IID_IAppxEncryptedBundleWriter2 = &IID_IAppxEncryptedBundleWriter2_Val
 pub const IAppxEncryptedBundleWriter2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddExternalPackageReference: *const fn(
+        AddExternalPackageReference: *const fn (
             self: *const IAppxEncryptedBundleWriter2,
             fileName: ?[*:0]const u16,
             inputStream: ?*IStream,
@@ -1224,7 +1230,7 @@ pub const IAppxEncryptedBundleWriter2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddExternalPackageReference(self: *const IAppxEncryptedBundleWriter2, fileName: ?[*:0]const u16, inputStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddExternalPackageReference(self: *const IAppxEncryptedBundleWriter2, fileName: ?[*:0]const u16, inputStream: ?*IStream) HRESULT {
         return self.vtable.AddExternalPackageReference(self, fileName, inputStream);
     }
 };
@@ -1235,13 +1241,13 @@ pub const IID_IAppxEncryptedBundleWriter3 = &IID_IAppxEncryptedBundleWriter3_Val
 pub const IAppxEncryptedBundleWriter3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadPackageEncrypted: *const fn(
+        AddPayloadPackageEncrypted: *const fn (
             self: *const IAppxEncryptedBundleWriter3,
             fileName: ?[*:0]const u16,
             packageStream: ?*IStream,
             isDefaultApplicablePackage: BOOL,
         ) callconv(.winapi) HRESULT,
-        AddExternalPackageReference: *const fn(
+        AddExternalPackageReference: *const fn (
             self: *const IAppxEncryptedBundleWriter3,
             fileName: ?[*:0]const u16,
             inputStream: ?*IStream,
@@ -1250,10 +1256,10 @@ pub const IAppxEncryptedBundleWriter3 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadPackageEncrypted(self: *const IAppxEncryptedBundleWriter3, fileName: ?[*:0]const u16, packageStream: ?*IStream, isDefaultApplicablePackage: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadPackageEncrypted(self: *const IAppxEncryptedBundleWriter3, fileName: ?[*:0]const u16, packageStream: ?*IStream, isDefaultApplicablePackage: BOOL) HRESULT {
         return self.vtable.AddPayloadPackageEncrypted(self, fileName, packageStream, isDefaultApplicablePackage);
     }
-    pub fn AddExternalPackageReference(self: *const IAppxEncryptedBundleWriter3, fileName: ?[*:0]const u16, inputStream: ?*IStream, isDefaultApplicablePackage: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn AddExternalPackageReference(self: *const IAppxEncryptedBundleWriter3, fileName: ?[*:0]const u16, inputStream: ?*IStream, isDefaultApplicablePackage: BOOL) HRESULT {
         return self.vtable.AddExternalPackageReference(self, fileName, inputStream, isDefaultApplicablePackage);
     }
 };
@@ -1264,22 +1270,22 @@ pub const IID_IAppxEncryptedPackageWriter = &IID_IAppxEncryptedPackageWriter_Val
 pub const IAppxEncryptedPackageWriter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadFileEncrypted: *const fn(
+        AddPayloadFileEncrypted: *const fn (
             self: *const IAppxEncryptedPackageWriter,
             fileName: ?[*:0]const u16,
             compressionOption: APPX_COMPRESSION_OPTION,
             inputStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxEncryptedPackageWriter,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadFileEncrypted(self: *const IAppxEncryptedPackageWriter, fileName: ?[*:0]const u16, compressionOption: APPX_COMPRESSION_OPTION, inputStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadFileEncrypted(self: *const IAppxEncryptedPackageWriter, fileName: ?[*:0]const u16, compressionOption: APPX_COMPRESSION_OPTION, inputStream: ?*IStream) HRESULT {
         return self.vtable.AddPayloadFileEncrypted(self, fileName, compressionOption, inputStream);
     }
-    pub fn Close(self: *const IAppxEncryptedPackageWriter) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxEncryptedPackageWriter) HRESULT {
         return self.vtable.Close(self);
     }
 };
@@ -1290,7 +1296,7 @@ pub const IID_IAppxEncryptedPackageWriter2 = &IID_IAppxEncryptedPackageWriter2_V
 pub const IAppxEncryptedPackageWriter2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadFilesEncrypted: *const fn(
+        AddPayloadFilesEncrypted: *const fn (
             self: *const IAppxEncryptedPackageWriter2,
             fileCount: u32,
             payloadFiles: [*]APPX_PACKAGE_WRITER_PAYLOAD_STREAM,
@@ -1299,7 +1305,7 @@ pub const IAppxEncryptedPackageWriter2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadFilesEncrypted(self: *const IAppxEncryptedPackageWriter2, fileCount: u32, payloadFiles: [*]APPX_PACKAGE_WRITER_PAYLOAD_STREAM, memoryLimit: u64) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadFilesEncrypted(self: *const IAppxEncryptedPackageWriter2, fileCount: u32, payloadFiles: [*]APPX_PACKAGE_WRITER_PAYLOAD_STREAM, memoryLimit: u64) HRESULT {
         return self.vtable.AddPayloadFilesEncrypted(self, fileCount, payloadFiles, memoryLimit);
     }
 };
@@ -1310,7 +1316,7 @@ pub const IID_IAppxEncryptionFactory = &IID_IAppxEncryptionFactory_Value;
 pub const IAppxEncryptionFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EncryptPackage: *const fn(
+        EncryptPackage: *const fn (
             self: *const IAppxEncryptionFactory,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
@@ -1318,13 +1324,13 @@ pub const IAppxEncryptionFactory = extern union {
             keyInfo: ?*const APPX_KEY_INFO,
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
         ) callconv(.winapi) HRESULT,
-        DecryptPackage: *const fn(
+        DecryptPackage: *const fn (
             self: *const IAppxEncryptionFactory,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
             keyInfo: ?*const APPX_KEY_INFO,
         ) callconv(.winapi) HRESULT,
-        CreateEncryptedPackageWriter: *const fn(
+        CreateEncryptedPackageWriter: *const fn (
             self: *const IAppxEncryptionFactory,
             outputStream: ?*IStream,
             manifestStream: ?*IStream,
@@ -1333,13 +1339,13 @@ pub const IAppxEncryptionFactory = extern union {
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
             packageWriter: ?*?*IAppxEncryptedPackageWriter,
         ) callconv(.winapi) HRESULT,
-        CreateEncryptedPackageReader: *const fn(
+        CreateEncryptedPackageReader: *const fn (
             self: *const IAppxEncryptionFactory,
             inputStream: ?*IStream,
             keyInfo: ?*const APPX_KEY_INFO,
             packageReader: ?*?*IAppxPackageReader,
         ) callconv(.winapi) HRESULT,
-        EncryptBundle: *const fn(
+        EncryptBundle: *const fn (
             self: *const IAppxEncryptionFactory,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
@@ -1347,13 +1353,13 @@ pub const IAppxEncryptionFactory = extern union {
             keyInfo: ?*const APPX_KEY_INFO,
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
         ) callconv(.winapi) HRESULT,
-        DecryptBundle: *const fn(
+        DecryptBundle: *const fn (
             self: *const IAppxEncryptionFactory,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
             keyInfo: ?*const APPX_KEY_INFO,
         ) callconv(.winapi) HRESULT,
-        CreateEncryptedBundleWriter: *const fn(
+        CreateEncryptedBundleWriter: *const fn (
             self: *const IAppxEncryptionFactory,
             outputStream: ?*IStream,
             bundleVersion: u64,
@@ -1362,7 +1368,7 @@ pub const IAppxEncryptionFactory = extern union {
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
             bundleWriter: ?*?*IAppxEncryptedBundleWriter,
         ) callconv(.winapi) HRESULT,
-        CreateEncryptedBundleReader: *const fn(
+        CreateEncryptedBundleReader: *const fn (
             self: *const IAppxEncryptionFactory,
             inputStream: ?*IStream,
             keyInfo: ?*const APPX_KEY_INFO,
@@ -1371,28 +1377,28 @@ pub const IAppxEncryptionFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EncryptPackage(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) callconv(.@"inline") HRESULT {
+    pub inline fn EncryptPackage(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) HRESULT {
         return self.vtable.EncryptPackage(self, inputStream, outputStream, settings, keyInfo, exemptedFiles);
     }
-    pub fn DecryptPackage(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn DecryptPackage(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO) HRESULT {
         return self.vtable.DecryptPackage(self, inputStream, outputStream, keyInfo);
     }
-    pub fn CreateEncryptedPackageWriter(self: *const IAppxEncryptionFactory, outputStream: ?*IStream, manifestStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, packageWriter: ?*?*IAppxEncryptedPackageWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedPackageWriter(self: *const IAppxEncryptionFactory, outputStream: ?*IStream, manifestStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, packageWriter: ?*?*IAppxEncryptedPackageWriter) HRESULT {
         return self.vtable.CreateEncryptedPackageWriter(self, outputStream, manifestStream, settings, keyInfo, exemptedFiles, packageWriter);
     }
-    pub fn CreateEncryptedPackageReader(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO, packageReader: ?*?*IAppxPackageReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedPackageReader(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO, packageReader: ?*?*IAppxPackageReader) HRESULT {
         return self.vtable.CreateEncryptedPackageReader(self, inputStream, keyInfo, packageReader);
     }
-    pub fn EncryptBundle(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) callconv(.@"inline") HRESULT {
+    pub inline fn EncryptBundle(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) HRESULT {
         return self.vtable.EncryptBundle(self, inputStream, outputStream, settings, keyInfo, exemptedFiles);
     }
-    pub fn DecryptBundle(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn DecryptBundle(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, outputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO) HRESULT {
         return self.vtable.DecryptBundle(self, inputStream, outputStream, keyInfo);
     }
-    pub fn CreateEncryptedBundleWriter(self: *const IAppxEncryptionFactory, outputStream: ?*IStream, bundleVersion: u64, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, bundleWriter: ?*?*IAppxEncryptedBundleWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedBundleWriter(self: *const IAppxEncryptionFactory, outputStream: ?*IStream, bundleVersion: u64, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, bundleWriter: ?*?*IAppxEncryptedBundleWriter) HRESULT {
         return self.vtable.CreateEncryptedBundleWriter(self, outputStream, bundleVersion, settings, keyInfo, exemptedFiles, bundleWriter);
     }
-    pub fn CreateEncryptedBundleReader(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO, bundleReader: ?*?*IAppxBundleReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedBundleReader(self: *const IAppxEncryptionFactory, inputStream: ?*IStream, keyInfo: ?*const APPX_KEY_INFO, bundleReader: ?*?*IAppxBundleReader) HRESULT {
         return self.vtable.CreateEncryptedBundleReader(self, inputStream, keyInfo, bundleReader);
     }
 };
@@ -1403,7 +1409,7 @@ pub const IID_IAppxEncryptionFactory2 = &IID_IAppxEncryptionFactory2_Value;
 pub const IAppxEncryptionFactory2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateEncryptedPackageWriter: *const fn(
+        CreateEncryptedPackageWriter: *const fn (
             self: *const IAppxEncryptionFactory2,
             outputStream: ?*IStream,
             manifestStream: ?*IStream,
@@ -1416,7 +1422,7 @@ pub const IAppxEncryptionFactory2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateEncryptedPackageWriter(self: *const IAppxEncryptionFactory2, outputStream: ?*IStream, manifestStream: ?*IStream, contentGroupMapStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, packageWriter: ?*?*IAppxEncryptedPackageWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedPackageWriter(self: *const IAppxEncryptionFactory2, outputStream: ?*IStream, manifestStream: ?*IStream, contentGroupMapStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, packageWriter: ?*?*IAppxEncryptedPackageWriter) HRESULT {
         return self.vtable.CreateEncryptedPackageWriter(self, outputStream, manifestStream, contentGroupMapStream, settings, keyInfo, exemptedFiles, packageWriter);
     }
 };
@@ -1427,7 +1433,7 @@ pub const IID_IAppxEncryptionFactory3 = &IID_IAppxEncryptionFactory3_Value;
 pub const IAppxEncryptionFactory3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EncryptPackage: *const fn(
+        EncryptPackage: *const fn (
             self: *const IAppxEncryptionFactory3,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
@@ -1435,7 +1441,7 @@ pub const IAppxEncryptionFactory3 = extern union {
             keyInfo: ?*const APPX_KEY_INFO,
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
         ) callconv(.winapi) HRESULT,
-        CreateEncryptedPackageWriter: *const fn(
+        CreateEncryptedPackageWriter: *const fn (
             self: *const IAppxEncryptionFactory3,
             outputStream: ?*IStream,
             manifestStream: ?*IStream,
@@ -1445,7 +1451,7 @@ pub const IAppxEncryptionFactory3 = extern union {
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
             packageWriter: ?*?*IAppxEncryptedPackageWriter,
         ) callconv(.winapi) HRESULT,
-        EncryptBundle: *const fn(
+        EncryptBundle: *const fn (
             self: *const IAppxEncryptionFactory3,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
@@ -1453,7 +1459,7 @@ pub const IAppxEncryptionFactory3 = extern union {
             keyInfo: ?*const APPX_KEY_INFO,
             exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS,
         ) callconv(.winapi) HRESULT,
-        CreateEncryptedBundleWriter: *const fn(
+        CreateEncryptedBundleWriter: *const fn (
             self: *const IAppxEncryptionFactory3,
             outputStream: ?*IStream,
             bundleVersion: u64,
@@ -1465,16 +1471,16 @@ pub const IAppxEncryptionFactory3 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EncryptPackage(self: *const IAppxEncryptionFactory3, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) callconv(.@"inline") HRESULT {
+    pub inline fn EncryptPackage(self: *const IAppxEncryptionFactory3, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) HRESULT {
         return self.vtable.EncryptPackage(self, inputStream, outputStream, settings, keyInfo, exemptedFiles);
     }
-    pub fn CreateEncryptedPackageWriter(self: *const IAppxEncryptionFactory3, outputStream: ?*IStream, manifestStream: ?*IStream, contentGroupMapStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, packageWriter: ?*?*IAppxEncryptedPackageWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedPackageWriter(self: *const IAppxEncryptionFactory3, outputStream: ?*IStream, manifestStream: ?*IStream, contentGroupMapStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, packageWriter: ?*?*IAppxEncryptedPackageWriter) HRESULT {
         return self.vtable.CreateEncryptedPackageWriter(self, outputStream, manifestStream, contentGroupMapStream, settings, keyInfo, exemptedFiles, packageWriter);
     }
-    pub fn EncryptBundle(self: *const IAppxEncryptionFactory3, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) callconv(.@"inline") HRESULT {
+    pub inline fn EncryptBundle(self: *const IAppxEncryptionFactory3, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS) HRESULT {
         return self.vtable.EncryptBundle(self, inputStream, outputStream, settings, keyInfo, exemptedFiles);
     }
-    pub fn CreateEncryptedBundleWriter(self: *const IAppxEncryptionFactory3, outputStream: ?*IStream, bundleVersion: u64, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, bundleWriter: ?*?*IAppxEncryptedBundleWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEncryptedBundleWriter(self: *const IAppxEncryptionFactory3, outputStream: ?*IStream, bundleVersion: u64, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, bundleWriter: ?*?*IAppxEncryptedBundleWriter) HRESULT {
         return self.vtable.CreateEncryptedBundleWriter(self, outputStream, bundleVersion, settings, keyInfo, exemptedFiles, bundleWriter);
     }
 };
@@ -1485,7 +1491,7 @@ pub const IID_IAppxEncryptionFactory4 = &IID_IAppxEncryptionFactory4_Value;
 pub const IAppxEncryptionFactory4 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EncryptPackage: *const fn(
+        EncryptPackage: *const fn (
             self: *const IAppxEncryptionFactory4,
             inputStream: ?*IStream,
             outputStream: ?*IStream,
@@ -1497,7 +1503,7 @@ pub const IAppxEncryptionFactory4 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EncryptPackage(self: *const IAppxEncryptionFactory4, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, memoryLimit: u64) callconv(.@"inline") HRESULT {
+    pub inline fn EncryptPackage(self: *const IAppxEncryptionFactory4, inputStream: ?*IStream, outputStream: ?*IStream, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO, exemptedFiles: ?*const APPX_ENCRYPTED_EXEMPTIONS, memoryLimit: u64) HRESULT {
         return self.vtable.EncryptPackage(self, inputStream, outputStream, settings, keyInfo, exemptedFiles, memoryLimit);
     }
 };
@@ -1508,28 +1514,28 @@ pub const IID_IAppxFactory = &IID_IAppxFactory_Value;
 pub const IAppxFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreatePackageWriter: *const fn(
+        CreatePackageWriter: *const fn (
             self: *const IAppxFactory,
             outputStream: ?*IStream,
             settings: ?*APPX_PACKAGE_SETTINGS,
             packageWriter: ?*?*IAppxPackageWriter,
         ) callconv(.winapi) HRESULT,
-        CreatePackageReader: *const fn(
+        CreatePackageReader: *const fn (
             self: *const IAppxFactory,
             inputStream: ?*IStream,
             packageReader: ?*?*IAppxPackageReader,
         ) callconv(.winapi) HRESULT,
-        CreateManifestReader: *const fn(
+        CreateManifestReader: *const fn (
             self: *const IAppxFactory,
             inputStream: ?*IStream,
             manifestReader: ?*?*IAppxManifestReader,
         ) callconv(.winapi) HRESULT,
-        CreateBlockMapReader: *const fn(
+        CreateBlockMapReader: *const fn (
             self: *const IAppxFactory,
             inputStream: ?*IStream,
             blockMapReader: ?*?*IAppxBlockMapReader,
         ) callconv(.winapi) HRESULT,
-        CreateValidatedBlockMapReader: *const fn(
+        CreateValidatedBlockMapReader: *const fn (
             self: *const IAppxFactory,
             blockMapStream: ?*IStream,
             signatureFileName: ?[*:0]const u16,
@@ -1538,19 +1544,19 @@ pub const IAppxFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreatePackageWriter(self: *const IAppxFactory, outputStream: ?*IStream, settings: ?*APPX_PACKAGE_SETTINGS, packageWriter: ?*?*IAppxPackageWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePackageWriter(self: *const IAppxFactory, outputStream: ?*IStream, settings: ?*APPX_PACKAGE_SETTINGS, packageWriter: ?*?*IAppxPackageWriter) HRESULT {
         return self.vtable.CreatePackageWriter(self, outputStream, settings, packageWriter);
     }
-    pub fn CreatePackageReader(self: *const IAppxFactory, inputStream: ?*IStream, packageReader: ?*?*IAppxPackageReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePackageReader(self: *const IAppxFactory, inputStream: ?*IStream, packageReader: ?*?*IAppxPackageReader) HRESULT {
         return self.vtable.CreatePackageReader(self, inputStream, packageReader);
     }
-    pub fn CreateManifestReader(self: *const IAppxFactory, inputStream: ?*IStream, manifestReader: ?*?*IAppxManifestReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateManifestReader(self: *const IAppxFactory, inputStream: ?*IStream, manifestReader: ?*?*IAppxManifestReader) HRESULT {
         return self.vtable.CreateManifestReader(self, inputStream, manifestReader);
     }
-    pub fn CreateBlockMapReader(self: *const IAppxFactory, inputStream: ?*IStream, blockMapReader: ?*?*IAppxBlockMapReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateBlockMapReader(self: *const IAppxFactory, inputStream: ?*IStream, blockMapReader: ?*?*IAppxBlockMapReader) HRESULT {
         return self.vtable.CreateBlockMapReader(self, inputStream, blockMapReader);
     }
-    pub fn CreateValidatedBlockMapReader(self: *const IAppxFactory, blockMapStream: ?*IStream, signatureFileName: ?[*:0]const u16, blockMapReader: ?*?*IAppxBlockMapReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateValidatedBlockMapReader(self: *const IAppxFactory, blockMapStream: ?*IStream, signatureFileName: ?[*:0]const u16, blockMapReader: ?*?*IAppxBlockMapReader) HRESULT {
         return self.vtable.CreateValidatedBlockMapReader(self, blockMapStream, signatureFileName, blockMapReader);
     }
 };
@@ -1561,17 +1567,17 @@ pub const IID_IAppxFactory2 = &IID_IAppxFactory2_Value;
 pub const IAppxFactory2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateContentGroupMapReader: *const fn(
+        CreateContentGroupMapReader: *const fn (
             self: *const IAppxFactory2,
             inputStream: ?*IStream,
             contentGroupMapReader: ?*?*IAppxContentGroupMapReader,
         ) callconv(.winapi) HRESULT,
-        CreateSourceContentGroupMapReader: *const fn(
+        CreateSourceContentGroupMapReader: *const fn (
             self: *const IAppxFactory2,
             inputStream: ?*IStream,
             reader: ?*?*IAppxSourceContentGroupMapReader,
         ) callconv(.winapi) HRESULT,
-        CreateContentGroupMapWriter: *const fn(
+        CreateContentGroupMapWriter: *const fn (
             self: *const IAppxFactory2,
             stream: ?*IStream,
             contentGroupMapWriter: ?*?*IAppxContentGroupMapWriter,
@@ -1579,13 +1585,13 @@ pub const IAppxFactory2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateContentGroupMapReader(self: *const IAppxFactory2, inputStream: ?*IStream, contentGroupMapReader: ?*?*IAppxContentGroupMapReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateContentGroupMapReader(self: *const IAppxFactory2, inputStream: ?*IStream, contentGroupMapReader: ?*?*IAppxContentGroupMapReader) HRESULT {
         return self.vtable.CreateContentGroupMapReader(self, inputStream, contentGroupMapReader);
     }
-    pub fn CreateSourceContentGroupMapReader(self: *const IAppxFactory2, inputStream: ?*IStream, reader: ?*?*IAppxSourceContentGroupMapReader) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSourceContentGroupMapReader(self: *const IAppxFactory2, inputStream: ?*IStream, reader: ?*?*IAppxSourceContentGroupMapReader) HRESULT {
         return self.vtable.CreateSourceContentGroupMapReader(self, inputStream, reader);
     }
-    pub fn CreateContentGroupMapWriter(self: *const IAppxFactory2, stream: ?*IStream, contentGroupMapWriter: ?*?*IAppxContentGroupMapWriter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateContentGroupMapWriter(self: *const IAppxFactory2, stream: ?*IStream, contentGroupMapWriter: ?*?*IAppxContentGroupMapWriter) HRESULT {
         return self.vtable.CreateContentGroupMapWriter(self, stream, contentGroupMapWriter);
     }
 };
@@ -1596,42 +1602,42 @@ pub const IID_IAppxFile = &IID_IAppxFile_Value;
 pub const IAppxFile = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCompressionOption: *const fn(
+        GetCompressionOption: *const fn (
             self: *const IAppxFile,
             compressionOption: ?*APPX_COMPRESSION_OPTION,
         ) callconv(.winapi) HRESULT,
-        GetContentType: *const fn(
+        GetContentType: *const fn (
             self: *const IAppxFile,
             contentType: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxFile,
             fileName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetSize: *const fn(
+        GetSize: *const fn (
             self: *const IAppxFile,
             size: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetStream: *const fn(
+        GetStream: *const fn (
             self: *const IAppxFile,
             stream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCompressionOption(self: *const IAppxFile, compressionOption: ?*APPX_COMPRESSION_OPTION) callconv(.@"inline") HRESULT {
+    pub inline fn GetCompressionOption(self: *const IAppxFile, compressionOption: ?*APPX_COMPRESSION_OPTION) HRESULT {
         return self.vtable.GetCompressionOption(self, compressionOption);
     }
-    pub fn GetContentType(self: *const IAppxFile, contentType: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetContentType(self: *const IAppxFile, contentType: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetContentType(self, contentType);
     }
-    pub fn GetName(self: *const IAppxFile, fileName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxFile, fileName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, fileName);
     }
-    pub fn GetSize(self: *const IAppxFile, size: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetSize(self: *const IAppxFile, size: ?*u64) HRESULT {
         return self.vtable.GetSize(self, size);
     }
-    pub fn GetStream(self: *const IAppxFile, stream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetStream(self: *const IAppxFile, stream: ?*?*IStream) HRESULT {
         return self.vtable.GetStream(self, stream);
     }
 };
@@ -1642,28 +1648,28 @@ pub const IID_IAppxFilesEnumerator = &IID_IAppxFilesEnumerator_Value;
 pub const IAppxFilesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxFilesEnumerator,
             file: ?*?*IAppxFile,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxFilesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxFilesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxFilesEnumerator, file: ?*?*IAppxFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxFilesEnumerator, file: ?*?*IAppxFile) HRESULT {
         return self.vtable.GetCurrent(self, file);
     }
-    pub fn GetHasCurrent(self: *const IAppxFilesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxFilesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxFilesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxFilesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1674,22 +1680,22 @@ pub const IID_IAppxManifestApplication = &IID_IAppxManifestApplication_Value;
 pub const IAppxManifestApplication = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetStringValue: *const fn(
+        GetStringValue: *const fn (
             self: *const IAppxManifestApplication,
             name: ?[*:0]const u16,
             value: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetAppUserModelId: *const fn(
+        GetAppUserModelId: *const fn (
             self: *const IAppxManifestApplication,
             appUserModelId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetStringValue(self: *const IAppxManifestApplication, name: ?[*:0]const u16, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetStringValue(self: *const IAppxManifestApplication, name: ?[*:0]const u16, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetStringValue(self, name, value);
     }
-    pub fn GetAppUserModelId(self: *const IAppxManifestApplication, appUserModelId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetAppUserModelId(self: *const IAppxManifestApplication, appUserModelId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetAppUserModelId(self, appUserModelId);
     }
 };
@@ -1700,28 +1706,28 @@ pub const IID_IAppxManifestApplicationsEnumerator = &IID_IAppxManifestApplicatio
 pub const IAppxManifestApplicationsEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestApplicationsEnumerator,
             application: ?*?*IAppxManifestApplication,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestApplicationsEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestApplicationsEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestApplicationsEnumerator, application: ?*?*IAppxManifestApplication) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestApplicationsEnumerator, application: ?*?*IAppxManifestApplication) HRESULT {
         return self.vtable.GetCurrent(self, application);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestApplicationsEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestApplicationsEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestApplicationsEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestApplicationsEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1731,28 +1737,28 @@ pub const IID_IAppxManifestCapabilitiesEnumerator = &IID_IAppxManifestCapabiliti
 pub const IAppxManifestCapabilitiesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestCapabilitiesEnumerator,
             capability: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestCapabilitiesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestCapabilitiesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestCapabilitiesEnumerator, capability: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestCapabilitiesEnumerator, capability: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCurrent(self, capability);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestCapabilitiesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestCapabilitiesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestCapabilitiesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestCapabilitiesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1763,28 +1769,28 @@ pub const IID_IAppxManifestDeviceCapabilitiesEnumerator = &IID_IAppxManifestDevi
 pub const IAppxManifestDeviceCapabilitiesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestDeviceCapabilitiesEnumerator,
             deviceCapability: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestDeviceCapabilitiesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestDeviceCapabilitiesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestDeviceCapabilitiesEnumerator, deviceCapability: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestDeviceCapabilitiesEnumerator, deviceCapability: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCurrent(self, deviceCapability);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestDeviceCapabilitiesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestDeviceCapabilitiesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestDeviceCapabilitiesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestDeviceCapabilitiesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1794,28 +1800,28 @@ pub const IID_IAppxManifestDriverConstraint = &IID_IAppxManifestDriverConstraint
 pub const IAppxManifestDriverConstraint = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestDriverConstraint,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetMinVersion: *const fn(
+        GetMinVersion: *const fn (
             self: *const IAppxManifestDriverConstraint,
             minVersion: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetMinDate: *const fn(
+        GetMinDate: *const fn (
             self: *const IAppxManifestDriverConstraint,
             minDate: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestDriverConstraint, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestDriverConstraint, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetMinVersion(self: *const IAppxManifestDriverConstraint, minVersion: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetMinVersion(self: *const IAppxManifestDriverConstraint, minVersion: ?*u64) HRESULT {
         return self.vtable.GetMinVersion(self, minVersion);
     }
-    pub fn GetMinDate(self: *const IAppxManifestDriverConstraint, minDate: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetMinDate(self: *const IAppxManifestDriverConstraint, minDate: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetMinDate(self, minDate);
     }
 };
@@ -1825,28 +1831,28 @@ pub const IID_IAppxManifestDriverConstraintsEnumerator = &IID_IAppxManifestDrive
 pub const IAppxManifestDriverConstraintsEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestDriverConstraintsEnumerator,
             driverConstraint: ?*?*IAppxManifestDriverConstraint,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestDriverConstraintsEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestDriverConstraintsEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestDriverConstraintsEnumerator, driverConstraint: ?*?*IAppxManifestDriverConstraint) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestDriverConstraintsEnumerator, driverConstraint: ?*?*IAppxManifestDriverConstraint) HRESULT {
         return self.vtable.GetCurrent(self, driverConstraint);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestDriverConstraintsEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestDriverConstraintsEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestDriverConstraintsEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestDriverConstraintsEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1856,28 +1862,28 @@ pub const IID_IAppxManifestDriverDependenciesEnumerator = &IID_IAppxManifestDriv
 pub const IAppxManifestDriverDependenciesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestDriverDependenciesEnumerator,
             driverDependency: ?*?*IAppxManifestDriverDependency,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestDriverDependenciesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestDriverDependenciesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestDriverDependenciesEnumerator, driverDependency: ?*?*IAppxManifestDriverDependency) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestDriverDependenciesEnumerator, driverDependency: ?*?*IAppxManifestDriverDependency) HRESULT {
         return self.vtable.GetCurrent(self, driverDependency);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestDriverDependenciesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestDriverDependenciesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestDriverDependenciesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestDriverDependenciesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1887,14 +1893,14 @@ pub const IID_IAppxManifestDriverDependency = &IID_IAppxManifestDriverDependency
 pub const IAppxManifestDriverDependency = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDriverConstraints: *const fn(
+        GetDriverConstraints: *const fn (
             self: *const IAppxManifestDriverDependency,
             driverConstraints: ?*?*IAppxManifestDriverConstraintsEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDriverConstraints(self: *const IAppxManifestDriverDependency, driverConstraints: ?*?*IAppxManifestDriverConstraintsEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetDriverConstraints(self: *const IAppxManifestDriverDependency, driverConstraints: ?*?*IAppxManifestDriverConstraintsEnumerator) HRESULT {
         return self.vtable.GetDriverConstraints(self, driverConstraints);
     }
 };
@@ -1904,28 +1910,28 @@ pub const IID_IAppxManifestHostRuntimeDependenciesEnumerator = &IID_IAppxManifes
 pub const IAppxManifestHostRuntimeDependenciesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestHostRuntimeDependenciesEnumerator,
             hostRuntimeDependency: ?*?*IAppxManifestHostRuntimeDependency,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestHostRuntimeDependenciesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestHostRuntimeDependenciesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestHostRuntimeDependenciesEnumerator, hostRuntimeDependency: ?*?*IAppxManifestHostRuntimeDependency) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestHostRuntimeDependenciesEnumerator, hostRuntimeDependency: ?*?*IAppxManifestHostRuntimeDependency) HRESULT {
         return self.vtable.GetCurrent(self, hostRuntimeDependency);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestHostRuntimeDependenciesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestHostRuntimeDependenciesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestHostRuntimeDependenciesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestHostRuntimeDependenciesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -1935,28 +1941,28 @@ pub const IID_IAppxManifestHostRuntimeDependency = &IID_IAppxManifestHostRuntime
 pub const IAppxManifestHostRuntimeDependency = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestHostRuntimeDependency,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPublisher: *const fn(
+        GetPublisher: *const fn (
             self: *const IAppxManifestHostRuntimeDependency,
             publisher: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetMinVersion: *const fn(
+        GetMinVersion: *const fn (
             self: *const IAppxManifestHostRuntimeDependency,
             minVersion: ?*u64,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestHostRuntimeDependency, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestHostRuntimeDependency, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetPublisher(self: *const IAppxManifestHostRuntimeDependency, publisher: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPublisher(self: *const IAppxManifestHostRuntimeDependency, publisher: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPublisher(self, publisher);
     }
-    pub fn GetMinVersion(self: *const IAppxManifestHostRuntimeDependency, minVersion: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetMinVersion(self: *const IAppxManifestHostRuntimeDependency, minVersion: ?*u64) HRESULT {
         return self.vtable.GetMinVersion(self, minVersion);
     }
 };
@@ -1966,14 +1972,14 @@ pub const IID_IAppxManifestHostRuntimeDependency2 = &IID_IAppxManifestHostRuntim
 pub const IAppxManifestHostRuntimeDependency2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPackageFamilyName: *const fn(
+        GetPackageFamilyName: *const fn (
             self: *const IAppxManifestHostRuntimeDependency2,
             packageFamilyName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPackageFamilyName(self: *const IAppxManifestHostRuntimeDependency2, packageFamilyName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageFamilyName(self: *const IAppxManifestHostRuntimeDependency2, packageFamilyName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPackageFamilyName(self, packageFamilyName);
     }
 };
@@ -1984,28 +1990,28 @@ pub const IID_IAppxManifestMainPackageDependenciesEnumerator = &IID_IAppxManifes
 pub const IAppxManifestMainPackageDependenciesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestMainPackageDependenciesEnumerator,
             mainPackageDependency: ?*?*IAppxManifestMainPackageDependency,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestMainPackageDependenciesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestMainPackageDependenciesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestMainPackageDependenciesEnumerator, mainPackageDependency: ?*?*IAppxManifestMainPackageDependency) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestMainPackageDependenciesEnumerator, mainPackageDependency: ?*?*IAppxManifestMainPackageDependency) HRESULT {
         return self.vtable.GetCurrent(self, mainPackageDependency);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestMainPackageDependenciesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestMainPackageDependenciesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestMainPackageDependenciesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestMainPackageDependenciesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -2016,28 +2022,28 @@ pub const IID_IAppxManifestMainPackageDependency = &IID_IAppxManifestMainPackage
 pub const IAppxManifestMainPackageDependency = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestMainPackageDependency,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPublisher: *const fn(
+        GetPublisher: *const fn (
             self: *const IAppxManifestMainPackageDependency,
             publisher: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPackageFamilyName: *const fn(
+        GetPackageFamilyName: *const fn (
             self: *const IAppxManifestMainPackageDependency,
             packageFamilyName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestMainPackageDependency, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestMainPackageDependency, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetPublisher(self: *const IAppxManifestMainPackageDependency, publisher: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPublisher(self: *const IAppxManifestMainPackageDependency, publisher: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPublisher(self, publisher);
     }
-    pub fn GetPackageFamilyName(self: *const IAppxManifestMainPackageDependency, packageFamilyName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageFamilyName(self: *const IAppxManifestMainPackageDependency, packageFamilyName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPackageFamilyName(self, packageFamilyName);
     }
 };
@@ -2048,21 +2054,21 @@ pub const IID_IAppxManifestOptionalPackageInfo = &IID_IAppxManifestOptionalPacka
 pub const IAppxManifestOptionalPackageInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIsOptionalPackage: *const fn(
+        GetIsOptionalPackage: *const fn (
             self: *const IAppxManifestOptionalPackageInfo,
             isOptionalPackage: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetMainPackageName: *const fn(
+        GetMainPackageName: *const fn (
             self: *const IAppxManifestOptionalPackageInfo,
             mainPackageName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIsOptionalPackage(self: *const IAppxManifestOptionalPackageInfo, isOptionalPackage: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsOptionalPackage(self: *const IAppxManifestOptionalPackageInfo, isOptionalPackage: ?*BOOL) HRESULT {
         return self.vtable.GetIsOptionalPackage(self, isOptionalPackage);
     }
-    pub fn GetMainPackageName(self: *const IAppxManifestOptionalPackageInfo, mainPackageName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetMainPackageName(self: *const IAppxManifestOptionalPackageInfo, mainPackageName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetMainPackageName(self, mainPackageName);
     }
 };
@@ -2072,28 +2078,28 @@ pub const IID_IAppxManifestOSPackageDependenciesEnumerator = &IID_IAppxManifestO
 pub const IAppxManifestOSPackageDependenciesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestOSPackageDependenciesEnumerator,
             osPackageDependency: ?*?*IAppxManifestOSPackageDependency,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestOSPackageDependenciesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestOSPackageDependenciesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestOSPackageDependenciesEnumerator, osPackageDependency: ?*?*IAppxManifestOSPackageDependency) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestOSPackageDependenciesEnumerator, osPackageDependency: ?*?*IAppxManifestOSPackageDependency) HRESULT {
         return self.vtable.GetCurrent(self, osPackageDependency);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestOSPackageDependenciesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestOSPackageDependenciesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestOSPackageDependenciesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestOSPackageDependenciesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -2103,21 +2109,21 @@ pub const IID_IAppxManifestOSPackageDependency = &IID_IAppxManifestOSPackageDepe
 pub const IAppxManifestOSPackageDependency = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestOSPackageDependency,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetVersion: *const fn(
+        GetVersion: *const fn (
             self: *const IAppxManifestOSPackageDependency,
             version: ?*u64,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestOSPackageDependency, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestOSPackageDependency, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetVersion(self: *const IAppxManifestOSPackageDependency, version: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetVersion(self: *const IAppxManifestOSPackageDependency, version: ?*u64) HRESULT {
         return self.vtable.GetVersion(self, version);
     }
 };
@@ -2128,28 +2134,28 @@ pub const IID_IAppxManifestPackageDependenciesEnumerator = &IID_IAppxManifestPac
 pub const IAppxManifestPackageDependenciesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestPackageDependenciesEnumerator,
             dependency: ?*?*IAppxManifestPackageDependency,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestPackageDependenciesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestPackageDependenciesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestPackageDependenciesEnumerator, dependency: ?*?*IAppxManifestPackageDependency) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestPackageDependenciesEnumerator, dependency: ?*?*IAppxManifestPackageDependency) HRESULT {
         return self.vtable.GetCurrent(self, dependency);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestPackageDependenciesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestPackageDependenciesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestPackageDependenciesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestPackageDependenciesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -2160,28 +2166,28 @@ pub const IID_IAppxManifestPackageDependency = &IID_IAppxManifestPackageDependen
 pub const IAppxManifestPackageDependency = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestPackageDependency,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPublisher: *const fn(
+        GetPublisher: *const fn (
             self: *const IAppxManifestPackageDependency,
             publisher: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetMinVersion: *const fn(
+        GetMinVersion: *const fn (
             self: *const IAppxManifestPackageDependency,
             minVersion: ?*u64,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestPackageDependency, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestPackageDependency, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetPublisher(self: *const IAppxManifestPackageDependency, publisher: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPublisher(self: *const IAppxManifestPackageDependency, publisher: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPublisher(self, publisher);
     }
-    pub fn GetMinVersion(self: *const IAppxManifestPackageDependency, minVersion: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetMinVersion(self: *const IAppxManifestPackageDependency, minVersion: ?*u64) HRESULT {
         return self.vtable.GetMinVersion(self, minVersion);
     }
 };
@@ -2192,7 +2198,7 @@ pub const IID_IAppxManifestPackageDependency2 = &IID_IAppxManifestPackageDepende
 pub const IAppxManifestPackageDependency2 = extern union {
     pub const VTable = extern struct {
         base: IAppxManifestPackageDependency.VTable,
-        GetMaxMajorVersionTested: *const fn(
+        GetMaxMajorVersionTested: *const fn (
             self: *const IAppxManifestPackageDependency2,
             maxMajorVersionTested: ?*u16,
         ) callconv(.winapi) HRESULT,
@@ -2200,7 +2206,7 @@ pub const IAppxManifestPackageDependency2 = extern union {
     vtable: *const VTable,
     IAppxManifestPackageDependency: IAppxManifestPackageDependency,
     IUnknown: IUnknown,
-    pub fn GetMaxMajorVersionTested(self: *const IAppxManifestPackageDependency2, maxMajorVersionTested: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetMaxMajorVersionTested(self: *const IAppxManifestPackageDependency2, maxMajorVersionTested: ?*u16) HRESULT {
         return self.vtable.GetMaxMajorVersionTested(self, maxMajorVersionTested);
     }
 };
@@ -2210,14 +2216,14 @@ pub const IID_IAppxManifestPackageDependency3 = &IID_IAppxManifestPackageDepende
 pub const IAppxManifestPackageDependency3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIsOptional: *const fn(
+        GetIsOptional: *const fn (
             self: *const IAppxManifestPackageDependency3,
             isOptional: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIsOptional(self: *const IAppxManifestPackageDependency3, isOptional: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsOptional(self: *const IAppxManifestPackageDependency3, isOptional: ?*BOOL) HRESULT {
         return self.vtable.GetIsOptional(self, isOptional);
     }
 };
@@ -2228,64 +2234,64 @@ pub const IID_IAppxManifestPackageId = &IID_IAppxManifestPackageId_Value;
 pub const IAppxManifestPackageId = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestPackageId,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetArchitecture: *const fn(
+        GetArchitecture: *const fn (
             self: *const IAppxManifestPackageId,
             architecture: ?*APPX_PACKAGE_ARCHITECTURE,
         ) callconv(.winapi) HRESULT,
-        GetPublisher: *const fn(
+        GetPublisher: *const fn (
             self: *const IAppxManifestPackageId,
             publisher: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetVersion: *const fn(
+        GetVersion: *const fn (
             self: *const IAppxManifestPackageId,
             packageVersion: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetResourceId: *const fn(
+        GetResourceId: *const fn (
             self: *const IAppxManifestPackageId,
             resourceId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        ComparePublisher: *const fn(
+        ComparePublisher: *const fn (
             self: *const IAppxManifestPackageId,
             other: ?[*:0]const u16,
             isSame: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetPackageFullName: *const fn(
+        GetPackageFullName: *const fn (
             self: *const IAppxManifestPackageId,
             packageFullName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPackageFamilyName: *const fn(
+        GetPackageFamilyName: *const fn (
             self: *const IAppxManifestPackageId,
             packageFamilyName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestPackageId, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestPackageId, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetArchitecture(self: *const IAppxManifestPackageId, architecture: ?*APPX_PACKAGE_ARCHITECTURE) callconv(.@"inline") HRESULT {
+    pub inline fn GetArchitecture(self: *const IAppxManifestPackageId, architecture: ?*APPX_PACKAGE_ARCHITECTURE) HRESULT {
         return self.vtable.GetArchitecture(self, architecture);
     }
-    pub fn GetPublisher(self: *const IAppxManifestPackageId, publisher: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPublisher(self: *const IAppxManifestPackageId, publisher: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPublisher(self, publisher);
     }
-    pub fn GetVersion(self: *const IAppxManifestPackageId, packageVersion: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetVersion(self: *const IAppxManifestPackageId, packageVersion: ?*u64) HRESULT {
         return self.vtable.GetVersion(self, packageVersion);
     }
-    pub fn GetResourceId(self: *const IAppxManifestPackageId, resourceId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetResourceId(self: *const IAppxManifestPackageId, resourceId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetResourceId(self, resourceId);
     }
-    pub fn ComparePublisher(self: *const IAppxManifestPackageId, other: ?[*:0]const u16, isSame: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn ComparePublisher(self: *const IAppxManifestPackageId, other: ?[*:0]const u16, isSame: ?*BOOL) HRESULT {
         return self.vtable.ComparePublisher(self, other, isSame);
     }
-    pub fn GetPackageFullName(self: *const IAppxManifestPackageId, packageFullName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageFullName(self: *const IAppxManifestPackageId, packageFullName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPackageFullName(self, packageFullName);
     }
-    pub fn GetPackageFamilyName(self: *const IAppxManifestPackageId, packageFamilyName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageFamilyName(self: *const IAppxManifestPackageId, packageFamilyName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPackageFamilyName(self, packageFamilyName);
     }
 };
@@ -2296,7 +2302,7 @@ pub const IID_IAppxManifestPackageId2 = &IID_IAppxManifestPackageId2_Value;
 pub const IAppxManifestPackageId2 = extern union {
     pub const VTable = extern struct {
         base: IAppxManifestPackageId.VTable,
-        GetArchitecture2: *const fn(
+        GetArchitecture2: *const fn (
             self: *const IAppxManifestPackageId2,
             architecture: ?*APPX_PACKAGE_ARCHITECTURE2,
         ) callconv(.winapi) HRESULT,
@@ -2304,7 +2310,7 @@ pub const IAppxManifestPackageId2 = extern union {
     vtable: *const VTable,
     IAppxManifestPackageId: IAppxManifestPackageId,
     IUnknown: IUnknown,
-    pub fn GetArchitecture2(self: *const IAppxManifestPackageId2, architecture: ?*APPX_PACKAGE_ARCHITECTURE2) callconv(.@"inline") HRESULT {
+    pub inline fn GetArchitecture2(self: *const IAppxManifestPackageId2, architecture: ?*APPX_PACKAGE_ARCHITECTURE2) HRESULT {
         return self.vtable.GetArchitecture2(self, architecture);
     }
 };
@@ -2315,12 +2321,12 @@ pub const IID_IAppxManifestProperties = &IID_IAppxManifestProperties_Value;
 pub const IAppxManifestProperties = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetBoolValue: *const fn(
+        GetBoolValue: *const fn (
             self: *const IAppxManifestProperties,
             name: ?[*:0]const u16,
             value: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetStringValue: *const fn(
+        GetStringValue: *const fn (
             self: *const IAppxManifestProperties,
             name: ?[*:0]const u16,
             value: ?*?[*:0]u16,
@@ -2328,10 +2334,10 @@ pub const IAppxManifestProperties = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetBoolValue(self: *const IAppxManifestProperties, name: ?[*:0]const u16, value: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetBoolValue(self: *const IAppxManifestProperties, name: ?[*:0]const u16, value: ?*BOOL) HRESULT {
         return self.vtable.GetBoolValue(self, name, value);
     }
-    pub fn GetStringValue(self: *const IAppxManifestProperties, name: ?[*:0]const u16, value: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetStringValue(self: *const IAppxManifestProperties, name: ?[*:0]const u16, value: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetStringValue(self, name, value);
     }
 };
@@ -2341,28 +2347,28 @@ pub const IID_IAppxManifestQualifiedResource = &IID_IAppxManifestQualifiedResour
 pub const IAppxManifestQualifiedResource = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetLanguage: *const fn(
+        GetLanguage: *const fn (
             self: *const IAppxManifestQualifiedResource,
             language: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetScale: *const fn(
+        GetScale: *const fn (
             self: *const IAppxManifestQualifiedResource,
             scale: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetDXFeatureLevel: *const fn(
+        GetDXFeatureLevel: *const fn (
             self: *const IAppxManifestQualifiedResource,
             dxFeatureLevel: ?*DX_FEATURE_LEVEL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetLanguage(self: *const IAppxManifestQualifiedResource, language: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetLanguage(self: *const IAppxManifestQualifiedResource, language: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetLanguage(self, language);
     }
-    pub fn GetScale(self: *const IAppxManifestQualifiedResource, scale: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetScale(self: *const IAppxManifestQualifiedResource, scale: ?*u32) HRESULT {
         return self.vtable.GetScale(self, scale);
     }
-    pub fn GetDXFeatureLevel(self: *const IAppxManifestQualifiedResource, dxFeatureLevel: ?*DX_FEATURE_LEVEL) callconv(.@"inline") HRESULT {
+    pub inline fn GetDXFeatureLevel(self: *const IAppxManifestQualifiedResource, dxFeatureLevel: ?*DX_FEATURE_LEVEL) HRESULT {
         return self.vtable.GetDXFeatureLevel(self, dxFeatureLevel);
     }
 };
@@ -2372,28 +2378,28 @@ pub const IID_IAppxManifestQualifiedResourcesEnumerator = &IID_IAppxManifestQual
 pub const IAppxManifestQualifiedResourcesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestQualifiedResourcesEnumerator,
             resource: ?*?*IAppxManifestQualifiedResource,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestQualifiedResourcesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestQualifiedResourcesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestQualifiedResourcesEnumerator, resource: ?*?*IAppxManifestQualifiedResource) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestQualifiedResourcesEnumerator, resource: ?*?*IAppxManifestQualifiedResource) HRESULT {
         return self.vtable.GetCurrent(self, resource);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestQualifiedResourcesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestQualifiedResourcesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestQualifiedResourcesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestQualifiedResourcesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -2404,71 +2410,71 @@ pub const IID_IAppxManifestReader = &IID_IAppxManifestReader_Value;
 pub const IAppxManifestReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPackageId: *const fn(
+        GetPackageId: *const fn (
             self: *const IAppxManifestReader,
             packageId: ?*?*IAppxManifestPackageId,
         ) callconv(.winapi) HRESULT,
-        GetProperties: *const fn(
+        GetProperties: *const fn (
             self: *const IAppxManifestReader,
             packageProperties: ?*?*IAppxManifestProperties,
         ) callconv(.winapi) HRESULT,
-        GetPackageDependencies: *const fn(
+        GetPackageDependencies: *const fn (
             self: *const IAppxManifestReader,
             dependencies: ?*?*IAppxManifestPackageDependenciesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetCapabilities: *const fn(
+        GetCapabilities: *const fn (
             self: *const IAppxManifestReader,
             capabilities: ?*APPX_CAPABILITIES,
         ) callconv(.winapi) HRESULT,
-        GetResources: *const fn(
+        GetResources: *const fn (
             self: *const IAppxManifestReader,
             resources: ?*?*IAppxManifestResourcesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetDeviceCapabilities: *const fn(
+        GetDeviceCapabilities: *const fn (
             self: *const IAppxManifestReader,
             deviceCapabilities: ?*?*IAppxManifestDeviceCapabilitiesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetPrerequisite: *const fn(
+        GetPrerequisite: *const fn (
             self: *const IAppxManifestReader,
             name: ?[*:0]const u16,
             value: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetApplications: *const fn(
+        GetApplications: *const fn (
             self: *const IAppxManifestReader,
             applications: ?*?*IAppxManifestApplicationsEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetStream: *const fn(
+        GetStream: *const fn (
             self: *const IAppxManifestReader,
             manifestStream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPackageId(self: *const IAppxManifestReader, packageId: ?*?*IAppxManifestPackageId) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageId(self: *const IAppxManifestReader, packageId: ?*?*IAppxManifestPackageId) HRESULT {
         return self.vtable.GetPackageId(self, packageId);
     }
-    pub fn GetProperties(self: *const IAppxManifestReader, packageProperties: ?*?*IAppxManifestProperties) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperties(self: *const IAppxManifestReader, packageProperties: ?*?*IAppxManifestProperties) HRESULT {
         return self.vtable.GetProperties(self, packageProperties);
     }
-    pub fn GetPackageDependencies(self: *const IAppxManifestReader, dependencies: ?*?*IAppxManifestPackageDependenciesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageDependencies(self: *const IAppxManifestReader, dependencies: ?*?*IAppxManifestPackageDependenciesEnumerator) HRESULT {
         return self.vtable.GetPackageDependencies(self, dependencies);
     }
-    pub fn GetCapabilities(self: *const IAppxManifestReader, capabilities: ?*APPX_CAPABILITIES) callconv(.@"inline") HRESULT {
+    pub inline fn GetCapabilities(self: *const IAppxManifestReader, capabilities: ?*APPX_CAPABILITIES) HRESULT {
         return self.vtable.GetCapabilities(self, capabilities);
     }
-    pub fn GetResources(self: *const IAppxManifestReader, resources: ?*?*IAppxManifestResourcesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetResources(self: *const IAppxManifestReader, resources: ?*?*IAppxManifestResourcesEnumerator) HRESULT {
         return self.vtable.GetResources(self, resources);
     }
-    pub fn GetDeviceCapabilities(self: *const IAppxManifestReader, deviceCapabilities: ?*?*IAppxManifestDeviceCapabilitiesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetDeviceCapabilities(self: *const IAppxManifestReader, deviceCapabilities: ?*?*IAppxManifestDeviceCapabilitiesEnumerator) HRESULT {
         return self.vtable.GetDeviceCapabilities(self, deviceCapabilities);
     }
-    pub fn GetPrerequisite(self: *const IAppxManifestReader, name: ?[*:0]const u16, value: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrerequisite(self: *const IAppxManifestReader, name: ?[*:0]const u16, value: ?*u64) HRESULT {
         return self.vtable.GetPrerequisite(self, name, value);
     }
-    pub fn GetApplications(self: *const IAppxManifestReader, applications: ?*?*IAppxManifestApplicationsEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetApplications(self: *const IAppxManifestReader, applications: ?*?*IAppxManifestApplicationsEnumerator) HRESULT {
         return self.vtable.GetApplications(self, applications);
     }
-    pub fn GetStream(self: *const IAppxManifestReader, manifestStream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetStream(self: *const IAppxManifestReader, manifestStream: ?*?*IStream) HRESULT {
         return self.vtable.GetStream(self, manifestStream);
     }
 };
@@ -2479,7 +2485,7 @@ pub const IID_IAppxManifestReader2 = &IID_IAppxManifestReader2_Value;
 pub const IAppxManifestReader2 = extern union {
     pub const VTable = extern struct {
         base: IAppxManifestReader.VTable,
-        GetQualifiedResources: *const fn(
+        GetQualifiedResources: *const fn (
             self: *const IAppxManifestReader2,
             resources: ?*?*IAppxManifestQualifiedResourcesEnumerator,
         ) callconv(.winapi) HRESULT,
@@ -2487,7 +2493,7 @@ pub const IAppxManifestReader2 = extern union {
     vtable: *const VTable,
     IAppxManifestReader: IAppxManifestReader,
     IUnknown: IUnknown,
-    pub fn GetQualifiedResources(self: *const IAppxManifestReader2, resources: ?*?*IAppxManifestQualifiedResourcesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetQualifiedResources(self: *const IAppxManifestReader2, resources: ?*?*IAppxManifestQualifiedResourcesEnumerator) HRESULT {
         return self.vtable.GetQualifiedResources(self, resources);
     }
 };
@@ -2497,12 +2503,12 @@ pub const IID_IAppxManifestReader3 = &IID_IAppxManifestReader3_Value;
 pub const IAppxManifestReader3 = extern union {
     pub const VTable = extern struct {
         base: IAppxManifestReader2.VTable,
-        GetCapabilitiesByCapabilityClass: *const fn(
+        GetCapabilitiesByCapabilityClass: *const fn (
             self: *const IAppxManifestReader3,
             capabilityClass: APPX_CAPABILITY_CLASS_TYPE,
             capabilities: ?*?*IAppxManifestCapabilitiesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetTargetDeviceFamilies: *const fn(
+        GetTargetDeviceFamilies: *const fn (
             self: *const IAppxManifestReader3,
             targetDeviceFamilies: ?*?*IAppxManifestTargetDeviceFamiliesEnumerator,
         ) callconv(.winapi) HRESULT,
@@ -2511,10 +2517,10 @@ pub const IAppxManifestReader3 = extern union {
     IAppxManifestReader2: IAppxManifestReader2,
     IAppxManifestReader: IAppxManifestReader,
     IUnknown: IUnknown,
-    pub fn GetCapabilitiesByCapabilityClass(self: *const IAppxManifestReader3, capabilityClass: APPX_CAPABILITY_CLASS_TYPE, capabilities: ?*?*IAppxManifestCapabilitiesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetCapabilitiesByCapabilityClass(self: *const IAppxManifestReader3, capabilityClass: APPX_CAPABILITY_CLASS_TYPE, capabilities: ?*?*IAppxManifestCapabilitiesEnumerator) HRESULT {
         return self.vtable.GetCapabilitiesByCapabilityClass(self, capabilityClass, capabilities);
     }
-    pub fn GetTargetDeviceFamilies(self: *const IAppxManifestReader3, targetDeviceFamilies: ?*?*IAppxManifestTargetDeviceFamiliesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetTargetDeviceFamilies(self: *const IAppxManifestReader3, targetDeviceFamilies: ?*?*IAppxManifestTargetDeviceFamiliesEnumerator) HRESULT {
         return self.vtable.GetTargetDeviceFamilies(self, targetDeviceFamilies);
     }
 };
@@ -2524,7 +2530,7 @@ pub const IID_IAppxManifestReader4 = &IID_IAppxManifestReader4_Value;
 pub const IAppxManifestReader4 = extern union {
     pub const VTable = extern struct {
         base: IAppxManifestReader3.VTable,
-        GetOptionalPackageInfo: *const fn(
+        GetOptionalPackageInfo: *const fn (
             self: *const IAppxManifestReader4,
             optionalPackageInfo: ?*?*IAppxManifestOptionalPackageInfo,
         ) callconv(.winapi) HRESULT,
@@ -2534,7 +2540,7 @@ pub const IAppxManifestReader4 = extern union {
     IAppxManifestReader2: IAppxManifestReader2,
     IAppxManifestReader: IAppxManifestReader,
     IUnknown: IUnknown,
-    pub fn GetOptionalPackageInfo(self: *const IAppxManifestReader4, optionalPackageInfo: ?*?*IAppxManifestOptionalPackageInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionalPackageInfo(self: *const IAppxManifestReader4, optionalPackageInfo: ?*?*IAppxManifestOptionalPackageInfo) HRESULT {
         return self.vtable.GetOptionalPackageInfo(self, optionalPackageInfo);
     }
 };
@@ -2545,14 +2551,14 @@ pub const IID_IAppxManifestReader5 = &IID_IAppxManifestReader5_Value;
 pub const IAppxManifestReader5 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetMainPackageDependencies: *const fn(
+        GetMainPackageDependencies: *const fn (
             self: *const IAppxManifestReader5,
             mainPackageDependencies: ?*?*IAppxManifestMainPackageDependenciesEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetMainPackageDependencies(self: *const IAppxManifestReader5, mainPackageDependencies: ?*?*IAppxManifestMainPackageDependenciesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetMainPackageDependencies(self: *const IAppxManifestReader5, mainPackageDependencies: ?*?*IAppxManifestMainPackageDependenciesEnumerator) HRESULT {
         return self.vtable.GetMainPackageDependencies(self, mainPackageDependencies);
     }
 };
@@ -2563,14 +2569,14 @@ pub const IID_IAppxManifestReader6 = &IID_IAppxManifestReader6_Value;
 pub const IAppxManifestReader6 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIsNonQualifiedResourcePackage: *const fn(
+        GetIsNonQualifiedResourcePackage: *const fn (
             self: *const IAppxManifestReader6,
             isNonQualifiedResourcePackage: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIsNonQualifiedResourcePackage(self: *const IAppxManifestReader6, isNonQualifiedResourcePackage: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetIsNonQualifiedResourcePackage(self: *const IAppxManifestReader6, isNonQualifiedResourcePackage: ?*BOOL) HRESULT {
         return self.vtable.GetIsNonQualifiedResourcePackage(self, isNonQualifiedResourcePackage);
     }
 };
@@ -2580,28 +2586,28 @@ pub const IID_IAppxManifestReader7 = &IID_IAppxManifestReader7_Value;
 pub const IAppxManifestReader7 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDriverDependencies: *const fn(
+        GetDriverDependencies: *const fn (
             self: *const IAppxManifestReader7,
             driverDependencies: ?*?*IAppxManifestDriverDependenciesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetOSPackageDependencies: *const fn(
+        GetOSPackageDependencies: *const fn (
             self: *const IAppxManifestReader7,
             osPackageDependencies: ?*?*IAppxManifestOSPackageDependenciesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetHostRuntimeDependencies: *const fn(
+        GetHostRuntimeDependencies: *const fn (
             self: *const IAppxManifestReader7,
             hostRuntimeDependencies: ?*?*IAppxManifestHostRuntimeDependenciesEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDriverDependencies(self: *const IAppxManifestReader7, driverDependencies: ?*?*IAppxManifestDriverDependenciesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetDriverDependencies(self: *const IAppxManifestReader7, driverDependencies: ?*?*IAppxManifestDriverDependenciesEnumerator) HRESULT {
         return self.vtable.GetDriverDependencies(self, driverDependencies);
     }
-    pub fn GetOSPackageDependencies(self: *const IAppxManifestReader7, osPackageDependencies: ?*?*IAppxManifestOSPackageDependenciesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetOSPackageDependencies(self: *const IAppxManifestReader7, osPackageDependencies: ?*?*IAppxManifestOSPackageDependenciesEnumerator) HRESULT {
         return self.vtable.GetOSPackageDependencies(self, osPackageDependencies);
     }
-    pub fn GetHostRuntimeDependencies(self: *const IAppxManifestReader7, hostRuntimeDependencies: ?*?*IAppxManifestHostRuntimeDependenciesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetHostRuntimeDependencies(self: *const IAppxManifestReader7, hostRuntimeDependencies: ?*?*IAppxManifestHostRuntimeDependenciesEnumerator) HRESULT {
         return self.vtable.GetHostRuntimeDependencies(self, hostRuntimeDependencies);
     }
 };
@@ -2612,28 +2618,28 @@ pub const IID_IAppxManifestResourcesEnumerator = &IID_IAppxManifestResourcesEnum
 pub const IAppxManifestResourcesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestResourcesEnumerator,
             resource: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestResourcesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestResourcesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestResourcesEnumerator, resource: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestResourcesEnumerator, resource: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCurrent(self, resource);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestResourcesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestResourcesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestResourcesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestResourcesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -2643,28 +2649,28 @@ pub const IID_IAppxManifestTargetDeviceFamiliesEnumerator = &IID_IAppxManifestTa
 pub const IAppxManifestTargetDeviceFamiliesEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IAppxManifestTargetDeviceFamiliesEnumerator,
             targetDeviceFamily: ?*?*IAppxManifestTargetDeviceFamily,
         ) callconv(.winapi) HRESULT,
-        GetHasCurrent: *const fn(
+        GetHasCurrent: *const fn (
             self: *const IAppxManifestTargetDeviceFamiliesEnumerator,
             hasCurrent: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IAppxManifestTargetDeviceFamiliesEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrent(self: *const IAppxManifestTargetDeviceFamiliesEnumerator, targetDeviceFamily: ?*?*IAppxManifestTargetDeviceFamily) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IAppxManifestTargetDeviceFamiliesEnumerator, targetDeviceFamily: ?*?*IAppxManifestTargetDeviceFamily) HRESULT {
         return self.vtable.GetCurrent(self, targetDeviceFamily);
     }
-    pub fn GetHasCurrent(self: *const IAppxManifestTargetDeviceFamiliesEnumerator, hasCurrent: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetHasCurrent(self: *const IAppxManifestTargetDeviceFamiliesEnumerator, hasCurrent: ?*BOOL) HRESULT {
         return self.vtable.GetHasCurrent(self, hasCurrent);
     }
-    pub fn MoveNext(self: *const IAppxManifestTargetDeviceFamiliesEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IAppxManifestTargetDeviceFamiliesEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
 };
@@ -2675,28 +2681,28 @@ pub const IID_IAppxManifestTargetDeviceFamily = &IID_IAppxManifestTargetDeviceFa
 pub const IAppxManifestTargetDeviceFamily = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAppxManifestTargetDeviceFamily,
             name: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetMinVersion: *const fn(
+        GetMinVersion: *const fn (
             self: *const IAppxManifestTargetDeviceFamily,
             minVersion: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetMaxVersionTested: *const fn(
+        GetMaxVersionTested: *const fn (
             self: *const IAppxManifestTargetDeviceFamily,
             maxVersionTested: ?*u64,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const IAppxManifestTargetDeviceFamily, name: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAppxManifestTargetDeviceFamily, name: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetMinVersion(self: *const IAppxManifestTargetDeviceFamily, minVersion: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetMinVersion(self: *const IAppxManifestTargetDeviceFamily, minVersion: ?*u64) HRESULT {
         return self.vtable.GetMinVersion(self, minVersion);
     }
-    pub fn GetMaxVersionTested(self: *const IAppxManifestTargetDeviceFamily, maxVersionTested: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetMaxVersionTested(self: *const IAppxManifestTargetDeviceFamily, maxVersionTested: ?*u64) HRESULT {
         return self.vtable.GetMaxVersionTested(self, maxVersionTested);
     }
 };
@@ -2707,30 +2713,30 @@ pub const IID_IAppxPackageEditor = &IID_IAppxPackageEditor_Value;
 pub const IAppxPackageEditor = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetWorkingDirectory: *const fn(
+        SetWorkingDirectory: *const fn (
             self: *const IAppxPackageEditor,
             workingDirectory: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        CreateDeltaPackage: *const fn(
+        CreateDeltaPackage: *const fn (
             self: *const IAppxPackageEditor,
             updatedPackageStream: ?*IStream,
             baselinePackageStream: ?*IStream,
             deltaPackageStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        CreateDeltaPackageUsingBaselineBlockMap: *const fn(
+        CreateDeltaPackageUsingBaselineBlockMap: *const fn (
             self: *const IAppxPackageEditor,
             updatedPackageStream: ?*IStream,
             baselineBlockMapStream: ?*IStream,
             baselinePackageFullName: ?[*:0]const u16,
             deltaPackageStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        UpdatePackage: *const fn(
+        UpdatePackage: *const fn (
             self: *const IAppxPackageEditor,
             baselinePackageStream: ?*IStream,
             deltaPackageStream: ?*IStream,
             updateOption: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION,
         ) callconv(.winapi) HRESULT,
-        UpdateEncryptedPackage: *const fn(
+        UpdateEncryptedPackage: *const fn (
             self: *const IAppxPackageEditor,
             baselineEncryptedPackageStream: ?*IStream,
             deltaPackageStream: ?*IStream,
@@ -2738,7 +2744,7 @@ pub const IAppxPackageEditor = extern union {
             settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2,
             keyInfo: ?*const APPX_KEY_INFO,
         ) callconv(.winapi) HRESULT,
-        UpdatePackageManifest: *const fn(
+        UpdatePackageManifest: *const fn (
             self: *const IAppxPackageEditor,
             packageStream: ?*IStream,
             updatedManifestStream: ?*IStream,
@@ -2748,22 +2754,22 @@ pub const IAppxPackageEditor = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetWorkingDirectory(self: *const IAppxPackageEditor, workingDirectory: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetWorkingDirectory(self: *const IAppxPackageEditor, workingDirectory: ?[*:0]const u16) HRESULT {
         return self.vtable.SetWorkingDirectory(self, workingDirectory);
     }
-    pub fn CreateDeltaPackage(self: *const IAppxPackageEditor, updatedPackageStream: ?*IStream, baselinePackageStream: ?*IStream, deltaPackageStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn CreateDeltaPackage(self: *const IAppxPackageEditor, updatedPackageStream: ?*IStream, baselinePackageStream: ?*IStream, deltaPackageStream: ?*IStream) HRESULT {
         return self.vtable.CreateDeltaPackage(self, updatedPackageStream, baselinePackageStream, deltaPackageStream);
     }
-    pub fn CreateDeltaPackageUsingBaselineBlockMap(self: *const IAppxPackageEditor, updatedPackageStream: ?*IStream, baselineBlockMapStream: ?*IStream, baselinePackageFullName: ?[*:0]const u16, deltaPackageStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn CreateDeltaPackageUsingBaselineBlockMap(self: *const IAppxPackageEditor, updatedPackageStream: ?*IStream, baselineBlockMapStream: ?*IStream, baselinePackageFullName: ?[*:0]const u16, deltaPackageStream: ?*IStream) HRESULT {
         return self.vtable.CreateDeltaPackageUsingBaselineBlockMap(self, updatedPackageStream, baselineBlockMapStream, baselinePackageFullName, deltaPackageStream);
     }
-    pub fn UpdatePackage(self: *const IAppxPackageEditor, baselinePackageStream: ?*IStream, deltaPackageStream: ?*IStream, updateOption: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION) callconv(.@"inline") HRESULT {
+    pub inline fn UpdatePackage(self: *const IAppxPackageEditor, baselinePackageStream: ?*IStream, deltaPackageStream: ?*IStream, updateOption: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION) HRESULT {
         return self.vtable.UpdatePackage(self, baselinePackageStream, deltaPackageStream, updateOption);
     }
-    pub fn UpdateEncryptedPackage(self: *const IAppxPackageEditor, baselineEncryptedPackageStream: ?*IStream, deltaPackageStream: ?*IStream, updateOption: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateEncryptedPackage(self: *const IAppxPackageEditor, baselineEncryptedPackageStream: ?*IStream, deltaPackageStream: ?*IStream, updateOption: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION, settings: ?*const APPX_ENCRYPTED_PACKAGE_SETTINGS2, keyInfo: ?*const APPX_KEY_INFO) HRESULT {
         return self.vtable.UpdateEncryptedPackage(self, baselineEncryptedPackageStream, deltaPackageStream, updateOption, settings, keyInfo);
     }
-    pub fn UpdatePackageManifest(self: *const IAppxPackageEditor, packageStream: ?*IStream, updatedManifestStream: ?*IStream, isPackageEncrypted: BOOL, options: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS) callconv(.@"inline") HRESULT {
+    pub inline fn UpdatePackageManifest(self: *const IAppxPackageEditor, packageStream: ?*IStream, updatedManifestStream: ?*IStream, isPackageEncrypted: BOOL, options: APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS) HRESULT {
         return self.vtable.UpdatePackageManifest(self, packageStream, updatedManifestStream, isPackageEncrypted, options);
     }
 };
@@ -2774,44 +2780,44 @@ pub const IID_IAppxPackageReader = &IID_IAppxPackageReader_Value;
 pub const IAppxPackageReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetBlockMap: *const fn(
+        GetBlockMap: *const fn (
             self: *const IAppxPackageReader,
             blockMapReader: ?*?*IAppxBlockMapReader,
         ) callconv(.winapi) HRESULT,
-        GetFootprintFile: *const fn(
+        GetFootprintFile: *const fn (
             self: *const IAppxPackageReader,
             type: APPX_FOOTPRINT_FILE_TYPE,
             file: ?*?*IAppxFile,
         ) callconv(.winapi) HRESULT,
-        GetPayloadFile: *const fn(
+        GetPayloadFile: *const fn (
             self: *const IAppxPackageReader,
             fileName: ?[*:0]const u16,
             file: ?*?*IAppxFile,
         ) callconv(.winapi) HRESULT,
-        GetPayloadFiles: *const fn(
+        GetPayloadFiles: *const fn (
             self: *const IAppxPackageReader,
             filesEnumerator: ?*?*IAppxFilesEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetManifest: *const fn(
+        GetManifest: *const fn (
             self: *const IAppxPackageReader,
             manifestReader: ?*?*IAppxManifestReader,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetBlockMap(self: *const IAppxPackageReader, blockMapReader: ?*?*IAppxBlockMapReader) callconv(.@"inline") HRESULT {
+    pub inline fn GetBlockMap(self: *const IAppxPackageReader, blockMapReader: ?*?*IAppxBlockMapReader) HRESULT {
         return self.vtable.GetBlockMap(self, blockMapReader);
     }
-    pub fn GetFootprintFile(self: *const IAppxPackageReader, @"type": APPX_FOOTPRINT_FILE_TYPE, file: ?*?*IAppxFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetFootprintFile(self: *const IAppxPackageReader, @"type": APPX_FOOTPRINT_FILE_TYPE, file: ?*?*IAppxFile) HRESULT {
         return self.vtable.GetFootprintFile(self, @"type", file);
     }
-    pub fn GetPayloadFile(self: *const IAppxPackageReader, fileName: ?[*:0]const u16, file: ?*?*IAppxFile) callconv(.@"inline") HRESULT {
+    pub inline fn GetPayloadFile(self: *const IAppxPackageReader, fileName: ?[*:0]const u16, file: ?*?*IAppxFile) HRESULT {
         return self.vtable.GetPayloadFile(self, fileName, file);
     }
-    pub fn GetPayloadFiles(self: *const IAppxPackageReader, filesEnumerator: ?*?*IAppxFilesEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetPayloadFiles(self: *const IAppxPackageReader, filesEnumerator: ?*?*IAppxFilesEnumerator) HRESULT {
         return self.vtable.GetPayloadFiles(self, filesEnumerator);
     }
-    pub fn GetManifest(self: *const IAppxPackageReader, manifestReader: ?*?*IAppxManifestReader) callconv(.@"inline") HRESULT {
+    pub inline fn GetManifest(self: *const IAppxPackageReader, manifestReader: ?*?*IAppxManifestReader) HRESULT {
         return self.vtable.GetManifest(self, manifestReader);
     }
 };
@@ -2822,24 +2828,24 @@ pub const IID_IAppxPackageWriter = &IID_IAppxPackageWriter_Value;
 pub const IAppxPackageWriter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadFile: *const fn(
+        AddPayloadFile: *const fn (
             self: *const IAppxPackageWriter,
             fileName: ?[*:0]const u16,
             contentType: ?[*:0]const u16,
             compressionOption: APPX_COMPRESSION_OPTION,
             inputStream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxPackageWriter,
             manifest: ?*IStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadFile(self: *const IAppxPackageWriter, fileName: ?[*:0]const u16, contentType: ?[*:0]const u16, compressionOption: APPX_COMPRESSION_OPTION, inputStream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadFile(self: *const IAppxPackageWriter, fileName: ?[*:0]const u16, contentType: ?[*:0]const u16, compressionOption: APPX_COMPRESSION_OPTION, inputStream: ?*IStream) HRESULT {
         return self.vtable.AddPayloadFile(self, fileName, contentType, compressionOption, inputStream);
     }
-    pub fn Close(self: *const IAppxPackageWriter, manifest: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxPackageWriter, manifest: ?*IStream) HRESULT {
         return self.vtable.Close(self, manifest);
     }
 };
@@ -2850,7 +2856,7 @@ pub const IID_IAppxPackageWriter2 = &IID_IAppxPackageWriter2_Value;
 pub const IAppxPackageWriter2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IAppxPackageWriter2,
             manifest: ?*IStream,
             contentGroupMap: ?*IStream,
@@ -2858,7 +2864,7 @@ pub const IAppxPackageWriter2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Close(self: *const IAppxPackageWriter2, manifest: ?*IStream, contentGroupMap: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IAppxPackageWriter2, manifest: ?*IStream, contentGroupMap: ?*IStream) HRESULT {
         return self.vtable.Close(self, manifest, contentGroupMap);
     }
 };
@@ -2869,7 +2875,7 @@ pub const IID_IAppxPackageWriter3 = &IID_IAppxPackageWriter3_Value;
 pub const IAppxPackageWriter3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddPayloadFiles: *const fn(
+        AddPayloadFiles: *const fn (
             self: *const IAppxPackageWriter3,
             fileCount: u32,
             payloadFiles: [*]APPX_PACKAGE_WRITER_PAYLOAD_STREAM,
@@ -2878,7 +2884,7 @@ pub const IAppxPackageWriter3 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddPayloadFiles(self: *const IAppxPackageWriter3, fileCount: u32, payloadFiles: [*]APPX_PACKAGE_WRITER_PAYLOAD_STREAM, memoryLimit: u64) callconv(.@"inline") HRESULT {
+    pub inline fn AddPayloadFiles(self: *const IAppxPackageWriter3, fileCount: u32, payloadFiles: [*]APPX_PACKAGE_WRITER_PAYLOAD_STREAM, memoryLimit: u64) HRESULT {
         return self.vtable.AddPayloadFiles(self, fileCount, payloadFiles, memoryLimit);
     }
 };
@@ -2888,7 +2894,7 @@ pub const IID_IAppxPackagingDiagnosticEventSink = &IID_IAppxPackagingDiagnosticE
 pub const IAppxPackagingDiagnosticEventSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ReportContextChange: *const fn(
+        ReportContextChange: *const fn (
             self: *const IAppxPackagingDiagnosticEventSink,
             changeType: APPX_PACKAGING_CONTEXT_CHANGE_TYPE,
             contextId: i32,
@@ -2896,17 +2902,17 @@ pub const IAppxPackagingDiagnosticEventSink = extern union {
             contextMessage: ?[*:0]const u16,
             detailsMessage: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        ReportError: *const fn(
+        ReportError: *const fn (
             self: *const IAppxPackagingDiagnosticEventSink,
             errorMessage: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ReportContextChange(self: *const IAppxPackagingDiagnosticEventSink, changeType: APPX_PACKAGING_CONTEXT_CHANGE_TYPE, contextId: i32, contextName: ?[*:0]const u8, contextMessage: ?[*:0]const u16, detailsMessage: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn ReportContextChange(self: *const IAppxPackagingDiagnosticEventSink, changeType: APPX_PACKAGING_CONTEXT_CHANGE_TYPE, contextId: i32, contextName: ?[*:0]const u8, contextMessage: ?[*:0]const u16, detailsMessage: ?[*:0]const u16) HRESULT {
         return self.vtable.ReportContextChange(self, changeType, contextId, contextName, contextMessage, detailsMessage);
     }
-    pub fn ReportError(self: *const IAppxPackagingDiagnosticEventSink, errorMessage: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn ReportError(self: *const IAppxPackagingDiagnosticEventSink, errorMessage: ?[*:0]const u16) HRESULT {
         return self.vtable.ReportError(self, errorMessage);
     }
 };
@@ -2916,14 +2922,14 @@ pub const IID_IAppxPackagingDiagnosticEventSinkManager = &IID_IAppxPackagingDiag
 pub const IAppxPackagingDiagnosticEventSinkManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetSinkForProcess: *const fn(
+        SetSinkForProcess: *const fn (
             self: *const IAppxPackagingDiagnosticEventSinkManager,
             sink: ?*IAppxPackagingDiagnosticEventSink,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetSinkForProcess(self: *const IAppxPackagingDiagnosticEventSinkManager, sink: ?*IAppxPackagingDiagnosticEventSink) callconv(.@"inline") HRESULT {
+    pub inline fn SetSinkForProcess(self: *const IAppxPackagingDiagnosticEventSinkManager, sink: ?*IAppxPackagingDiagnosticEventSink) HRESULT {
         return self.vtable.SetSinkForProcess(self, sink);
     }
 };
@@ -2934,21 +2940,21 @@ pub const IID_IAppxSourceContentGroupMapReader = &IID_IAppxSourceContentGroupMap
 pub const IAppxSourceContentGroupMapReader = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetRequiredGroup: *const fn(
+        GetRequiredGroup: *const fn (
             self: *const IAppxSourceContentGroupMapReader,
             requiredGroup: ?*?*IAppxContentGroup,
         ) callconv(.winapi) HRESULT,
-        GetAutomaticGroups: *const fn(
+        GetAutomaticGroups: *const fn (
             self: *const IAppxSourceContentGroupMapReader,
             automaticGroupsEnumerator: ?*?*IAppxContentGroupsEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetRequiredGroup(self: *const IAppxSourceContentGroupMapReader, requiredGroup: ?*?*IAppxContentGroup) callconv(.@"inline") HRESULT {
+    pub inline fn GetRequiredGroup(self: *const IAppxSourceContentGroupMapReader, requiredGroup: ?*?*IAppxContentGroup) HRESULT {
         return self.vtable.GetRequiredGroup(self, requiredGroup);
     }
-    pub fn GetAutomaticGroups(self: *const IAppxSourceContentGroupMapReader, automaticGroupsEnumerator: ?*?*IAppxContentGroupsEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetAutomaticGroups(self: *const IAppxSourceContentGroupMapReader, automaticGroupsEnumerator: ?*?*IAppxContentGroupsEnumerator) HRESULT {
         return self.vtable.GetAutomaticGroups(self, automaticGroupsEnumerator);
     }
 };
@@ -3050,21 +3056,14 @@ pub const PackagePathType_MachineExternal = PackagePathType.MachineExternal;
 pub const PackagePathType_UserExternal = PackagePathType.UserExternal;
 pub const PackagePathType_EffectiveExternal = PackagePathType.EffectiveExternal;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (6)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const IStream = @import("../../system/com.zig").IStream;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const IUri = @import("../../system/com.zig").IUri;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

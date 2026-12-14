@@ -6,6 +6,10 @@
 //--------------------------------------------------------------------------------
 // Section: Types (11)
 //--------------------------------------------------------------------------------
+const DEVPROPERTY = @import("../devices/properties.zig").DEVPROPERTY;
+const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
+const DEVPROPTYPE = @import("../devices/properties.zig").DEVPROPTYPE;
+
 pub const DEV_OBJECT = extern struct {
     ObjectType: DEV_OBJECT_TYPE,
     pszObjectId: ?[*:0]const u16,
@@ -96,7 +100,7 @@ pub const DEVPROP_FILTER_EXPRESSION = extern struct {
     Property: DEVPROPERTY,
 };
 
-pub const DEVPROP_OPERATOR = packed struct(u32) {
+pub const DEVPROP_OPERATOR = bitpack struct(u32) {
     EXISTS: u1 = 0,
     EQUALS: u1 = 0,
     LESS_THAN: u1 = 0,
@@ -132,7 +136,7 @@ pub const DEVPROP_OPERATOR = packed struct(u32) {
 };
 pub const DEVPROP_OPERATOR_MODIFIER_NOT = DEVPROP_OPERATOR{ .MODIFIER_NOT = 1 };
 pub const DEVPROP_OPERATOR_MODIFIER_IGNORE_CASE = DEVPROP_OPERATOR{ .MODIFIER_IGNORE_CASE = 1 };
-pub const DEVPROP_OPERATOR_NONE = DEVPROP_OPERATOR{ };
+pub const DEVPROP_OPERATOR_NONE = DEVPROP_OPERATOR{};
 pub const DEVPROP_OPERATOR_EXISTS = DEVPROP_OPERATOR{ .EXISTS = 1 };
 pub const DEVPROP_OPERATOR_NOT_EXISTS = DEVPROP_OPERATOR{
     .EXISTS = 1,
@@ -313,27 +317,23 @@ pub const HDEVQUERY__ = extern struct {
     unused: i32,
 };
 
-pub const PDEV_QUERY_RESULT_CALLBACK = *const fn(
+pub const PDEV_QUERY_RESULT_CALLBACK = *const fn (
     hDevQuery: ?*HDEVQUERY__,
     pContext: ?*anyopaque,
     pActionData: ?*const DEV_QUERY_RESULT_ACTION_DATA,
 ) callconv(.winapi) void;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (3)
 //--------------------------------------------------------------------------------
-const DEVPROPERTY = @import("../devices/properties.zig").DEVPROPERTY;
-const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
-const DEVPROPTYPE = @import("../devices/properties.zig").DEVPROPTYPE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PDEV_QUERY_RESULT_CALLBACK")) { _ = PDEV_QUERY_RESULT_CALLBACK; }
+    if (@hasDecl(@This(), "PDEV_QUERY_RESULT_CALLBACK")) {
+        _ = PDEV_QUERY_RESULT_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

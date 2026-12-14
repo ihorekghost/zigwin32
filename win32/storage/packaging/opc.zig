@@ -2,6 +2,14 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (102)
 //--------------------------------------------------------------------------------
+const SECURITY_ATTRIBUTES = @import("../../security.zig").SECURITY_ATTRIBUTES;
+const CERT_CONTEXT = @import("../../security/cryptography.zig").CERT_CONTEXT;
+const IStream = @import("../../system/com.zig").IStream;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const IUri = @import("../../system/com.zig").IUri;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const OPC_E_CONFLICTING_SETTINGS = @import("../../zig.zig").typedConst(HRESULT, @as(i32, -2142175212));
 pub const OPC_E_COULD_NOT_RECOVER = @import("../../zig.zig").typedConst(HRESULT, @as(i32, -2142175154));
 pub const OPC_E_DS_DEFAULT_DIGEST_METHOD_NOT_SET = @import("../../zig.zig").typedConst(HRESULT, @as(i32, -2142175161));
@@ -114,35 +122,35 @@ pub const IID_IOpcCertificateEnumerator = &IID_IOpcCertificateEnumerator_Value;
 pub const IOpcCertificateEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcCertificateEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcCertificateEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcCertificateEnumerator,
             certificate: ?*const ?*CERT_CONTEXT,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcCertificateEnumerator,
             copy: ?*?*IOpcCertificateEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcCertificateEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcCertificateEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcCertificateEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcCertificateEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcCertificateEnumerator, certificate: ?*const ?*CERT_CONTEXT) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcCertificateEnumerator, certificate: ?*const ?*CERT_CONTEXT) HRESULT {
         return self.vtable.GetCurrent(self, certificate);
     }
-    pub fn Clone(self: *const IOpcCertificateEnumerator, copy: ?*?*IOpcCertificateEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcCertificateEnumerator, copy: ?*?*IOpcCertificateEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -153,28 +161,28 @@ pub const IID_IOpcCertificateSet = &IID_IOpcCertificateSet_Value;
 pub const IOpcCertificateSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Add: *const fn(
+        Add: *const fn (
             self: *const IOpcCertificateSet,
             certificate: ?*const CERT_CONTEXT,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IOpcCertificateSet,
             certificate: ?*const CERT_CONTEXT,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcCertificateSet,
             certificateEnumerator: ?*?*IOpcCertificateEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Add(self: *const IOpcCertificateSet, certificate: ?*const CERT_CONTEXT) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const IOpcCertificateSet, certificate: ?*const CERT_CONTEXT) HRESULT {
         return self.vtable.Add(self, certificate);
     }
-    pub fn Remove(self: *const IOpcCertificateSet, certificate: ?*const CERT_CONTEXT) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IOpcCertificateSet, certificate: ?*const CERT_CONTEXT) HRESULT {
         return self.vtable.Remove(self, certificate);
     }
-    pub fn GetEnumerator(self: *const IOpcCertificateSet, certificateEnumerator: ?*?*IOpcCertificateEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcCertificateSet, certificateEnumerator: ?*?*IOpcCertificateEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, certificateEnumerator);
     }
 };
@@ -185,66 +193,66 @@ pub const IID_IOpcDigitalSignature = &IID_IOpcDigitalSignature_Value;
 pub const IOpcDigitalSignature = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetNamespaces: *const fn(
+        GetNamespaces: *const fn (
             self: *const IOpcDigitalSignature,
             prefixes: [*]?*?[*:0]u16,
             namespaces: [*]?*?[*:0]u16,
             count: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetSignatureId: *const fn(
+        GetSignatureId: *const fn (
             self: *const IOpcDigitalSignature,
             signatureId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetSignaturePartName: *const fn(
+        GetSignaturePartName: *const fn (
             self: *const IOpcDigitalSignature,
             signaturePartName: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        GetSignatureMethod: *const fn(
+        GetSignatureMethod: *const fn (
             self: *const IOpcDigitalSignature,
             signatureMethod: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetCanonicalizationMethod: *const fn(
+        GetCanonicalizationMethod: *const fn (
             self: *const IOpcDigitalSignature,
             canonicalizationMethod: ?*OPC_CANONICALIZATION_METHOD,
         ) callconv(.winapi) HRESULT,
-        GetSignatureValue: *const fn(
+        GetSignatureValue: *const fn (
             self: *const IOpcDigitalSignature,
             signatureValue: [*]?*u8,
             count: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetSignaturePartReferenceEnumerator: *const fn(
+        GetSignaturePartReferenceEnumerator: *const fn (
             self: *const IOpcDigitalSignature,
             partReferenceEnumerator: ?*?*IOpcSignaturePartReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetSignatureRelationshipReferenceEnumerator: *const fn(
+        GetSignatureRelationshipReferenceEnumerator: *const fn (
             self: *const IOpcDigitalSignature,
             relationshipReferenceEnumerator: ?*?*IOpcSignatureRelationshipReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetSigningTime: *const fn(
+        GetSigningTime: *const fn (
             self: *const IOpcDigitalSignature,
             signingTime: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetTimeFormat: *const fn(
+        GetTimeFormat: *const fn (
             self: *const IOpcDigitalSignature,
             timeFormat: ?*OPC_SIGNATURE_TIME_FORMAT,
         ) callconv(.winapi) HRESULT,
-        GetPackageObjectReference: *const fn(
+        GetPackageObjectReference: *const fn (
             self: *const IOpcDigitalSignature,
             packageObjectReference: ?*?*IOpcSignatureReference,
         ) callconv(.winapi) HRESULT,
-        GetCertificateEnumerator: *const fn(
+        GetCertificateEnumerator: *const fn (
             self: *const IOpcDigitalSignature,
             certificateEnumerator: ?*?*IOpcCertificateEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetCustomReferenceEnumerator: *const fn(
+        GetCustomReferenceEnumerator: *const fn (
             self: *const IOpcDigitalSignature,
             customReferenceEnumerator: ?*?*IOpcSignatureReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetCustomObjectEnumerator: *const fn(
+        GetCustomObjectEnumerator: *const fn (
             self: *const IOpcDigitalSignature,
             customObjectEnumerator: ?*?*IOpcSignatureCustomObjectEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetSignatureXml: *const fn(
+        GetSignatureXml: *const fn (
             self: *const IOpcDigitalSignature,
             signatureXml: ?*?*u8,
             count: ?*u32,
@@ -252,49 +260,49 @@ pub const IOpcDigitalSignature = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetNamespaces(self: *const IOpcDigitalSignature, prefixes: [*]?*?[*:0]u16, namespaces: [*]?*?[*:0]u16, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNamespaces(self: *const IOpcDigitalSignature, prefixes: [*]?*?[*:0]u16, namespaces: [*]?*?[*:0]u16, count: ?*u32) HRESULT {
         return self.vtable.GetNamespaces(self, prefixes, namespaces, count);
     }
-    pub fn GetSignatureId(self: *const IOpcDigitalSignature, signatureId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureId(self: *const IOpcDigitalSignature, signatureId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSignatureId(self, signatureId);
     }
-    pub fn GetSignaturePartName(self: *const IOpcDigitalSignature, signaturePartName: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignaturePartName(self: *const IOpcDigitalSignature, signaturePartName: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.GetSignaturePartName(self, signaturePartName);
     }
-    pub fn GetSignatureMethod(self: *const IOpcDigitalSignature, signatureMethod: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureMethod(self: *const IOpcDigitalSignature, signatureMethod: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSignatureMethod(self, signatureMethod);
     }
-    pub fn GetCanonicalizationMethod(self: *const IOpcDigitalSignature, canonicalizationMethod: ?*OPC_CANONICALIZATION_METHOD) callconv(.@"inline") HRESULT {
+    pub inline fn GetCanonicalizationMethod(self: *const IOpcDigitalSignature, canonicalizationMethod: ?*OPC_CANONICALIZATION_METHOD) HRESULT {
         return self.vtable.GetCanonicalizationMethod(self, canonicalizationMethod);
     }
-    pub fn GetSignatureValue(self: *const IOpcDigitalSignature, signatureValue: [*]?*u8, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureValue(self: *const IOpcDigitalSignature, signatureValue: [*]?*u8, count: ?*u32) HRESULT {
         return self.vtable.GetSignatureValue(self, signatureValue, count);
     }
-    pub fn GetSignaturePartReferenceEnumerator(self: *const IOpcDigitalSignature, partReferenceEnumerator: ?*?*IOpcSignaturePartReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignaturePartReferenceEnumerator(self: *const IOpcDigitalSignature, partReferenceEnumerator: ?*?*IOpcSignaturePartReferenceEnumerator) HRESULT {
         return self.vtable.GetSignaturePartReferenceEnumerator(self, partReferenceEnumerator);
     }
-    pub fn GetSignatureRelationshipReferenceEnumerator(self: *const IOpcDigitalSignature, relationshipReferenceEnumerator: ?*?*IOpcSignatureRelationshipReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureRelationshipReferenceEnumerator(self: *const IOpcDigitalSignature, relationshipReferenceEnumerator: ?*?*IOpcSignatureRelationshipReferenceEnumerator) HRESULT {
         return self.vtable.GetSignatureRelationshipReferenceEnumerator(self, relationshipReferenceEnumerator);
     }
-    pub fn GetSigningTime(self: *const IOpcDigitalSignature, signingTime: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSigningTime(self: *const IOpcDigitalSignature, signingTime: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSigningTime(self, signingTime);
     }
-    pub fn GetTimeFormat(self: *const IOpcDigitalSignature, timeFormat: ?*OPC_SIGNATURE_TIME_FORMAT) callconv(.@"inline") HRESULT {
+    pub inline fn GetTimeFormat(self: *const IOpcDigitalSignature, timeFormat: ?*OPC_SIGNATURE_TIME_FORMAT) HRESULT {
         return self.vtable.GetTimeFormat(self, timeFormat);
     }
-    pub fn GetPackageObjectReference(self: *const IOpcDigitalSignature, packageObjectReference: ?*?*IOpcSignatureReference) callconv(.@"inline") HRESULT {
+    pub inline fn GetPackageObjectReference(self: *const IOpcDigitalSignature, packageObjectReference: ?*?*IOpcSignatureReference) HRESULT {
         return self.vtable.GetPackageObjectReference(self, packageObjectReference);
     }
-    pub fn GetCertificateEnumerator(self: *const IOpcDigitalSignature, certificateEnumerator: ?*?*IOpcCertificateEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetCertificateEnumerator(self: *const IOpcDigitalSignature, certificateEnumerator: ?*?*IOpcCertificateEnumerator) HRESULT {
         return self.vtable.GetCertificateEnumerator(self, certificateEnumerator);
     }
-    pub fn GetCustomReferenceEnumerator(self: *const IOpcDigitalSignature, customReferenceEnumerator: ?*?*IOpcSignatureReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetCustomReferenceEnumerator(self: *const IOpcDigitalSignature, customReferenceEnumerator: ?*?*IOpcSignatureReferenceEnumerator) HRESULT {
         return self.vtable.GetCustomReferenceEnumerator(self, customReferenceEnumerator);
     }
-    pub fn GetCustomObjectEnumerator(self: *const IOpcDigitalSignature, customObjectEnumerator: ?*?*IOpcSignatureCustomObjectEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetCustomObjectEnumerator(self: *const IOpcDigitalSignature, customObjectEnumerator: ?*?*IOpcSignatureCustomObjectEnumerator) HRESULT {
         return self.vtable.GetCustomObjectEnumerator(self, customObjectEnumerator);
     }
-    pub fn GetSignatureXml(self: *const IOpcDigitalSignature, signatureXml: ?*?*u8, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureXml(self: *const IOpcDigitalSignature, signatureXml: ?*?*u8, count: ?*u32) HRESULT {
         return self.vtable.GetSignatureXml(self, signatureXml, count);
     }
 };
@@ -305,35 +313,35 @@ pub const IID_IOpcDigitalSignatureEnumerator = &IID_IOpcDigitalSignatureEnumerat
 pub const IOpcDigitalSignatureEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcDigitalSignatureEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcDigitalSignatureEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcDigitalSignatureEnumerator,
             digitalSignature: ?*?*IOpcDigitalSignature,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcDigitalSignatureEnumerator,
             copy: ?*?*IOpcDigitalSignatureEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcDigitalSignatureEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcDigitalSignatureEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcDigitalSignatureEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcDigitalSignatureEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcDigitalSignatureEnumerator, digitalSignature: ?*?*IOpcDigitalSignature) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcDigitalSignatureEnumerator, digitalSignature: ?*?*IOpcDigitalSignature) HRESULT {
         return self.vtable.GetCurrent(self, digitalSignature);
     }
-    pub fn Clone(self: *const IOpcDigitalSignatureEnumerator, copy: ?*?*IOpcDigitalSignatureEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcDigitalSignatureEnumerator, copy: ?*?*IOpcDigitalSignatureEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -344,39 +352,39 @@ pub const IID_IOpcDigitalSignatureManager = &IID_IOpcDigitalSignatureManager_Val
 pub const IOpcDigitalSignatureManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSignatureOriginPartName: *const fn(
+        GetSignatureOriginPartName: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signatureOriginPartName: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        SetSignatureOriginPartName: *const fn(
+        SetSignatureOriginPartName: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signatureOriginPartName: ?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        GetSignatureEnumerator: *const fn(
+        GetSignatureEnumerator: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signatureEnumerator: ?*?*IOpcDigitalSignatureEnumerator,
         ) callconv(.winapi) HRESULT,
-        RemoveSignature: *const fn(
+        RemoveSignature: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signaturePartName: ?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        CreateSigningOptions: *const fn(
+        CreateSigningOptions: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signingOptions: ?*?*IOpcSigningOptions,
         ) callconv(.winapi) HRESULT,
-        Validate: *const fn(
+        Validate: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signature: ?*IOpcDigitalSignature,
             certificate: ?*const CERT_CONTEXT,
             validationResult: ?*OPC_SIGNATURE_VALIDATION_RESULT,
         ) callconv(.winapi) HRESULT,
-        Sign: *const fn(
+        Sign: *const fn (
             self: *const IOpcDigitalSignatureManager,
             certificate: ?*const CERT_CONTEXT,
             signingOptions: ?*IOpcSigningOptions,
             digitalSignature: ?*?*IOpcDigitalSignature,
         ) callconv(.winapi) HRESULT,
-        ReplaceSignatureXml: *const fn(
+        ReplaceSignatureXml: *const fn (
             self: *const IOpcDigitalSignatureManager,
             signaturePartName: ?*IOpcPartUri,
             newSignatureXml: ?*const u8,
@@ -386,28 +394,28 @@ pub const IOpcDigitalSignatureManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSignatureOriginPartName(self: *const IOpcDigitalSignatureManager, signatureOriginPartName: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureOriginPartName(self: *const IOpcDigitalSignatureManager, signatureOriginPartName: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.GetSignatureOriginPartName(self, signatureOriginPartName);
     }
-    pub fn SetSignatureOriginPartName(self: *const IOpcDigitalSignatureManager, signatureOriginPartName: ?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn SetSignatureOriginPartName(self: *const IOpcDigitalSignatureManager, signatureOriginPartName: ?*IOpcPartUri) HRESULT {
         return self.vtable.SetSignatureOriginPartName(self, signatureOriginPartName);
     }
-    pub fn GetSignatureEnumerator(self: *const IOpcDigitalSignatureManager, signatureEnumerator: ?*?*IOpcDigitalSignatureEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureEnumerator(self: *const IOpcDigitalSignatureManager, signatureEnumerator: ?*?*IOpcDigitalSignatureEnumerator) HRESULT {
         return self.vtable.GetSignatureEnumerator(self, signatureEnumerator);
     }
-    pub fn RemoveSignature(self: *const IOpcDigitalSignatureManager, signaturePartName: ?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveSignature(self: *const IOpcDigitalSignatureManager, signaturePartName: ?*IOpcPartUri) HRESULT {
         return self.vtable.RemoveSignature(self, signaturePartName);
     }
-    pub fn CreateSigningOptions(self: *const IOpcDigitalSignatureManager, signingOptions: ?*?*IOpcSigningOptions) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSigningOptions(self: *const IOpcDigitalSignatureManager, signingOptions: ?*?*IOpcSigningOptions) HRESULT {
         return self.vtable.CreateSigningOptions(self, signingOptions);
     }
-    pub fn Validate(self: *const IOpcDigitalSignatureManager, signature: ?*IOpcDigitalSignature, certificate: ?*const CERT_CONTEXT, validationResult: ?*OPC_SIGNATURE_VALIDATION_RESULT) callconv(.@"inline") HRESULT {
+    pub inline fn Validate(self: *const IOpcDigitalSignatureManager, signature: ?*IOpcDigitalSignature, certificate: ?*const CERT_CONTEXT, validationResult: ?*OPC_SIGNATURE_VALIDATION_RESULT) HRESULT {
         return self.vtable.Validate(self, signature, certificate, validationResult);
     }
-    pub fn Sign(self: *const IOpcDigitalSignatureManager, certificate: ?*const CERT_CONTEXT, signingOptions: ?*IOpcSigningOptions, digitalSignature: ?*?*IOpcDigitalSignature) callconv(.@"inline") HRESULT {
+    pub inline fn Sign(self: *const IOpcDigitalSignatureManager, certificate: ?*const CERT_CONTEXT, signingOptions: ?*IOpcSigningOptions, digitalSignature: ?*?*IOpcDigitalSignature) HRESULT {
         return self.vtable.Sign(self, certificate, signingOptions, digitalSignature);
     }
-    pub fn ReplaceSignatureXml(self: *const IOpcDigitalSignatureManager, signaturePartName: ?*IOpcPartUri, newSignatureXml: ?*const u8, count: u32, digitalSignature: ?*?*IOpcDigitalSignature) callconv(.@"inline") HRESULT {
+    pub inline fn ReplaceSignatureXml(self: *const IOpcDigitalSignatureManager, signaturePartName: ?*IOpcPartUri, newSignatureXml: ?*const u8, count: u32, digitalSignature: ?*?*IOpcDigitalSignature) HRESULT {
         return self.vtable.ReplaceSignatureXml(self, signaturePartName, newSignatureXml, count, digitalSignature);
     }
 };
@@ -418,16 +426,16 @@ pub const IID_IOpcFactory = &IID_IOpcFactory_Value;
 pub const IOpcFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreatePackageRootUri: *const fn(
+        CreatePackageRootUri: *const fn (
             self: *const IOpcFactory,
             rootUri: ?*?*IOpcUri,
         ) callconv(.winapi) HRESULT,
-        CreatePartUri: *const fn(
+        CreatePartUri: *const fn (
             self: *const IOpcFactory,
             pwzUri: ?[*:0]const u16,
             partUri: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        CreateStreamOnFile: *const fn(
+        CreateStreamOnFile: *const fn (
             self: *const IOpcFactory,
             filename: ?[*:0]const u16,
             ioMode: OPC_STREAM_IO_MODE,
@@ -435,23 +443,23 @@ pub const IOpcFactory = extern union {
             dwFlagsAndAttributes: u32,
             stream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
-        CreatePackage: *const fn(
+        CreatePackage: *const fn (
             self: *const IOpcFactory,
             package: ?*?*IOpcPackage,
         ) callconv(.winapi) HRESULT,
-        ReadPackageFromStream: *const fn(
+        ReadPackageFromStream: *const fn (
             self: *const IOpcFactory,
             stream: ?*IStream,
             flags: OPC_READ_FLAGS,
             package: ?*?*IOpcPackage,
         ) callconv(.winapi) HRESULT,
-        WritePackageToStream: *const fn(
+        WritePackageToStream: *const fn (
             self: *const IOpcFactory,
             package: ?*IOpcPackage,
             flags: OPC_WRITE_FLAGS,
             stream: ?*IStream,
         ) callconv(.winapi) HRESULT,
-        CreateDigitalSignatureManager: *const fn(
+        CreateDigitalSignatureManager: *const fn (
             self: *const IOpcFactory,
             package: ?*IOpcPackage,
             signatureManager: ?*?*IOpcDigitalSignatureManager,
@@ -459,25 +467,25 @@ pub const IOpcFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreatePackageRootUri(self: *const IOpcFactory, rootUri: ?*?*IOpcUri) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePackageRootUri(self: *const IOpcFactory, rootUri: ?*?*IOpcUri) HRESULT {
         return self.vtable.CreatePackageRootUri(self, rootUri);
     }
-    pub fn CreatePartUri(self: *const IOpcFactory, pwzUri: ?[*:0]const u16, partUri: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePartUri(self: *const IOpcFactory, pwzUri: ?[*:0]const u16, partUri: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.CreatePartUri(self, pwzUri, partUri);
     }
-    pub fn CreateStreamOnFile(self: *const IOpcFactory, filename: ?[*:0]const u16, ioMode: OPC_STREAM_IO_MODE, securityAttributes: ?*SECURITY_ATTRIBUTES, dwFlagsAndAttributes: u32, stream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn CreateStreamOnFile(self: *const IOpcFactory, filename: ?[*:0]const u16, ioMode: OPC_STREAM_IO_MODE, securityAttributes: ?*SECURITY_ATTRIBUTES, dwFlagsAndAttributes: u32, stream: ?*?*IStream) HRESULT {
         return self.vtable.CreateStreamOnFile(self, filename, ioMode, securityAttributes, dwFlagsAndAttributes, stream);
     }
-    pub fn CreatePackage(self: *const IOpcFactory, package: ?*?*IOpcPackage) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePackage(self: *const IOpcFactory, package: ?*?*IOpcPackage) HRESULT {
         return self.vtable.CreatePackage(self, package);
     }
-    pub fn ReadPackageFromStream(self: *const IOpcFactory, stream: ?*IStream, flags: OPC_READ_FLAGS, package: ?*?*IOpcPackage) callconv(.@"inline") HRESULT {
+    pub inline fn ReadPackageFromStream(self: *const IOpcFactory, stream: ?*IStream, flags: OPC_READ_FLAGS, package: ?*?*IOpcPackage) HRESULT {
         return self.vtable.ReadPackageFromStream(self, stream, flags, package);
     }
-    pub fn WritePackageToStream(self: *const IOpcFactory, package: ?*IOpcPackage, flags: OPC_WRITE_FLAGS, stream: ?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn WritePackageToStream(self: *const IOpcFactory, package: ?*IOpcPackage, flags: OPC_WRITE_FLAGS, stream: ?*IStream) HRESULT {
         return self.vtable.WritePackageToStream(self, package, flags, stream);
     }
-    pub fn CreateDigitalSignatureManager(self: *const IOpcFactory, package: ?*IOpcPackage, signatureManager: ?*?*IOpcDigitalSignatureManager) callconv(.@"inline") HRESULT {
+    pub inline fn CreateDigitalSignatureManager(self: *const IOpcFactory, package: ?*IOpcPackage, signatureManager: ?*?*IOpcDigitalSignatureManager) HRESULT {
         return self.vtable.CreateDigitalSignatureManager(self, package, signatureManager);
     }
 };
@@ -488,21 +496,21 @@ pub const IID_IOpcPackage = &IID_IOpcPackage_Value;
 pub const IOpcPackage = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPartSet: *const fn(
+        GetPartSet: *const fn (
             self: *const IOpcPackage,
             partSet: ?*?*IOpcPartSet,
         ) callconv(.winapi) HRESULT,
-        GetRelationshipSet: *const fn(
+        GetRelationshipSet: *const fn (
             self: *const IOpcPackage,
             relationshipSet: ?*?*IOpcRelationshipSet,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPartSet(self: *const IOpcPackage, partSet: ?*?*IOpcPartSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetPartSet(self: *const IOpcPackage, partSet: ?*?*IOpcPartSet) HRESULT {
         return self.vtable.GetPartSet(self, partSet);
     }
-    pub fn GetRelationshipSet(self: *const IOpcPackage, relationshipSet: ?*?*IOpcRelationshipSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipSet(self: *const IOpcPackage, relationshipSet: ?*?*IOpcRelationshipSet) HRESULT {
         return self.vtable.GetRelationshipSet(self, relationshipSet);
     }
 };
@@ -513,42 +521,42 @@ pub const IID_IOpcPart = &IID_IOpcPart_Value;
 pub const IOpcPart = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetRelationshipSet: *const fn(
+        GetRelationshipSet: *const fn (
             self: *const IOpcPart,
             relationshipSet: ?*?*IOpcRelationshipSet,
         ) callconv(.winapi) HRESULT,
-        GetContentStream: *const fn(
+        GetContentStream: *const fn (
             self: *const IOpcPart,
             stream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IOpcPart,
             name: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        GetContentType: *const fn(
+        GetContentType: *const fn (
             self: *const IOpcPart,
             contentType: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetCompressionOptions: *const fn(
+        GetCompressionOptions: *const fn (
             self: *const IOpcPart,
             compressionOptions: ?*OPC_COMPRESSION_OPTIONS,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetRelationshipSet(self: *const IOpcPart, relationshipSet: ?*?*IOpcRelationshipSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipSet(self: *const IOpcPart, relationshipSet: ?*?*IOpcRelationshipSet) HRESULT {
         return self.vtable.GetRelationshipSet(self, relationshipSet);
     }
-    pub fn GetContentStream(self: *const IOpcPart, stream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetContentStream(self: *const IOpcPart, stream: ?*?*IStream) HRESULT {
         return self.vtable.GetContentStream(self, stream);
     }
-    pub fn GetName(self: *const IOpcPart, name: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IOpcPart, name: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.GetName(self, name);
     }
-    pub fn GetContentType(self: *const IOpcPart, contentType: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetContentType(self: *const IOpcPart, contentType: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetContentType(self, contentType);
     }
-    pub fn GetCompressionOptions(self: *const IOpcPart, compressionOptions: ?*OPC_COMPRESSION_OPTIONS) callconv(.@"inline") HRESULT {
+    pub inline fn GetCompressionOptions(self: *const IOpcPart, compressionOptions: ?*OPC_COMPRESSION_OPTIONS) HRESULT {
         return self.vtable.GetCompressionOptions(self, compressionOptions);
     }
 };
@@ -559,35 +567,35 @@ pub const IID_IOpcPartEnumerator = &IID_IOpcPartEnumerator_Value;
 pub const IOpcPartEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcPartEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcPartEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcPartEnumerator,
             part: ?*?*IOpcPart,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcPartEnumerator,
             copy: ?*?*IOpcPartEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcPartEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcPartEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcPartEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcPartEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcPartEnumerator, part: ?*?*IOpcPart) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcPartEnumerator, part: ?*?*IOpcPart) HRESULT {
         return self.vtable.GetCurrent(self, part);
     }
-    pub fn Clone(self: *const IOpcPartEnumerator, copy: ?*?*IOpcPartEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcPartEnumerator, copy: ?*?*IOpcPartEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -598,47 +606,47 @@ pub const IID_IOpcPartSet = &IID_IOpcPartSet_Value;
 pub const IOpcPartSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPart: *const fn(
+        GetPart: *const fn (
             self: *const IOpcPartSet,
             name: ?*IOpcPartUri,
             part: ?*?*IOpcPart,
         ) callconv(.winapi) HRESULT,
-        CreatePart: *const fn(
+        CreatePart: *const fn (
             self: *const IOpcPartSet,
             name: ?*IOpcPartUri,
             contentType: ?[*:0]const u16,
             compressionOptions: OPC_COMPRESSION_OPTIONS,
             part: ?*?*IOpcPart,
         ) callconv(.winapi) HRESULT,
-        DeletePart: *const fn(
+        DeletePart: *const fn (
             self: *const IOpcPartSet,
             name: ?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        PartExists: *const fn(
+        PartExists: *const fn (
             self: *const IOpcPartSet,
             name: ?*IOpcPartUri,
             partExists: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcPartSet,
             partEnumerator: ?*?*IOpcPartEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPart(self: *const IOpcPartSet, name: ?*IOpcPartUri, part: ?*?*IOpcPart) callconv(.@"inline") HRESULT {
+    pub inline fn GetPart(self: *const IOpcPartSet, name: ?*IOpcPartUri, part: ?*?*IOpcPart) HRESULT {
         return self.vtable.GetPart(self, name, part);
     }
-    pub fn CreatePart(self: *const IOpcPartSet, name: ?*IOpcPartUri, contentType: ?[*:0]const u16, compressionOptions: OPC_COMPRESSION_OPTIONS, part: ?*?*IOpcPart) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePart(self: *const IOpcPartSet, name: ?*IOpcPartUri, contentType: ?[*:0]const u16, compressionOptions: OPC_COMPRESSION_OPTIONS, part: ?*?*IOpcPart) HRESULT {
         return self.vtable.CreatePart(self, name, contentType, compressionOptions, part);
     }
-    pub fn DeletePart(self: *const IOpcPartSet, name: ?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePart(self: *const IOpcPartSet, name: ?*IOpcPartUri) HRESULT {
         return self.vtable.DeletePart(self, name);
     }
-    pub fn PartExists(self: *const IOpcPartSet, name: ?*IOpcPartUri, partExists: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn PartExists(self: *const IOpcPartSet, name: ?*IOpcPartUri, partExists: ?*BOOL) HRESULT {
         return self.vtable.PartExists(self, name, partExists);
     }
-    pub fn GetEnumerator(self: *const IOpcPartSet, partEnumerator: ?*?*IOpcPartEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcPartSet, partEnumerator: ?*?*IOpcPartEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, partEnumerator);
     }
 };
@@ -649,16 +657,16 @@ pub const IID_IOpcPartUri = &IID_IOpcPartUri_Value;
 pub const IOpcPartUri = extern union {
     pub const VTable = extern struct {
         base: IOpcUri.VTable,
-        ComparePartUri: *const fn(
+        ComparePartUri: *const fn (
             self: *const IOpcPartUri,
             partUri: ?*IOpcPartUri,
             comparisonResult: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetSourceUri: *const fn(
+        GetSourceUri: *const fn (
             self: *const IOpcPartUri,
             sourceUri: ?*?*IOpcUri,
         ) callconv(.winapi) HRESULT,
-        IsRelationshipsPartUri: *const fn(
+        IsRelationshipsPartUri: *const fn (
             self: *const IOpcPartUri,
             isRelationshipUri: ?*BOOL,
         ) callconv(.winapi) HRESULT,
@@ -667,13 +675,13 @@ pub const IOpcPartUri = extern union {
     IOpcUri: IOpcUri,
     IUri: IUri,
     IUnknown: IUnknown,
-    pub fn ComparePartUri(self: *const IOpcPartUri, partUri: ?*IOpcPartUri, comparisonResult: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn ComparePartUri(self: *const IOpcPartUri, partUri: ?*IOpcPartUri, comparisonResult: ?*i32) HRESULT {
         return self.vtable.ComparePartUri(self, partUri, comparisonResult);
     }
-    pub fn GetSourceUri(self: *const IOpcPartUri, sourceUri: ?*?*IOpcUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetSourceUri(self: *const IOpcPartUri, sourceUri: ?*?*IOpcUri) HRESULT {
         return self.vtable.GetSourceUri(self, sourceUri);
     }
-    pub fn IsRelationshipsPartUri(self: *const IOpcPartUri, isRelationshipUri: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsRelationshipsPartUri(self: *const IOpcPartUri, isRelationshipUri: ?*BOOL) HRESULT {
         return self.vtable.IsRelationshipsPartUri(self, isRelationshipUri);
     }
 };
@@ -684,42 +692,42 @@ pub const IID_IOpcRelationship = &IID_IOpcRelationship_Value;
 pub const IOpcRelationship = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetId: *const fn(
+        GetId: *const fn (
             self: *const IOpcRelationship,
             relationshipIdentifier: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetRelationshipType: *const fn(
+        GetRelationshipType: *const fn (
             self: *const IOpcRelationship,
             relationshipType: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetSourceUri: *const fn(
+        GetSourceUri: *const fn (
             self: *const IOpcRelationship,
             sourceUri: ?*?*IOpcUri,
         ) callconv(.winapi) HRESULT,
-        GetTargetUri: *const fn(
+        GetTargetUri: *const fn (
             self: *const IOpcRelationship,
             targetUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        GetTargetMode: *const fn(
+        GetTargetMode: *const fn (
             self: *const IOpcRelationship,
             targetMode: ?*OPC_URI_TARGET_MODE,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetId(self: *const IOpcRelationship, relationshipIdentifier: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetId(self: *const IOpcRelationship, relationshipIdentifier: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetId(self, relationshipIdentifier);
     }
-    pub fn GetRelationshipType(self: *const IOpcRelationship, relationshipType: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipType(self: *const IOpcRelationship, relationshipType: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetRelationshipType(self, relationshipType);
     }
-    pub fn GetSourceUri(self: *const IOpcRelationship, sourceUri: ?*?*IOpcUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetSourceUri(self: *const IOpcRelationship, sourceUri: ?*?*IOpcUri) HRESULT {
         return self.vtable.GetSourceUri(self, sourceUri);
     }
-    pub fn GetTargetUri(self: *const IOpcRelationship, targetUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetTargetUri(self: *const IOpcRelationship, targetUri: ?*?*IUri) HRESULT {
         return self.vtable.GetTargetUri(self, targetUri);
     }
-    pub fn GetTargetMode(self: *const IOpcRelationship, targetMode: ?*OPC_URI_TARGET_MODE) callconv(.@"inline") HRESULT {
+    pub inline fn GetTargetMode(self: *const IOpcRelationship, targetMode: ?*OPC_URI_TARGET_MODE) HRESULT {
         return self.vtable.GetTargetMode(self, targetMode);
     }
 };
@@ -730,35 +738,35 @@ pub const IID_IOpcRelationshipEnumerator = &IID_IOpcRelationshipEnumerator_Value
 pub const IOpcRelationshipEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcRelationshipEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcRelationshipEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcRelationshipEnumerator,
             relationship: ?*?*IOpcRelationship,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcRelationshipEnumerator,
             copy: ?*?*IOpcRelationshipEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcRelationshipEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcRelationshipEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcRelationshipEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcRelationshipEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcRelationshipEnumerator, relationship: ?*?*IOpcRelationship) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcRelationshipEnumerator, relationship: ?*?*IOpcRelationship) HRESULT {
         return self.vtable.GetCurrent(self, relationship);
     }
-    pub fn Clone(self: *const IOpcRelationshipEnumerator, copy: ?*?*IOpcRelationshipEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcRelationshipEnumerator, copy: ?*?*IOpcRelationshipEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -769,21 +777,21 @@ pub const IID_IOpcRelationshipSelector = &IID_IOpcRelationshipSelector_Value;
 pub const IOpcRelationshipSelector = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSelectorType: *const fn(
+        GetSelectorType: *const fn (
             self: *const IOpcRelationshipSelector,
             selector: ?*OPC_RELATIONSHIP_SELECTOR,
         ) callconv(.winapi) HRESULT,
-        GetSelectionCriterion: *const fn(
+        GetSelectionCriterion: *const fn (
             self: *const IOpcRelationshipSelector,
             selectionCriterion: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSelectorType(self: *const IOpcRelationshipSelector, selector: ?*OPC_RELATIONSHIP_SELECTOR) callconv(.@"inline") HRESULT {
+    pub inline fn GetSelectorType(self: *const IOpcRelationshipSelector, selector: ?*OPC_RELATIONSHIP_SELECTOR) HRESULT {
         return self.vtable.GetSelectorType(self, selector);
     }
-    pub fn GetSelectionCriterion(self: *const IOpcRelationshipSelector, selectionCriterion: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSelectionCriterion(self: *const IOpcRelationshipSelector, selectionCriterion: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSelectionCriterion(self, selectionCriterion);
     }
 };
@@ -794,35 +802,35 @@ pub const IID_IOpcRelationshipSelectorEnumerator = &IID_IOpcRelationshipSelector
 pub const IOpcRelationshipSelectorEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcRelationshipSelectorEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcRelationshipSelectorEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcRelationshipSelectorEnumerator,
             relationshipSelector: ?*?*IOpcRelationshipSelector,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcRelationshipSelectorEnumerator,
             copy: ?*?*IOpcRelationshipSelectorEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcRelationshipSelectorEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcRelationshipSelectorEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcRelationshipSelectorEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcRelationshipSelectorEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcRelationshipSelectorEnumerator, relationshipSelector: ?*?*IOpcRelationshipSelector) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcRelationshipSelectorEnumerator, relationshipSelector: ?*?*IOpcRelationshipSelector) HRESULT {
         return self.vtable.GetCurrent(self, relationshipSelector);
     }
-    pub fn Clone(self: *const IOpcRelationshipSelectorEnumerator, copy: ?*?*IOpcRelationshipSelectorEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcRelationshipSelectorEnumerator, copy: ?*?*IOpcRelationshipSelectorEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -833,30 +841,30 @@ pub const IID_IOpcRelationshipSelectorSet = &IID_IOpcRelationshipSelectorSet_Val
 pub const IOpcRelationshipSelectorSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Create: *const fn(
+        Create: *const fn (
             self: *const IOpcRelationshipSelectorSet,
             selector: OPC_RELATIONSHIP_SELECTOR,
             selectionCriterion: ?[*:0]const u16,
             relationshipSelector: ?*?*IOpcRelationshipSelector,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IOpcRelationshipSelectorSet,
             relationshipSelector: ?*IOpcRelationshipSelector,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcRelationshipSelectorSet,
             relationshipSelectorEnumerator: ?*?*IOpcRelationshipSelectorEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Create(self: *const IOpcRelationshipSelectorSet, selector: OPC_RELATIONSHIP_SELECTOR, selectionCriterion: ?[*:0]const u16, relationshipSelector: ?*?*IOpcRelationshipSelector) callconv(.@"inline") HRESULT {
+    pub inline fn Create(self: *const IOpcRelationshipSelectorSet, selector: OPC_RELATIONSHIP_SELECTOR, selectionCriterion: ?[*:0]const u16, relationshipSelector: ?*?*IOpcRelationshipSelector) HRESULT {
         return self.vtable.Create(self, selector, selectionCriterion, relationshipSelector);
     }
-    pub fn Delete(self: *const IOpcRelationshipSelectorSet, relationshipSelector: ?*IOpcRelationshipSelector) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IOpcRelationshipSelectorSet, relationshipSelector: ?*IOpcRelationshipSelector) HRESULT {
         return self.vtable.Delete(self, relationshipSelector);
     }
-    pub fn GetEnumerator(self: *const IOpcRelationshipSelectorSet, relationshipSelectorEnumerator: ?*?*IOpcRelationshipSelectorEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcRelationshipSelectorSet, relationshipSelectorEnumerator: ?*?*IOpcRelationshipSelectorEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, relationshipSelectorEnumerator);
     }
 };
@@ -867,12 +875,12 @@ pub const IID_IOpcRelationshipSet = &IID_IOpcRelationshipSet_Value;
 pub const IOpcRelationshipSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetRelationship: *const fn(
+        GetRelationship: *const fn (
             self: *const IOpcRelationshipSet,
             relationshipIdentifier: ?[*:0]const u16,
             relationship: ?*?*IOpcRelationship,
         ) callconv(.winapi) HRESULT,
-        CreateRelationship: *const fn(
+        CreateRelationship: *const fn (
             self: *const IOpcRelationshipSet,
             relationshipIdentifier: ?[*:0]const u16,
             relationshipType: ?[*:0]const u16,
@@ -880,50 +888,50 @@ pub const IOpcRelationshipSet = extern union {
             targetMode: OPC_URI_TARGET_MODE,
             relationship: ?*?*IOpcRelationship,
         ) callconv(.winapi) HRESULT,
-        DeleteRelationship: *const fn(
+        DeleteRelationship: *const fn (
             self: *const IOpcRelationshipSet,
             relationshipIdentifier: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        RelationshipExists: *const fn(
+        RelationshipExists: *const fn (
             self: *const IOpcRelationshipSet,
             relationshipIdentifier: ?[*:0]const u16,
             relationshipExists: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcRelationshipSet,
             relationshipEnumerator: ?*?*IOpcRelationshipEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetEnumeratorForType: *const fn(
+        GetEnumeratorForType: *const fn (
             self: *const IOpcRelationshipSet,
             relationshipType: ?[*:0]const u16,
             relationshipEnumerator: ?*?*IOpcRelationshipEnumerator,
         ) callconv(.winapi) HRESULT,
-        GetRelationshipsContentStream: *const fn(
+        GetRelationshipsContentStream: *const fn (
             self: *const IOpcRelationshipSet,
             contents: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetRelationship(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16, relationship: ?*?*IOpcRelationship) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationship(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16, relationship: ?*?*IOpcRelationship) HRESULT {
         return self.vtable.GetRelationship(self, relationshipIdentifier, relationship);
     }
-    pub fn CreateRelationship(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16, relationshipType: ?[*:0]const u16, targetUri: ?*IUri, targetMode: OPC_URI_TARGET_MODE, relationship: ?*?*IOpcRelationship) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRelationship(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16, relationshipType: ?[*:0]const u16, targetUri: ?*IUri, targetMode: OPC_URI_TARGET_MODE, relationship: ?*?*IOpcRelationship) HRESULT {
         return self.vtable.CreateRelationship(self, relationshipIdentifier, relationshipType, targetUri, targetMode, relationship);
     }
-    pub fn DeleteRelationship(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteRelationship(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16) HRESULT {
         return self.vtable.DeleteRelationship(self, relationshipIdentifier);
     }
-    pub fn RelationshipExists(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16, relationshipExists: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn RelationshipExists(self: *const IOpcRelationshipSet, relationshipIdentifier: ?[*:0]const u16, relationshipExists: ?*BOOL) HRESULT {
         return self.vtable.RelationshipExists(self, relationshipIdentifier, relationshipExists);
     }
-    pub fn GetEnumerator(self: *const IOpcRelationshipSet, relationshipEnumerator: ?*?*IOpcRelationshipEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcRelationshipSet, relationshipEnumerator: ?*?*IOpcRelationshipEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, relationshipEnumerator);
     }
-    pub fn GetEnumeratorForType(self: *const IOpcRelationshipSet, relationshipType: ?[*:0]const u16, relationshipEnumerator: ?*?*IOpcRelationshipEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumeratorForType(self: *const IOpcRelationshipSet, relationshipType: ?[*:0]const u16, relationshipEnumerator: ?*?*IOpcRelationshipEnumerator) HRESULT {
         return self.vtable.GetEnumeratorForType(self, relationshipType, relationshipEnumerator);
     }
-    pub fn GetRelationshipsContentStream(self: *const IOpcRelationshipSet, contents: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipsContentStream(self: *const IOpcRelationshipSet, contents: ?*?*IStream) HRESULT {
         return self.vtable.GetRelationshipsContentStream(self, contents);
     }
 };
@@ -934,7 +942,7 @@ pub const IID_IOpcSignatureCustomObject = &IID_IOpcSignatureCustomObject_Value;
 pub const IOpcSignatureCustomObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetXml: *const fn(
+        GetXml: *const fn (
             self: *const IOpcSignatureCustomObject,
             xmlMarkup: [*]?*u8,
             count: ?*u32,
@@ -942,7 +950,7 @@ pub const IOpcSignatureCustomObject = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetXml(self: *const IOpcSignatureCustomObject, xmlMarkup: [*]?*u8, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetXml(self: *const IOpcSignatureCustomObject, xmlMarkup: [*]?*u8, count: ?*u32) HRESULT {
         return self.vtable.GetXml(self, xmlMarkup, count);
     }
 };
@@ -953,35 +961,35 @@ pub const IID_IOpcSignatureCustomObjectEnumerator = &IID_IOpcSignatureCustomObje
 pub const IOpcSignatureCustomObjectEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcSignatureCustomObjectEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcSignatureCustomObjectEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcSignatureCustomObjectEnumerator,
             customObject: ?*?*IOpcSignatureCustomObject,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcSignatureCustomObjectEnumerator,
             copy: ?*?*IOpcSignatureCustomObjectEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcSignatureCustomObjectEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcSignatureCustomObjectEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcSignatureCustomObjectEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcSignatureCustomObjectEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcSignatureCustomObjectEnumerator, customObject: ?*?*IOpcSignatureCustomObject) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcSignatureCustomObjectEnumerator, customObject: ?*?*IOpcSignatureCustomObject) HRESULT {
         return self.vtable.GetCurrent(self, customObject);
     }
-    pub fn Clone(self: *const IOpcSignatureCustomObjectEnumerator, copy: ?*?*IOpcSignatureCustomObjectEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcSignatureCustomObjectEnumerator, copy: ?*?*IOpcSignatureCustomObjectEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -992,30 +1000,30 @@ pub const IID_IOpcSignatureCustomObjectSet = &IID_IOpcSignatureCustomObjectSet_V
 pub const IOpcSignatureCustomObjectSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Create: *const fn(
+        Create: *const fn (
             self: *const IOpcSignatureCustomObjectSet,
             xmlMarkup: [*:0]const u8,
             count: u32,
             customObject: ?*?*IOpcSignatureCustomObject,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IOpcSignatureCustomObjectSet,
             customObject: ?*IOpcSignatureCustomObject,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcSignatureCustomObjectSet,
             customObjectEnumerator: ?*?*IOpcSignatureCustomObjectEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Create(self: *const IOpcSignatureCustomObjectSet, xmlMarkup: [*:0]const u8, count: u32, customObject: ?*?*IOpcSignatureCustomObject) callconv(.@"inline") HRESULT {
+    pub inline fn Create(self: *const IOpcSignatureCustomObjectSet, xmlMarkup: [*:0]const u8, count: u32, customObject: ?*?*IOpcSignatureCustomObject) HRESULT {
         return self.vtable.Create(self, xmlMarkup, count, customObject);
     }
-    pub fn Delete(self: *const IOpcSignatureCustomObjectSet, customObject: ?*IOpcSignatureCustomObject) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IOpcSignatureCustomObjectSet, customObject: ?*IOpcSignatureCustomObject) HRESULT {
         return self.vtable.Delete(self, customObject);
     }
-    pub fn GetEnumerator(self: *const IOpcSignatureCustomObjectSet, customObjectEnumerator: ?*?*IOpcSignatureCustomObjectEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcSignatureCustomObjectSet, customObjectEnumerator: ?*?*IOpcSignatureCustomObjectEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, customObjectEnumerator);
     }
 };
@@ -1026,43 +1034,43 @@ pub const IID_IOpcSignaturePartReference = &IID_IOpcSignaturePartReference_Value
 pub const IOpcSignaturePartReference = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPartName: *const fn(
+        GetPartName: *const fn (
             self: *const IOpcSignaturePartReference,
             partName: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        GetContentType: *const fn(
+        GetContentType: *const fn (
             self: *const IOpcSignaturePartReference,
             contentType: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetDigestMethod: *const fn(
+        GetDigestMethod: *const fn (
             self: *const IOpcSignaturePartReference,
             digestMethod: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetDigestValue: *const fn(
+        GetDigestValue: *const fn (
             self: *const IOpcSignaturePartReference,
             digestValue: [*]?*u8,
             count: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetTransformMethod: *const fn(
+        GetTransformMethod: *const fn (
             self: *const IOpcSignaturePartReference,
             transformMethod: ?*OPC_CANONICALIZATION_METHOD,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPartName(self: *const IOpcSignaturePartReference, partName: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetPartName(self: *const IOpcSignaturePartReference, partName: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.GetPartName(self, partName);
     }
-    pub fn GetContentType(self: *const IOpcSignaturePartReference, contentType: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetContentType(self: *const IOpcSignaturePartReference, contentType: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetContentType(self, contentType);
     }
-    pub fn GetDigestMethod(self: *const IOpcSignaturePartReference, digestMethod: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDigestMethod(self: *const IOpcSignaturePartReference, digestMethod: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDigestMethod(self, digestMethod);
     }
-    pub fn GetDigestValue(self: *const IOpcSignaturePartReference, digestValue: [*]?*u8, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDigestValue(self: *const IOpcSignaturePartReference, digestValue: [*]?*u8, count: ?*u32) HRESULT {
         return self.vtable.GetDigestValue(self, digestValue, count);
     }
-    pub fn GetTransformMethod(self: *const IOpcSignaturePartReference, transformMethod: ?*OPC_CANONICALIZATION_METHOD) callconv(.@"inline") HRESULT {
+    pub inline fn GetTransformMethod(self: *const IOpcSignaturePartReference, transformMethod: ?*OPC_CANONICALIZATION_METHOD) HRESULT {
         return self.vtable.GetTransformMethod(self, transformMethod);
     }
 };
@@ -1073,35 +1081,35 @@ pub const IID_IOpcSignaturePartReferenceEnumerator = &IID_IOpcSignaturePartRefer
 pub const IOpcSignaturePartReferenceEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcSignaturePartReferenceEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcSignaturePartReferenceEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcSignaturePartReferenceEnumerator,
             partReference: ?*?*IOpcSignaturePartReference,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcSignaturePartReferenceEnumerator,
             copy: ?*?*IOpcSignaturePartReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcSignaturePartReferenceEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcSignaturePartReferenceEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcSignaturePartReferenceEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcSignaturePartReferenceEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcSignaturePartReferenceEnumerator, partReference: ?*?*IOpcSignaturePartReference) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcSignaturePartReferenceEnumerator, partReference: ?*?*IOpcSignaturePartReference) HRESULT {
         return self.vtable.GetCurrent(self, partReference);
     }
-    pub fn Clone(self: *const IOpcSignaturePartReferenceEnumerator, copy: ?*?*IOpcSignaturePartReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcSignaturePartReferenceEnumerator, copy: ?*?*IOpcSignaturePartReferenceEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -1112,31 +1120,31 @@ pub const IID_IOpcSignaturePartReferenceSet = &IID_IOpcSignaturePartReferenceSet
 pub const IOpcSignaturePartReferenceSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Create: *const fn(
+        Create: *const fn (
             self: *const IOpcSignaturePartReferenceSet,
             partUri: ?*IOpcPartUri,
             digestMethod: ?[*:0]const u16,
             transformMethod: OPC_CANONICALIZATION_METHOD,
             partReference: ?*?*IOpcSignaturePartReference,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IOpcSignaturePartReferenceSet,
             partReference: ?*IOpcSignaturePartReference,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcSignaturePartReferenceSet,
             partReferenceEnumerator: ?*?*IOpcSignaturePartReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Create(self: *const IOpcSignaturePartReferenceSet, partUri: ?*IOpcPartUri, digestMethod: ?[*:0]const u16, transformMethod: OPC_CANONICALIZATION_METHOD, partReference: ?*?*IOpcSignaturePartReference) callconv(.@"inline") HRESULT {
+    pub inline fn Create(self: *const IOpcSignaturePartReferenceSet, partUri: ?*IOpcPartUri, digestMethod: ?[*:0]const u16, transformMethod: OPC_CANONICALIZATION_METHOD, partReference: ?*?*IOpcSignaturePartReference) HRESULT {
         return self.vtable.Create(self, partUri, digestMethod, transformMethod, partReference);
     }
-    pub fn Delete(self: *const IOpcSignaturePartReferenceSet, partReference: ?*IOpcSignaturePartReference) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IOpcSignaturePartReferenceSet, partReference: ?*IOpcSignaturePartReference) HRESULT {
         return self.vtable.Delete(self, partReference);
     }
-    pub fn GetEnumerator(self: *const IOpcSignaturePartReferenceSet, partReferenceEnumerator: ?*?*IOpcSignaturePartReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcSignaturePartReferenceSet, partReferenceEnumerator: ?*?*IOpcSignaturePartReferenceEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, partReferenceEnumerator);
     }
 };
@@ -1147,27 +1155,27 @@ pub const IID_IOpcSignatureReference = &IID_IOpcSignatureReference_Value;
 pub const IOpcSignatureReference = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetId: *const fn(
+        GetId: *const fn (
             self: *const IOpcSignatureReference,
             referenceId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetUri: *const fn(
+        GetUri: *const fn (
             self: *const IOpcSignatureReference,
             referenceUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        GetType: *const fn(
+        GetType: *const fn (
             self: *const IOpcSignatureReference,
             type: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetTransformMethod: *const fn(
+        GetTransformMethod: *const fn (
             self: *const IOpcSignatureReference,
             transformMethod: ?*OPC_CANONICALIZATION_METHOD,
         ) callconv(.winapi) HRESULT,
-        GetDigestMethod: *const fn(
+        GetDigestMethod: *const fn (
             self: *const IOpcSignatureReference,
             digestMethod: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetDigestValue: *const fn(
+        GetDigestValue: *const fn (
             self: *const IOpcSignatureReference,
             digestValue: [*]?*u8,
             count: ?*u32,
@@ -1175,22 +1183,22 @@ pub const IOpcSignatureReference = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetId(self: *const IOpcSignatureReference, referenceId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetId(self: *const IOpcSignatureReference, referenceId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetId(self, referenceId);
     }
-    pub fn GetUri(self: *const IOpcSignatureReference, referenceUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetUri(self: *const IOpcSignatureReference, referenceUri: ?*?*IUri) HRESULT {
         return self.vtable.GetUri(self, referenceUri);
     }
-    pub fn GetType(self: *const IOpcSignatureReference, @"type": ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetType(self: *const IOpcSignatureReference, @"type": ?*?[*:0]u16) HRESULT {
         return self.vtable.GetType(self, @"type");
     }
-    pub fn GetTransformMethod(self: *const IOpcSignatureReference, transformMethod: ?*OPC_CANONICALIZATION_METHOD) callconv(.@"inline") HRESULT {
+    pub inline fn GetTransformMethod(self: *const IOpcSignatureReference, transformMethod: ?*OPC_CANONICALIZATION_METHOD) HRESULT {
         return self.vtable.GetTransformMethod(self, transformMethod);
     }
-    pub fn GetDigestMethod(self: *const IOpcSignatureReference, digestMethod: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDigestMethod(self: *const IOpcSignatureReference, digestMethod: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDigestMethod(self, digestMethod);
     }
-    pub fn GetDigestValue(self: *const IOpcSignatureReference, digestValue: [*]?*u8, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDigestValue(self: *const IOpcSignatureReference, digestValue: [*]?*u8, count: ?*u32) HRESULT {
         return self.vtable.GetDigestValue(self, digestValue, count);
     }
 };
@@ -1201,35 +1209,35 @@ pub const IID_IOpcSignatureReferenceEnumerator = &IID_IOpcSignatureReferenceEnum
 pub const IOpcSignatureReferenceEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcSignatureReferenceEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcSignatureReferenceEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcSignatureReferenceEnumerator,
             reference: ?*?*IOpcSignatureReference,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcSignatureReferenceEnumerator,
             copy: ?*?*IOpcSignatureReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcSignatureReferenceEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcSignatureReferenceEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcSignatureReferenceEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcSignatureReferenceEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcSignatureReferenceEnumerator, reference: ?*?*IOpcSignatureReference) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcSignatureReferenceEnumerator, reference: ?*?*IOpcSignatureReference) HRESULT {
         return self.vtable.GetCurrent(self, reference);
     }
-    pub fn Clone(self: *const IOpcSignatureReferenceEnumerator, copy: ?*?*IOpcSignatureReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcSignatureReferenceEnumerator, copy: ?*?*IOpcSignatureReferenceEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -1240,7 +1248,7 @@ pub const IID_IOpcSignatureReferenceSet = &IID_IOpcSignatureReferenceSet_Value;
 pub const IOpcSignatureReferenceSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Create: *const fn(
+        Create: *const fn (
             self: *const IOpcSignatureReferenceSet,
             referenceUri: ?*IUri,
             referenceId: ?[*:0]const u16,
@@ -1249,24 +1257,24 @@ pub const IOpcSignatureReferenceSet = extern union {
             transformMethod: OPC_CANONICALIZATION_METHOD,
             reference: ?*?*IOpcSignatureReference,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IOpcSignatureReferenceSet,
             reference: ?*IOpcSignatureReference,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcSignatureReferenceSet,
             referenceEnumerator: ?*?*IOpcSignatureReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Create(self: *const IOpcSignatureReferenceSet, referenceUri: ?*IUri, referenceId: ?[*:0]const u16, @"type": ?[*:0]const u16, digestMethod: ?[*:0]const u16, transformMethod: OPC_CANONICALIZATION_METHOD, reference: ?*?*IOpcSignatureReference) callconv(.@"inline") HRESULT {
+    pub inline fn Create(self: *const IOpcSignatureReferenceSet, referenceUri: ?*IUri, referenceId: ?[*:0]const u16, @"type": ?[*:0]const u16, digestMethod: ?[*:0]const u16, transformMethod: OPC_CANONICALIZATION_METHOD, reference: ?*?*IOpcSignatureReference) HRESULT {
         return self.vtable.Create(self, referenceUri, referenceId, @"type", digestMethod, transformMethod, reference);
     }
-    pub fn Delete(self: *const IOpcSignatureReferenceSet, reference: ?*IOpcSignatureReference) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IOpcSignatureReferenceSet, reference: ?*IOpcSignatureReference) HRESULT {
         return self.vtable.Delete(self, reference);
     }
-    pub fn GetEnumerator(self: *const IOpcSignatureReferenceSet, referenceEnumerator: ?*?*IOpcSignatureReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcSignatureReferenceSet, referenceEnumerator: ?*?*IOpcSignatureReferenceEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, referenceEnumerator);
     }
 };
@@ -1277,50 +1285,50 @@ pub const IID_IOpcSignatureRelationshipReference = &IID_IOpcSignatureRelationshi
 pub const IOpcSignatureRelationshipReference = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSourceUri: *const fn(
+        GetSourceUri: *const fn (
             self: *const IOpcSignatureRelationshipReference,
             sourceUri: ?*?*IOpcUri,
         ) callconv(.winapi) HRESULT,
-        GetDigestMethod: *const fn(
+        GetDigestMethod: *const fn (
             self: *const IOpcSignatureRelationshipReference,
             digestMethod: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetDigestValue: *const fn(
+        GetDigestValue: *const fn (
             self: *const IOpcSignatureRelationshipReference,
             digestValue: [*]?*u8,
             count: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetTransformMethod: *const fn(
+        GetTransformMethod: *const fn (
             self: *const IOpcSignatureRelationshipReference,
             transformMethod: ?*OPC_CANONICALIZATION_METHOD,
         ) callconv(.winapi) HRESULT,
-        GetRelationshipSigningOption: *const fn(
+        GetRelationshipSigningOption: *const fn (
             self: *const IOpcSignatureRelationshipReference,
             relationshipSigningOption: ?*OPC_RELATIONSHIPS_SIGNING_OPTION,
         ) callconv(.winapi) HRESULT,
-        GetRelationshipSelectorEnumerator: *const fn(
+        GetRelationshipSelectorEnumerator: *const fn (
             self: *const IOpcSignatureRelationshipReference,
             selectorEnumerator: ?*?*IOpcRelationshipSelectorEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSourceUri(self: *const IOpcSignatureRelationshipReference, sourceUri: ?*?*IOpcUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetSourceUri(self: *const IOpcSignatureRelationshipReference, sourceUri: ?*?*IOpcUri) HRESULT {
         return self.vtable.GetSourceUri(self, sourceUri);
     }
-    pub fn GetDigestMethod(self: *const IOpcSignatureRelationshipReference, digestMethod: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDigestMethod(self: *const IOpcSignatureRelationshipReference, digestMethod: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDigestMethod(self, digestMethod);
     }
-    pub fn GetDigestValue(self: *const IOpcSignatureRelationshipReference, digestValue: [*]?*u8, count: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDigestValue(self: *const IOpcSignatureRelationshipReference, digestValue: [*]?*u8, count: ?*u32) HRESULT {
         return self.vtable.GetDigestValue(self, digestValue, count);
     }
-    pub fn GetTransformMethod(self: *const IOpcSignatureRelationshipReference, transformMethod: ?*OPC_CANONICALIZATION_METHOD) callconv(.@"inline") HRESULT {
+    pub inline fn GetTransformMethod(self: *const IOpcSignatureRelationshipReference, transformMethod: ?*OPC_CANONICALIZATION_METHOD) HRESULT {
         return self.vtable.GetTransformMethod(self, transformMethod);
     }
-    pub fn GetRelationshipSigningOption(self: *const IOpcSignatureRelationshipReference, relationshipSigningOption: ?*OPC_RELATIONSHIPS_SIGNING_OPTION) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipSigningOption(self: *const IOpcSignatureRelationshipReference, relationshipSigningOption: ?*OPC_RELATIONSHIPS_SIGNING_OPTION) HRESULT {
         return self.vtable.GetRelationshipSigningOption(self, relationshipSigningOption);
     }
-    pub fn GetRelationshipSelectorEnumerator(self: *const IOpcSignatureRelationshipReference, selectorEnumerator: ?*?*IOpcRelationshipSelectorEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipSelectorEnumerator(self: *const IOpcSignatureRelationshipReference, selectorEnumerator: ?*?*IOpcRelationshipSelectorEnumerator) HRESULT {
         return self.vtable.GetRelationshipSelectorEnumerator(self, selectorEnumerator);
     }
 };
@@ -1331,35 +1339,35 @@ pub const IID_IOpcSignatureRelationshipReferenceEnumerator = &IID_IOpcSignatureR
 pub const IOpcSignatureRelationshipReferenceEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        MoveNext: *const fn(
+        MoveNext: *const fn (
             self: *const IOpcSignatureRelationshipReferenceEnumerator,
             hasNext: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        MovePrevious: *const fn(
+        MovePrevious: *const fn (
             self: *const IOpcSignatureRelationshipReferenceEnumerator,
             hasPrevious: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCurrent: *const fn(
+        GetCurrent: *const fn (
             self: *const IOpcSignatureRelationshipReferenceEnumerator,
             relationshipReference: ?*?*IOpcSignatureRelationshipReference,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IOpcSignatureRelationshipReferenceEnumerator,
             copy: ?*?*IOpcSignatureRelationshipReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn MoveNext(self: *const IOpcSignatureRelationshipReferenceEnumerator, hasNext: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MoveNext(self: *const IOpcSignatureRelationshipReferenceEnumerator, hasNext: ?*BOOL) HRESULT {
         return self.vtable.MoveNext(self, hasNext);
     }
-    pub fn MovePrevious(self: *const IOpcSignatureRelationshipReferenceEnumerator, hasPrevious: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn MovePrevious(self: *const IOpcSignatureRelationshipReferenceEnumerator, hasPrevious: ?*BOOL) HRESULT {
         return self.vtable.MovePrevious(self, hasPrevious);
     }
-    pub fn GetCurrent(self: *const IOpcSignatureRelationshipReferenceEnumerator, relationshipReference: ?*?*IOpcSignatureRelationshipReference) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrent(self: *const IOpcSignatureRelationshipReferenceEnumerator, relationshipReference: ?*?*IOpcSignatureRelationshipReference) HRESULT {
         return self.vtable.GetCurrent(self, relationshipReference);
     }
-    pub fn Clone(self: *const IOpcSignatureRelationshipReferenceEnumerator, copy: ?*?*IOpcSignatureRelationshipReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IOpcSignatureRelationshipReferenceEnumerator, copy: ?*?*IOpcSignatureRelationshipReferenceEnumerator) HRESULT {
         return self.vtable.Clone(self, copy);
     }
 };
@@ -1370,7 +1378,7 @@ pub const IID_IOpcSignatureRelationshipReferenceSet = &IID_IOpcSignatureRelation
 pub const IOpcSignatureRelationshipReferenceSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Create: *const fn(
+        Create: *const fn (
             self: *const IOpcSignatureRelationshipReferenceSet,
             sourceUri: ?*IOpcUri,
             digestMethod: ?[*:0]const u16,
@@ -1379,31 +1387,31 @@ pub const IOpcSignatureRelationshipReferenceSet = extern union {
             transformMethod: OPC_CANONICALIZATION_METHOD,
             relationshipReference: ?*?*IOpcSignatureRelationshipReference,
         ) callconv(.winapi) HRESULT,
-        CreateRelationshipSelectorSet: *const fn(
+        CreateRelationshipSelectorSet: *const fn (
             self: *const IOpcSignatureRelationshipReferenceSet,
             selectorSet: ?*?*IOpcRelationshipSelectorSet,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IOpcSignatureRelationshipReferenceSet,
             relationshipReference: ?*IOpcSignatureRelationshipReference,
         ) callconv(.winapi) HRESULT,
-        GetEnumerator: *const fn(
+        GetEnumerator: *const fn (
             self: *const IOpcSignatureRelationshipReferenceSet,
             relationshipReferenceEnumerator: ?*?*IOpcSignatureRelationshipReferenceEnumerator,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Create(self: *const IOpcSignatureRelationshipReferenceSet, sourceUri: ?*IOpcUri, digestMethod: ?[*:0]const u16, relationshipSigningOption: OPC_RELATIONSHIPS_SIGNING_OPTION, selectorSet: ?*IOpcRelationshipSelectorSet, transformMethod: OPC_CANONICALIZATION_METHOD, relationshipReference: ?*?*IOpcSignatureRelationshipReference) callconv(.@"inline") HRESULT {
+    pub inline fn Create(self: *const IOpcSignatureRelationshipReferenceSet, sourceUri: ?*IOpcUri, digestMethod: ?[*:0]const u16, relationshipSigningOption: OPC_RELATIONSHIPS_SIGNING_OPTION, selectorSet: ?*IOpcRelationshipSelectorSet, transformMethod: OPC_CANONICALIZATION_METHOD, relationshipReference: ?*?*IOpcSignatureRelationshipReference) HRESULT {
         return self.vtable.Create(self, sourceUri, digestMethod, relationshipSigningOption, selectorSet, transformMethod, relationshipReference);
     }
-    pub fn CreateRelationshipSelectorSet(self: *const IOpcSignatureRelationshipReferenceSet, selectorSet: ?*?*IOpcRelationshipSelectorSet) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRelationshipSelectorSet(self: *const IOpcSignatureRelationshipReferenceSet, selectorSet: ?*?*IOpcRelationshipSelectorSet) HRESULT {
         return self.vtable.CreateRelationshipSelectorSet(self, selectorSet);
     }
-    pub fn Delete(self: *const IOpcSignatureRelationshipReferenceSet, relationshipReference: ?*IOpcSignatureRelationshipReference) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IOpcSignatureRelationshipReferenceSet, relationshipReference: ?*IOpcSignatureRelationshipReference) HRESULT {
         return self.vtable.Delete(self, relationshipReference);
     }
-    pub fn GetEnumerator(self: *const IOpcSignatureRelationshipReferenceSet, relationshipReferenceEnumerator: ?*?*IOpcSignatureRelationshipReferenceEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumerator(self: *const IOpcSignatureRelationshipReferenceSet, relationshipReferenceEnumerator: ?*?*IOpcSignatureRelationshipReferenceEnumerator) HRESULT {
         return self.vtable.GetEnumerator(self, relationshipReferenceEnumerator);
     }
 };
@@ -1414,126 +1422,126 @@ pub const IID_IOpcSigningOptions = &IID_IOpcSigningOptions_Value;
 pub const IOpcSigningOptions = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSignatureId: *const fn(
+        GetSignatureId: *const fn (
             self: *const IOpcSigningOptions,
             signatureId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetSignatureId: *const fn(
+        SetSignatureId: *const fn (
             self: *const IOpcSigningOptions,
             signatureId: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetSignatureMethod: *const fn(
+        GetSignatureMethod: *const fn (
             self: *const IOpcSigningOptions,
             signatureMethod: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetSignatureMethod: *const fn(
+        SetSignatureMethod: *const fn (
             self: *const IOpcSigningOptions,
             signatureMethod: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetDefaultDigestMethod: *const fn(
+        GetDefaultDigestMethod: *const fn (
             self: *const IOpcSigningOptions,
             digestMethod: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetDefaultDigestMethod: *const fn(
+        SetDefaultDigestMethod: *const fn (
             self: *const IOpcSigningOptions,
             digestMethod: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetCertificateEmbeddingOption: *const fn(
+        GetCertificateEmbeddingOption: *const fn (
             self: *const IOpcSigningOptions,
             embeddingOption: ?*OPC_CERTIFICATE_EMBEDDING_OPTION,
         ) callconv(.winapi) HRESULT,
-        SetCertificateEmbeddingOption: *const fn(
+        SetCertificateEmbeddingOption: *const fn (
             self: *const IOpcSigningOptions,
             embeddingOption: OPC_CERTIFICATE_EMBEDDING_OPTION,
         ) callconv(.winapi) HRESULT,
-        GetTimeFormat: *const fn(
+        GetTimeFormat: *const fn (
             self: *const IOpcSigningOptions,
             timeFormat: ?*OPC_SIGNATURE_TIME_FORMAT,
         ) callconv(.winapi) HRESULT,
-        SetTimeFormat: *const fn(
+        SetTimeFormat: *const fn (
             self: *const IOpcSigningOptions,
             timeFormat: OPC_SIGNATURE_TIME_FORMAT,
         ) callconv(.winapi) HRESULT,
-        GetSignaturePartReferenceSet: *const fn(
+        GetSignaturePartReferenceSet: *const fn (
             self: *const IOpcSigningOptions,
             partReferenceSet: ?*?*IOpcSignaturePartReferenceSet,
         ) callconv(.winapi) HRESULT,
-        GetSignatureRelationshipReferenceSet: *const fn(
+        GetSignatureRelationshipReferenceSet: *const fn (
             self: *const IOpcSigningOptions,
             relationshipReferenceSet: ?*?*IOpcSignatureRelationshipReferenceSet,
         ) callconv(.winapi) HRESULT,
-        GetCustomObjectSet: *const fn(
+        GetCustomObjectSet: *const fn (
             self: *const IOpcSigningOptions,
             customObjectSet: ?*?*IOpcSignatureCustomObjectSet,
         ) callconv(.winapi) HRESULT,
-        GetCustomReferenceSet: *const fn(
+        GetCustomReferenceSet: *const fn (
             self: *const IOpcSigningOptions,
             customReferenceSet: ?*?*IOpcSignatureReferenceSet,
         ) callconv(.winapi) HRESULT,
-        GetCertificateSet: *const fn(
+        GetCertificateSet: *const fn (
             self: *const IOpcSigningOptions,
             certificateSet: ?*?*IOpcCertificateSet,
         ) callconv(.winapi) HRESULT,
-        GetSignaturePartName: *const fn(
+        GetSignaturePartName: *const fn (
             self: *const IOpcSigningOptions,
             signaturePartName: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        SetSignaturePartName: *const fn(
+        SetSignaturePartName: *const fn (
             self: *const IOpcSigningOptions,
             signaturePartName: ?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSignatureId(self: *const IOpcSigningOptions, signatureId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureId(self: *const IOpcSigningOptions, signatureId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSignatureId(self, signatureId);
     }
-    pub fn SetSignatureId(self: *const IOpcSigningOptions, signatureId: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetSignatureId(self: *const IOpcSigningOptions, signatureId: ?[*:0]const u16) HRESULT {
         return self.vtable.SetSignatureId(self, signatureId);
     }
-    pub fn GetSignatureMethod(self: *const IOpcSigningOptions, signatureMethod: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureMethod(self: *const IOpcSigningOptions, signatureMethod: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSignatureMethod(self, signatureMethod);
     }
-    pub fn SetSignatureMethod(self: *const IOpcSigningOptions, signatureMethod: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetSignatureMethod(self: *const IOpcSigningOptions, signatureMethod: ?[*:0]const u16) HRESULT {
         return self.vtable.SetSignatureMethod(self, signatureMethod);
     }
-    pub fn GetDefaultDigestMethod(self: *const IOpcSigningOptions, digestMethod: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultDigestMethod(self: *const IOpcSigningOptions, digestMethod: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDefaultDigestMethod(self, digestMethod);
     }
-    pub fn SetDefaultDigestMethod(self: *const IOpcSigningOptions, digestMethod: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetDefaultDigestMethod(self: *const IOpcSigningOptions, digestMethod: ?[*:0]const u16) HRESULT {
         return self.vtable.SetDefaultDigestMethod(self, digestMethod);
     }
-    pub fn GetCertificateEmbeddingOption(self: *const IOpcSigningOptions, embeddingOption: ?*OPC_CERTIFICATE_EMBEDDING_OPTION) callconv(.@"inline") HRESULT {
+    pub inline fn GetCertificateEmbeddingOption(self: *const IOpcSigningOptions, embeddingOption: ?*OPC_CERTIFICATE_EMBEDDING_OPTION) HRESULT {
         return self.vtable.GetCertificateEmbeddingOption(self, embeddingOption);
     }
-    pub fn SetCertificateEmbeddingOption(self: *const IOpcSigningOptions, embeddingOption: OPC_CERTIFICATE_EMBEDDING_OPTION) callconv(.@"inline") HRESULT {
+    pub inline fn SetCertificateEmbeddingOption(self: *const IOpcSigningOptions, embeddingOption: OPC_CERTIFICATE_EMBEDDING_OPTION) HRESULT {
         return self.vtable.SetCertificateEmbeddingOption(self, embeddingOption);
     }
-    pub fn GetTimeFormat(self: *const IOpcSigningOptions, timeFormat: ?*OPC_SIGNATURE_TIME_FORMAT) callconv(.@"inline") HRESULT {
+    pub inline fn GetTimeFormat(self: *const IOpcSigningOptions, timeFormat: ?*OPC_SIGNATURE_TIME_FORMAT) HRESULT {
         return self.vtable.GetTimeFormat(self, timeFormat);
     }
-    pub fn SetTimeFormat(self: *const IOpcSigningOptions, timeFormat: OPC_SIGNATURE_TIME_FORMAT) callconv(.@"inline") HRESULT {
+    pub inline fn SetTimeFormat(self: *const IOpcSigningOptions, timeFormat: OPC_SIGNATURE_TIME_FORMAT) HRESULT {
         return self.vtable.SetTimeFormat(self, timeFormat);
     }
-    pub fn GetSignaturePartReferenceSet(self: *const IOpcSigningOptions, partReferenceSet: ?*?*IOpcSignaturePartReferenceSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignaturePartReferenceSet(self: *const IOpcSigningOptions, partReferenceSet: ?*?*IOpcSignaturePartReferenceSet) HRESULT {
         return self.vtable.GetSignaturePartReferenceSet(self, partReferenceSet);
     }
-    pub fn GetSignatureRelationshipReferenceSet(self: *const IOpcSigningOptions, relationshipReferenceSet: ?*?*IOpcSignatureRelationshipReferenceSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignatureRelationshipReferenceSet(self: *const IOpcSigningOptions, relationshipReferenceSet: ?*?*IOpcSignatureRelationshipReferenceSet) HRESULT {
         return self.vtable.GetSignatureRelationshipReferenceSet(self, relationshipReferenceSet);
     }
-    pub fn GetCustomObjectSet(self: *const IOpcSigningOptions, customObjectSet: ?*?*IOpcSignatureCustomObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetCustomObjectSet(self: *const IOpcSigningOptions, customObjectSet: ?*?*IOpcSignatureCustomObjectSet) HRESULT {
         return self.vtable.GetCustomObjectSet(self, customObjectSet);
     }
-    pub fn GetCustomReferenceSet(self: *const IOpcSigningOptions, customReferenceSet: ?*?*IOpcSignatureReferenceSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetCustomReferenceSet(self: *const IOpcSigningOptions, customReferenceSet: ?*?*IOpcSignatureReferenceSet) HRESULT {
         return self.vtable.GetCustomReferenceSet(self, customReferenceSet);
     }
-    pub fn GetCertificateSet(self: *const IOpcSigningOptions, certificateSet: ?*?*IOpcCertificateSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetCertificateSet(self: *const IOpcSigningOptions, certificateSet: ?*?*IOpcCertificateSet) HRESULT {
         return self.vtable.GetCertificateSet(self, certificateSet);
     }
-    pub fn GetSignaturePartName(self: *const IOpcSigningOptions, signaturePartName: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetSignaturePartName(self: *const IOpcSigningOptions, signaturePartName: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.GetSignaturePartName(self, signaturePartName);
     }
-    pub fn SetSignaturePartName(self: *const IOpcSigningOptions, signaturePartName: ?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn SetSignaturePartName(self: *const IOpcSigningOptions, signaturePartName: ?*IOpcPartUri) HRESULT {
         return self.vtable.SetSignaturePartName(self, signaturePartName);
     }
 };
@@ -1544,16 +1552,16 @@ pub const IID_IOpcUri = &IID_IOpcUri_Value;
 pub const IOpcUri = extern union {
     pub const VTable = extern struct {
         base: IUri.VTable,
-        GetRelationshipsPartUri: *const fn(
+        GetRelationshipsPartUri: *const fn (
             self: *const IOpcUri,
             relationshipPartUri: ?*?*IOpcPartUri,
         ) callconv(.winapi) HRESULT,
-        GetRelativeUri: *const fn(
+        GetRelativeUri: *const fn (
             self: *const IOpcUri,
             targetPartUri: ?*IOpcPartUri,
             relativeUri: ?*?*IUri,
         ) callconv(.winapi) HRESULT,
-        CombinePartUri: *const fn(
+        CombinePartUri: *const fn (
             self: *const IOpcUri,
             relativeUri: ?*IUri,
             combinedUri: ?*?*IOpcPartUri,
@@ -1562,13 +1570,13 @@ pub const IOpcUri = extern union {
     vtable: *const VTable,
     IUri: IUri,
     IUnknown: IUnknown,
-    pub fn GetRelationshipsPartUri(self: *const IOpcUri, relationshipPartUri: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelationshipsPartUri(self: *const IOpcUri, relationshipPartUri: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.GetRelationshipsPartUri(self, relationshipPartUri);
     }
-    pub fn GetRelativeUri(self: *const IOpcUri, targetPartUri: ?*IOpcPartUri, relativeUri: ?*?*IUri) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelativeUri(self: *const IOpcUri, targetPartUri: ?*IOpcPartUri, relativeUri: ?*?*IUri) HRESULT {
         return self.vtable.GetRelativeUri(self, targetPartUri, relativeUri);
     }
-    pub fn CombinePartUri(self: *const IOpcUri, relativeUri: ?*IUri, combinedUri: ?*?*IOpcPartUri) callconv(.@"inline") HRESULT {
+    pub inline fn CombinePartUri(self: *const IOpcUri, relativeUri: ?*IUri, combinedUri: ?*?*IOpcPartUri) HRESULT {
         return self.vtable.CombinePartUri(self, relativeUri, combinedUri);
     }
 };
@@ -1604,7 +1612,7 @@ pub const OPC_COMPRESSION_MAXIMUM = OPC_COMPRESSION_OPTIONS.MAXIMUM;
 pub const OPC_COMPRESSION_FAST = OPC_COMPRESSION_OPTIONS.FAST;
 pub const OPC_COMPRESSION_SUPERFAST = OPC_COMPRESSION_OPTIONS.SUPERFAST;
 
-pub const OPC_READ_FLAGS = packed struct(u32) {
+pub const OPC_READ_FLAGS = bitpack struct(u32) {
     VALIDATE_ON_LOAD: u1 = 0,
     CACHE_ON_ACCESS: u1 = 0,
     _2: u1 = 0,
@@ -1638,7 +1646,7 @@ pub const OPC_READ_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const OPC_READ_DEFAULT = OPC_READ_FLAGS{ };
+pub const OPC_READ_DEFAULT = OPC_READ_FLAGS{};
 pub const OPC_VALIDATE_ON_LOAD = OPC_READ_FLAGS{ .VALIDATE_ON_LOAD = 1 };
 pub const OPC_CACHE_ON_ACCESS = OPC_READ_FLAGS{ .CACHE_ON_ACCESS = 1 };
 
@@ -1692,7 +1700,7 @@ pub const OPC_URI_TARGET_MODE = enum(i32) {
 pub const OPC_URI_TARGET_MODE_INTERNAL = OPC_URI_TARGET_MODE.INTERNAL;
 pub const OPC_URI_TARGET_MODE_EXTERNAL = OPC_URI_TARGET_MODE.EXTERNAL;
 
-pub const OPC_WRITE_FLAGS = packed struct(u32) {
+pub const OPC_WRITE_FLAGS = bitpack struct(u32) {
     FORCE_ZIP32: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1726,29 +1734,20 @@ pub const OPC_WRITE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const OPC_WRITE_DEFAULT = OPC_WRITE_FLAGS{ };
+pub const OPC_WRITE_DEFAULT = OPC_WRITE_FLAGS{};
 pub const OPC_WRITE_FORCE_ZIP32 = OPC_WRITE_FLAGS{ .FORCE_ZIP32 = 1 };
 
 const CLSID_OpcFactory_Value = Guid.initString("6b2d6ba0-9f3e-4f27-920b-313cc426a39e");
 pub const CLSID_OpcFactory = &CLSID_OpcFactory_Value;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (8)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
-const CERT_CONTEXT = @import("../../security/cryptography.zig").CERT_CONTEXT;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const IStream = @import("../../system/com.zig").IStream;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const IUri = @import("../../system/com.zig").IUri;
-const SECURITY_ATTRIBUTES = @import("../../security.zig").SECURITY_ATTRIBUTES;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

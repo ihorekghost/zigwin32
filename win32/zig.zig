@@ -110,7 +110,7 @@ pub const PropertyKey = extern struct {
     }
 };
 
-pub const HRESULT = packed struct (u32) {
+pub const HRESULT = bitpack struct (u32) {
     code: u16,
     facility: u11,
     x: u1,
@@ -140,7 +140,7 @@ pub const HRESULT = packed struct (u32) {
     pub const S_OK: HRESULT = .fromInt(0);
 };
 
-pub const COLORREF = packed struct(u32) {
+pub const COLORREF = bitpack struct(u32) {
     r: u8,
     g: u8,
     b: u8,
@@ -470,7 +470,7 @@ fn typedConst2(comptime ReturnType: type, comptime SwitchType: type, comptime va
             else => @compileError(value_type_error),
         },
         .@"struct" => |struct_info| {
-            if (struct_info.layout != .@"packed") @compileError(target_type_error);
+            if (struct_info.layout != .@"bitpack") @compileError(target_type_error);
             return @bitCast(value);
         },
         else => @compileError(target_type_error),

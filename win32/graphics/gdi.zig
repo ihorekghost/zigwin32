@@ -2,6 +2,17 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (838)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const HWND = @import("../foundation.zig").HWND;
+const POINT = @import("../foundation.zig").POINT;
+const POINTL = @import("../foundation.zig").POINTL;
+const POINTS = @import("../foundation.zig").POINTS;
+const RECT = @import("../foundation.zig").RECT;
+const RECTL = @import("../foundation.zig").RECTL;
+const SIZE = @import("../foundation.zig").SIZE;
+const COLORREF = @import("../zig.zig").COLORREF;
+
 pub const ABORTDOC = @as(u32, 2);
 pub const ABSOLUTE = @as(u32, 1);
 pub const AC_SRC_ALPHA = @as(u32, 1);
@@ -1045,7 +1056,7 @@ pub const BS_PATTERN8X8 = BRUSH_STYLE.PATTERN8X8;
 pub const BS_DIBPATTERN8X8 = BRUSH_STYLE.DIBPATTERN8X8;
 pub const BS_MONOPATTERN = BRUSH_STYLE.MONOPATTERN;
 
-pub const CDS_TYPE = packed struct(u32) {
+pub const CDS_TYPE = bitpack struct(u32) {
     UPDATEREGISTRY: u1 = 0,
     TEST: u1 = 0,
     FULLSCREEN: u1 = 0,
@@ -1091,15 +1102,15 @@ pub const CDS_ENABLE_UNSAFE_MODES = CDS_TYPE{ .ENABLE_UNSAFE_MODES = 1 };
 pub const CDS_DISABLE_UNSAFE_MODES = CDS_TYPE{ .DISABLE_UNSAFE_MODES = 1 };
 pub const CDS_RESET_EX = CDS_TYPE{ .RESET_EX = 1 };
 
-pub const CFP_ALLOCPROC = *const fn(
+pub const CFP_ALLOCPROC = *const fn (
     param0: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const CFP_FREEPROC = *const fn(
+pub const CFP_FREEPROC = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const CFP_REALLOCPROC = *const fn(
+pub const CFP_REALLOCPROC = *const fn (
     param0: ?*anyopaque,
     param1: usize,
 ) callconv(.winapi) ?*anyopaque;
@@ -1161,7 +1172,7 @@ pub const WINDING = CREATE_POLYGON_RGN_MODE.WINDING;
 //      in Zig so for now I'm just defining it as an alias
 pub const CreatedHDC = HDC;
 
-pub const DC_LAYOUT = packed struct(u32) {
+pub const DC_LAYOUT = bitpack struct(u32) {
     RTL: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1247,7 +1258,7 @@ pub const DMDUP_SIMPLEX = DEVMODE_DUPLEX.SIMPLEX;
 pub const DMDUP_VERTICAL = DEVMODE_DUPLEX.VERTICAL;
 pub const DMDUP_HORIZONTAL = DEVMODE_DUPLEX.HORIZONTAL;
 
-pub const DEVMODE_FIELD_FLAGS = packed struct(u32) {
+pub const DEVMODE_FIELD_FLAGS = bitpack struct(u32) {
     ORIENTATION: u1 = 0,
     PAPERSIZE: u1 = 0,
     PAPERLENGTH: u1 = 0,
@@ -1456,7 +1467,7 @@ pub const DFC_SCROLL = DFC_TYPE.SCROLL;
 pub const DFC_BUTTON = DFC_TYPE.BUTTON;
 pub const DFC_POPUPMENU = DFC_TYPE.POPUPMENU;
 
-pub const DFCS_STATE = packed struct(u32) {
+pub const DFCS_STATE = bitpack struct(u32) {
     CAPTIONMIN: u1 = 0,
     CAPTIONMAX: u1 = 0,
     CAPTIONHELP: u1 = 0,
@@ -1500,7 +1511,7 @@ pub const DFCS_STATE = packed struct(u32) {
     // BUTTON3STATE (bit index 3) conflicts with SCROLLSIZEGRIP
     // BUTTONPUSH (bit index 4) conflicts with SCROLLSIZEGRIPRIGHT
 };
-pub const DFCS_CAPTIONCLOSE = DFCS_STATE{ };
+pub const DFCS_CAPTIONCLOSE = DFCS_STATE{};
 pub const DFCS_CAPTIONMIN = DFCS_STATE{ .CAPTIONMIN = 1 };
 pub const DFCS_CAPTIONMAX = DFCS_STATE{ .CAPTIONMAX = 1 };
 pub const DFCS_CAPTIONRESTORE = DFCS_STATE{
@@ -1508,11 +1519,11 @@ pub const DFCS_CAPTIONRESTORE = DFCS_STATE{
     .CAPTIONMAX = 1,
 };
 pub const DFCS_CAPTIONHELP = DFCS_STATE{ .CAPTIONHELP = 1 };
-pub const DFCS_MENUARROW = DFCS_STATE{ };
+pub const DFCS_MENUARROW = DFCS_STATE{};
 pub const DFCS_MENUCHECK = DFCS_STATE{ .CAPTIONMIN = 1 };
 pub const DFCS_MENUBULLET = DFCS_STATE{ .CAPTIONMAX = 1 };
 pub const DFCS_MENUARROWRIGHT = DFCS_STATE{ .CAPTIONHELP = 1 };
-pub const DFCS_SCROLLUP = DFCS_STATE{ };
+pub const DFCS_SCROLLUP = DFCS_STATE{};
 pub const DFCS_SCROLLDOWN = DFCS_STATE{ .CAPTIONMIN = 1 };
 pub const DFCS_SCROLLLEFT = DFCS_STATE{ .CAPTIONMAX = 1 };
 pub const DFCS_SCROLLRIGHT = DFCS_STATE{
@@ -1525,7 +1536,7 @@ pub const DFCS_SCROLLCOMBOBOX = DFCS_STATE{
 };
 pub const DFCS_SCROLLSIZEGRIP = DFCS_STATE{ .SCROLLSIZEGRIP = 1 };
 pub const DFCS_SCROLLSIZEGRIPRIGHT = DFCS_STATE{ .SCROLLSIZEGRIPRIGHT = 1 };
-pub const DFCS_BUTTONCHECK = DFCS_STATE{ };
+pub const DFCS_BUTTONCHECK = DFCS_STATE{};
 pub const DFCS_BUTTONRADIOIMAGE = DFCS_STATE{ .CAPTIONMIN = 1 };
 pub const DFCS_BUTTONRADIOMASK = DFCS_STATE{ .CAPTIONMAX = 1 };
 pub const DFCS_BUTTONRADIO = DFCS_STATE{ .CAPTIONHELP = 1 };
@@ -1607,7 +1618,7 @@ pub const DISPLAYCONFIG_COLOR_ENCODING_YCBCR420 = DISPLAYCONFIG_COLOR_ENCODING.Y
 pub const DISPLAYCONFIG_COLOR_ENCODING_INTENSITY = DISPLAYCONFIG_COLOR_ENCODING.INTENSITY;
 pub const DISPLAYCONFIG_COLOR_ENCODING_FORCE_UINT32 = DISPLAYCONFIG_COLOR_ENCODING.FORCE_UINT32;
 
-pub const DRAW_CAPTION_FLAGS = packed struct(u32) {
+pub const DRAW_CAPTION_FLAGS = bitpack struct(u32) {
     ACTIVE: u1 = 0,
     SMALLCAP: u1 = 0,
     ICON: u1 = 0,
@@ -1649,7 +1660,7 @@ pub const DC_INBUTTON = DRAW_CAPTION_FLAGS{ .INBUTTON = 1 };
 pub const DC_SMALLCAP = DRAW_CAPTION_FLAGS{ .SMALLCAP = 1 };
 pub const DC_TEXT = DRAW_CAPTION_FLAGS{ .TEXT = 1 };
 
-pub const DRAW_EDGE_FLAGS = packed struct(u32) {
+pub const DRAW_EDGE_FLAGS = bitpack struct(u32) {
     LEFT: u1 = 0,
     TOP: u1 = 0,
     RIGHT: u1 = 0,
@@ -1736,7 +1747,7 @@ pub const BF_TOPRIGHT = DRAW_EDGE_FLAGS{
     .RIGHT = 1,
 };
 
-pub const DRAW_TEXT_FORMAT = packed struct(u32) {
+pub const DRAW_TEXT_FORMAT = bitpack struct(u32) {
     CENTER: u1 = 0,
     RIGHT: u1 = 0,
     VCENTER: u1 = 0,
@@ -1779,7 +1790,7 @@ pub const DT_EXPANDTABS = DRAW_TEXT_FORMAT{ .EXPANDTABS = 1 };
 pub const DT_EXTERNALLEADING = DRAW_TEXT_FORMAT{ .EXTERNALLEADING = 1 };
 pub const DT_HIDEPREFIX = DRAW_TEXT_FORMAT{ .HIDEPREFIX = 1 };
 pub const DT_INTERNAL = DRAW_TEXT_FORMAT{ .INTERNAL = 1 };
-pub const DT_LEFT = DRAW_TEXT_FORMAT{ };
+pub const DT_LEFT = DRAW_TEXT_FORMAT{};
 pub const DT_MODIFYSTRING = DRAW_TEXT_FORMAT{ .MODIFYSTRING = 1 };
 pub const DT_NOCLIP = DRAW_TEXT_FORMAT{ .NOCLIP = 1 };
 pub const DT_NOFULLWIDTHCHARBREAK = DRAW_TEXT_FORMAT{ .NOFULLWIDTHCHARBREAK = 1 };
@@ -1790,12 +1801,12 @@ pub const DT_RIGHT = DRAW_TEXT_FORMAT{ .RIGHT = 1 };
 pub const DT_RTLREADING = DRAW_TEXT_FORMAT{ .RTLREADING = 1 };
 pub const DT_SINGLELINE = DRAW_TEXT_FORMAT{ .SINGLELINE = 1 };
 pub const DT_TABSTOP = DRAW_TEXT_FORMAT{ .TABSTOP = 1 };
-pub const DT_TOP = DRAW_TEXT_FORMAT{ };
+pub const DT_TOP = DRAW_TEXT_FORMAT{};
 pub const DT_VCENTER = DRAW_TEXT_FORMAT{ .VCENTER = 1 };
 pub const DT_WORDBREAK = DRAW_TEXT_FORMAT{ .WORDBREAK = 1 };
 pub const DT_WORD_ELLIPSIS = DRAW_TEXT_FORMAT{ .WORD_ELLIPSIS = 1 };
 
-pub const DRAWEDGE_FLAGS = packed struct(u32) {
+pub const DRAWEDGE_FLAGS = bitpack struct(u32) {
     BDR_RAISEDOUTER: u1 = 0,
     BDR_SUNKENOUTER: u1 = 0,
     BDR_RAISEDINNER: u1 = 0,
@@ -1866,7 +1877,7 @@ pub const EDGE_BUMP = DRAWEDGE_FLAGS{
     .BDR_SUNKENINNER = 1,
 };
 
-pub const DRAWSTATE_FLAGS = packed struct(u32) {
+pub const DRAWSTATE_FLAGS = bitpack struct(u32) {
     T_TEXT: u1 = 0,
     T_PREFIXTEXT: u1 = 0,
     T_BITMAP: u1 = 0,
@@ -1900,7 +1911,7 @@ pub const DRAWSTATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DST_COMPLEX = DRAWSTATE_FLAGS{ };
+pub const DST_COMPLEX = DRAWSTATE_FLAGS{};
 pub const DST_TEXT = DRAWSTATE_FLAGS{ .T_TEXT = 1 };
 pub const DST_PREFIXTEXT = DRAWSTATE_FLAGS{ .T_PREFIXTEXT = 1 };
 pub const DST_ICON = DRAWSTATE_FLAGS{
@@ -1908,7 +1919,7 @@ pub const DST_ICON = DRAWSTATE_FLAGS{
     .T_PREFIXTEXT = 1,
 };
 pub const DST_BITMAP = DRAWSTATE_FLAGS{ .T_BITMAP = 1 };
-pub const DSS_NORMAL = DRAWSTATE_FLAGS{ };
+pub const DSS_NORMAL = DRAWSTATE_FLAGS{};
 pub const DSS_UNION = DRAWSTATE_FLAGS{ .S_UNION = 1 };
 pub const DSS_DISABLED = DRAWSTATE_FLAGS{ .S_DISABLED = 1 };
 pub const DSS_MONO = DRAWSTATE_FLAGS{ .S_MONO = 1 };
@@ -1916,7 +1927,7 @@ pub const DSS_HIDEPREFIX = DRAWSTATE_FLAGS{ .S_HIDEPREFIX = 1 };
 pub const DSS_PREFIXONLY = DRAWSTATE_FLAGS{ .S_PREFIXONLY = 1 };
 pub const DSS_RIGHT = DRAWSTATE_FLAGS{ .S_RIGHT = 1 };
 
-pub const DRAWSTATEPROC = *const fn(
+pub const DRAWSTATEPROC = *const fn (
     hdc: ?HDC,
     lData: LPARAM,
     wData: WPARAM,
@@ -2796,7 +2807,7 @@ pub const ENHMETARECORD = extern struct {
     dParm: [1]u32,
 };
 
-pub const ENHMFENUMPROC = *const fn(
+pub const ENHMFENUMPROC = *const fn (
     hdc: ?HDC,
     lpht: [*]HANDLETABLE,
     lpmr: ?*const ENHMETARECORD,
@@ -2804,7 +2815,7 @@ pub const ENHMFENUMPROC = *const fn(
     data: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const ENUM_DISPLAY_SETTINGS_FLAGS = packed struct(u32) {
+pub const ENUM_DISPLAY_SETTINGS_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     AWMODE: u1 = 0,
     OTATEDMODE: u1 = 0,
@@ -2884,7 +2895,7 @@ pub const ENUMLOGFONTW = extern struct {
     elfStyle: [32]u16,
 };
 
-pub const ETO_OPTIONS = packed struct(u32) {
+pub const ETO_OPTIONS = bitpack struct(u32) {
     _0: u1 = 0,
     OPAQUE: u1 = 0,
     CLIPPED: u1 = 0,
@@ -3029,7 +3040,7 @@ pub const RUSSIAN_CHARSET = FONT_CHARSET.RUSSIAN_CHARSET;
 pub const MAC_CHARSET = FONT_CHARSET.MAC_CHARSET;
 pub const BALTIC_CHARSET = FONT_CHARSET.BALTIC_CHARSET;
 
-pub const FONT_CLIP_PRECISION = packed struct(u8) {
+pub const FONT_CLIP_PRECISION = bitpack struct(u8) {
     CHARACTER_PRECIS: u1 = 0,
     STROKE_PRECIS: u1 = 0,
     _2: u1 = 0,
@@ -3040,7 +3051,7 @@ pub const FONT_CLIP_PRECISION = packed struct(u8) {
     EMBEDDED: u1 = 0,
     // DFA_OVERRIDE (bit index 6) conflicts with DFA_DISABLE
 };
-pub const CLIP_DEFAULT_PRECIS = FONT_CLIP_PRECISION{ };
+pub const CLIP_DEFAULT_PRECIS = FONT_CLIP_PRECISION{};
 pub const CLIP_CHARACTER_PRECIS = FONT_CLIP_PRECISION{ .CHARACTER_PRECIS = 1 };
 pub const CLIP_STROKE_PRECIS = FONT_CLIP_PRECISION{ .STROKE_PRECIS = 1 };
 pub const CLIP_MASK = FONT_CLIP_PRECISION{
@@ -3172,14 +3183,14 @@ pub const FW_DEMIBOLD = FONT_WEIGHT.SEMIBOLD;
 pub const FW_ULTRABOLD = FONT_WEIGHT.EXTRABOLD;
 pub const FW_BLACK = FONT_WEIGHT.HEAVY;
 
-pub const FONTENUMPROCA = *const fn(
+pub const FONTENUMPROCA = *const fn (
     param0: ?*const LOGFONTA,
     param1: ?*const TEXTMETRICA,
     param2: u32,
     param3: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const FONTENUMPROCW = *const fn(
+pub const FONTENUMPROCW = *const fn (
     param0: ?*const LOGFONTW,
     param1: ?*const TEXTMETRICW,
     param2: u32,
@@ -3221,7 +3232,7 @@ pub const NULLREGION = GDI_REGION_TYPE.NULLREGION;
 pub const SIMPLEREGION = GDI_REGION_TYPE.SIMPLEREGION;
 pub const COMPLEXREGION = GDI_REGION_TYPE.COMPLEXREGION;
 
-pub const GET_CHARACTER_PLACEMENT_FLAGS = packed struct(u32) {
+pub const GET_CHARACTER_PLACEMENT_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     REORDER: u1 = 0,
     _2: u1 = 0,
@@ -3271,7 +3282,7 @@ pub const GCP_REORDER = GET_CHARACTER_PLACEMENT_FLAGS{ .REORDER = 1 };
 pub const GCP_SYMSWAPOFF = GET_CHARACTER_PLACEMENT_FLAGS{ .SYMSWAPOFF = 1 };
 pub const GCP_USEKERNING = GET_CHARACTER_PLACEMENT_FLAGS{ .USEKERNING = 1 };
 
-pub const GET_DCX_FLAGS = packed struct(u32) {
+pub const GET_DCX_FLAGS = bitpack struct(u32) {
     WINDOW: u1 = 0,
     CACHE: u1 = 0,
     NORESETATTRS: u1 = 0,
@@ -3480,7 +3491,7 @@ pub const GLYPHSET = extern struct {
     ranges: [1]WCRANGE,
 };
 
-pub const GOBJENUMPROC = *const fn(
+pub const GOBJENUMPROC = *const fn (
     param0: ?*anyopaque,
     param1: LPARAM,
 ) callconv(.winapi) i32;
@@ -3512,7 +3523,7 @@ pub const GRAPHICS_MODE = enum(u32) {
 pub const GM_COMPATIBLE = GRAPHICS_MODE.COMPATIBLE;
 pub const GM_ADVANCED = GRAPHICS_MODE.ADVANCED;
 
-pub const GRAYSTRINGPROC = *const fn(
+pub const GRAYSTRINGPROC = *const fn (
     param0: ?HDC,
     param1: LPARAM,
     param2: i32,
@@ -3553,7 +3564,7 @@ pub const HBRUSH = HGDIOBJ;
 
 // TODO: this type has a FreeFunc 'ReleaseDC', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDC = *opaque{};
+pub const HDC = *opaque {};
 
 pub const HDC_MAP_MODE = enum(u32) {
     ANISOTROPIC = 8,
@@ -3584,7 +3595,7 @@ pub const HdcMetdataFileHandle = isize;
 
 // TODO: this type has a FreeFunc 'DeleteEnhMetaFile', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HENHMETAFILE = *opaque{};
+pub const HENHMETAFILE = *opaque {};
 
 // TODO: this type has a FreeFunc 'DeleteObject', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
@@ -3594,14 +3605,14 @@ pub const HENHMETAFILE = *opaque{};
 pub const HFONT = HGDIOBJ;
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HGDIOBJ = *opaque{};
+pub const HGDIOBJ = *opaque {};
 
 // TODO: this type has a FreeFunc 'DeleteMetaFile', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HMETAFILE = *opaque{};
+pub const HMETAFILE = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HMONITOR = *opaque{};
+pub const HMONITOR = *opaque {};
 
 // TODO: this type has a FreeFunc 'DeleteObject', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
@@ -3630,7 +3641,7 @@ pub const KERNINGPAIR = extern struct {
     iKernAmount: i32,
 };
 
-pub const LINEDDAPROC = *const fn(
+pub const LINEDDAPROC = *const fn (
     param0: i32,
     param1: i32,
     param2: LPARAM,
@@ -3694,7 +3705,7 @@ pub const LOGPEN = extern struct {
     lopnColor: COLORREF,
 };
 
-pub const LPFNDEVCAPS = *const fn(
+pub const LPFNDEVCAPS = *const fn (
     param0: ?[*:0]u8,
     param1: ?[*:0]u8,
     param2: u32,
@@ -3702,7 +3713,7 @@ pub const LPFNDEVCAPS = *const fn(
     param4: ?*DEVMODEA,
 ) callconv(.winapi) u32;
 
-pub const LPFNDEVMODE = *const fn(
+pub const LPFNDEVMODE = *const fn (
     param0: ?HWND,
     param1: ?HINSTANCE,
     param2: ?*DEVMODEA,
@@ -3736,7 +3747,7 @@ pub const METARECORD = extern struct {
     rdParm: [1]u16,
 };
 
-pub const MFENUMPROC = *const fn(
+pub const MFENUMPROC = *const fn (
     hdc: ?HDC,
     lpht: [*]HANDLETABLE,
     lpMR: ?*METARECORD,
@@ -3762,7 +3773,7 @@ pub const MONITOR_DEFAULTTONEAREST = MONITOR_FROM_FLAGS.NEAREST;
 pub const MONITOR_DEFAULTTONULL = MONITOR_FROM_FLAGS.NULL;
 pub const MONITOR_DEFAULTTOPRIMARY = MONITOR_FROM_FLAGS.PRIMARY;
 
-pub const MONITORENUMPROC = *const fn(
+pub const MONITORENUMPROC = *const fn (
     param0: ?HMONITOR,
     param1: ?HDC,
     param2: ?*RECT,
@@ -4242,7 +4253,7 @@ pub const PELARRAY = extern struct {
     paRGBs: u8,
 };
 
-pub const PEN_STYLE = packed struct(u32) {
+pub const PEN_STYLE = bitpack struct(u32) {
     DASH: u1 = 0,
     DOT: u1 = 0,
     DASHDOTDOT: u1 = 0,
@@ -4277,8 +4288,8 @@ pub const PEN_STYLE = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const PS_GEOMETRIC = PEN_STYLE{ .GEOMETRIC = 1 };
-pub const PS_COSMETIC = PEN_STYLE{ };
-pub const PS_SOLID = PEN_STYLE{ };
+pub const PS_COSMETIC = PEN_STYLE{};
+pub const PS_SOLID = PEN_STYLE{};
 pub const PS_DASH = PEN_STYLE{ .DASH = 1 };
 pub const PS_DOT = PEN_STYLE{ .DOT = 1 };
 pub const PS_DASHDOT = PEN_STYLE{
@@ -4306,7 +4317,7 @@ pub const PS_STYLE_MASK = PEN_STYLE{
     .DASHDOTDOT = 1,
     .ALTERNATE = 1,
 };
-pub const PS_ENDCAP_ROUND = PEN_STYLE{ };
+pub const PS_ENDCAP_ROUND = PEN_STYLE{};
 pub const PS_ENDCAP_SQUARE = PEN_STYLE{ .ENDCAP_SQUARE = 1 };
 pub const PS_ENDCAP_FLAT = PEN_STYLE{ .ENDCAP_FLAT = 1 };
 pub const PS_ENDCAP_MASK = PEN_STYLE{
@@ -4315,7 +4326,7 @@ pub const PS_ENDCAP_MASK = PEN_STYLE{
     ._10 = 1,
     ._11 = 1,
 };
-pub const PS_JOIN_ROUND = PEN_STYLE{ };
+pub const PS_JOIN_ROUND = PEN_STYLE{};
 pub const PS_JOIN_BEVEL = PEN_STYLE{ .JOIN_BEVEL = 1 };
 pub const PS_JOIN_MITER = PEN_STYLE{ .JOIN_MITER = 1 };
 pub const PS_JOIN_MASK = PEN_STYLE{
@@ -4399,13 +4410,13 @@ pub const RASTERIZER_STATUS = extern struct {
     nLanguageID: i16,
 };
 
-pub const READEMBEDPROC = *const fn(
+pub const READEMBEDPROC = *const fn (
     param0: ?*anyopaque,
     param1: ?*anyopaque,
     param2: u32,
 ) callconv(.winapi) u32;
 
-pub const REDRAW_WINDOW_FLAGS = packed struct(u32) {
+pub const REDRAW_WINDOW_FLAGS = bitpack struct(u32) {
     INVALIDATE: u1 = 0,
     INTERNALPAINT: u1 = 0,
     ERASE: u1 = 0,
@@ -4495,7 +4506,7 @@ pub const RGNDATAHEADER = extern struct {
     rcBound: RECT,
 };
 
-pub const ROP_CODE = packed struct(u32) {
+pub const ROP_CODE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -4779,7 +4790,7 @@ pub const SYSPAL_NOSTATIC = SYSTEM_PALETTE_USE.NOSTATIC;
 pub const SYSPAL_NOSTATIC256 = SYSTEM_PALETTE_USE.NOSTATIC256;
 pub const SYSPAL_STATIC = SYSTEM_PALETTE_USE.STATIC;
 
-pub const TEXT_ALIGN_OPTIONS = packed struct(u32) {
+pub const TEXT_ALIGN_OPTIONS = bitpack struct(u32) {
     TA_UPDATECP: u1 = 0,
     TA_RIGHT: u1 = 0,
     _2: u1 = 0,
@@ -4815,15 +4826,15 @@ pub const TEXT_ALIGN_OPTIONS = packed struct(u32) {
     // VTA_LEFT (bit index 3) conflicts with TA_BOTTOM
     // VTA_BOTTOM (bit index 1) conflicts with TA_RIGHT
 };
-pub const TA_NOUPDATECP = TEXT_ALIGN_OPTIONS{ };
+pub const TA_NOUPDATECP = TEXT_ALIGN_OPTIONS{};
 pub const TA_UPDATECP = TEXT_ALIGN_OPTIONS{ .TA_UPDATECP = 1 };
-pub const TA_LEFT = TEXT_ALIGN_OPTIONS{ };
+pub const TA_LEFT = TEXT_ALIGN_OPTIONS{};
 pub const TA_RIGHT = TEXT_ALIGN_OPTIONS{ .TA_RIGHT = 1 };
 pub const TA_CENTER = TEXT_ALIGN_OPTIONS{
     .TA_RIGHT = 1,
     ._2 = 1,
 };
-pub const TA_TOP = TEXT_ALIGN_OPTIONS{ };
+pub const TA_TOP = TEXT_ALIGN_OPTIONS{};
 pub const TA_BOTTOM = TEXT_ALIGN_OPTIONS{ .TA_BOTTOM = 1 };
 pub const TA_BASELINE = TEXT_ALIGN_OPTIONS{
     .TA_BOTTOM = 1,
@@ -4843,13 +4854,13 @@ pub const VTA_BASELINE = TEXT_ALIGN_OPTIONS{
     ._4 = 1,
 };
 pub const VTA_LEFT = TEXT_ALIGN_OPTIONS{ .TA_BOTTOM = 1 };
-pub const VTA_RIGHT = TEXT_ALIGN_OPTIONS{ };
+pub const VTA_RIGHT = TEXT_ALIGN_OPTIONS{};
 pub const VTA_CENTER = TEXT_ALIGN_OPTIONS{
     .TA_RIGHT = 1,
     ._2 = 1,
 };
 pub const VTA_BOTTOM = TEXT_ALIGN_OPTIONS{ .TA_RIGHT = 1 };
-pub const VTA_TOP = TEXT_ALIGN_OPTIONS{ };
+pub const VTA_TOP = TEXT_ALIGN_OPTIONS{};
 
 pub const TEXTMETRICA = extern struct {
     tmHeight: i32,
@@ -4897,7 +4908,7 @@ pub const TEXTMETRICW = extern struct {
     tmCharSet: u8,
 };
 
-pub const TMPF_FLAGS = packed struct(u8) {
+pub const TMPF_FLAGS = bitpack struct(u8) {
     FIXED_PITCH: u1 = 0,
     VECTOR: u1 = 0,
     TRUETYPE: u1 = 0,
@@ -4921,7 +4932,7 @@ pub const TRIVERTEX = extern struct {
     Alpha: u16,
 };
 
-pub const TTEMBED_FLAGS = packed struct(u32) {
+pub const TTEMBED_FLAGS = bitpack struct(u32) {
     SUBSET: u1 = 0,
     _1: u1 = 0,
     TTCOMPRESSED: u1 = 0,
@@ -4956,7 +4967,7 @@ pub const TTEMBED_FLAGS = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const TTEMBED_EMBEDEUDC = TTEMBED_FLAGS{ .EMBEDEUDC = 1 };
-pub const TTEMBED_RAW = TTEMBED_FLAGS{ };
+pub const TTEMBED_RAW = TTEMBED_FLAGS{};
 pub const TTEMBED_SUBSET = TTEMBED_FLAGS{ .SUBSET = 1 };
 pub const TTEMBED_TTCOMPRESSED = TTEMBED_FLAGS{ .TTCOMPRESSED = 1 };
 
@@ -4966,7 +4977,7 @@ pub const TTEMBEDINFO = extern struct {
     pusRootStr: ?*u16,
 };
 
-pub const TTLOAD_EMBEDDED_FONT_STATUS = packed struct(u32) {
+pub const TTLOAD_EMBEDDED_FONT_STATUS = bitpack struct(u32) {
     SUBSETTED: u1 = 0,
     IN_SYSSTARTUP: u1 = 0,
     _2: u1 = 0,
@@ -5051,7 +5062,7 @@ pub const WGLSWAP = extern struct {
     uiFlags: u32,
 };
 
-pub const WRITEEMBEDPROC = *const fn(
+pub const WRITEEMBEDPROC = *const fn (
     param0: ?*anyopaque,
     param1: ?*const anyopaque,
     param2: u32,
@@ -5066,46 +5077,67 @@ pub const XFORM = extern struct {
     eDy: f32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (13)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const COLORREF = @import("../zig.zig").COLORREF;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HWND = @import("../foundation.zig").HWND;
+
 const LPARAM = isize;
-const POINT = @import("../foundation.zig").POINT;
-const POINTL = @import("../foundation.zig").POINTL;
-const POINTS = @import("../foundation.zig").POINTS;
-const RECT = @import("../foundation.zig").RECT;
-const RECTL = @import("../foundation.zig").RECTL;
-const SIZE = @import("../foundation.zig").SIZE;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CFP_ALLOCPROC")) { _ = CFP_ALLOCPROC; }
-    if (@hasDecl(@This(), "CFP_FREEPROC")) { _ = CFP_FREEPROC; }
-    if (@hasDecl(@This(), "CFP_REALLOCPROC")) { _ = CFP_REALLOCPROC; }
-    if (@hasDecl(@This(), "DRAWSTATEPROC")) { _ = DRAWSTATEPROC; }
-    if (@hasDecl(@This(), "ENHMFENUMPROC")) { _ = ENHMFENUMPROC; }
-    if (@hasDecl(@This(), "FONTENUMPROCA")) { _ = FONTENUMPROCA; }
-    if (@hasDecl(@This(), "FONTENUMPROCW")) { _ = FONTENUMPROCW; }
-    if (@hasDecl(@This(), "GOBJENUMPROC")) { _ = GOBJENUMPROC; }
-    if (@hasDecl(@This(), "GRAYSTRINGPROC")) { _ = GRAYSTRINGPROC; }
-    if (@hasDecl(@This(), "LINEDDAPROC")) { _ = LINEDDAPROC; }
-    if (@hasDecl(@This(), "LPFNDEVCAPS")) { _ = LPFNDEVCAPS; }
-    if (@hasDecl(@This(), "LPFNDEVMODE")) { _ = LPFNDEVMODE; }
-    if (@hasDecl(@This(), "MFENUMPROC")) { _ = MFENUMPROC; }
-    if (@hasDecl(@This(), "MONITORENUMPROC")) { _ = MONITORENUMPROC; }
-    if (@hasDecl(@This(), "READEMBEDPROC")) { _ = READEMBEDPROC; }
-    if (@hasDecl(@This(), "WRITEEMBEDPROC")) { _ = WRITEEMBEDPROC; }
+    if (@hasDecl(@This(), "CFP_ALLOCPROC")) {
+        _ = CFP_ALLOCPROC;
+    }
+    if (@hasDecl(@This(), "CFP_FREEPROC")) {
+        _ = CFP_FREEPROC;
+    }
+    if (@hasDecl(@This(), "CFP_REALLOCPROC")) {
+        _ = CFP_REALLOCPROC;
+    }
+    if (@hasDecl(@This(), "DRAWSTATEPROC")) {
+        _ = DRAWSTATEPROC;
+    }
+    if (@hasDecl(@This(), "ENHMFENUMPROC")) {
+        _ = ENHMFENUMPROC;
+    }
+    if (@hasDecl(@This(), "FONTENUMPROCA")) {
+        _ = FONTENUMPROCA;
+    }
+    if (@hasDecl(@This(), "FONTENUMPROCW")) {
+        _ = FONTENUMPROCW;
+    }
+    if (@hasDecl(@This(), "GOBJENUMPROC")) {
+        _ = GOBJENUMPROC;
+    }
+    if (@hasDecl(@This(), "GRAYSTRINGPROC")) {
+        _ = GRAYSTRINGPROC;
+    }
+    if (@hasDecl(@This(), "LINEDDAPROC")) {
+        _ = LINEDDAPROC;
+    }
+    if (@hasDecl(@This(), "LPFNDEVCAPS")) {
+        _ = LPFNDEVCAPS;
+    }
+    if (@hasDecl(@This(), "LPFNDEVMODE")) {
+        _ = LPFNDEVMODE;
+    }
+    if (@hasDecl(@This(), "MFENUMPROC")) {
+        _ = MFENUMPROC;
+    }
+    if (@hasDecl(@This(), "MONITORENUMPROC")) {
+        _ = MONITORENUMPROC;
+    }
+    if (@hasDecl(@This(), "READEMBEDPROC")) {
+        _ = READEMBEDPROC;
+    }
+    if (@hasDecl(@This(), "WRITEEMBEDPROC")) {
+        _ = WRITEEMBEDPROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

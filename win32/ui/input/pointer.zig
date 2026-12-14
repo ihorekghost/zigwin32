@@ -6,6 +6,12 @@
 //--------------------------------------------------------------------------------
 // Section: Types (8)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../../foundation.zig").HANDLE;
+const HWND = @import("../../foundation.zig").HWND;
+const POINT = @import("../../foundation.zig").POINT;
+const RECT = @import("../../foundation.zig").RECT;
+const POINTER_INPUT_TYPE = @import("../../ui/windows_and_messaging.zig").POINTER_INPUT_TYPE;
+
 pub const INPUT_INJECTION_VALUE = extern struct {
     page: u16,
     usage: u16,
@@ -62,7 +68,7 @@ pub const POINTER_CHANGE_FOURTHBUTTON_UP = POINTER_BUTTON_CHANGE_TYPE.FOURTHBUTT
 pub const POINTER_CHANGE_FIFTHBUTTON_DOWN = POINTER_BUTTON_CHANGE_TYPE.FIFTHBUTTON_DOWN;
 pub const POINTER_CHANGE_FIFTHBUTTON_UP = POINTER_BUTTON_CHANGE_TYPE.FIFTHBUTTON_UP;
 
-pub const POINTER_FLAGS = packed struct(u32) {
+pub const POINTER_FLAGS = bitpack struct(u32) {
     NEW: u1 = 0,
     INRANGE: u1 = 0,
     INCONTACT: u1 = 0,
@@ -96,7 +102,7 @@ pub const POINTER_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const POINTER_FLAG_NONE = POINTER_FLAGS{ };
+pub const POINTER_FLAG_NONE = POINTER_FLAGS{};
 pub const POINTER_FLAG_NEW = POINTER_FLAGS{ .NEW = 1 };
 pub const POINTER_FLAG_INRANGE = POINTER_FLAGS{ .INRANGE = 1 };
 pub const POINTER_FLAG_INCONTACT = POINTER_FLAGS{ .INCONTACT = 1 };
@@ -164,20 +170,12 @@ pub const TOUCH_FEEDBACK_DEFAULT = TOUCH_FEEDBACK_MODE.DEFAULT;
 pub const TOUCH_FEEDBACK_INDIRECT = TOUCH_FEEDBACK_MODE.INDIRECT;
 pub const TOUCH_FEEDBACK_NONE = TOUCH_FEEDBACK_MODE.NONE;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const HANDLE = @import("../../foundation.zig").HANDLE;
-const HWND = @import("../../foundation.zig").HWND;
-const POINT = @import("../../foundation.zig").POINT;
-const POINTER_INPUT_TYPE = @import("../../ui/windows_and_messaging.zig").POINTER_INPUT_TYPE;
-const RECT = @import("../../foundation.zig").RECT;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

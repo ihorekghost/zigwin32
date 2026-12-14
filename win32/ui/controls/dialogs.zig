@@ -2,6 +2,21 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (96)
 //--------------------------------------------------------------------------------
+const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
+const HWND = @import("../../foundation.zig").HWND;
+const POINT = @import("../../foundation.zig").POINT;
+const RECT = @import("../../foundation.zig").RECT;
+const DEVMODEA = @import("../../graphics/gdi.zig").DEVMODEA;
+const HDC = @import("../../graphics/gdi.zig").HDC;
+const LOGFONTA = @import("../../graphics/gdi.zig").LOGFONTA;
+const LOGFONTW = @import("../../graphics/gdi.zig").LOGFONTW;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const HPROPSHEETPAGE = @import("../../ui/controls.zig").HPROPSHEETPAGE;
+const NMHDR = @import("../../ui/controls.zig").NMHDR;
+const Guid = @import("../../zig.zig").Guid;
+const COLORREF = @import("../../zig.zig").COLORREF;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const CD_LBSELADD = @as(u32, 2);
 pub const CD_LBSELCHANGE = @as(u32, 0);
 pub const CD_LBSELNOITEMS = @as(i32, -1);
@@ -102,7 +117,7 @@ pub const WM_PSD_YAFULLPAGERECT = @as(u32, 1030);
 //--------------------------------------------------------------------------------
 // Section: Types (64)
 //--------------------------------------------------------------------------------
-pub const CHOOSECOLOR_FLAGS = packed struct(u32) {
+pub const CHOOSECOLOR_FLAGS = bitpack struct(u32) {
     RGBINIT: u1 = 0,
     FULLOPEN: u1 = 0,
     PREVENTFULLOPEN: u1 = 0,
@@ -146,11 +161,7 @@ pub const CC_ENABLETEMPLATEHANDLE = CHOOSECOLOR_FLAGS{ .ENABLETEMPLATEHANDLE = 1
 pub const CC_SOLIDCOLOR = CHOOSECOLOR_FLAGS{ .SOLIDCOLOR = 1 };
 pub const CC_ANYCOLOR = CHOOSECOLOR_FLAGS{ .ANYCOLOR = 1 };
 
-
-
-
-
-pub const CHOOSEFONT_FLAGS = packed struct(u32) {
+pub const CHOOSEFONT_FLAGS = bitpack struct(u32) {
     SCREENFONTS: u1 = 0,
     PRINTERFONTS: u1 = 0,
     SHOWHELP: u1 = 0,
@@ -219,7 +230,7 @@ pub const CF_TTONLY = CHOOSEFONT_FLAGS{ .TTONLY = 1 };
 pub const CF_USESTYLE = CHOOSEFONT_FLAGS{ .USESTYLE = 1 };
 pub const CF_WYSIWYG = CHOOSEFONT_FLAGS{ .WYSIWYG = 1 };
 
-pub const CHOOSEFONT_FONT_TYPE = packed struct(u16) {
+pub const CHOOSEFONT_FONT_TYPE = bitpack struct(u16) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -243,10 +254,6 @@ pub const PRINTER_FONTTYPE = CHOOSEFONT_FONT_TYPE{ .PRINTER_FONTTYPE = 1 };
 pub const REGULAR_FONTTYPE = CHOOSEFONT_FONT_TYPE{ .REGULAR_FONTTYPE = 1 };
 pub const SCREEN_FONTTYPE = CHOOSEFONT_FONT_TYPE{ .SCREEN_FONTTYPE = 1 };
 pub const SIMULATED_FONTTYPE = CHOOSEFONT_FONT_TYPE{ .SIMULATED_FONTTYPE = 1 };
-
-
-
-
 
 pub const COMMON_DIALOG_NOTIFICATION = enum(i32) {
     FIRST = -601,
@@ -348,9 +355,7 @@ pub const FRERR_FINDREPLACECODES = COMMON_DLG_ERRORS.FRERR_FINDREPLACECODES;
 pub const FRERR_BUFFERLENGTHZERO = COMMON_DLG_ERRORS.FRERR_BUFFERLENGTHZERO;
 pub const CCERR_CHOOSECOLORCODES = COMMON_DLG_ERRORS.CCERR_CHOOSECOLORCODES;
 
-
-
-pub const FINDREPLACE_FLAGS = packed struct(u32) {
+pub const FINDREPLACE_FLAGS = bitpack struct(u32) {
     DOWN: u1 = 0,
     WHOLEWORD: u1 = 0,
     MATCHCASE: u1 = 0,
@@ -402,23 +407,19 @@ pub const FR_REPLACEALL = FINDREPLACE_FLAGS{ .REPLACEALL = 1 };
 pub const FR_SHOWHELP = FINDREPLACE_FLAGS{ .SHOWHELP = 1 };
 pub const FR_WHOLEWORD = FINDREPLACE_FLAGS{ .WHOLEWORD = 1 };
 
-
-
-
-
 // TODO: this type is limited to platform 'windows5.0'
 const IID_IPrintDialogCallback_Value = Guid.initString("5852a2c3-6530-11d1-b6a3-0000f8757bf9");
 pub const IID_IPrintDialogCallback = &IID_IPrintDialogCallback_Value;
 pub const IPrintDialogCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        InitDone: *const fn(
+        InitDone: *const fn (
             self: *const IPrintDialogCallback,
         ) callconv(.winapi) HRESULT,
-        SelectionChange: *const fn(
+        SelectionChange: *const fn (
             self: *const IPrintDialogCallback,
         ) callconv(.winapi) HRESULT,
-        HandleMessage: *const fn(
+        HandleMessage: *const fn (
             self: *const IPrintDialogCallback,
             hDlg: ?HWND,
             uMsg: u32,
@@ -429,13 +430,13 @@ pub const IPrintDialogCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn InitDone(self: *const IPrintDialogCallback) callconv(.@"inline") HRESULT {
+    pub inline fn InitDone(self: *const IPrintDialogCallback) HRESULT {
         return self.vtable.InitDone(self);
     }
-    pub fn SelectionChange(self: *const IPrintDialogCallback) callconv(.@"inline") HRESULT {
+    pub inline fn SelectionChange(self: *const IPrintDialogCallback) HRESULT {
         return self.vtable.SelectionChange(self);
     }
-    pub fn HandleMessage(self: *const IPrintDialogCallback, hDlg: ?HWND, uMsg: u32, wParam: WPARAM, lParam: LPARAM, pResult: ?*LRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn HandleMessage(self: *const IPrintDialogCallback, hDlg: ?HWND, uMsg: u32, wParam: WPARAM, lParam: LPARAM, pResult: ?*LRESULT) HRESULT {
         return self.vtable.HandleMessage(self, hDlg, uMsg, wParam, lParam, pResult);
     }
 };
@@ -446,17 +447,17 @@ pub const IID_IPrintDialogServices = &IID_IPrintDialogServices_Value;
 pub const IPrintDialogServices = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrentDevMode: *const fn(
+        GetCurrentDevMode: *const fn (
             self: *const IPrintDialogServices,
             pDevMode: ?*DEVMODEA,
             pcbSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetCurrentPrinterName: *const fn(
+        GetCurrentPrinterName: *const fn (
             self: *const IPrintDialogServices,
             pPrinterName: ?[*:0]u16,
             pcchSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetCurrentPortName: *const fn(
+        GetCurrentPortName: *const fn (
             self: *const IPrintDialogServices,
             pPortName: ?[*:0]u16,
             pcchSize: ?*u32,
@@ -464,82 +465,74 @@ pub const IPrintDialogServices = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrentDevMode(self: *const IPrintDialogServices, pDevMode: ?*DEVMODEA, pcbSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentDevMode(self: *const IPrintDialogServices, pDevMode: ?*DEVMODEA, pcbSize: ?*u32) HRESULT {
         return self.vtable.GetCurrentDevMode(self, pDevMode, pcbSize);
     }
-    pub fn GetCurrentPrinterName(self: *const IPrintDialogServices, pPrinterName: ?[*:0]u16, pcchSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentPrinterName(self: *const IPrintDialogServices, pPrinterName: ?[*:0]u16, pcchSize: ?*u32) HRESULT {
         return self.vtable.GetCurrentPrinterName(self, pPrinterName, pcchSize);
     }
-    pub fn GetCurrentPortName(self: *const IPrintDialogServices, pPortName: ?[*:0]u16, pcchSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCurrentPortName(self: *const IPrintDialogServices, pPortName: ?[*:0]u16, pcchSize: ?*u32) HRESULT {
         return self.vtable.GetCurrentPortName(self, pPortName, pcchSize);
     }
 };
 
-pub const LPCCHOOKPROC = *const fn(
+pub const LPCCHOOKPROC = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPCFHOOKPROC = *const fn(
+pub const LPCFHOOKPROC = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPFRHOOKPROC = *const fn(
+pub const LPFRHOOKPROC = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPOFNHOOKPROC = *const fn(
+pub const LPOFNHOOKPROC = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPPAGEPAINTHOOK = *const fn(
+pub const LPPAGEPAINTHOOK = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPPAGESETUPHOOK = *const fn(
+pub const LPPAGESETUPHOOK = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPPRINTHOOKPROC = *const fn(
+pub const LPPRINTHOOKPROC = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-pub const LPSETUPHOOKPROC = *const fn(
+pub const LPSETUPHOOKPROC = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: WPARAM,
     param3: LPARAM,
 ) callconv(.winapi) usize;
 
-
-
-
-
-
-
-
-
-pub const OPEN_FILENAME_FLAGS = packed struct(u32) {
+pub const OPEN_FILENAME_FLAGS = bitpack struct(u32) {
     READONLY: u1 = 0,
     OVERWRITEPROMPT: u1 = 0,
     HIDEREADONLY: u1 = 0,
@@ -600,7 +593,7 @@ pub const OFN_ENABLESIZING = OPEN_FILENAME_FLAGS{ .ENABLESIZING = 1 };
 pub const OFN_DONTADDTORECENT = OPEN_FILENAME_FLAGS{ .DONTADDTORECENT = 1 };
 pub const OFN_FORCESHOWHIDDEN = OPEN_FILENAME_FLAGS{ .FORCESHOWHIDDEN = 1 };
 
-pub const OPEN_FILENAME_FLAGS_EX = packed struct(u32) {
+pub const OPEN_FILENAME_FLAGS_EX = bitpack struct(u32) {
     PLACESBAR: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -634,18 +627,10 @@ pub const OPEN_FILENAME_FLAGS_EX = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const OFN_EX_NONE = OPEN_FILENAME_FLAGS_EX{ };
+pub const OFN_EX_NONE = OPEN_FILENAME_FLAGS_EX{};
 pub const OFN_EX_NOPLACESBAR = OPEN_FILENAME_FLAGS_EX{ .PLACESBAR = 1 };
 
-
-
-
-
-
-
-
-
-pub const PAGESETUPDLG_FLAGS = packed struct(u32) {
+pub const PAGESETUPDLG_FLAGS = bitpack struct(u32) {
     MINMARGINS: u1 = 0,
     MARGINS: u1 = 0,
     INTHOUSANDTHSOFINCHES: u1 = 0,
@@ -679,7 +664,7 @@ pub const PAGESETUPDLG_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PSD_DEFAULTMINMARGINS = PAGESETUPDLG_FLAGS{ };
+pub const PSD_DEFAULTMINMARGINS = PAGESETUPDLG_FLAGS{};
 pub const PSD_DISABLEMARGINS = PAGESETUPDLG_FLAGS{ .DISABLEMARGINS = 1 };
 pub const PSD_DISABLEORIENTATION = PAGESETUPDLG_FLAGS{ .DISABLEORIENTATION = 1 };
 pub const PSD_DISABLEPAGEPAINTING = PAGESETUPDLG_FLAGS{ .DISABLEPAGEPAINTING = 1 };
@@ -691,7 +676,7 @@ pub const PSD_ENABLEPAGESETUPTEMPLATE = PAGESETUPDLG_FLAGS{ .ENABLEPAGESETUPTEMP
 pub const PSD_ENABLEPAGESETUPTEMPLATEHANDLE = PAGESETUPDLG_FLAGS{ .ENABLEPAGESETUPTEMPLATEHANDLE = 1 };
 pub const PSD_INHUNDREDTHSOFMILLIMETERS = PAGESETUPDLG_FLAGS{ .INHUNDREDTHSOFMILLIMETERS = 1 };
 pub const PSD_INTHOUSANDTHSOFINCHES = PAGESETUPDLG_FLAGS{ .INTHOUSANDTHSOFINCHES = 1 };
-pub const PSD_INWININIINTLMEASURE = PAGESETUPDLG_FLAGS{ };
+pub const PSD_INWININIINTLMEASURE = PAGESETUPDLG_FLAGS{};
 pub const PSD_MARGINS = PAGESETUPDLG_FLAGS{ .MARGINS = 1 };
 pub const PSD_MINMARGINS = PAGESETUPDLG_FLAGS{ .MINMARGINS = 1 };
 pub const PSD_NONETWORKBUTTON = PAGESETUPDLG_FLAGS{ .NONETWORKBUTTON = 1 };
@@ -699,13 +684,7 @@ pub const PSD_NOWARNING = PAGESETUPDLG_FLAGS{ .NOWARNING = 1 };
 pub const PSD_RETURNDEFAULT = PAGESETUPDLG_FLAGS{ .RETURNDEFAULT = 1 };
 pub const PSD_SHOWHELP = PAGESETUPDLG_FLAGS{ .SHOWHELP = 1 };
 
-
-
-
-
-
-
-pub const PRINTDLGEX_FLAGS = packed struct(u32) {
+pub const PRINTDLGEX_FLAGS = bitpack struct(u32) {
     SELECTION: u1 = 0,
     PAGENUMS: u1 = 0,
     NOSELECTION: u1 = 0,
@@ -740,7 +719,7 @@ pub const PRINTDLGEX_FLAGS = packed struct(u32) {
     _31: u1 = 0,
     // USEDEVMODECOPIESANDCOLLATE (bit index 18) conflicts with USEDEVMODECOPIES
 };
-pub const PD_ALLPAGES = PRINTDLGEX_FLAGS{ };
+pub const PD_ALLPAGES = PRINTDLGEX_FLAGS{};
 pub const PD_COLLATE = PRINTDLGEX_FLAGS{ .COLLATE = 1 };
 pub const PD_CURRENTPAGE = PRINTDLGEX_FLAGS{ .CURRENTPAGE = 1 };
 pub const PD_DISABLEPRINTTOFILE = PRINTDLGEX_FLAGS{ .DISABLEPRINTTOFILE = 1 };
@@ -769,15 +748,7 @@ pub const PD_NONETWORKBUTTON = PRINTDLGEX_FLAGS{ .NONETWORKBUTTON = 1 };
 pub const PD_PRINTSETUP = PRINTDLGEX_FLAGS{ .PRINTSETUP = 1 };
 pub const PD_SHOWHELP = PRINTDLGEX_FLAGS{ .SHOWHELP = 1 };
 
-
-
-
-
-
-
-
-
-pub const CHOOSECOLORA = switch(@import("../../zig.zig").arch) {
+pub const CHOOSECOLORA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -801,7 +772,7 @@ pub const CHOOSECOLORA = switch(@import("../../zig.zig").arch) {
         lpTemplateName: ?[*:0]const u8 align(1),
     },
 };
-pub const CHOOSECOLORW = switch(@import("../../zig.zig").arch) {
+pub const CHOOSECOLORW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -825,7 +796,7 @@ pub const CHOOSECOLORW = switch(@import("../../zig.zig").arch) {
         lpTemplateName: ?[*:0]const u16 align(1),
     },
 };
-pub const CHOOSEFONTA = switch(@import("../../zig.zig").arch) {
+pub const CHOOSEFONTA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -863,7 +834,7 @@ pub const CHOOSEFONTA = switch(@import("../../zig.zig").arch) {
         nSizeMax: i32 align(1),
     },
 };
-pub const CHOOSEFONTW = switch(@import("../../zig.zig").arch) {
+pub const CHOOSEFONTW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -901,7 +872,7 @@ pub const CHOOSEFONTW = switch(@import("../../zig.zig").arch) {
         nSizeMax: i32 align(1),
     },
 };
-pub const DEVNAMES = switch(@import("../../zig.zig").arch) {
+pub const DEVNAMES = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         wDriverOffset: u16,
         wDeviceOffset: u16,
@@ -915,7 +886,7 @@ pub const DEVNAMES = switch(@import("../../zig.zig").arch) {
         wDefault: u16 align(1),
     },
 };
-pub const FINDREPLACEA = switch(@import("../../zig.zig").arch) {
+pub const FINDREPLACEA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -943,7 +914,7 @@ pub const FINDREPLACEA = switch(@import("../../zig.zig").arch) {
         lpTemplateName: ?[*:0]const u8 align(1),
     },
 };
-pub const FINDREPLACEW = switch(@import("../../zig.zig").arch) {
+pub const FINDREPLACEW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -971,7 +942,7 @@ pub const FINDREPLACEW = switch(@import("../../zig.zig").arch) {
         lpTemplateName: ?[*:0]const u16 align(1),
     },
 };
-pub const OFNOTIFYA = switch(@import("../../zig.zig").arch) {
+pub const OFNOTIFYA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         hdr: NMHDR,
         lpOFN: ?*OPENFILENAMEA,
@@ -983,7 +954,7 @@ pub const OFNOTIFYA = switch(@import("../../zig.zig").arch) {
         pszFile: ?[*:0]u8 align(1),
     },
 };
-pub const OFNOTIFYEXA = switch(@import("../../zig.zig").arch) {
+pub const OFNOTIFYEXA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         hdr: NMHDR,
         lpOFN: ?*OPENFILENAMEA,
@@ -997,7 +968,7 @@ pub const OFNOTIFYEXA = switch(@import("../../zig.zig").arch) {
         pidl: ?*anyopaque align(1),
     },
 };
-pub const OFNOTIFYEXW = switch(@import("../../zig.zig").arch) {
+pub const OFNOTIFYEXW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         hdr: NMHDR,
         lpOFN: ?*OPENFILENAMEW,
@@ -1011,7 +982,7 @@ pub const OFNOTIFYEXW = switch(@import("../../zig.zig").arch) {
         pidl: ?*anyopaque align(1),
     },
 };
-pub const OFNOTIFYW = switch(@import("../../zig.zig").arch) {
+pub const OFNOTIFYW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         hdr: NMHDR,
         lpOFN: ?*OPENFILENAMEW,
@@ -1023,7 +994,7 @@ pub const OFNOTIFYW = switch(@import("../../zig.zig").arch) {
         pszFile: ?[*:0]u16 align(1),
     },
 };
-pub const OPENFILENAME_NT4A = switch(@import("../../zig.zig").arch) {
+pub const OPENFILENAME_NT4A = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1069,7 +1040,7 @@ pub const OPENFILENAME_NT4A = switch(@import("../../zig.zig").arch) {
         lpTemplateName: ?[*:0]const u8 align(1),
     },
 };
-pub const OPENFILENAME_NT4W = switch(@import("../../zig.zig").arch) {
+pub const OPENFILENAME_NT4W = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1115,7 +1086,7 @@ pub const OPENFILENAME_NT4W = switch(@import("../../zig.zig").arch) {
         lpTemplateName: ?[*:0]const u16 align(1),
     },
 };
-pub const OPENFILENAMEA = switch(@import("../../zig.zig").arch) {
+pub const OPENFILENAMEA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1167,7 +1138,7 @@ pub const OPENFILENAMEA = switch(@import("../../zig.zig").arch) {
         FlagsEx: OPEN_FILENAME_FLAGS_EX align(1),
     },
 };
-pub const OPENFILENAMEW = switch(@import("../../zig.zig").arch) {
+pub const OPENFILENAMEW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1219,7 +1190,7 @@ pub const OPENFILENAMEW = switch(@import("../../zig.zig").arch) {
         FlagsEx: OPEN_FILENAME_FLAGS_EX align(1),
     },
 };
-pub const PAGESETUPDLGA = switch(@import("../../zig.zig").arch) {
+pub const PAGESETUPDLGA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1253,7 +1224,7 @@ pub const PAGESETUPDLGA = switch(@import("../../zig.zig").arch) {
         hPageSetupTemplate: isize align(1),
     },
 };
-pub const PAGESETUPDLGW = switch(@import("../../zig.zig").arch) {
+pub const PAGESETUPDLGW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1287,7 +1258,7 @@ pub const PAGESETUPDLGW = switch(@import("../../zig.zig").arch) {
         hPageSetupTemplate: isize align(1),
     },
 };
-pub const PRINTDLGA = switch(@import("../../zig.zig").arch) {
+pub const PRINTDLGA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1331,7 +1302,7 @@ pub const PRINTDLGA = switch(@import("../../zig.zig").arch) {
         hSetupTemplate: isize align(1),
     },
 };
-pub const PRINTDLGEXA = switch(@import("../../zig.zig").arch) {
+pub const PRINTDLGEXA = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1379,7 +1350,7 @@ pub const PRINTDLGEXA = switch(@import("../../zig.zig").arch) {
         dwResultAction: u32 align(1),
     },
 };
-pub const PRINTDLGEXW = switch(@import("../../zig.zig").arch) {
+pub const PRINTDLGEXW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1427,7 +1398,7 @@ pub const PRINTDLGEXW = switch(@import("../../zig.zig").arch) {
         dwResultAction: u32 align(1),
     },
 };
-pub const PRINTDLGW = switch(@import("../../zig.zig").arch) {
+pub const PRINTDLGW = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         lStructSize: u32,
         hwndOwner: ?HWND,
@@ -1471,7 +1442,7 @@ pub const PRINTDLGW = switch(@import("../../zig.zig").arch) {
         hSetupTemplate: isize align(1),
     },
 };
-pub const PRINTPAGERANGE = switch(@import("../../zig.zig").arch) {
+pub const PRINTPAGERANGE = switch (@import("../../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         nFromPage: u32,
         nToPage: u32,
@@ -1485,38 +1456,40 @@ pub const PRINTPAGERANGE = switch(@import("../../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (17)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
-const COLORREF = @import("../../zig.zig").COLORREF;
-const DEVMODEA = @import("../../graphics/gdi.zig").DEVMODEA;
-const HDC = @import("../../graphics/gdi.zig").HDC;
-const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
-const HPROPSHEETPAGE = @import("../../ui/controls.zig").HPROPSHEETPAGE;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const HWND = @import("../../foundation.zig").HWND;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const LOGFONTA = @import("../../graphics/gdi.zig").LOGFONTA;
-const LOGFONTW = @import("../../graphics/gdi.zig").LOGFONTW;
+
 const LPARAM = isize;
 const LRESULT = isize;
-const NMHDR = @import("../../ui/controls.zig").NMHDR;
-const POINT = @import("../../foundation.zig").POINT;
-const RECT = @import("../../foundation.zig").RECT;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "LPCCHOOKPROC")) { _ = LPCCHOOKPROC; }
-    if (@hasDecl(@This(), "LPCFHOOKPROC")) { _ = LPCFHOOKPROC; }
-    if (@hasDecl(@This(), "LPFRHOOKPROC")) { _ = LPFRHOOKPROC; }
-    if (@hasDecl(@This(), "LPOFNHOOKPROC")) { _ = LPOFNHOOKPROC; }
-    if (@hasDecl(@This(), "LPPAGEPAINTHOOK")) { _ = LPPAGEPAINTHOOK; }
-    if (@hasDecl(@This(), "LPPAGESETUPHOOK")) { _ = LPPAGESETUPHOOK; }
-    if (@hasDecl(@This(), "LPPRINTHOOKPROC")) { _ = LPPRINTHOOKPROC; }
-    if (@hasDecl(@This(), "LPSETUPHOOKPROC")) { _ = LPSETUPHOOKPROC; }
+    if (@hasDecl(@This(), "LPCCHOOKPROC")) {
+        _ = LPCCHOOKPROC;
+    }
+    if (@hasDecl(@This(), "LPCFHOOKPROC")) {
+        _ = LPCFHOOKPROC;
+    }
+    if (@hasDecl(@This(), "LPFRHOOKPROC")) {
+        _ = LPFRHOOKPROC;
+    }
+    if (@hasDecl(@This(), "LPOFNHOOKPROC")) {
+        _ = LPOFNHOOKPROC;
+    }
+    if (@hasDecl(@This(), "LPPAGEPAINTHOOK")) {
+        _ = LPPAGEPAINTHOOK;
+    }
+    if (@hasDecl(@This(), "LPPAGESETUPHOOK")) {
+        _ = LPPAGESETUPHOOK;
+    }
+    if (@hasDecl(@This(), "LPPRINTHOOKPROC")) {
+        _ = LPPRINTHOOKPROC;
+    }
+    if (@hasDecl(@This(), "LPSETUPHOOKPROC")) {
+        _ = LPSETUPHOOKPROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

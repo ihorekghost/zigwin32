@@ -6,7 +6,13 @@
 //--------------------------------------------------------------------------------
 // Section: Types (33)
 //--------------------------------------------------------------------------------
-pub const JOB_OBJECT_CPU_RATE_CONTROL = packed struct(u32) {
+const HANDLE = @import("../foundation.zig").HANDLE;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const TOKEN_GROUPS = @import("../security.zig").TOKEN_GROUPS;
+const TOKEN_PRIVILEGES = @import("../security.zig").TOKEN_PRIVILEGES;
+const IO_COUNTERS = @import("../system/threading.zig").IO_COUNTERS;
+
+pub const JOB_OBJECT_CPU_RATE_CONTROL = bitpack struct(u32) {
     ENABLE: u1 = 0,
     WEIGHT_BASED: u1 = 0,
     HARD_CAP: u1 = 0,
@@ -66,7 +72,7 @@ pub const JOB_OBJECT_IO_RATE_CONTROL_FORCE_UNIT_ACCESS_ALL = JOB_OBJECT_IO_RATE_
 pub const JOB_OBJECT_IO_RATE_CONTROL_FORCE_UNIT_ACCESS_ON_SOFT_CAP = JOB_OBJECT_IO_RATE_CONTROL_FLAGS.FORCE_UNIT_ACCESS_ON_SOFT_CAP;
 pub const JOB_OBJECT_IO_RATE_CONTROL_VALID_FLAGS = JOB_OBJECT_IO_RATE_CONTROL_FLAGS.VALID_FLAGS;
 
-pub const JOB_OBJECT_LIMIT = packed struct(u32) {
+pub const JOB_OBJECT_LIMIT = bitpack struct(u32) {
     LIMIT_WORKINGSET: u1 = 0,
     LIMIT_PROCESS_TIME: u1 = 0,
     LIMIT_JOB_TIME: u1 = 0,
@@ -184,7 +190,7 @@ pub const JOB_OBJECT_NOTIFICATION_LIMIT_VALID_FLAGS = JOB_OBJECT_LIMIT{
     .LIMIT_NET_RATE_CONTROL = 1,
 };
 
-pub const JOB_OBJECT_NET_RATE_CONTROL_FLAGS = packed struct(u32) {
+pub const JOB_OBJECT_NET_RATE_CONTROL_FLAGS = bitpack struct(u32) {
     ENABLE: u1 = 0,
     MAX_BANDWIDTH: u1 = 0,
     DSCP_TAG: u1 = 0,
@@ -227,7 +233,7 @@ pub const JOB_OBJECT_NET_RATE_CONTROL_VALID_FLAGS = JOB_OBJECT_NET_RATE_CONTROL_
     .DSCP_TAG = 1,
 };
 
-pub const JOB_OBJECT_SECURITY = packed struct(u32) {
+pub const JOB_OBJECT_SECURITY = bitpack struct(u32) {
     NO_ADMIN: u1 = 0,
     RESTRICTED_TOKEN: u1 = 0,
     ONLY_TOKEN: u1 = 0,
@@ -279,7 +285,7 @@ pub const JOB_OBJECT_TERMINATE_AT_END_ACTION = enum(u32) {
 pub const JOB_OBJECT_TERMINATE_AT_END_OF_JOB = JOB_OBJECT_TERMINATE_AT_END_ACTION.TERMINATE_AT_END_OF_JOB;
 pub const JOB_OBJECT_POST_AT_END_OF_JOB = JOB_OBJECT_TERMINATE_AT_END_ACTION.POST_AT_END_OF_JOB;
 
-pub const JOB_OBJECT_UILIMIT = packed struct(u32) {
+pub const JOB_OBJECT_UILIMIT = bitpack struct(u32) {
     HANDLES: u1 = 0,
     READCLIPBOARD: u1 = 0,
     WRITECLIPBOARD: u1 = 0,
@@ -313,7 +319,7 @@ pub const JOB_OBJECT_UILIMIT = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const JOB_OBJECT_UILIMIT_NONE = JOB_OBJECT_UILIMIT{ };
+pub const JOB_OBJECT_UILIMIT_NONE = JOB_OBJECT_UILIMIT{};
 pub const JOB_OBJECT_UILIMIT_HANDLES = JOB_OBJECT_UILIMIT{ .HANDLES = 1 };
 pub const JOB_OBJECT_UILIMIT_READCLIPBOARD = JOB_OBJECT_UILIMIT{ .READCLIPBOARD = 1 };
 pub const JOB_OBJECT_UILIMIT_WRITECLIPBOARD = JOB_OBJECT_UILIMIT{ .WRITECLIPBOARD = 1 };
@@ -677,20 +683,12 @@ pub const JobObjectReserved24Information = JOBOBJECTINFOCLASS.JobObjectReserved2
 pub const JobObjectReserved25Information = JOBOBJECTINFOCLASS.JobObjectReserved25Information;
 pub const MaxJobObjectInfoClass = JOBOBJECTINFOCLASS.MaxJobObjectInfoClass;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const HANDLE = @import("../foundation.zig").HANDLE;
-const IO_COUNTERS = @import("../system/threading.zig").IO_COUNTERS;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const TOKEN_GROUPS = @import("../security.zig").TOKEN_GROUPS;
-const TOKEN_PRIVILEGES = @import("../security.zig").TOKEN_PRIVILEGES;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

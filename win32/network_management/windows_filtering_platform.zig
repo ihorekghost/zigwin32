@@ -2,6 +2,11 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (570)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const SID = @import("../security.zig").SID;
+const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
+const Guid = @import("../zig.zig").Guid;
+
 pub const FWP_ACTION_FLAG_CALLOUT = @as(u32, 16384);
 pub const FWP_ACTION_FLAG_NON_TERMINATING = @as(u32, 8192);
 pub const FWP_ACTION_FLAG_TERMINATING = @as(u32, 4096);
@@ -867,7 +872,7 @@ pub const FWPM_CALLOUT_CHANGE0 = extern struct {
     calloutId: u32,
 };
 
-pub const FWPM_CALLOUT_CHANGE_CALLBACK0 = *const fn(
+pub const FWPM_CALLOUT_CHANGE_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     change: ?*const FWPM_CALLOUT_CHANGE0,
 ) callconv(.winapi) void;
@@ -925,7 +930,7 @@ pub const FWPM_CONNECTION0 = extern struct {
     startSysTime: FILETIME,
 };
 
-pub const FWPM_CONNECTION_CALLBACK0 = *const fn(
+pub const FWPM_CONNECTION_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     eventType: FWPM_CONNECTION_EVENT_TYPE,
     connection: ?*const FWPM_CONNECTION0,
@@ -956,7 +961,7 @@ pub const FWPM_DISPLAY_DATA0 = extern struct {
     description: ?[*:0]u16,
 };
 
-pub const FWPM_DYNAMIC_KEYWORD_CALLBACK0 = *const fn(
+pub const FWPM_DYNAMIC_KEYWORD_CALLBACK0 = *const fn (
     notification: ?*anyopaque,
     context: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -1022,7 +1027,7 @@ pub const FWPM_FILTER_CHANGE0 = extern struct {
     filterId: u64,
 };
 
-pub const FWPM_FILTER_CHANGE_CALLBACK0 = *const fn(
+pub const FWPM_FILTER_CHANGE_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     change: ?*const FWPM_FILTER_CHANGE0,
 ) callconv(.winapi) void;
@@ -1045,7 +1050,7 @@ pub const FWPM_FILTER_ENUM_TEMPLATE0 = extern struct {
     calloutKey: ?*Guid,
 };
 
-pub const FWPM_FILTER_FLAGS = packed struct(u32) {
+pub const FWPM_FILTER_FLAGS = bitpack struct(u32) {
     PERSISTENT: u1 = 0,
     BOOTTIME: u1 = 0,
     HAS_PROVIDER_CONTEXT: u1 = 0,
@@ -1079,7 +1084,7 @@ pub const FWPM_FILTER_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const FWPM_FILTER_FLAG_NONE = FWPM_FILTER_FLAGS{ };
+pub const FWPM_FILTER_FLAG_NONE = FWPM_FILTER_FLAGS{};
 pub const FWPM_FILTER_FLAG_PERSISTENT = FWPM_FILTER_FLAGS{ .PERSISTENT = 1 };
 pub const FWPM_FILTER_FLAG_BOOTTIME = FWPM_FILTER_FLAGS{ .BOOTTIME = 1 };
 pub const FWPM_FILTER_FLAG_HAS_PROVIDER_CONTEXT = FWPM_FILTER_FLAGS{ .HAS_PROVIDER_CONTEXT = 1 };
@@ -1211,27 +1216,27 @@ pub const FWPM_NET_EVENT5 = extern struct {
     },
 };
 
-pub const FWPM_NET_EVENT_CALLBACK0 = *const fn(
+pub const FWPM_NET_EVENT_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     event: ?*const FWPM_NET_EVENT1,
 ) callconv(.winapi) void;
 
-pub const FWPM_NET_EVENT_CALLBACK1 = *const fn(
+pub const FWPM_NET_EVENT_CALLBACK1 = *const fn (
     context: ?*anyopaque,
     event: ?*const FWPM_NET_EVENT2,
 ) callconv(.winapi) void;
 
-pub const FWPM_NET_EVENT_CALLBACK2 = *const fn(
+pub const FWPM_NET_EVENT_CALLBACK2 = *const fn (
     context: ?*anyopaque,
     event: ?*const FWPM_NET_EVENT3,
 ) callconv(.winapi) void;
 
-pub const FWPM_NET_EVENT_CALLBACK3 = *const fn(
+pub const FWPM_NET_EVENT_CALLBACK3 = *const fn (
     context: ?*anyopaque,
     event: ?*const FWPM_NET_EVENT4,
 ) callconv(.winapi) void;
 
-pub const FWPM_NET_EVENT_CALLBACK4 = *const fn(
+pub const FWPM_NET_EVENT_CALLBACK4 = *const fn (
     context: ?*anyopaque,
     event: ?*const FWPM_NET_EVENT5,
 ) callconv(.winapi) void;
@@ -1609,7 +1614,7 @@ pub const FWPM_PROVIDER_CHANGE0 = extern struct {
     providerKey: Guid,
 };
 
-pub const FWPM_PROVIDER_CHANGE_CALLBACK0 = *const fn(
+pub const FWPM_PROVIDER_CHANGE_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     change: ?*const FWPM_PROVIDER_CHANGE0,
 ) callconv(.winapi) void;
@@ -1715,7 +1720,7 @@ pub const FWPM_PROVIDER_CONTEXT_CHANGE0 = extern struct {
     providerContextId: u64,
 };
 
-pub const FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 = *const fn(
+pub const FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     change: ?*const FWPM_PROVIDER_CONTEXT_CHANGE0,
 ) callconv(.winapi) void;
@@ -1853,7 +1858,7 @@ pub const FWPM_SUBLAYER_CHANGE0 = extern struct {
     subLayerKey: Guid,
 };
 
-pub const FWPM_SUBLAYER_CHANGE_CALLBACK0 = *const fn(
+pub const FWPM_SUBLAYER_CHANGE_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     change: ?*const FWPM_SUBLAYER_CHANGE0,
 ) callconv(.winapi) void;
@@ -1899,7 +1904,7 @@ pub const FWPM_SYSTEM_PORTS_BY_TYPE0 = extern struct {
     ports: ?*u16,
 };
 
-pub const FWPM_SYSTEM_PORTS_CALLBACK0 = *const fn(
+pub const FWPM_SYSTEM_PORTS_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     sysPorts: ?*const FWPM_SYSTEM_PORTS0,
 ) callconv(.winapi) void;
@@ -1920,7 +1925,7 @@ pub const FWPM_VSWITCH_EVENT0 = extern struct {
     },
 };
 
-pub const FWPM_VSWITCH_EVENT_CALLBACK0 = *const fn(
+pub const FWPM_VSWITCH_EVENT_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     vSwitchEvent: ?*const FWPM_VSWITCH_EVENT0,
 ) callconv(.winapi) u32;
@@ -2024,7 +2029,7 @@ pub const IKEEXT_EAP = IKEEXT_AUTHENTICATION_METHOD_TYPE.EAP;
 pub const IKEEXT_RESERVED = IKEEXT_AUTHENTICATION_METHOD_TYPE.RESERVED;
 pub const IKEEXT_AUTHENTICATION_METHOD_TYPE_MAX = IKEEXT_AUTHENTICATION_METHOD_TYPE.AUTHENTICATION_METHOD_TYPE_MAX;
 
-pub const IKEEXT_CERT_AUTH = packed struct(u32) {
+pub const IKEEXT_CERT_AUTH = bitpack struct(u32) {
     FLAG_SSL_ONE_WAY: u1 = 0,
     _1: u1 = 0,
     ENABLE_CRL_CHECK_STRONG: u1 = 0,
@@ -2101,7 +2106,7 @@ pub const IKEEXT_CERT_EKUS0 = extern struct {
     eku: ?*?[*:0]u8,
 };
 
-pub const IKEEXT_CERT_FLAGS = packed struct(u32) {
+pub const IKEEXT_CERT_FLAGS = bitpack struct(u32) {
     ENABLE_ACCOUNT_MAPPING: u1 = 0,
     DISABLE_REQUEST_PAYLOAD: u1 = 0,
     USE_NAP_CERTIFICATE: u1 = 0,
@@ -2387,7 +2392,7 @@ pub const IKEEXT_EAP_AUTHENTICATION0 = extern struct {
     flags: IKEEXT_EAP_AUTHENTICATION_FLAGS,
 };
 
-pub const IKEEXT_EAP_AUTHENTICATION_FLAGS = packed struct(u32) {
+pub const IKEEXT_EAP_AUTHENTICATION_FLAGS = bitpack struct(u32) {
     LOCAL_AUTH_ONLY: u1 = 0,
     REMOTE_AUTH_ONLY: u1 = 0,
     _2: u1 = 0,
@@ -2545,7 +2550,7 @@ pub const IKEEXT_KERBEROS_AUTHENTICATION1 = extern struct {
     proxyServer: ?[*:0]u16,
 };
 
-pub const IKEEXT_KERBEROS_AUTHENTICATION_FLAGS = packed struct(u32) {
+pub const IKEEXT_KERBEROS_AUTHENTICATION_FLAGS = bitpack struct(u32) {
     ISABLE_INITIATOR_TOKEN_GENERATION: u1 = 0,
     ONT_ACCEPT_EXPLICIT_CREDENTIALS: u1 = 0,
     _2: u1 = 0,
@@ -2671,7 +2676,7 @@ pub const IKEEXT_POLICY2 = extern struct {
     retransmitDurationSecs: u32,
 };
 
-pub const IKEEXT_POLICY_FLAG = packed struct(u32) {
+pub const IKEEXT_POLICY_FLAG = bitpack struct(u32) {
     DISABLE_DIAGNOSTICS: u1 = 0,
     NO_MACHINE_LUID_VERIFY: u1 = 0,
     NO_IMPERSONATION_LUID_VERIFY: u1 = 0,
@@ -2719,7 +2724,7 @@ pub const IKEEXT_PRESHARED_KEY_AUTHENTICATION1 = extern struct {
     flags: IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS,
 };
 
-pub const IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS = packed struct(u32) {
+pub const IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS = bitpack struct(u32) {
     LOCAL_AUTH_ONLY: u1 = 0,
     REMOTE_AUTH_ONLY: u1 = 0,
     _2: u1 = 0,
@@ -2781,7 +2786,7 @@ pub const IKEEXT_RESERVED_AUTHENTICATION0 = extern struct {
     flags: IKEEXT_RESERVED_AUTHENTICATION_FLAGS,
 };
 
-pub const IKEEXT_RESERVED_AUTHENTICATION_FLAGS = packed struct(u32) {
+pub const IKEEXT_RESERVED_AUTHENTICATION_FLAGS = bitpack struct(u32) {
     N: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -3011,7 +3016,7 @@ pub const IPSEC_CIPHER_TYPE_AES_192 = IPSEC_CIPHER_TYPE.AES_192;
 pub const IPSEC_CIPHER_TYPE_AES_256 = IPSEC_CIPHER_TYPE.AES_256;
 pub const IPSEC_CIPHER_TYPE_MAX = IPSEC_CIPHER_TYPE.MAX;
 
-pub const IPSEC_DOSP_FLAGS = packed struct(u32) {
+pub const IPSEC_DOSP_FLAGS = bitpack struct(u32) {
     ENABLE_IKEV1: u1 = 0,
     ENABLE_IKEV2: u1 = 0,
     DISABLE_AUTHIP: u1 = 0,
@@ -3172,19 +3177,19 @@ pub const IPSEC_KEY_MANAGER_CALLBACKS0 = extern struct {
     keyNotify: ?IPSEC_KEY_MANAGER_NOTIFY_KEY0,
 };
 
-pub const IPSEC_KEY_MANAGER_DICTATE_KEY0 = *const fn(
+pub const IPSEC_KEY_MANAGER_DICTATE_KEY0 = *const fn (
     inboundSaDetails: ?*IPSEC_SA_DETAILS1,
     outboundSaDetails: ?*IPSEC_SA_DETAILS1,
     keyingModuleGenKey: ?*BOOL,
 ) callconv(.winapi) u32;
 
-pub const IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0 = *const fn(
+pub const IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0 = *const fn (
     ikeTraffic: ?*const IKEEXT_TRAFFIC0,
     willDictateKey: ?*BOOL,
     weight: ?*u32,
 ) callconv(.winapi) void;
 
-pub const IPSEC_KEY_MANAGER_NOTIFY_KEY0 = *const fn(
+pub const IPSEC_KEY_MANAGER_NOTIFY_KEY0 = *const fn (
     inboundSa: ?*const IPSEC_SA_DETAILS1,
     outboundSa: ?*const IPSEC_SA_DETAILS1,
 ) callconv(.winapi) void;
@@ -3228,7 +3233,7 @@ pub const IPSEC_PFS_MM = IPSEC_PFS_GROUP.MM;
 pub const IPSEC_PFS_24 = IPSEC_PFS_GROUP.@"24";
 pub const IPSEC_PFS_MAX = IPSEC_PFS_GROUP.MAX;
 
-pub const IPSEC_POLICY_FLAG = packed struct(u32) {
+pub const IPSEC_POLICY_FLAG = bitpack struct(u32) {
     _0: u1 = 0,
     ND_SECURE: u1 = 0,
     ND_BOUNDARY: u1 = 0,
@@ -3345,7 +3350,7 @@ pub const IPSEC_SA_BUNDLE1 = extern struct {
     qmFilterId: u64,
 };
 
-pub const IPSEC_SA_BUNDLE_FLAGS = packed struct(u32) {
+pub const IPSEC_SA_BUNDLE_FLAGS = bitpack struct(u32) {
     ND_SECURE: u1 = 0,
     ND_BOUNDARY: u1 = 0,
     ND_PEER_NAT_BOUNDARY: u1 = 0,
@@ -3407,7 +3412,7 @@ pub const IPSEC_SA_CONTEXT1 = extern struct {
     outboundSa: ?*IPSEC_SA_DETAILS1,
 };
 
-pub const IPSEC_SA_CONTEXT_CALLBACK0 = *const fn(
+pub const IPSEC_SA_CONTEXT_CALLBACK0 = *const fn (
     context: ?*anyopaque,
     change: ?*const IPSEC_SA_CONTEXT_CHANGE0,
 ) callconv(.winapi) void;
@@ -3771,40 +3776,70 @@ pub const IPSEC_VIRTUAL_IF_TUNNEL_INFO0 = extern struct {
     trafficSelectorId: u64,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const SID = @import("../security.zig").SID;
-const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "FWPM_CALLOUT_CHANGE_CALLBACK0")) { _ = FWPM_CALLOUT_CHANGE_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_CONNECTION_CALLBACK0")) { _ = FWPM_CONNECTION_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_DYNAMIC_KEYWORD_CALLBACK0")) { _ = FWPM_DYNAMIC_KEYWORD_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_FILTER_CHANGE_CALLBACK0")) { _ = FWPM_FILTER_CHANGE_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK0")) { _ = FWPM_NET_EVENT_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK1")) { _ = FWPM_NET_EVENT_CALLBACK1; }
-    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK2")) { _ = FWPM_NET_EVENT_CALLBACK2; }
-    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK3")) { _ = FWPM_NET_EVENT_CALLBACK3; }
-    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK4")) { _ = FWPM_NET_EVENT_CALLBACK4; }
-    if (@hasDecl(@This(), "FWPM_PROVIDER_CHANGE_CALLBACK0")) { _ = FWPM_PROVIDER_CHANGE_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0")) { _ = FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_SUBLAYER_CHANGE_CALLBACK0")) { _ = FWPM_SUBLAYER_CHANGE_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_SYSTEM_PORTS_CALLBACK0")) { _ = FWPM_SYSTEM_PORTS_CALLBACK0; }
-    if (@hasDecl(@This(), "FWPM_VSWITCH_EVENT_CALLBACK0")) { _ = FWPM_VSWITCH_EVENT_CALLBACK0; }
-    if (@hasDecl(@This(), "IPSEC_KEY_MANAGER_DICTATE_KEY0")) { _ = IPSEC_KEY_MANAGER_DICTATE_KEY0; }
-    if (@hasDecl(@This(), "IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0")) { _ = IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0; }
-    if (@hasDecl(@This(), "IPSEC_KEY_MANAGER_NOTIFY_KEY0")) { _ = IPSEC_KEY_MANAGER_NOTIFY_KEY0; }
-    if (@hasDecl(@This(), "IPSEC_SA_CONTEXT_CALLBACK0")) { _ = IPSEC_SA_CONTEXT_CALLBACK0; }
+    if (@hasDecl(@This(), "FWPM_CALLOUT_CHANGE_CALLBACK0")) {
+        _ = FWPM_CALLOUT_CHANGE_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_CONNECTION_CALLBACK0")) {
+        _ = FWPM_CONNECTION_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_DYNAMIC_KEYWORD_CALLBACK0")) {
+        _ = FWPM_DYNAMIC_KEYWORD_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_FILTER_CHANGE_CALLBACK0")) {
+        _ = FWPM_FILTER_CHANGE_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK0")) {
+        _ = FWPM_NET_EVENT_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK1")) {
+        _ = FWPM_NET_EVENT_CALLBACK1;
+    }
+    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK2")) {
+        _ = FWPM_NET_EVENT_CALLBACK2;
+    }
+    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK3")) {
+        _ = FWPM_NET_EVENT_CALLBACK3;
+    }
+    if (@hasDecl(@This(), "FWPM_NET_EVENT_CALLBACK4")) {
+        _ = FWPM_NET_EVENT_CALLBACK4;
+    }
+    if (@hasDecl(@This(), "FWPM_PROVIDER_CHANGE_CALLBACK0")) {
+        _ = FWPM_PROVIDER_CHANGE_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0")) {
+        _ = FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_SUBLAYER_CHANGE_CALLBACK0")) {
+        _ = FWPM_SUBLAYER_CHANGE_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_SYSTEM_PORTS_CALLBACK0")) {
+        _ = FWPM_SYSTEM_PORTS_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "FWPM_VSWITCH_EVENT_CALLBACK0")) {
+        _ = FWPM_VSWITCH_EVENT_CALLBACK0;
+    }
+    if (@hasDecl(@This(), "IPSEC_KEY_MANAGER_DICTATE_KEY0")) {
+        _ = IPSEC_KEY_MANAGER_DICTATE_KEY0;
+    }
+    if (@hasDecl(@This(), "IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0")) {
+        _ = IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0;
+    }
+    if (@hasDecl(@This(), "IPSEC_KEY_MANAGER_NOTIFY_KEY0")) {
+        _ = IPSEC_KEY_MANAGER_NOTIFY_KEY0;
+    }
+    if (@hasDecl(@This(), "IPSEC_SA_CONTEXT_CALLBACK0")) {
+        _ = IPSEC_SA_CONTEXT_CALLBACK0;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

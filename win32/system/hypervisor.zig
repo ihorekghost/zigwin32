@@ -2,6 +2,11 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (25)
 //--------------------------------------------------------------------------------
+const LUID = @import("../foundation.zig").LUID;
+const ADDRESS_FAMILY = @import("../networking/win_sock.zig").ADDRESS_FAMILY;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const GUID_DEVINTERFACE_VM_GENCOUNTER = Guid.initString("3ff2c92b-6598-4e60-8e1c-0ccf4927e319");
 pub const HDV_PCI_BAR_COUNT = @as(u32, 6);
 pub const HV_GUID_BROADCAST = Guid.initString("ffffffff-ffff-ffff-ffff-ffffffffffff");
@@ -38,7 +43,7 @@ pub const DOS_IMAGE_INFO = extern struct {
     Timestamp: u32,
 };
 
-pub const FOUND_IMAGE_CALLBACK = *const fn(
+pub const FOUND_IMAGE_CALLBACK = *const fn (
     Context: ?*anyopaque,
     ImageInfo: ?*DOS_IMAGE_INFO,
 ) callconv(.winapi) BOOL;
@@ -97,7 +102,7 @@ pub const GuestOsVendorMicrosoft = GUEST_OS_VENDOR.Microsoft;
 pub const GuestOsVendorHPE = GUEST_OS_VENDOR.HPE;
 pub const GuestOsVendorLANCOM = GUEST_OS_VENDOR.LANCOM;
 
-pub const GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK = *const fn(
+pub const GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK = *const fn (
     InfoMessage: ?[*:0]const u8,
 ) callconv(.winapi) void;
 
@@ -123,7 +128,7 @@ pub const HDV_DOORBELL_FLAG_TRIGGER_SIZE_DWORD = HDV_DOORBELL_FLAGS.SIZE_DWORD;
 pub const HDV_DOORBELL_FLAG_TRIGGER_SIZE_QWORD = HDV_DOORBELL_FLAGS.SIZE_QWORD;
 pub const HDV_DOORBELL_FLAG_TRIGGER_ANY_VALUE = HDV_DOORBELL_FLAGS.ANY_VALUE;
 
-pub const HDV_MMIO_MAPPING_FLAGS = packed struct(u32) {
+pub const HDV_MMIO_MAPPING_FLAGS = bitpack struct(u32) {
     Writeable: u1 = 0,
     Executable: u1 = 0,
     _2: u1 = 0,
@@ -157,7 +162,7 @@ pub const HDV_MMIO_MAPPING_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const HdvMmioMappingFlagNone = HDV_MMIO_MAPPING_FLAGS{ };
+pub const HdvMmioMappingFlagNone = HDV_MMIO_MAPPING_FLAGS{};
 pub const HdvMmioMappingFlagWriteable = HDV_MMIO_MAPPING_FLAGS{ .Writeable = 1 };
 pub const HdvMmioMappingFlagExecutable = HDV_MMIO_MAPPING_FLAGS{ .Executable = 1 };
 
@@ -176,14 +181,14 @@ pub const HDV_PCI_BAR3 = HDV_PCI_BAR_SELECTOR.@"3";
 pub const HDV_PCI_BAR4 = HDV_PCI_BAR_SELECTOR.@"4";
 pub const HDV_PCI_BAR5 = HDV_PCI_BAR_SELECTOR.@"5";
 
-pub const HDV_PCI_DEVICE_GET_DETAILS = *const fn(
+pub const HDV_PCI_DEVICE_GET_DETAILS = *const fn (
     deviceContext: ?*anyopaque,
     pnpId: ?*HDV_PCI_PNP_ID,
     probedBarsCount: u32,
     probedBars: [*]u32,
 ) callconv(.winapi) HRESULT;
 
-pub const HDV_PCI_DEVICE_INITIALIZE = *const fn(
+pub const HDV_PCI_DEVICE_INITIALIZE = *const fn (
     deviceContext: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
@@ -201,21 +206,21 @@ pub const HDV_PCI_DEVICE_INTERFACE = extern struct {
     WriteInterceptedMemory: ?HDV_PCI_WRITE_INTERCEPTED_MEMORY,
 };
 
-pub const HDV_PCI_DEVICE_SET_CONFIGURATION = *const fn(
+pub const HDV_PCI_DEVICE_SET_CONFIGURATION = *const fn (
     deviceContext: ?*anyopaque,
     configurationValueCount: u32,
     configurationValues: [*]const ?[*:0]const u16,
 ) callconv(.winapi) HRESULT;
 
-pub const HDV_PCI_DEVICE_START = *const fn(
+pub const HDV_PCI_DEVICE_START = *const fn (
     deviceContext: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const HDV_PCI_DEVICE_STOP = *const fn(
+pub const HDV_PCI_DEVICE_STOP = *const fn (
     deviceContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const HDV_PCI_DEVICE_TEARDOWN = *const fn(
+pub const HDV_PCI_DEVICE_TEARDOWN = *const fn (
     deviceContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -237,13 +242,13 @@ pub const HDV_PCI_PNP_ID = extern struct {
     SubSystemID: u16,
 };
 
-pub const HDV_PCI_READ_CONFIG_SPACE = *const fn(
+pub const HDV_PCI_READ_CONFIG_SPACE = *const fn (
     deviceContext: ?*anyopaque,
     offset: u32,
     value: ?*u32,
 ) callconv(.winapi) HRESULT;
 
-pub const HDV_PCI_READ_INTERCEPTED_MEMORY = *const fn(
+pub const HDV_PCI_READ_INTERCEPTED_MEMORY = *const fn (
     deviceContext: ?*anyopaque,
     barIndex: HDV_PCI_BAR_SELECTOR,
     offset: u64,
@@ -251,13 +256,13 @@ pub const HDV_PCI_READ_INTERCEPTED_MEMORY = *const fn(
     value: [*:0]u8,
 ) callconv(.winapi) HRESULT;
 
-pub const HDV_PCI_WRITE_CONFIG_SPACE = *const fn(
+pub const HDV_PCI_WRITE_CONFIG_SPACE = *const fn (
     deviceContext: ?*anyopaque,
     offset: u32,
     value: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const HDV_PCI_WRITE_INTERCEPTED_MEMORY = *const fn(
+pub const HDV_PCI_WRITE_INTERCEPTED_MEMORY = *const fn (
     deviceContext: ?*anyopaque,
     barIndex: HDV_PCI_BAR_SELECTOR,
     offset: u64,
@@ -735,7 +740,7 @@ pub const WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS = extern union {
     },
 };
 
-pub const WHV_ALLOCATE_VPCI_RESOURCE_FLAGS = packed struct(u32) {
+pub const WHV_ALLOCATE_VPCI_RESOURCE_FLAGS = bitpack struct(u32) {
     AllowDirectP2P: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -769,7 +774,7 @@ pub const WHV_ALLOCATE_VPCI_RESOURCE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WHvAllocateVpciResourceFlagNone = WHV_ALLOCATE_VPCI_RESOURCE_FLAGS{ };
+pub const WHvAllocateVpciResourceFlagNone = WHV_ALLOCATE_VPCI_RESOURCE_FLAGS{};
 pub const WHvAllocateVpciResourceFlagAllowDirectP2P = WHV_ALLOCATE_VPCI_RESOURCE_FLAGS{ .AllowDirectP2P = 1 };
 
 pub const WHV_CACHE_TYPE = enum(i32) {
@@ -862,7 +867,7 @@ pub const WHV_CPUID_OUTPUT = extern struct {
     Edx: u32,
 };
 
-pub const WHV_CREATE_VPCI_DEVICE_FLAGS = packed struct(u32) {
+pub const WHV_CREATE_VPCI_DEVICE_FLAGS = bitpack struct(u32) {
     PhysicallyBacked: u1 = 0,
     UseLogicalInterrupts: u1 = 0,
     _2: u1 = 0,
@@ -896,7 +901,7 @@ pub const WHV_CREATE_VPCI_DEVICE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WHvCreateVpciDeviceFlagNone = WHV_CREATE_VPCI_DEVICE_FLAGS{ };
+pub const WHvCreateVpciDeviceFlagNone = WHV_CREATE_VPCI_DEVICE_FLAGS{};
 pub const WHvCreateVpciDeviceFlagPhysicallyBacked = WHV_CREATE_VPCI_DEVICE_FLAGS{ .PhysicallyBacked = 1 };
 pub const WHvCreateVpciDeviceFlagUseLogicalInterrupts = WHV_CREATE_VPCI_DEVICE_FLAGS{ .UseLogicalInterrupts = 1 };
 
@@ -917,7 +922,7 @@ pub const WHV_EMULATOR_CALLBACKS = extern struct {
     WHvEmulatorTranslateGvaPage: ?WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK,
 };
 
-pub const WHV_EMULATOR_GET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK = *const fn(
+pub const WHV_EMULATOR_GET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK = *const fn (
     Context: ?*anyopaque,
     RegisterNames: [*]const WHV_REGISTER_NAME,
     RegisterCount: u32,
@@ -931,7 +936,7 @@ pub const WHV_EMULATOR_IO_ACCESS_INFO = extern struct {
     Data: u32,
 };
 
-pub const WHV_EMULATOR_IO_PORT_CALLBACK = *const fn(
+pub const WHV_EMULATOR_IO_PORT_CALLBACK = *const fn (
     Context: ?*anyopaque,
     IoAccess: ?*WHV_EMULATOR_IO_ACCESS_INFO,
 ) callconv(.winapi) HRESULT;
@@ -943,12 +948,12 @@ pub const WHV_EMULATOR_MEMORY_ACCESS_INFO = extern struct {
     Data: [8]u8,
 };
 
-pub const WHV_EMULATOR_MEMORY_CALLBACK = *const fn(
+pub const WHV_EMULATOR_MEMORY_CALLBACK = *const fn (
     Context: ?*anyopaque,
     MemoryAccess: ?*WHV_EMULATOR_MEMORY_ACCESS_INFO,
 ) callconv(.winapi) HRESULT;
 
-pub const WHV_EMULATOR_SET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK = *const fn(
+pub const WHV_EMULATOR_SET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK = *const fn (
     Context: ?*anyopaque,
     RegisterNames: [*]const WHV_REGISTER_NAME,
     RegisterCount: u32,
@@ -962,7 +967,7 @@ pub const WHV_EMULATOR_STATUS = extern union {
     AsUINT32: u32,
 };
 
-pub const WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK = *const fn(
+pub const WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK = *const fn (
     Context: ?*anyopaque,
     Gva: u64,
     TranslateFlags: WHV_TRANSLATE_GVA_FLAGS,
@@ -1069,7 +1074,7 @@ pub const WHvX64InterruptTypeInit = WHV_INTERRUPT_TYPE.Init;
 pub const WHvX64InterruptTypeSipi = WHV_INTERRUPT_TYPE.Sipi;
 pub const WHvX64InterruptTypeLocalInt1 = WHV_INTERRUPT_TYPE.LocalInt1;
 
-pub const WHV_MAP_GPA_RANGE_FLAGS = packed struct(u32) {
+pub const WHV_MAP_GPA_RANGE_FLAGS = bitpack struct(u32) {
     Read: u1 = 0,
     Write: u1 = 0,
     Execute: u1 = 0,
@@ -1103,7 +1108,7 @@ pub const WHV_MAP_GPA_RANGE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WHvMapGpaRangeFlagNone = WHV_MAP_GPA_RANGE_FLAGS{ };
+pub const WHvMapGpaRangeFlagNone = WHV_MAP_GPA_RANGE_FLAGS{};
 pub const WHvMapGpaRangeFlagRead = WHV_MAP_GPA_RANGE_FLAGS{ .Read = 1 };
 pub const WHvMapGpaRangeFlagWrite = WHV_MAP_GPA_RANGE_FLAGS{ .Write = 1 };
 pub const WHvMapGpaRangeFlagExecute = WHV_MAP_GPA_RANGE_FLAGS{ .Execute = 1 };
@@ -1996,7 +2001,7 @@ pub const WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS = extern struct {
     },
 };
 
-pub const WHV_TRANSLATE_GVA_FLAGS = packed struct(u32) {
+pub const WHV_TRANSLATE_GVA_FLAGS = bitpack struct(u32) {
     ValidateRead: u1 = 0,
     ValidateWrite: u1 = 0,
     ValidateExecute: u1 = 0,
@@ -2030,7 +2035,7 @@ pub const WHV_TRANSLATE_GVA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WHvTranslateGvaFlagNone = WHV_TRANSLATE_GVA_FLAGS{ };
+pub const WHvTranslateGvaFlagNone = WHV_TRANSLATE_GVA_FLAGS{};
 pub const WHvTranslateGvaFlagValidateRead = WHV_TRANSLATE_GVA_FLAGS{ .ValidateRead = 1 };
 pub const WHvTranslateGvaFlagValidateWrite = WHV_TRANSLATE_GVA_FLAGS{ .ValidateWrite = 1 };
 pub const WHvTranslateGvaFlagValidateExecute = WHV_TRANSLATE_GVA_FLAGS{ .ValidateExecute = 1 };
@@ -2219,7 +2224,7 @@ pub const WHV_VPCI_INTERRUPT_TARGET = extern struct {
     Processors: [1]u32,
 };
 
-pub const WHV_VPCI_INTERRUPT_TARGET_FLAGS = packed struct(u32) {
+pub const WHV_VPCI_INTERRUPT_TARGET_FLAGS = bitpack struct(u32) {
     Multicast: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2253,7 +2258,7 @@ pub const WHV_VPCI_INTERRUPT_TARGET_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WHvVpciInterruptTargetFlagNone = WHV_VPCI_INTERRUPT_TARGET_FLAGS{ };
+pub const WHvVpciInterruptTargetFlagNone = WHV_VPCI_INTERRUPT_TARGET_FLAGS{};
 pub const WHvVpciInterruptTargetFlagMulticast = WHV_VPCI_INTERRUPT_TARGET_FLAGS{ .Multicast = 1 };
 
 pub const WHV_VPCI_MMIO_MAPPING = extern struct {
@@ -2264,7 +2269,7 @@ pub const WHV_VPCI_MMIO_MAPPING = extern struct {
     VirtualAddress: ?*anyopaque,
 };
 
-pub const WHV_VPCI_MMIO_RANGE_FLAGS = packed struct(u32) {
+pub const WHV_VPCI_MMIO_RANGE_FLAGS = bitpack struct(u32) {
     ReadAccess: u1 = 0,
     WriteAccess: u1 = 0,
     _2: u1 = 0,
@@ -2365,7 +2370,7 @@ pub const WHV_X64_CPUID_RESULT2 = extern struct {
     Mask: WHV_CPUID_OUTPUT,
 };
 
-pub const WHV_X64_CPUID_RESULT2_FLAGS = packed struct(u32) {
+pub const WHV_X64_CPUID_RESULT2_FLAGS = bitpack struct(u32) {
     SubleafSpecific: u1 = 0,
     VpSpecific: u1 = 0,
     _2: u1 = 0,
@@ -2616,39 +2621,67 @@ pub const WHV_X64_XMM_CONTROL_STATUS_REGISTER = extern union {
     AsUINT128: WHV_UINT128,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const ADDRESS_FAMILY = @import("../networking/win_sock.zig").ADDRESS_FAMILY;
+
 const BOOL = i32;
-const HRESULT = @import("../zig.zig").HRESULT;
-const LUID = @import("../foundation.zig").LUID;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "FOUND_IMAGE_CALLBACK")) { _ = FOUND_IMAGE_CALLBACK; }
-    if (@hasDecl(@This(), "GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK")) { _ = GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK; }
-    if (@hasDecl(@This(), "HDV_PCI_DEVICE_GET_DETAILS")) { _ = HDV_PCI_DEVICE_GET_DETAILS; }
-    if (@hasDecl(@This(), "HDV_PCI_DEVICE_INITIALIZE")) { _ = HDV_PCI_DEVICE_INITIALIZE; }
-    if (@hasDecl(@This(), "HDV_PCI_DEVICE_SET_CONFIGURATION")) { _ = HDV_PCI_DEVICE_SET_CONFIGURATION; }
-    if (@hasDecl(@This(), "HDV_PCI_DEVICE_START")) { _ = HDV_PCI_DEVICE_START; }
-    if (@hasDecl(@This(), "HDV_PCI_DEVICE_STOP")) { _ = HDV_PCI_DEVICE_STOP; }
-    if (@hasDecl(@This(), "HDV_PCI_DEVICE_TEARDOWN")) { _ = HDV_PCI_DEVICE_TEARDOWN; }
-    if (@hasDecl(@This(), "HDV_PCI_READ_CONFIG_SPACE")) { _ = HDV_PCI_READ_CONFIG_SPACE; }
-    if (@hasDecl(@This(), "HDV_PCI_READ_INTERCEPTED_MEMORY")) { _ = HDV_PCI_READ_INTERCEPTED_MEMORY; }
-    if (@hasDecl(@This(), "HDV_PCI_WRITE_CONFIG_SPACE")) { _ = HDV_PCI_WRITE_CONFIG_SPACE; }
-    if (@hasDecl(@This(), "HDV_PCI_WRITE_INTERCEPTED_MEMORY")) { _ = HDV_PCI_WRITE_INTERCEPTED_MEMORY; }
-    if (@hasDecl(@This(), "WHV_EMULATOR_GET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK")) { _ = WHV_EMULATOR_GET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK; }
-    if (@hasDecl(@This(), "WHV_EMULATOR_IO_PORT_CALLBACK")) { _ = WHV_EMULATOR_IO_PORT_CALLBACK; }
-    if (@hasDecl(@This(), "WHV_EMULATOR_MEMORY_CALLBACK")) { _ = WHV_EMULATOR_MEMORY_CALLBACK; }
-    if (@hasDecl(@This(), "WHV_EMULATOR_SET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK")) { _ = WHV_EMULATOR_SET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK; }
-    if (@hasDecl(@This(), "WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK")) { _ = WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK; }
+    if (@hasDecl(@This(), "FOUND_IMAGE_CALLBACK")) {
+        _ = FOUND_IMAGE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK")) {
+        _ = GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_DEVICE_GET_DETAILS")) {
+        _ = HDV_PCI_DEVICE_GET_DETAILS;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_DEVICE_INITIALIZE")) {
+        _ = HDV_PCI_DEVICE_INITIALIZE;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_DEVICE_SET_CONFIGURATION")) {
+        _ = HDV_PCI_DEVICE_SET_CONFIGURATION;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_DEVICE_START")) {
+        _ = HDV_PCI_DEVICE_START;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_DEVICE_STOP")) {
+        _ = HDV_PCI_DEVICE_STOP;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_DEVICE_TEARDOWN")) {
+        _ = HDV_PCI_DEVICE_TEARDOWN;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_READ_CONFIG_SPACE")) {
+        _ = HDV_PCI_READ_CONFIG_SPACE;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_READ_INTERCEPTED_MEMORY")) {
+        _ = HDV_PCI_READ_INTERCEPTED_MEMORY;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_WRITE_CONFIG_SPACE")) {
+        _ = HDV_PCI_WRITE_CONFIG_SPACE;
+    }
+    if (@hasDecl(@This(), "HDV_PCI_WRITE_INTERCEPTED_MEMORY")) {
+        _ = HDV_PCI_WRITE_INTERCEPTED_MEMORY;
+    }
+    if (@hasDecl(@This(), "WHV_EMULATOR_GET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK")) {
+        _ = WHV_EMULATOR_GET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WHV_EMULATOR_IO_PORT_CALLBACK")) {
+        _ = WHV_EMULATOR_IO_PORT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WHV_EMULATOR_MEMORY_CALLBACK")) {
+        _ = WHV_EMULATOR_MEMORY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WHV_EMULATOR_SET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK")) {
+        _ = WHV_EMULATOR_SET_VIRTUAL_PROCESSOR_REGISTERS_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK")) {
+        _ = WHV_EMULATOR_TRANSLATE_GVA_PAGE_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

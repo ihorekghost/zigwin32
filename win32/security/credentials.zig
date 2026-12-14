@@ -2,6 +2,14 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (170)
 //--------------------------------------------------------------------------------
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HWND = @import("../foundation.zig").HWND;
+const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
+const HICON = @import("../ui/windows_and_messaging.zig").HICON;
+const Guid = @import("../zig.zig").Guid;
+
 pub const CERT_HASH_LENGTH = @as(u32, 20);
 pub const CRED_ALLOW_NAME_RESOLUTION = @as(u32, 1);
 pub const CRED_CACHE_TARGET_INFORMATION = @as(u32, 1);
@@ -186,7 +194,7 @@ pub const CERT_CREDENTIAL_INFO = extern struct {
     rgbHashOfCert: [20]u8,
 };
 
-pub const CRED_ENUMERATE_FLAGS = packed struct(u32) {
+pub const CRED_ENUMERATE_FLAGS = bitpack struct(u32) {
     S: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -222,7 +230,7 @@ pub const CRED_ENUMERATE_FLAGS = packed struct(u32) {
 };
 pub const CRED_ENUMERATE_ALL_CREDENTIALS = CRED_ENUMERATE_FLAGS{ .S = 1 };
 
-pub const CRED_FLAGS = packed struct(u32) {
+pub const CRED_FLAGS = bitpack struct(u32) {
     PASSWORD_FOR_CERT: u1 = 0,
     PROMPT_NOW: u1 = 0,
     USERNAME_TARGET: u1 = 0,
@@ -304,7 +312,7 @@ pub const BinaryBlobCredential = CRED_MARSHAL_TYPE.BinaryBlobCredential;
 pub const UsernameForPackedCredentials = CRED_MARSHAL_TYPE.UsernameForPackedCredentials;
 pub const BinaryBlobForSystem = CRED_MARSHAL_TYPE.BinaryBlobForSystem;
 
-pub const CRED_PACK_FLAGS = packed struct(u32) {
+pub const CRED_PACK_FLAGS = bitpack struct(u32) {
     PROTECTED_CREDENTIALS: u1 = 0,
     WOW_BUFFER: u1 = 0,
     GENERIC_CREDENTIALS: u1 = 0,
@@ -483,7 +491,7 @@ pub const CREDSSP_CRED_EX = extern struct {
     Cred: CREDSSP_CRED,
 };
 
-pub const CREDUI_FLAGS = packed struct(u32) {
+pub const CREDUI_FLAGS = bitpack struct(u32) {
     INCORRECT_PASSWORD: u1 = 0,
     DO_NOT_PERSIST: u1 = 0,
     REQUEST_ADMINISTRATOR: u1 = 0,
@@ -551,7 +559,7 @@ pub const CREDUI_INFOW = extern struct {
     hbmBanner: ?HBITMAP,
 };
 
-pub const CREDUIWIN_FLAGS = packed struct(u32) {
+pub const CREDUIWIN_FLAGS = bitpack struct(u32) {
     GENERIC: u1 = 0,
     CHECKBOX: u1 = 0,
     _2: u1 = 0,
@@ -599,7 +607,7 @@ pub const KeyCredentialManagerInfo = extern struct {
     containerId: Guid,
 };
 
-pub const KeyCredentialManagerOperationErrorStates = packed struct(u32) {
+pub const KeyCredentialManagerOperationErrorStates = bitpack struct(u32) {
     DeviceJoinFailure: u1 = 0,
     TokenFailure: u1 = 0,
     CertificateFailure: u1 = 0,
@@ -633,7 +641,7 @@ pub const KeyCredentialManagerOperationErrorStates = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const KeyCredentialManagerOperationErrorStateNone = KeyCredentialManagerOperationErrorStates{ };
+pub const KeyCredentialManagerOperationErrorStateNone = KeyCredentialManagerOperationErrorStates{};
 pub const KeyCredentialManagerOperationErrorStateDeviceJoinFailure = KeyCredentialManagerOperationErrorStates{ .DeviceJoinFailure = 1 };
 pub const KeyCredentialManagerOperationErrorStateTokenFailure = KeyCredentialManagerOperationErrorStates{ .TokenFailure = 1 };
 pub const KeyCredentialManagerOperationErrorStateCertificateFailure = KeyCredentialManagerOperationErrorStates{ .CertificateFailure = 1 };
@@ -651,27 +659,27 @@ pub const KeyCredentialManagerProvisioning = KeyCredentialManagerOperationType.r
 pub const KeyCredentialManagerPinChange = KeyCredentialManagerOperationType.inChange;
 pub const KeyCredentialManagerPinReset = KeyCredentialManagerOperationType.inReset;
 
-pub const LPOCNCHKPROC = *const fn(
+pub const LPOCNCHKPROC = *const fn (
     param0: usize,
     param1: usize,
     param2: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const LPOCNCONNPROCA = *const fn(
+pub const LPOCNCONNPROCA = *const fn (
     param0: usize,
     param1: ?[*:0]u8,
     param2: ?[*:0]u8,
     param3: ?*anyopaque,
 ) callconv(.winapi) usize;
 
-pub const LPOCNCONNPROCW = *const fn(
+pub const LPOCNCONNPROCW = *const fn (
     param0: usize,
     param1: ?[*:0]u16,
     param2: ?[*:0]u16,
     param3: ?*anyopaque,
 ) callconv(.winapi) usize;
 
-pub const LPOCNDSCPROC = *const fn(
+pub const LPOCNDSCPROC = *const fn (
     param0: usize,
     param1: usize,
     param2: ?*anyopaque,
@@ -937,28 +945,28 @@ pub const USERNAME_TARGET_CREDENTIAL_INFO = extern struct {
     UserName: ?[*:0]u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (7)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
-const HICON = @import("../ui/windows_and_messaging.zig").HICON;
-const HWND = @import("../foundation.zig").HWND;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "LPOCNCHKPROC")) { _ = LPOCNCHKPROC; }
-    if (@hasDecl(@This(), "LPOCNCONNPROCA")) { _ = LPOCNCONNPROCA; }
-    if (@hasDecl(@This(), "LPOCNCONNPROCW")) { _ = LPOCNCONNPROCW; }
-    if (@hasDecl(@This(), "LPOCNDSCPROC")) { _ = LPOCNDSCPROC; }
+    if (@hasDecl(@This(), "LPOCNCHKPROC")) {
+        _ = LPOCNCHKPROC;
+    }
+    if (@hasDecl(@This(), "LPOCNCONNPROCA")) {
+        _ = LPOCNCONNPROCA;
+    }
+    if (@hasDecl(@This(), "LPOCNCONNPROCW")) {
+        _ = LPOCNCONNPROCW;
+    }
+    if (@hasDecl(@This(), "LPOCNDSCPROC")) {
+        _ = LPOCNDSCPROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

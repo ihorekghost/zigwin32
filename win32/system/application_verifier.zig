@@ -22,7 +22,7 @@ pub const AVRF_HANDLE_OPERATION = extern struct {
     BackTraceInformation: AVRF_BACKTRACE_INFORMATION,
 };
 
-pub const AVRF_HANDLEOPERATION_ENUMERATE_CALLBACK = *const fn(
+pub const AVRF_HANDLEOPERATION_ENUMERATE_CALLBACK = *const fn (
     HandleOperation: ?*AVRF_HANDLE_OPERATION,
     EnumerationContext: ?*anyopaque,
     EnumerationLevel: ?*u32,
@@ -40,13 +40,13 @@ pub const AVRF_HEAP_ALLOCATION = extern struct {
     BackTraceInformation: ?*AVRF_BACKTRACE_INFORMATION,
 };
 
-pub const AVRF_HEAPALLOCATION_ENUMERATE_CALLBACK = *const fn(
+pub const AVRF_HEAPALLOCATION_ENUMERATE_CALLBACK = *const fn (
     HeapAllocation: ?*AVRF_HEAP_ALLOCATION,
     EnumerationContext: ?*anyopaque,
     EnumerationLevel: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const AVRF_RESOURCE_ENUMERATE_CALLBACK = *const fn(
+pub const AVRF_RESOURCE_ENUMERATE_CALLBACK = *const fn (
     ResourceDescription: ?*anyopaque,
     EnumerationContext: ?*anyopaque,
     EnumerationLevel: ?*u32,
@@ -97,7 +97,7 @@ pub const AllocationStateUnknown = eUserAllocationState.Unknown;
 pub const AllocationStateBusy = eUserAllocationState.Busy;
 pub const AllocationStateFree = eUserAllocationState.Free;
 
-pub const VERIFIER_ENUM_RESOURCE_FLAGS = packed struct(u32) {
+pub const VERIFIER_ENUM_RESOURCE_FLAGS = bitpack struct(u32) {
     SUSPEND: u1 = 0,
     DONT_RESOLVE_TRACES: u1 = 0,
     _2: u1 = 0,
@@ -134,20 +134,23 @@ pub const VERIFIER_ENUM_RESOURCE_FLAGS = packed struct(u32) {
 pub const AVRF_ENUM_RESOURCES_FLAGS_DONT_RESOLVE_TRACES = VERIFIER_ENUM_RESOURCE_FLAGS{ .DONT_RESOLVE_TRACES = 1 };
 pub const AVRF_ENUM_RESOURCES_FLAGS_SUSPEND = VERIFIER_ENUM_RESOURCE_FLAGS{ .SUSPEND = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "AVRF_HANDLEOPERATION_ENUMERATE_CALLBACK")) { _ = AVRF_HANDLEOPERATION_ENUMERATE_CALLBACK; }
-    if (@hasDecl(@This(), "AVRF_HEAPALLOCATION_ENUMERATE_CALLBACK")) { _ = AVRF_HEAPALLOCATION_ENUMERATE_CALLBACK; }
-    if (@hasDecl(@This(), "AVRF_RESOURCE_ENUMERATE_CALLBACK")) { _ = AVRF_RESOURCE_ENUMERATE_CALLBACK; }
+    if (@hasDecl(@This(), "AVRF_HANDLEOPERATION_ENUMERATE_CALLBACK")) {
+        _ = AVRF_HANDLEOPERATION_ENUMERATE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "AVRF_HEAPALLOCATION_ENUMERATE_CALLBACK")) {
+        _ = AVRF_HEAPALLOCATION_ENUMERATE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "AVRF_RESOURCE_ENUMERATE_CALLBACK")) {
+        _ = AVRF_RESOURCE_ENUMERATE_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

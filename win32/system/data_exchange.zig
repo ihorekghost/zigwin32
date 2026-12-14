@@ -2,6 +2,11 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (74)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const HMETAFILE = @import("../graphics/gdi.zig").HMETAFILE;
+const SECURITY_QUALITY_OF_SERVICE = @import("../security.zig").SECURITY_QUALITY_OF_SERVICE;
+
 pub const APPCLASS_MASK = @as(i32, 15);
 pub const APPCMD_MASK = @as(i32, 4080);
 pub const CADV_LATEACK = @as(u32, 65535);
@@ -146,7 +151,7 @@ pub const XST_REQSENT = CONVINFO_CONVERSATION_STATE.REQSENT;
 pub const XST_UNADVACKRCVD = CONVINFO_CONVERSATION_STATE.UNADVACKRCVD;
 pub const XST_UNADVSENT = CONVINFO_CONVERSATION_STATE.UNADVSENT;
 
-pub const CONVINFO_STATUS = packed struct(u32) {
+pub const CONVINFO_STATUS = bitpack struct(u32) {
     CONNECTED: u1 = 0,
     ADVISE: u1 = 0,
     ISLOCAL: u1 = 0,
@@ -240,7 +245,7 @@ pub const EC_ENABLEONE = DDE_ENABLE_CALLBACK_CMD.ENABLEONE;
 pub const EC_DISABLE = DDE_ENABLE_CALLBACK_CMD.DISABLE;
 pub const EC_QUERYWAITING = DDE_ENABLE_CALLBACK_CMD.QUERYWAITING;
 
-pub const DDE_INITIALIZE_COMMAND = packed struct(u32) {
+pub const DDE_INITIALIZE_COMMAND = bitpack struct(u32) {
     APPCLASS_MONITOR: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -275,7 +280,7 @@ pub const DDE_INITIALIZE_COMMAND = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const APPCLASS_MONITOR = DDE_INITIALIZE_COMMAND{ .APPCLASS_MONITOR = 1 };
-pub const APPCLASS_STANDARD = DDE_INITIALIZE_COMMAND{ };
+pub const APPCLASS_STANDARD = DDE_INITIALIZE_COMMAND{};
 pub const APPCMD_CLIENTONLY = DDE_INITIALIZE_COMMAND{ .APPCMD_CLIENTONLY = 1 };
 pub const APPCMD_FILTERINITS = DDE_INITIALIZE_COMMAND{ .APPCMD_FILTERINITS = 1 };
 pub const CBF_FAIL_ALLSVRXACTIONS = DDE_INITIALIZE_COMMAND{
@@ -361,16 +366,16 @@ pub const DDEUP = extern struct {
 };
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HCONV = *opaque{};
+pub const HCONV = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HCONVLIST = *opaque{};
+pub const HCONVLIST = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDDEDATA = *opaque{};
+pub const HDDEDATA = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HSZ = *opaque{};
+pub const HSZ = *opaque {};
 
 pub const HSZPAIR = extern struct {
     hszSvc: ?HSZ,
@@ -464,7 +469,7 @@ pub const MONMSGSTRUCT = extern struct {
     dmhd: DDEML_MSG_HOOK_DATA,
 };
 
-pub const PFNCALLBACK = *const fn(
+pub const PFNCALLBACK = *const fn (
     wType: u32,
     wFmt: u32,
     hConv: ?HCONV,
@@ -475,25 +480,22 @@ pub const PFNCALLBACK = *const fn(
     dwData2: usize,
 ) callconv(.winapi) ?HDDEDATA;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (7)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HMETAFILE = @import("../graphics/gdi.zig").HMETAFILE;
-const HWND = @import("../foundation.zig").HWND;
+
 const LPARAM = isize;
-const SECURITY_QUALITY_OF_SERVICE = @import("../security.zig").SECURITY_QUALITY_OF_SERVICE;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PFNCALLBACK")) { _ = PFNCALLBACK; }
+    if (@hasDecl(@This(), "PFNCALLBACK")) {
+        _ = PFNCALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

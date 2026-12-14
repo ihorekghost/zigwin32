@@ -16,7 +16,7 @@ pub const CFG_CALL_TARGET_INFO = extern struct {
     Flags: usize,
 };
 
-pub const FILE_MAP = packed struct(u32) {
+pub const FILE_MAP = bitpack struct(u32) {
     COPY: u1 = 0,
     WRITE: u1 = 0,
     READ: u1 = 0,
@@ -69,7 +69,7 @@ pub const FILE_MAP_RESERVE = FILE_MAP{ .RESERVE = 1 };
 pub const FILE_MAP_TARGETS_INVALID = FILE_MAP{ .TARGETS_INVALID = 1 };
 pub const FILE_MAP_LARGE_PAGES = FILE_MAP{ .LARGE_PAGES = 1 };
 
-pub const GLOBAL_ALLOC_FLAGS = packed struct(u32) {
+pub const GLOBAL_ALLOC_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     MEM_MOVEABLE: u1 = 0,
     _2: u1 = 0,
@@ -108,12 +108,12 @@ pub const GHND = GLOBAL_ALLOC_FLAGS{
     .MEM_MOVEABLE = 1,
     .MEM_ZEROINIT = 1,
 };
-pub const GMEM_FIXED = GLOBAL_ALLOC_FLAGS{ };
+pub const GMEM_FIXED = GLOBAL_ALLOC_FLAGS{};
 pub const GMEM_MOVEABLE = GLOBAL_ALLOC_FLAGS{ .MEM_MOVEABLE = 1 };
 pub const GMEM_ZEROINIT = GLOBAL_ALLOC_FLAGS{ .MEM_ZEROINIT = 1 };
 pub const GPTR = GLOBAL_ALLOC_FLAGS{ .MEM_ZEROINIT = 1 };
 
-pub const HEAP_FLAGS = packed struct(u32) {
+pub const HEAP_FLAGS = bitpack struct(u32) {
     NO_SERIALIZE: u1 = 0,
     GROWABLE: u1 = 0,
     GENERATE_EXCEPTIONS: u1 = 0,
@@ -147,7 +147,7 @@ pub const HEAP_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const HEAP_NONE = HEAP_FLAGS{ };
+pub const HEAP_NONE = HEAP_FLAGS{};
 pub const HEAP_NO_SERIALIZE = HEAP_FLAGS{ .NO_SERIALIZE = 1 };
 pub const HEAP_GROWABLE = HEAP_FLAGS{ .GROWABLE = 1 };
 pub const HEAP_GENERATE_EXCEPTIONS = HEAP_FLAGS{ .GENERATE_EXCEPTIONS = 1 };
@@ -202,9 +202,9 @@ pub const HEAP_SUMMARY = extern struct {
 
 // TODO: this type has a FreeFunc 'HeapDestroy', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HeapHandle = *opaque{};
+pub const HeapHandle = *opaque {};
 
-pub const LOCAL_ALLOC_FLAGS = packed struct(u32) {
+pub const LOCAL_ALLOC_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     LMEM_MOVEABLE: u1 = 0,
     _2: u1 = 0,
@@ -244,12 +244,12 @@ pub const LHND = LOCAL_ALLOC_FLAGS{
     .LMEM_MOVEABLE = 1,
     .LMEM_ZEROINIT = 1,
 };
-pub const LMEM_FIXED = LOCAL_ALLOC_FLAGS{ };
+pub const LMEM_FIXED = LOCAL_ALLOC_FLAGS{};
 pub const LMEM_MOVEABLE = LOCAL_ALLOC_FLAGS{ .LMEM_MOVEABLE = 1 };
 pub const LMEM_ZEROINIT = LOCAL_ALLOC_FLAGS{ .LMEM_ZEROINIT = 1 };
 pub const LPTR = LOCAL_ALLOC_FLAGS{ .LMEM_ZEROINIT = 1 };
 pub const NONZEROLHND = LOCAL_ALLOC_FLAGS{ .LMEM_MOVEABLE = 1 };
-pub const NONZEROLPTR = LOCAL_ALLOC_FLAGS{ };
+pub const NONZEROLPTR = LOCAL_ALLOC_FLAGS{};
 
 pub const MEM_ADDRESS_REQUIREMENTS = extern struct {
     LowestStartingAddress: ?*anyopaque,
@@ -288,8 +288,6 @@ pub const MemExtendedParameterUserPhysicalHandle = MEM_EXTENDED_PARAMETER_TYPE.U
 pub const MemExtendedParameterAttributeFlags = MEM_EXTENDED_PARAMETER_TYPE.AttributeFlags;
 pub const MemExtendedParameterImageMachine = MEM_EXTENDED_PARAMETER_TYPE.ImageMachine;
 pub const MemExtendedParameterMax = MEM_EXTENDED_PARAMETER_TYPE.Max;
-
-
 
 pub const MEMORY_BASIC_INFORMATION32 = extern struct {
     BaseAddress: u32,
@@ -331,7 +329,7 @@ pub const VmOfferPriorityLow = OFFER_PRIORITY.Low;
 pub const VmOfferPriorityBelowNormal = OFFER_PRIORITY.BelowNormal;
 pub const VmOfferPriorityNormal = OFFER_PRIORITY.Normal;
 
-pub const PAGE_PROTECTION_FLAGS = packed struct(u32) {
+pub const PAGE_PROTECTION_FLAGS = bitpack struct(u32) {
     PAGE_NOACCESS: u1 = 0,
     PAGE_READONLY: u1 = 0,
     PAGE_READWRITE: u1 = 0,
@@ -421,7 +419,7 @@ pub const SEC_IMAGE_NO_EXECUTE = PAGE_PROTECTION_FLAGS{
     .PAGE_ENCLAVE_MASK = 1,
 };
 
-pub const PAGE_TYPE = packed struct(u32) {
+pub const PAGE_TYPE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -459,8 +457,7 @@ pub const MEM_PRIVATE = PAGE_TYPE{ .PRIVATE = 1 };
 pub const MEM_MAPPED = PAGE_TYPE{ .MAPPED = 1 };
 pub const MEM_IMAGE = PAGE_TYPE{ .IMAGE = 1 };
 
-pub const PBAD_MEMORY_CALLBACK_ROUTINE = *const fn(
-) callconv(.winapi) void;
+pub const PBAD_MEMORY_CALLBACK_ROUTINE = *const fn () callconv(.winapi) void;
 
 pub const PROCESS_HEAP_ENTRY = extern struct {
     lpData: ?*anyopaque,
@@ -482,7 +479,7 @@ pub const PROCESS_HEAP_ENTRY = extern struct {
     },
 };
 
-pub const PSECURE_MEMORY_CACHE_CALLBACK = *const fn(
+pub const PSECURE_MEMORY_CACHE_CALLBACK = *const fn (
     /// parameter "Range" is the size in bytes
     Addr: ?*anyopaque,
     Range: usize,
@@ -497,7 +494,7 @@ pub const MEM_UNMAP_NONE = UNMAP_VIEW_OF_FILE_FLAGS.UNMAP_NONE;
 pub const MEM_UNMAP_WITH_TRANSIENT_BOOST = UNMAP_VIEW_OF_FILE_FLAGS.UNMAP_WITH_TRANSIENT_BOOST;
 pub const MEM_PRESERVE_PLACEHOLDER = UNMAP_VIEW_OF_FILE_FLAGS.PRESERVE_PLACEHOLDER;
 
-pub const VIRTUAL_ALLOCATION_TYPE = packed struct(u32) {
+pub const VIRTUAL_ALLOCATION_TYPE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -597,7 +594,7 @@ pub const WIN32_MEMORY_REGION_INFORMATION = extern struct {
     CommitSize: usize,
 };
 
-pub const MEMORY_BASIC_INFORMATION = switch(@import("../zig.zig").arch) {
+pub const MEMORY_BASIC_INFORMATION = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         BaseAddress: ?*anyopaque,
         AllocationBase: ?*anyopaque,
@@ -623,16 +620,17 @@ pub const MEMORY_BASIC_INFORMATION = switch(@import("../zig.zig").arch) {
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
 const BOOLEAN = u8;
-const HANDLE = @import("../foundation.zig").HANDLE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PBAD_MEMORY_CALLBACK_ROUTINE")) { _ = PBAD_MEMORY_CALLBACK_ROUTINE; }
-    if (@hasDecl(@This(), "PSECURE_MEMORY_CACHE_CALLBACK")) { _ = PSECURE_MEMORY_CACHE_CALLBACK; }
+    if (@hasDecl(@This(), "PBAD_MEMORY_CALLBACK_ROUTINE")) {
+        _ = PBAD_MEMORY_CALLBACK_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PSECURE_MEMORY_CACHE_CALLBACK")) {
+        _ = PSECURE_MEMORY_CACHE_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -645,4 +643,6 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (1)
 //--------------------------------------------------------------------------------
+
+const HANDLE = @import("../foundation.zig").HANDLE;
 pub const non_volatile = @import("memory/non_volatile.zig");

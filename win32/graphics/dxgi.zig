@@ -124,7 +124,7 @@ pub const DXGI_ADAPTER_DESC3 = extern struct {
     ComputePreemptionGranularity: DXGI_COMPUTE_PREEMPTION_GRANULARITY,
 };
 
-pub const DXGI_ADAPTER_FLAG = packed struct(u32) {
+pub const DXGI_ADAPTER_FLAG = bitpack struct(u32) {
     REMOTE: u1 = 0,
     SOFTWARE: u1 = 0,
     _2: u1 = 0,
@@ -158,11 +158,11 @@ pub const DXGI_ADAPTER_FLAG = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DXGI_ADAPTER_FLAG_NONE = DXGI_ADAPTER_FLAG{ };
+pub const DXGI_ADAPTER_FLAG_NONE = DXGI_ADAPTER_FLAG{};
 pub const DXGI_ADAPTER_FLAG_REMOTE = DXGI_ADAPTER_FLAG{ .REMOTE = 1 };
 pub const DXGI_ADAPTER_FLAG_SOFTWARE = DXGI_ADAPTER_FLAG{ .SOFTWARE = 1 };
 
-pub const DXGI_ADAPTER_FLAG3 = packed struct(u32) {
+pub const DXGI_ADAPTER_FLAG3 = bitpack struct(u32) {
     REMOTE: u1 = 0,
     SOFTWARE: u1 = 0,
     ACG_COMPATIBLE: u1 = 0,
@@ -196,7 +196,7 @@ pub const DXGI_ADAPTER_FLAG3 = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DXGI_ADAPTER_FLAG3_NONE = DXGI_ADAPTER_FLAG3{ };
+pub const DXGI_ADAPTER_FLAG3_NONE = DXGI_ADAPTER_FLAG3{};
 pub const DXGI_ADAPTER_FLAG3_REMOTE = DXGI_ADAPTER_FLAG3{ .REMOTE = 1 };
 pub const DXGI_ADAPTER_FLAG3_SOFTWARE = DXGI_ADAPTER_FLAG3{ .SOFTWARE = 1 };
 pub const DXGI_ADAPTER_FLAG3_ACG_COMPATIBLE = DXGI_ADAPTER_FLAG3{ .ACG_COMPATIBLE = 1 };
@@ -251,7 +251,7 @@ pub const DXGI_COMPUTE_PREEMPTION_THREAD_GROUP_BOUNDARY = DXGI_COMPUTE_PREEMPTIO
 pub const DXGI_COMPUTE_PREEMPTION_THREAD_BOUNDARY = DXGI_COMPUTE_PREEMPTION_GRANULARITY.THREAD_BOUNDARY;
 pub const DXGI_COMPUTE_PREEMPTION_INSTRUCTION_BOUNDARY = DXGI_COMPUTE_PREEMPTION_GRANULARITY.INSTRUCTION_BOUNDARY;
 
-pub const DXGI_DEBUG_RLO_FLAGS = packed struct(u32) {
+pub const DXGI_DEBUG_RLO_FLAGS = bitpack struct(u32) {
     SUMMARY: u1 = 0,
     DETAIL: u1 = 0,
     IGNORE_INTERNAL: u1 = 0,
@@ -359,7 +359,7 @@ pub const DXGI_GRAPHICS_PREEMPTION_TRIANGLE_BOUNDARY = DXGI_GRAPHICS_PREEMPTION_
 pub const DXGI_GRAPHICS_PREEMPTION_PIXEL_BOUNDARY = DXGI_GRAPHICS_PREEMPTION_GRANULARITY.PIXEL_BOUNDARY;
 pub const DXGI_GRAPHICS_PREEMPTION_INSTRUCTION_BOUNDARY = DXGI_GRAPHICS_PREEMPTION_GRANULARITY.INSTRUCTION_BOUNDARY;
 
-pub const DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAGS = packed struct(u32) {
+pub const DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAGS = bitpack struct(u32) {
     FULLSCREEN: u1 = 0,
     WINDOWED: u1 = 0,
     CURSOR_STRETCHED: u1 = 0,
@@ -1438,7 +1438,7 @@ pub const DXGI_SWAP_EFFECT_SEQUENTIAL = DXGI_SWAP_EFFECT.SEQUENTIAL;
 pub const DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL = DXGI_SWAP_EFFECT.FLIP_SEQUENTIAL;
 pub const DXGI_SWAP_EFFECT_FLIP_DISCARD = DXGI_SWAP_EFFECT.FLIP_DISCARD;
 
-pub const DXGI_USAGE = packed struct(u32) {
+pub const DXGI_USAGE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1485,16 +1485,16 @@ pub const IID_IDXGIAdapter = &IID_IDXGIAdapter_Value;
 pub const IDXGIAdapter = extern union {
     pub const VTable = extern struct {
         base: IDXGIObject.VTable,
-        EnumOutputs: *const fn(
+        EnumOutputs: *const fn (
             self: *const IDXGIAdapter,
             Output: u32,
             ppOutput: **IDXGIOutput,
         ) callconv(.winapi) HRESULT,
-        GetDesc: *const fn(
+        GetDesc: *const fn (
             self: *const IDXGIAdapter,
             pDesc: ?*DXGI_ADAPTER_DESC,
         ) callconv(.winapi) HRESULT,
-        CheckInterfaceSupport: *const fn(
+        CheckInterfaceSupport: *const fn (
             self: *const IDXGIAdapter,
             InterfaceName: ?*const Guid,
             pUMDVersion: ?*LARGE_INTEGER,
@@ -1503,13 +1503,13 @@ pub const IDXGIAdapter = extern union {
     vtable: *const VTable,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn EnumOutputs(self: *const IDXGIAdapter, Output: u32, ppOutput: **IDXGIOutput) callconv(.@"inline") HRESULT {
+    pub inline fn EnumOutputs(self: *const IDXGIAdapter, Output: u32, ppOutput: **IDXGIOutput) HRESULT {
         return self.vtable.EnumOutputs(self, Output, ppOutput);
     }
-    pub fn GetDesc(self: *const IDXGIAdapter, pDesc: ?*DXGI_ADAPTER_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc(self: *const IDXGIAdapter, pDesc: ?*DXGI_ADAPTER_DESC) HRESULT {
         return self.vtable.GetDesc(self, pDesc);
     }
-    pub fn CheckInterfaceSupport(self: *const IDXGIAdapter, InterfaceName: ?*const Guid, pUMDVersion: ?*LARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn CheckInterfaceSupport(self: *const IDXGIAdapter, InterfaceName: ?*const Guid, pUMDVersion: ?*LARGE_INTEGER) HRESULT {
         return self.vtable.CheckInterfaceSupport(self, InterfaceName, pUMDVersion);
     }
 };
@@ -1520,7 +1520,7 @@ pub const IID_IDXGIAdapter1 = &IID_IDXGIAdapter1_Value;
 pub const IDXGIAdapter1 = extern union {
     pub const VTable = extern struct {
         base: IDXGIAdapter.VTable,
-        GetDesc1: *const fn(
+        GetDesc1: *const fn (
             self: *const IDXGIAdapter1,
             pDesc: ?*DXGI_ADAPTER_DESC1,
         ) callconv(.winapi) HRESULT,
@@ -1529,7 +1529,7 @@ pub const IDXGIAdapter1 = extern union {
     IDXGIAdapter: IDXGIAdapter,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc1(self: *const IDXGIAdapter1, pDesc: ?*DXGI_ADAPTER_DESC1) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc1(self: *const IDXGIAdapter1, pDesc: ?*DXGI_ADAPTER_DESC1) HRESULT {
         return self.vtable.GetDesc1(self, pDesc);
     }
 };
@@ -1540,7 +1540,7 @@ pub const IID_IDXGIAdapter2 = &IID_IDXGIAdapter2_Value;
 pub const IDXGIAdapter2 = extern union {
     pub const VTable = extern struct {
         base: IDXGIAdapter1.VTable,
-        GetDesc2: *const fn(
+        GetDesc2: *const fn (
             self: *const IDXGIAdapter2,
             pDesc: ?*DXGI_ADAPTER_DESC2,
         ) callconv(.winapi) HRESULT,
@@ -1550,7 +1550,7 @@ pub const IDXGIAdapter2 = extern union {
     IDXGIAdapter: IDXGIAdapter,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc2(self: *const IDXGIAdapter2, pDesc: ?*DXGI_ADAPTER_DESC2) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc2(self: *const IDXGIAdapter2, pDesc: ?*DXGI_ADAPTER_DESC2) HRESULT {
         return self.vtable.GetDesc2(self, pDesc);
     }
 };
@@ -1560,33 +1560,33 @@ pub const IID_IDXGIAdapter3 = &IID_IDXGIAdapter3_Value;
 pub const IDXGIAdapter3 = extern union {
     pub const VTable = extern struct {
         base: IDXGIAdapter2.VTable,
-        RegisterHardwareContentProtectionTeardownStatusEvent: *const fn(
+        RegisterHardwareContentProtectionTeardownStatusEvent: *const fn (
             self: *const IDXGIAdapter3,
             hEvent: ?HANDLE,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnregisterHardwareContentProtectionTeardownStatus: *const fn(
+        UnregisterHardwareContentProtectionTeardownStatus: *const fn (
             self: *const IDXGIAdapter3,
             dwCookie: u32,
         ) callconv(.winapi) void,
-        QueryVideoMemoryInfo: *const fn(
+        QueryVideoMemoryInfo: *const fn (
             self: *const IDXGIAdapter3,
             NodeIndex: u32,
             MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP,
             pVideoMemoryInfo: ?*DXGI_QUERY_VIDEO_MEMORY_INFO,
         ) callconv(.winapi) HRESULT,
-        SetVideoMemoryReservation: *const fn(
+        SetVideoMemoryReservation: *const fn (
             self: *const IDXGIAdapter3,
             NodeIndex: u32,
             MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP,
             Reservation: u64,
         ) callconv(.winapi) HRESULT,
-        RegisterVideoMemoryBudgetChangeNotificationEvent: *const fn(
+        RegisterVideoMemoryBudgetChangeNotificationEvent: *const fn (
             self: *const IDXGIAdapter3,
             hEvent: ?HANDLE,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnregisterVideoMemoryBudgetChangeNotification: *const fn(
+        UnregisterVideoMemoryBudgetChangeNotification: *const fn (
             self: *const IDXGIAdapter3,
             dwCookie: u32,
         ) callconv(.winapi) void,
@@ -1597,22 +1597,22 @@ pub const IDXGIAdapter3 = extern union {
     IDXGIAdapter: IDXGIAdapter,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn RegisterHardwareContentProtectionTeardownStatusEvent(self: *const IDXGIAdapter3, hEvent: ?HANDLE, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterHardwareContentProtectionTeardownStatusEvent(self: *const IDXGIAdapter3, hEvent: ?HANDLE, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterHardwareContentProtectionTeardownStatusEvent(self, hEvent, pdwCookie);
     }
-    pub fn UnregisterHardwareContentProtectionTeardownStatus(self: *const IDXGIAdapter3, dwCookie: u32) callconv(.@"inline") void {
+    pub inline fn UnregisterHardwareContentProtectionTeardownStatus(self: *const IDXGIAdapter3, dwCookie: u32) void {
         return self.vtable.UnregisterHardwareContentProtectionTeardownStatus(self, dwCookie);
     }
-    pub fn QueryVideoMemoryInfo(self: *const IDXGIAdapter3, NodeIndex: u32, MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP, pVideoMemoryInfo: ?*DXGI_QUERY_VIDEO_MEMORY_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn QueryVideoMemoryInfo(self: *const IDXGIAdapter3, NodeIndex: u32, MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP, pVideoMemoryInfo: ?*DXGI_QUERY_VIDEO_MEMORY_INFO) HRESULT {
         return self.vtable.QueryVideoMemoryInfo(self, NodeIndex, MemorySegmentGroup, pVideoMemoryInfo);
     }
-    pub fn SetVideoMemoryReservation(self: *const IDXGIAdapter3, NodeIndex: u32, MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP, Reservation: u64) callconv(.@"inline") HRESULT {
+    pub inline fn SetVideoMemoryReservation(self: *const IDXGIAdapter3, NodeIndex: u32, MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP, Reservation: u64) HRESULT {
         return self.vtable.SetVideoMemoryReservation(self, NodeIndex, MemorySegmentGroup, Reservation);
     }
-    pub fn RegisterVideoMemoryBudgetChangeNotificationEvent(self: *const IDXGIAdapter3, hEvent: ?HANDLE, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterVideoMemoryBudgetChangeNotificationEvent(self: *const IDXGIAdapter3, hEvent: ?HANDLE, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterVideoMemoryBudgetChangeNotificationEvent(self, hEvent, pdwCookie);
     }
-    pub fn UnregisterVideoMemoryBudgetChangeNotification(self: *const IDXGIAdapter3, dwCookie: u32) callconv(.@"inline") void {
+    pub inline fn UnregisterVideoMemoryBudgetChangeNotification(self: *const IDXGIAdapter3, dwCookie: u32) void {
         return self.vtable.UnregisterVideoMemoryBudgetChangeNotification(self, dwCookie);
     }
 };
@@ -1622,7 +1622,7 @@ pub const IID_IDXGIAdapter4 = &IID_IDXGIAdapter4_Value;
 pub const IDXGIAdapter4 = extern union {
     pub const VTable = extern struct {
         base: IDXGIAdapter3.VTable,
-        GetDesc3: *const fn(
+        GetDesc3: *const fn (
             self: *const IDXGIAdapter4,
             pDesc: ?*DXGI_ADAPTER_DESC3,
         ) callconv(.winapi) HRESULT,
@@ -1634,7 +1634,7 @@ pub const IDXGIAdapter4 = extern union {
     IDXGIAdapter: IDXGIAdapter,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc3(self: *const IDXGIAdapter4, pDesc: ?*DXGI_ADAPTER_DESC3) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc3(self: *const IDXGIAdapter4, pDesc: ?*DXGI_ADAPTER_DESC3) HRESULT {
         return self.vtable.GetDesc3(self, pDesc);
     }
 };
@@ -1645,7 +1645,7 @@ pub const IID_IDXGIDebug = &IID_IDXGIDebug_Value;
 pub const IDXGIDebug = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ReportLiveObjects: *const fn(
+        ReportLiveObjects: *const fn (
             self: *const IDXGIDebug,
             apiid: Guid,
             flags: DXGI_DEBUG_RLO_FLAGS,
@@ -1653,7 +1653,7 @@ pub const IDXGIDebug = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ReportLiveObjects(self: *const IDXGIDebug, apiid: Guid, flags: DXGI_DEBUG_RLO_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn ReportLiveObjects(self: *const IDXGIDebug, apiid: Guid, flags: DXGI_DEBUG_RLO_FLAGS) HRESULT {
         return self.vtable.ReportLiveObjects(self, apiid, flags);
     }
 };
@@ -1664,26 +1664,26 @@ pub const IID_IDXGIDebug1 = &IID_IDXGIDebug1_Value;
 pub const IDXGIDebug1 = extern union {
     pub const VTable = extern struct {
         base: IDXGIDebug.VTable,
-        EnableLeakTrackingForThread: *const fn(
+        EnableLeakTrackingForThread: *const fn (
             self: *const IDXGIDebug1,
         ) callconv(.winapi) void,
-        DisableLeakTrackingForThread: *const fn(
+        DisableLeakTrackingForThread: *const fn (
             self: *const IDXGIDebug1,
         ) callconv(.winapi) void,
-        IsLeakTrackingEnabledForThread: *const fn(
+        IsLeakTrackingEnabledForThread: *const fn (
             self: *const IDXGIDebug1,
         ) callconv(.winapi) BOOL,
     };
     vtable: *const VTable,
     IDXGIDebug: IDXGIDebug,
     IUnknown: IUnknown,
-    pub fn EnableLeakTrackingForThread(self: *const IDXGIDebug1) callconv(.@"inline") void {
+    pub inline fn EnableLeakTrackingForThread(self: *const IDXGIDebug1) void {
         return self.vtable.EnableLeakTrackingForThread(self);
     }
-    pub fn DisableLeakTrackingForThread(self: *const IDXGIDebug1) callconv(.@"inline") void {
+    pub inline fn DisableLeakTrackingForThread(self: *const IDXGIDebug1) void {
         return self.vtable.DisableLeakTrackingForThread(self);
     }
-    pub fn IsLeakTrackingEnabledForThread(self: *const IDXGIDebug1) callconv(.@"inline") BOOL {
+    pub inline fn IsLeakTrackingEnabledForThread(self: *const IDXGIDebug1) BOOL {
         return self.vtable.IsLeakTrackingEnabledForThread(self);
     }
 };
@@ -1694,73 +1694,73 @@ pub const IID_IDXGIDecodeSwapChain = &IID_IDXGIDecodeSwapChain_Value;
 pub const IDXGIDecodeSwapChain = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        PresentBuffer: *const fn(
+        PresentBuffer: *const fn (
             self: *const IDXGIDecodeSwapChain,
             BufferToPresent: u32,
             SyncInterval: u32,
             Flags: u32,
         ) callconv(.winapi) HRESULT,
-        SetSourceRect: *const fn(
+        SetSourceRect: *const fn (
             self: *const IDXGIDecodeSwapChain,
             pRect: ?*const RECT,
         ) callconv(.winapi) HRESULT,
-        SetTargetRect: *const fn(
+        SetTargetRect: *const fn (
             self: *const IDXGIDecodeSwapChain,
             pRect: ?*const RECT,
         ) callconv(.winapi) HRESULT,
-        SetDestSize: *const fn(
+        SetDestSize: *const fn (
             self: *const IDXGIDecodeSwapChain,
             Width: u32,
             Height: u32,
         ) callconv(.winapi) HRESULT,
-        GetSourceRect: *const fn(
+        GetSourceRect: *const fn (
             self: *const IDXGIDecodeSwapChain,
             pRect: ?*RECT,
         ) callconv(.winapi) HRESULT,
-        GetTargetRect: *const fn(
+        GetTargetRect: *const fn (
             self: *const IDXGIDecodeSwapChain,
             pRect: ?*RECT,
         ) callconv(.winapi) HRESULT,
-        GetDestSize: *const fn(
+        GetDestSize: *const fn (
             self: *const IDXGIDecodeSwapChain,
             pWidth: ?*u32,
             pHeight: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetColorSpace: *const fn(
+        SetColorSpace: *const fn (
             self: *const IDXGIDecodeSwapChain,
             ColorSpace: DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS,
         ) callconv(.winapi) HRESULT,
-        GetColorSpace: *const fn(
+        GetColorSpace: *const fn (
             self: *const IDXGIDecodeSwapChain,
         ) callconv(.winapi) DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn PresentBuffer(self: *const IDXGIDecodeSwapChain, BufferToPresent: u32, SyncInterval: u32, Flags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn PresentBuffer(self: *const IDXGIDecodeSwapChain, BufferToPresent: u32, SyncInterval: u32, Flags: u32) HRESULT {
         return self.vtable.PresentBuffer(self, BufferToPresent, SyncInterval, Flags);
     }
-    pub fn SetSourceRect(self: *const IDXGIDecodeSwapChain, pRect: ?*const RECT) callconv(.@"inline") HRESULT {
+    pub inline fn SetSourceRect(self: *const IDXGIDecodeSwapChain, pRect: ?*const RECT) HRESULT {
         return self.vtable.SetSourceRect(self, pRect);
     }
-    pub fn SetTargetRect(self: *const IDXGIDecodeSwapChain, pRect: ?*const RECT) callconv(.@"inline") HRESULT {
+    pub inline fn SetTargetRect(self: *const IDXGIDecodeSwapChain, pRect: ?*const RECT) HRESULT {
         return self.vtable.SetTargetRect(self, pRect);
     }
-    pub fn SetDestSize(self: *const IDXGIDecodeSwapChain, Width: u32, Height: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetDestSize(self: *const IDXGIDecodeSwapChain, Width: u32, Height: u32) HRESULT {
         return self.vtable.SetDestSize(self, Width, Height);
     }
-    pub fn GetSourceRect(self: *const IDXGIDecodeSwapChain, pRect: ?*RECT) callconv(.@"inline") HRESULT {
+    pub inline fn GetSourceRect(self: *const IDXGIDecodeSwapChain, pRect: ?*RECT) HRESULT {
         return self.vtable.GetSourceRect(self, pRect);
     }
-    pub fn GetTargetRect(self: *const IDXGIDecodeSwapChain, pRect: ?*RECT) callconv(.@"inline") HRESULT {
+    pub inline fn GetTargetRect(self: *const IDXGIDecodeSwapChain, pRect: ?*RECT) HRESULT {
         return self.vtable.GetTargetRect(self, pRect);
     }
-    pub fn GetDestSize(self: *const IDXGIDecodeSwapChain, pWidth: ?*u32, pHeight: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDestSize(self: *const IDXGIDecodeSwapChain, pWidth: ?*u32, pHeight: ?*u32) HRESULT {
         return self.vtable.GetDestSize(self, pWidth, pHeight);
     }
-    pub fn SetColorSpace(self: *const IDXGIDecodeSwapChain, ColorSpace: DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn SetColorSpace(self: *const IDXGIDecodeSwapChain, ColorSpace: DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS) HRESULT {
         return self.vtable.SetColorSpace(self, ColorSpace);
     }
-    pub fn GetColorSpace(self: *const IDXGIDecodeSwapChain) callconv(.@"inline") DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS {
+    pub inline fn GetColorSpace(self: *const IDXGIDecodeSwapChain) DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS {
         return self.vtable.GetColorSpace(self);
     }
 };
@@ -1770,11 +1770,11 @@ pub const IID_IDXGIDevice = &IID_IDXGIDevice_Value;
 pub const IDXGIDevice = extern union {
     pub const VTable = extern struct {
         base: IDXGIObject.VTable,
-        GetAdapter: *const fn(
+        GetAdapter: *const fn (
             self: *const IDXGIDevice,
             pAdapter: **IDXGIAdapter,
         ) callconv(.winapi) HRESULT,
-        CreateSurface: *const fn(
+        CreateSurface: *const fn (
             self: *const IDXGIDevice,
             pDesc: ?*const DXGI_SURFACE_DESC,
             NumSurfaces: u32,
@@ -1782,17 +1782,17 @@ pub const IDXGIDevice = extern union {
             pSharedResource: ?*const DXGI_SHARED_RESOURCE,
             ppSurface: [*]?*IDXGISurface,
         ) callconv(.winapi) HRESULT,
-        QueryResourceResidency: *const fn(
+        QueryResourceResidency: *const fn (
             self: *const IDXGIDevice,
             ppResources: [*]?*IUnknown,
             pResidencyStatus: [*]DXGI_RESIDENCY,
             NumResources: u32,
         ) callconv(.winapi) HRESULT,
-        SetGPUThreadPriority: *const fn(
+        SetGPUThreadPriority: *const fn (
             self: *const IDXGIDevice,
             Priority: i32,
         ) callconv(.winapi) HRESULT,
-        GetGPUThreadPriority: *const fn(
+        GetGPUThreadPriority: *const fn (
             self: *const IDXGIDevice,
             pPriority: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -1800,19 +1800,19 @@ pub const IDXGIDevice = extern union {
     vtable: *const VTable,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetAdapter(self: *const IDXGIDevice, pAdapter: **IDXGIAdapter) callconv(.@"inline") HRESULT {
+    pub inline fn GetAdapter(self: *const IDXGIDevice, pAdapter: **IDXGIAdapter) HRESULT {
         return self.vtable.GetAdapter(self, pAdapter);
     }
-    pub fn CreateSurface(self: *const IDXGIDevice, pDesc: ?*const DXGI_SURFACE_DESC, NumSurfaces: u32, Usage: DXGI_USAGE, pSharedResource: ?*const DXGI_SHARED_RESOURCE, ppSurface: [*]?*IDXGISurface) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSurface(self: *const IDXGIDevice, pDesc: ?*const DXGI_SURFACE_DESC, NumSurfaces: u32, Usage: DXGI_USAGE, pSharedResource: ?*const DXGI_SHARED_RESOURCE, ppSurface: [*]?*IDXGISurface) HRESULT {
         return self.vtable.CreateSurface(self, pDesc, NumSurfaces, Usage, pSharedResource, ppSurface);
     }
-    pub fn QueryResourceResidency(self: *const IDXGIDevice, ppResources: [*]?*IUnknown, pResidencyStatus: [*]DXGI_RESIDENCY, NumResources: u32) callconv(.@"inline") HRESULT {
+    pub inline fn QueryResourceResidency(self: *const IDXGIDevice, ppResources: [*]?*IUnknown, pResidencyStatus: [*]DXGI_RESIDENCY, NumResources: u32) HRESULT {
         return self.vtable.QueryResourceResidency(self, ppResources, pResidencyStatus, NumResources);
     }
-    pub fn SetGPUThreadPriority(self: *const IDXGIDevice, Priority: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetGPUThreadPriority(self: *const IDXGIDevice, Priority: i32) HRESULT {
         return self.vtable.SetGPUThreadPriority(self, Priority);
     }
-    pub fn GetGPUThreadPriority(self: *const IDXGIDevice, pPriority: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetGPUThreadPriority(self: *const IDXGIDevice, pPriority: ?*i32) HRESULT {
         return self.vtable.GetGPUThreadPriority(self, pPriority);
     }
 };
@@ -1823,11 +1823,11 @@ pub const IID_IDXGIDevice1 = &IID_IDXGIDevice1_Value;
 pub const IDXGIDevice1 = extern union {
     pub const VTable = extern struct {
         base: IDXGIDevice.VTable,
-        SetMaximumFrameLatency: *const fn(
+        SetMaximumFrameLatency: *const fn (
             self: *const IDXGIDevice1,
             MaxLatency: u32,
         ) callconv(.winapi) HRESULT,
-        GetMaximumFrameLatency: *const fn(
+        GetMaximumFrameLatency: *const fn (
             self: *const IDXGIDevice1,
             pMaxLatency: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -1836,10 +1836,10 @@ pub const IDXGIDevice1 = extern union {
     IDXGIDevice: IDXGIDevice,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn SetMaximumFrameLatency(self: *const IDXGIDevice1, MaxLatency: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetMaximumFrameLatency(self: *const IDXGIDevice1, MaxLatency: u32) HRESULT {
         return self.vtable.SetMaximumFrameLatency(self, MaxLatency);
     }
-    pub fn GetMaximumFrameLatency(self: *const IDXGIDevice1, pMaxLatency: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetMaximumFrameLatency(self: *const IDXGIDevice1, pMaxLatency: ?*u32) HRESULT {
         return self.vtable.GetMaximumFrameLatency(self, pMaxLatency);
     }
 };
@@ -1850,19 +1850,19 @@ pub const IID_IDXGIDevice2 = &IID_IDXGIDevice2_Value;
 pub const IDXGIDevice2 = extern union {
     pub const VTable = extern struct {
         base: IDXGIDevice1.VTable,
-        OfferResources: *const fn(
+        OfferResources: *const fn (
             self: *const IDXGIDevice2,
             NumResources: u32,
             ppResources: [*]?*IDXGIResource,
             Priority: DXGI_OFFER_RESOURCE_PRIORITY,
         ) callconv(.winapi) HRESULT,
-        ReclaimResources: *const fn(
+        ReclaimResources: *const fn (
             self: *const IDXGIDevice2,
             NumResources: u32,
             ppResources: [*]?*IDXGIResource,
             pDiscarded: ?[*]BOOL,
         ) callconv(.winapi) HRESULT,
-        EnqueueSetEvent: *const fn(
+        EnqueueSetEvent: *const fn (
             self: *const IDXGIDevice2,
             hEvent: ?HANDLE,
         ) callconv(.winapi) HRESULT,
@@ -1872,13 +1872,13 @@ pub const IDXGIDevice2 = extern union {
     IDXGIDevice: IDXGIDevice,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn OfferResources(self: *const IDXGIDevice2, NumResources: u32, ppResources: [*]?*IDXGIResource, Priority: DXGI_OFFER_RESOURCE_PRIORITY) callconv(.@"inline") HRESULT {
+    pub inline fn OfferResources(self: *const IDXGIDevice2, NumResources: u32, ppResources: [*]?*IDXGIResource, Priority: DXGI_OFFER_RESOURCE_PRIORITY) HRESULT {
         return self.vtable.OfferResources(self, NumResources, ppResources, Priority);
     }
-    pub fn ReclaimResources(self: *const IDXGIDevice2, NumResources: u32, ppResources: [*]?*IDXGIResource, pDiscarded: ?[*]BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn ReclaimResources(self: *const IDXGIDevice2, NumResources: u32, ppResources: [*]?*IDXGIResource, pDiscarded: ?[*]BOOL) HRESULT {
         return self.vtable.ReclaimResources(self, NumResources, ppResources, pDiscarded);
     }
-    pub fn EnqueueSetEvent(self: *const IDXGIDevice2, hEvent: ?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn EnqueueSetEvent(self: *const IDXGIDevice2, hEvent: ?HANDLE) HRESULT {
         return self.vtable.EnqueueSetEvent(self, hEvent);
     }
 };
@@ -1889,7 +1889,7 @@ pub const IID_IDXGIDevice3 = &IID_IDXGIDevice3_Value;
 pub const IDXGIDevice3 = extern union {
     pub const VTable = extern struct {
         base: IDXGIDevice2.VTable,
-        Trim: *const fn(
+        Trim: *const fn (
             self: *const IDXGIDevice3,
         ) callconv(.winapi) void,
     };
@@ -1899,7 +1899,7 @@ pub const IDXGIDevice3 = extern union {
     IDXGIDevice: IDXGIDevice,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn Trim(self: *const IDXGIDevice3) callconv(.@"inline") void {
+    pub inline fn Trim(self: *const IDXGIDevice3) void {
         return self.vtable.Trim(self);
     }
 };
@@ -1909,14 +1909,14 @@ pub const IID_IDXGIDevice4 = &IID_IDXGIDevice4_Value;
 pub const IDXGIDevice4 = extern union {
     pub const VTable = extern struct {
         base: IDXGIDevice3.VTable,
-        OfferResources1: *const fn(
+        OfferResources1: *const fn (
             self: *const IDXGIDevice4,
             NumResources: u32,
             ppResources: [*]?*IDXGIResource,
             Priority: DXGI_OFFER_RESOURCE_PRIORITY,
             Flags: u32,
         ) callconv(.winapi) HRESULT,
-        ReclaimResources1: *const fn(
+        ReclaimResources1: *const fn (
             self: *const IDXGIDevice4,
             NumResources: u32,
             ppResources: [*]?*IDXGIResource,
@@ -1930,10 +1930,10 @@ pub const IDXGIDevice4 = extern union {
     IDXGIDevice: IDXGIDevice,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn OfferResources1(self: *const IDXGIDevice4, NumResources: u32, ppResources: [*]?*IDXGIResource, Priority: DXGI_OFFER_RESOURCE_PRIORITY, Flags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OfferResources1(self: *const IDXGIDevice4, NumResources: u32, ppResources: [*]?*IDXGIResource, Priority: DXGI_OFFER_RESOURCE_PRIORITY, Flags: u32) HRESULT {
         return self.vtable.OfferResources1(self, NumResources, ppResources, Priority, Flags);
     }
-    pub fn ReclaimResources1(self: *const IDXGIDevice4, NumResources: u32, ppResources: [*]?*IDXGIResource, pResults: [*]DXGI_RECLAIM_RESOURCE_RESULTS) callconv(.@"inline") HRESULT {
+    pub inline fn ReclaimResources1(self: *const IDXGIDevice4, NumResources: u32, ppResources: [*]?*IDXGIResource, pResults: [*]DXGI_RECLAIM_RESOURCE_RESULTS) HRESULT {
         return self.vtable.ReclaimResources1(self, NumResources, ppResources, pResults);
     }
 };
@@ -1943,7 +1943,7 @@ pub const IID_IDXGIDeviceSubObject = &IID_IDXGIDeviceSubObject_Value;
 pub const IDXGIDeviceSubObject = extern union {
     pub const VTable = extern struct {
         base: IDXGIObject.VTable,
-        GetDevice: *const fn(
+        GetDevice: *const fn (
             self: *const IDXGIDeviceSubObject,
             riid: ?*const Guid,
             ppDevice: **anyopaque,
@@ -1952,7 +1952,7 @@ pub const IDXGIDeviceSubObject = extern union {
     vtable: *const VTable,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDevice(self: *const IDXGIDeviceSubObject, riid: ?*const Guid, ppDevice: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDevice(self: *const IDXGIDeviceSubObject, riid: ?*const Guid, ppDevice: **anyopaque) HRESULT {
         return self.vtable.GetDevice(self, riid, ppDevice);
     }
 };
@@ -1963,20 +1963,20 @@ pub const IID_IDXGIDisplayControl = &IID_IDXGIDisplayControl_Value;
 pub const IDXGIDisplayControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        IsStereoEnabled: *const fn(
+        IsStereoEnabled: *const fn (
             self: *const IDXGIDisplayControl,
         ) callconv(.winapi) BOOL,
-        SetStereoEnabled: *const fn(
+        SetStereoEnabled: *const fn (
             self: *const IDXGIDisplayControl,
             enabled: BOOL,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn IsStereoEnabled(self: *const IDXGIDisplayControl) callconv(.@"inline") BOOL {
+    pub inline fn IsStereoEnabled(self: *const IDXGIDisplayControl) BOOL {
         return self.vtable.IsStereoEnabled(self);
     }
-    pub fn SetStereoEnabled(self: *const IDXGIDisplayControl, enabled: BOOL) callconv(.@"inline") void {
+    pub inline fn SetStereoEnabled(self: *const IDXGIDisplayControl, enabled: BOOL) void {
         return self.vtable.SetStereoEnabled(self, enabled);
     }
 };
@@ -1986,27 +1986,27 @@ pub const IID_IDXGIFactory = &IID_IDXGIFactory_Value;
 pub const IDXGIFactory = extern union {
     pub const VTable = extern struct {
         base: IDXGIObject.VTable,
-        EnumAdapters: *const fn(
+        EnumAdapters: *const fn (
             self: *const IDXGIFactory,
             Adapter: u32,
             ppAdapter: **IDXGIAdapter,
         ) callconv(.winapi) HRESULT,
-        MakeWindowAssociation: *const fn(
+        MakeWindowAssociation: *const fn (
             self: *const IDXGIFactory,
             WindowHandle: ?HWND,
             Flags: u32,
         ) callconv(.winapi) HRESULT,
-        GetWindowAssociation: *const fn(
+        GetWindowAssociation: *const fn (
             self: *const IDXGIFactory,
             pWindowHandle: ?*?HWND,
         ) callconv(.winapi) HRESULT,
-        CreateSwapChain: *const fn(
+        CreateSwapChain: *const fn (
             self: *const IDXGIFactory,
             pDevice: ?*IUnknown,
             pDesc: ?*DXGI_SWAP_CHAIN_DESC,
             ppSwapChain: **IDXGISwapChain,
         ) callconv(.winapi) HRESULT,
-        CreateSoftwareAdapter: *const fn(
+        CreateSoftwareAdapter: *const fn (
             self: *const IDXGIFactory,
             Module: ?HINSTANCE,
             ppAdapter: **IDXGIAdapter,
@@ -2015,19 +2015,19 @@ pub const IDXGIFactory = extern union {
     vtable: *const VTable,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn EnumAdapters(self: *const IDXGIFactory, Adapter: u32, ppAdapter: **IDXGIAdapter) callconv(.@"inline") HRESULT {
+    pub inline fn EnumAdapters(self: *const IDXGIFactory, Adapter: u32, ppAdapter: **IDXGIAdapter) HRESULT {
         return self.vtable.EnumAdapters(self, Adapter, ppAdapter);
     }
-    pub fn MakeWindowAssociation(self: *const IDXGIFactory, WindowHandle: ?HWND, Flags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn MakeWindowAssociation(self: *const IDXGIFactory, WindowHandle: ?HWND, Flags: u32) HRESULT {
         return self.vtable.MakeWindowAssociation(self, WindowHandle, Flags);
     }
-    pub fn GetWindowAssociation(self: *const IDXGIFactory, pWindowHandle: ?*?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn GetWindowAssociation(self: *const IDXGIFactory, pWindowHandle: ?*?HWND) HRESULT {
         return self.vtable.GetWindowAssociation(self, pWindowHandle);
     }
-    pub fn CreateSwapChain(self: *const IDXGIFactory, pDevice: ?*IUnknown, pDesc: ?*DXGI_SWAP_CHAIN_DESC, ppSwapChain: **IDXGISwapChain) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSwapChain(self: *const IDXGIFactory, pDevice: ?*IUnknown, pDesc: ?*DXGI_SWAP_CHAIN_DESC, ppSwapChain: **IDXGISwapChain) HRESULT {
         return self.vtable.CreateSwapChain(self, pDevice, pDesc, ppSwapChain);
     }
-    pub fn CreateSoftwareAdapter(self: *const IDXGIFactory, Module: ?HINSTANCE, ppAdapter: **IDXGIAdapter) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSoftwareAdapter(self: *const IDXGIFactory, Module: ?HINSTANCE, ppAdapter: **IDXGIAdapter) HRESULT {
         return self.vtable.CreateSoftwareAdapter(self, Module, ppAdapter);
     }
 };
@@ -2038,12 +2038,12 @@ pub const IID_IDXGIFactory1 = &IID_IDXGIFactory1_Value;
 pub const IDXGIFactory1 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory.VTable,
-        EnumAdapters1: *const fn(
+        EnumAdapters1: *const fn (
             self: *const IDXGIFactory1,
             Adapter: u32,
             ppAdapter: **IDXGIAdapter1,
         ) callconv(.winapi) HRESULT,
-        IsCurrent: *const fn(
+        IsCurrent: *const fn (
             self: *const IDXGIFactory1,
         ) callconv(.winapi) BOOL,
     };
@@ -2051,10 +2051,10 @@ pub const IDXGIFactory1 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn EnumAdapters1(self: *const IDXGIFactory1, Adapter: u32, ppAdapter: **IDXGIAdapter1) callconv(.@"inline") HRESULT {
+    pub inline fn EnumAdapters1(self: *const IDXGIFactory1, Adapter: u32, ppAdapter: **IDXGIAdapter1) HRESULT {
         return self.vtable.EnumAdapters1(self, Adapter, ppAdapter);
     }
-    pub fn IsCurrent(self: *const IDXGIFactory1) callconv(.@"inline") BOOL {
+    pub inline fn IsCurrent(self: *const IDXGIFactory1) BOOL {
         return self.vtable.IsCurrent(self);
     }
 };
@@ -2065,10 +2065,10 @@ pub const IID_IDXGIFactory2 = &IID_IDXGIFactory2_Value;
 pub const IDXGIFactory2 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory1.VTable,
-        IsWindowedStereoEnabled: *const fn(
+        IsWindowedStereoEnabled: *const fn (
             self: *const IDXGIFactory2,
         ) callconv(.winapi) BOOL,
-        CreateSwapChainForHwnd: *const fn(
+        CreateSwapChainForHwnd: *const fn (
             self: *const IDXGIFactory2,
             pDevice: ?*IUnknown,
             hWnd: ?HWND,
@@ -2077,7 +2077,7 @@ pub const IDXGIFactory2 = extern union {
             pRestrictToOutput: ?*IDXGIOutput,
             ppSwapChain: **IDXGISwapChain1,
         ) callconv(.winapi) HRESULT,
-        CreateSwapChainForCoreWindow: *const fn(
+        CreateSwapChainForCoreWindow: *const fn (
             self: *const IDXGIFactory2,
             pDevice: ?*IUnknown,
             pWindow: ?*IUnknown,
@@ -2085,42 +2085,42 @@ pub const IDXGIFactory2 = extern union {
             pRestrictToOutput: ?*IDXGIOutput,
             ppSwapChain: **IDXGISwapChain1,
         ) callconv(.winapi) HRESULT,
-        GetSharedResourceAdapterLuid: *const fn(
+        GetSharedResourceAdapterLuid: *const fn (
             self: *const IDXGIFactory2,
             hResource: ?HANDLE,
             pLuid: ?*LUID,
         ) callconv(.winapi) HRESULT,
-        RegisterStereoStatusWindow: *const fn(
+        RegisterStereoStatusWindow: *const fn (
             self: *const IDXGIFactory2,
             WindowHandle: ?HWND,
             wMsg: u32,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RegisterStereoStatusEvent: *const fn(
+        RegisterStereoStatusEvent: *const fn (
             self: *const IDXGIFactory2,
             hEvent: ?HANDLE,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnregisterStereoStatus: *const fn(
+        UnregisterStereoStatus: *const fn (
             self: *const IDXGIFactory2,
             dwCookie: u32,
         ) callconv(.winapi) void,
-        RegisterOcclusionStatusWindow: *const fn(
+        RegisterOcclusionStatusWindow: *const fn (
             self: *const IDXGIFactory2,
             WindowHandle: ?HWND,
             wMsg: u32,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RegisterOcclusionStatusEvent: *const fn(
+        RegisterOcclusionStatusEvent: *const fn (
             self: *const IDXGIFactory2,
             hEvent: ?HANDLE,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnregisterOcclusionStatus: *const fn(
+        UnregisterOcclusionStatus: *const fn (
             self: *const IDXGIFactory2,
             dwCookie: u32,
         ) callconv(.winapi) void,
-        CreateSwapChainForComposition: *const fn(
+        CreateSwapChainForComposition: *const fn (
             self: *const IDXGIFactory2,
             pDevice: ?*IUnknown,
             pDesc: ?*const DXGI_SWAP_CHAIN_DESC1,
@@ -2133,37 +2133,37 @@ pub const IDXGIFactory2 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn IsWindowedStereoEnabled(self: *const IDXGIFactory2) callconv(.@"inline") BOOL {
+    pub inline fn IsWindowedStereoEnabled(self: *const IDXGIFactory2) BOOL {
         return self.vtable.IsWindowedStereoEnabled(self);
     }
-    pub fn CreateSwapChainForHwnd(self: *const IDXGIFactory2, pDevice: ?*IUnknown, hWnd: ?HWND, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pFullscreenDesc: ?*const DXGI_SWAP_CHAIN_FULLSCREEN_DESC, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSwapChainForHwnd(self: *const IDXGIFactory2, pDevice: ?*IUnknown, hWnd: ?HWND, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pFullscreenDesc: ?*const DXGI_SWAP_CHAIN_FULLSCREEN_DESC, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) HRESULT {
         return self.vtable.CreateSwapChainForHwnd(self, pDevice, hWnd, pDesc, pFullscreenDesc, pRestrictToOutput, ppSwapChain);
     }
-    pub fn CreateSwapChainForCoreWindow(self: *const IDXGIFactory2, pDevice: ?*IUnknown, pWindow: ?*IUnknown, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSwapChainForCoreWindow(self: *const IDXGIFactory2, pDevice: ?*IUnknown, pWindow: ?*IUnknown, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) HRESULT {
         return self.vtable.CreateSwapChainForCoreWindow(self, pDevice, pWindow, pDesc, pRestrictToOutput, ppSwapChain);
     }
-    pub fn GetSharedResourceAdapterLuid(self: *const IDXGIFactory2, hResource: ?HANDLE, pLuid: ?*LUID) callconv(.@"inline") HRESULT {
+    pub inline fn GetSharedResourceAdapterLuid(self: *const IDXGIFactory2, hResource: ?HANDLE, pLuid: ?*LUID) HRESULT {
         return self.vtable.GetSharedResourceAdapterLuid(self, hResource, pLuid);
     }
-    pub fn RegisterStereoStatusWindow(self: *const IDXGIFactory2, WindowHandle: ?HWND, wMsg: u32, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterStereoStatusWindow(self: *const IDXGIFactory2, WindowHandle: ?HWND, wMsg: u32, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterStereoStatusWindow(self, WindowHandle, wMsg, pdwCookie);
     }
-    pub fn RegisterStereoStatusEvent(self: *const IDXGIFactory2, hEvent: ?HANDLE, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterStereoStatusEvent(self: *const IDXGIFactory2, hEvent: ?HANDLE, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterStereoStatusEvent(self, hEvent, pdwCookie);
     }
-    pub fn UnregisterStereoStatus(self: *const IDXGIFactory2, dwCookie: u32) callconv(.@"inline") void {
+    pub inline fn UnregisterStereoStatus(self: *const IDXGIFactory2, dwCookie: u32) void {
         return self.vtable.UnregisterStereoStatus(self, dwCookie);
     }
-    pub fn RegisterOcclusionStatusWindow(self: *const IDXGIFactory2, WindowHandle: ?HWND, wMsg: u32, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterOcclusionStatusWindow(self: *const IDXGIFactory2, WindowHandle: ?HWND, wMsg: u32, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterOcclusionStatusWindow(self, WindowHandle, wMsg, pdwCookie);
     }
-    pub fn RegisterOcclusionStatusEvent(self: *const IDXGIFactory2, hEvent: ?HANDLE, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterOcclusionStatusEvent(self: *const IDXGIFactory2, hEvent: ?HANDLE, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterOcclusionStatusEvent(self, hEvent, pdwCookie);
     }
-    pub fn UnregisterOcclusionStatus(self: *const IDXGIFactory2, dwCookie: u32) callconv(.@"inline") void {
+    pub inline fn UnregisterOcclusionStatus(self: *const IDXGIFactory2, dwCookie: u32) void {
         return self.vtable.UnregisterOcclusionStatus(self, dwCookie);
     }
-    pub fn CreateSwapChainForComposition(self: *const IDXGIFactory2, pDevice: ?*IUnknown, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSwapChainForComposition(self: *const IDXGIFactory2, pDevice: ?*IUnknown, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) HRESULT {
         return self.vtable.CreateSwapChainForComposition(self, pDevice, pDesc, pRestrictToOutput, ppSwapChain);
     }
 };
@@ -2174,7 +2174,7 @@ pub const IID_IDXGIFactory3 = &IID_IDXGIFactory3_Value;
 pub const IDXGIFactory3 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory2.VTable,
-        GetCreationFlags: *const fn(
+        GetCreationFlags: *const fn (
             self: *const IDXGIFactory3,
         ) callconv(.winapi) u32,
     };
@@ -2184,7 +2184,7 @@ pub const IDXGIFactory3 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetCreationFlags(self: *const IDXGIFactory3) callconv(.@"inline") u32 {
+    pub inline fn GetCreationFlags(self: *const IDXGIFactory3) u32 {
         return self.vtable.GetCreationFlags(self);
     }
 };
@@ -2194,13 +2194,13 @@ pub const IID_IDXGIFactory4 = &IID_IDXGIFactory4_Value;
 pub const IDXGIFactory4 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory3.VTable,
-        EnumAdapterByLuid: *const fn(
+        EnumAdapterByLuid: *const fn (
             self: *const IDXGIFactory4,
             AdapterLuid: LUID,
             riid: ?*const Guid,
             ppvAdapter: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        EnumWarpAdapter: *const fn(
+        EnumWarpAdapter: *const fn (
             self: *const IDXGIFactory4,
             riid: ?*const Guid,
             ppvAdapter: **anyopaque,
@@ -2213,10 +2213,10 @@ pub const IDXGIFactory4 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn EnumAdapterByLuid(self: *const IDXGIFactory4, AdapterLuid: LUID, riid: ?*const Guid, ppvAdapter: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn EnumAdapterByLuid(self: *const IDXGIFactory4, AdapterLuid: LUID, riid: ?*const Guid, ppvAdapter: **anyopaque) HRESULT {
         return self.vtable.EnumAdapterByLuid(self, AdapterLuid, riid, ppvAdapter);
     }
-    pub fn EnumWarpAdapter(self: *const IDXGIFactory4, riid: ?*const Guid, ppvAdapter: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn EnumWarpAdapter(self: *const IDXGIFactory4, riid: ?*const Guid, ppvAdapter: **anyopaque) HRESULT {
         return self.vtable.EnumWarpAdapter(self, riid, ppvAdapter);
     }
 };
@@ -2226,7 +2226,7 @@ pub const IID_IDXGIFactory5 = &IID_IDXGIFactory5_Value;
 pub const IDXGIFactory5 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory4.VTable,
-        CheckFeatureSupport: *const fn(
+        CheckFeatureSupport: *const fn (
             self: *const IDXGIFactory5,
             Feature: DXGI_FEATURE,
             /// parameter "FeatureSupportDataSize" is the size in bytes
@@ -2242,7 +2242,7 @@ pub const IDXGIFactory5 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn CheckFeatureSupport(self: *const IDXGIFactory5, Feature: DXGI_FEATURE, pFeatureSupportData: ?*anyopaque, FeatureSupportDataSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn CheckFeatureSupport(self: *const IDXGIFactory5, Feature: DXGI_FEATURE, pFeatureSupportData: ?*anyopaque, FeatureSupportDataSize: u32) HRESULT {
         return self.vtable.CheckFeatureSupport(self, Feature, pFeatureSupportData, FeatureSupportDataSize);
     }
 };
@@ -2253,7 +2253,7 @@ pub const IID_IDXGIFactory6 = &IID_IDXGIFactory6_Value;
 pub const IDXGIFactory6 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory5.VTable,
-        EnumAdapterByGpuPreference: *const fn(
+        EnumAdapterByGpuPreference: *const fn (
             self: *const IDXGIFactory6,
             Adapter: u32,
             GpuPreference: DXGI_GPU_PREFERENCE,
@@ -2270,7 +2270,7 @@ pub const IDXGIFactory6 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn EnumAdapterByGpuPreference(self: *const IDXGIFactory6, Adapter: u32, GpuPreference: DXGI_GPU_PREFERENCE, riid: ?*const Guid, ppvAdapter: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn EnumAdapterByGpuPreference(self: *const IDXGIFactory6, Adapter: u32, GpuPreference: DXGI_GPU_PREFERENCE, riid: ?*const Guid, ppvAdapter: **anyopaque) HRESULT {
         return self.vtable.EnumAdapterByGpuPreference(self, Adapter, GpuPreference, riid, ppvAdapter);
     }
 };
@@ -2281,12 +2281,12 @@ pub const IID_IDXGIFactory7 = &IID_IDXGIFactory7_Value;
 pub const IDXGIFactory7 = extern union {
     pub const VTable = extern struct {
         base: IDXGIFactory6.VTable,
-        RegisterAdaptersChangedEvent: *const fn(
+        RegisterAdaptersChangedEvent: *const fn (
             self: *const IDXGIFactory7,
             hEvent: ?HANDLE,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnregisterAdaptersChangedEvent: *const fn(
+        UnregisterAdaptersChangedEvent: *const fn (
             self: *const IDXGIFactory7,
             dwCookie: u32,
         ) callconv(.winapi) HRESULT,
@@ -2301,10 +2301,10 @@ pub const IDXGIFactory7 = extern union {
     IDXGIFactory: IDXGIFactory,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn RegisterAdaptersChangedEvent(self: *const IDXGIFactory7, hEvent: ?HANDLE, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterAdaptersChangedEvent(self: *const IDXGIFactory7, hEvent: ?HANDLE, pdwCookie: ?*u32) HRESULT {
         return self.vtable.RegisterAdaptersChangedEvent(self, hEvent, pdwCookie);
     }
-    pub fn UnregisterAdaptersChangedEvent(self: *const IDXGIFactory7, dwCookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn UnregisterAdaptersChangedEvent(self: *const IDXGIFactory7, dwCookie: u32) HRESULT {
         return self.vtable.UnregisterAdaptersChangedEvent(self, dwCookie);
     }
 };
@@ -2315,7 +2315,7 @@ pub const IID_IDXGIFactoryMedia = &IID_IDXGIFactoryMedia_Value;
 pub const IDXGIFactoryMedia = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateSwapChainForCompositionSurfaceHandle: *const fn(
+        CreateSwapChainForCompositionSurfaceHandle: *const fn (
             self: *const IDXGIFactoryMedia,
             pDevice: ?*IUnknown,
             hSurface: ?HANDLE,
@@ -2323,7 +2323,7 @@ pub const IDXGIFactoryMedia = extern union {
             pRestrictToOutput: ?*IDXGIOutput,
             ppSwapChain: **IDXGISwapChain1,
         ) callconv(.winapi) HRESULT,
-        CreateDecodeSwapChainForCompositionSurfaceHandle: *const fn(
+        CreateDecodeSwapChainForCompositionSurfaceHandle: *const fn (
             self: *const IDXGIFactoryMedia,
             pDevice: ?*IUnknown,
             hSurface: ?HANDLE,
@@ -2335,10 +2335,10 @@ pub const IDXGIFactoryMedia = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateSwapChainForCompositionSurfaceHandle(self: *const IDXGIFactoryMedia, pDevice: ?*IUnknown, hSurface: ?HANDLE, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSwapChainForCompositionSurfaceHandle(self: *const IDXGIFactoryMedia, pDevice: ?*IUnknown, hSurface: ?HANDLE, pDesc: ?*const DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) HRESULT {
         return self.vtable.CreateSwapChainForCompositionSurfaceHandle(self, pDevice, hSurface, pDesc, pRestrictToOutput, ppSwapChain);
     }
-    pub fn CreateDecodeSwapChainForCompositionSurfaceHandle(self: *const IDXGIFactoryMedia, pDevice: ?*IUnknown, hSurface: ?HANDLE, pDesc: ?*DXGI_DECODE_SWAP_CHAIN_DESC, pYuvDecodeBuffers: ?*IDXGIResource, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGIDecodeSwapChain) callconv(.@"inline") HRESULT {
+    pub inline fn CreateDecodeSwapChainForCompositionSurfaceHandle(self: *const IDXGIFactoryMedia, pDevice: ?*IUnknown, hSurface: ?HANDLE, pDesc: ?*DXGI_DECODE_SWAP_CHAIN_DESC, pYuvDecodeBuffers: ?*IDXGIResource, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGIDecodeSwapChain) HRESULT {
         return self.vtable.CreateDecodeSwapChainForCompositionSurfaceHandle(self, pDevice, hSurface, pDesc, pYuvDecodeBuffers, pRestrictToOutput, ppSwapChain);
     }
 };
@@ -2349,16 +2349,16 @@ pub const IID_IDXGIInfoQueue = &IID_IDXGIInfoQueue_Value;
 pub const IDXGIInfoQueue = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetMessageCountLimit: *const fn(
+        SetMessageCountLimit: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             MessageCountLimit: u64,
         ) callconv(.winapi) HRESULT,
-        ClearStoredMessages: *const fn(
+        ClearStoredMessages: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) void,
-        GetMessage: *const fn(
+        GetMessage: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             MessageIndex: u64,
@@ -2366,113 +2366,113 @@ pub const IDXGIInfoQueue = extern union {
             pMessage: ?*DXGI_INFO_QUEUE_MESSAGE,
             pMessageByteLength: ?*usize,
         ) callconv(.winapi) HRESULT,
-        GetNumStoredMessagesAllowedByRetrievalFilters: *const fn(
+        GetNumStoredMessagesAllowedByRetrievalFilters: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u64,
-        GetNumStoredMessages: *const fn(
+        GetNumStoredMessages: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u64,
-        GetNumMessagesDiscardedByMessageCountLimit: *const fn(
+        GetNumMessagesDiscardedByMessageCountLimit: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u64,
-        GetMessageCountLimit: *const fn(
+        GetMessageCountLimit: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u64,
-        GetNumMessagesAllowedByStorageFilter: *const fn(
+        GetNumMessagesAllowedByStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u64,
-        GetNumMessagesDeniedByStorageFilter: *const fn(
+        GetNumMessagesDeniedByStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u64,
-        AddStorageFilterEntries: *const fn(
+        AddStorageFilterEntries: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             pFilter: ?*DXGI_INFO_QUEUE_FILTER,
         ) callconv(.winapi) HRESULT,
-        GetStorageFilter: *const fn(
+        GetStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             /// parameter "pFilterByteLength" is the size in bytes
             pFilter: ?*DXGI_INFO_QUEUE_FILTER,
             pFilterByteLength: ?*usize,
         ) callconv(.winapi) HRESULT,
-        ClearStorageFilter: *const fn(
+        ClearStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) void,
-        PushEmptyStorageFilter: *const fn(
+        PushEmptyStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) HRESULT,
-        PushDenyAllStorageFilter: *const fn(
+        PushDenyAllStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) HRESULT,
-        PushCopyOfStorageFilter: *const fn(
+        PushCopyOfStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) HRESULT,
-        PushStorageFilter: *const fn(
+        PushStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             pFilter: ?*DXGI_INFO_QUEUE_FILTER,
         ) callconv(.winapi) HRESULT,
-        PopStorageFilter: *const fn(
+        PopStorageFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) void,
-        GetStorageFilterStackSize: *const fn(
+        GetStorageFilterStackSize: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u32,
-        AddRetrievalFilterEntries: *const fn(
+        AddRetrievalFilterEntries: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             pFilter: ?*DXGI_INFO_QUEUE_FILTER,
         ) callconv(.winapi) HRESULT,
-        GetRetrievalFilter: *const fn(
+        GetRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             /// parameter "pFilterByteLength" is the size in bytes
             pFilter: ?*DXGI_INFO_QUEUE_FILTER,
             pFilterByteLength: ?*usize,
         ) callconv(.winapi) HRESULT,
-        ClearRetrievalFilter: *const fn(
+        ClearRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) void,
-        PushEmptyRetrievalFilter: *const fn(
+        PushEmptyRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) HRESULT,
-        PushDenyAllRetrievalFilter: *const fn(
+        PushDenyAllRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) HRESULT,
-        PushCopyOfRetrievalFilter: *const fn(
+        PushCopyOfRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) HRESULT,
-        PushRetrievalFilter: *const fn(
+        PushRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             pFilter: ?*DXGI_INFO_QUEUE_FILTER,
         ) callconv(.winapi) HRESULT,
-        PopRetrievalFilter: *const fn(
+        PopRetrievalFilter: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) void,
-        GetRetrievalFilterStackSize: *const fn(
+        GetRetrievalFilterStackSize: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) u32,
-        AddMessage: *const fn(
+        AddMessage: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY,
@@ -2480,165 +2480,165 @@ pub const IDXGIInfoQueue = extern union {
             ID: i32,
             pDescription: ?[*:0]const u8,
         ) callconv(.winapi) HRESULT,
-        AddApplicationMessage: *const fn(
+        AddApplicationMessage: *const fn (
             self: *const IDXGIInfoQueue,
             Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY,
             pDescription: ?[*:0]const u8,
         ) callconv(.winapi) HRESULT,
-        SetBreakOnCategory: *const fn(
+        SetBreakOnCategory: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY,
             bEnable: BOOL,
         ) callconv(.winapi) HRESULT,
-        SetBreakOnSeverity: *const fn(
+        SetBreakOnSeverity: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY,
             bEnable: BOOL,
         ) callconv(.winapi) HRESULT,
-        SetBreakOnID: *const fn(
+        SetBreakOnID: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             ID: i32,
             bEnable: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetBreakOnCategory: *const fn(
+        GetBreakOnCategory: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY,
         ) callconv(.winapi) BOOL,
-        GetBreakOnSeverity: *const fn(
+        GetBreakOnSeverity: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY,
         ) callconv(.winapi) BOOL,
-        GetBreakOnID: *const fn(
+        GetBreakOnID: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             ID: i32,
         ) callconv(.winapi) BOOL,
-        SetMuteDebugOutput: *const fn(
+        SetMuteDebugOutput: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
             bMute: BOOL,
         ) callconv(.winapi) void,
-        GetMuteDebugOutput: *const fn(
+        GetMuteDebugOutput: *const fn (
             self: *const IDXGIInfoQueue,
             Producer: Guid,
         ) callconv(.winapi) BOOL,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetMessageCountLimit(self: *const IDXGIInfoQueue, Producer: Guid, MessageCountLimit: u64) callconv(.@"inline") HRESULT {
+    pub inline fn SetMessageCountLimit(self: *const IDXGIInfoQueue, Producer: Guid, MessageCountLimit: u64) HRESULT {
         return self.vtable.SetMessageCountLimit(self, Producer, MessageCountLimit);
     }
-    pub fn ClearStoredMessages(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") void {
+    pub inline fn ClearStoredMessages(self: *const IDXGIInfoQueue, Producer: Guid) void {
         return self.vtable.ClearStoredMessages(self, Producer);
     }
-    pub fn GetMessage(self: *const IDXGIInfoQueue, Producer: Guid, MessageIndex: u64, pMessage: ?*DXGI_INFO_QUEUE_MESSAGE, pMessageByteLength: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn GetMessage(self: *const IDXGIInfoQueue, Producer: Guid, MessageIndex: u64, pMessage: ?*DXGI_INFO_QUEUE_MESSAGE, pMessageByteLength: ?*usize) HRESULT {
         return self.vtable.GetMessage(self, Producer, MessageIndex, pMessage, pMessageByteLength);
     }
-    pub fn GetNumStoredMessagesAllowedByRetrievalFilters(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u64 {
+    pub inline fn GetNumStoredMessagesAllowedByRetrievalFilters(self: *const IDXGIInfoQueue, Producer: Guid) u64 {
         return self.vtable.GetNumStoredMessagesAllowedByRetrievalFilters(self, Producer);
     }
-    pub fn GetNumStoredMessages(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u64 {
+    pub inline fn GetNumStoredMessages(self: *const IDXGIInfoQueue, Producer: Guid) u64 {
         return self.vtable.GetNumStoredMessages(self, Producer);
     }
-    pub fn GetNumMessagesDiscardedByMessageCountLimit(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u64 {
+    pub inline fn GetNumMessagesDiscardedByMessageCountLimit(self: *const IDXGIInfoQueue, Producer: Guid) u64 {
         return self.vtable.GetNumMessagesDiscardedByMessageCountLimit(self, Producer);
     }
-    pub fn GetMessageCountLimit(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u64 {
+    pub inline fn GetMessageCountLimit(self: *const IDXGIInfoQueue, Producer: Guid) u64 {
         return self.vtable.GetMessageCountLimit(self, Producer);
     }
-    pub fn GetNumMessagesAllowedByStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u64 {
+    pub inline fn GetNumMessagesAllowedByStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) u64 {
         return self.vtable.GetNumMessagesAllowedByStorageFilter(self, Producer);
     }
-    pub fn GetNumMessagesDeniedByStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u64 {
+    pub inline fn GetNumMessagesDeniedByStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) u64 {
         return self.vtable.GetNumMessagesDeniedByStorageFilter(self, Producer);
     }
-    pub fn AddStorageFilterEntries(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn AddStorageFilterEntries(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) HRESULT {
         return self.vtable.AddStorageFilterEntries(self, Producer, pFilter);
     }
-    pub fn GetStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER, pFilterByteLength: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn GetStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER, pFilterByteLength: ?*usize) HRESULT {
         return self.vtable.GetStorageFilter(self, Producer, pFilter, pFilterByteLength);
     }
-    pub fn ClearStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") void {
+    pub inline fn ClearStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) void {
         return self.vtable.ClearStorageFilter(self, Producer);
     }
-    pub fn PushEmptyStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn PushEmptyStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) HRESULT {
         return self.vtable.PushEmptyStorageFilter(self, Producer);
     }
-    pub fn PushDenyAllStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn PushDenyAllStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) HRESULT {
         return self.vtable.PushDenyAllStorageFilter(self, Producer);
     }
-    pub fn PushCopyOfStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn PushCopyOfStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) HRESULT {
         return self.vtable.PushCopyOfStorageFilter(self, Producer);
     }
-    pub fn PushStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn PushStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) HRESULT {
         return self.vtable.PushStorageFilter(self, Producer, pFilter);
     }
-    pub fn PopStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") void {
+    pub inline fn PopStorageFilter(self: *const IDXGIInfoQueue, Producer: Guid) void {
         return self.vtable.PopStorageFilter(self, Producer);
     }
-    pub fn GetStorageFilterStackSize(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u32 {
+    pub inline fn GetStorageFilterStackSize(self: *const IDXGIInfoQueue, Producer: Guid) u32 {
         return self.vtable.GetStorageFilterStackSize(self, Producer);
     }
-    pub fn AddRetrievalFilterEntries(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn AddRetrievalFilterEntries(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) HRESULT {
         return self.vtable.AddRetrievalFilterEntries(self, Producer, pFilter);
     }
-    pub fn GetRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER, pFilterByteLength: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn GetRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER, pFilterByteLength: ?*usize) HRESULT {
         return self.vtable.GetRetrievalFilter(self, Producer, pFilter, pFilterByteLength);
     }
-    pub fn ClearRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") void {
+    pub inline fn ClearRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) void {
         return self.vtable.ClearRetrievalFilter(self, Producer);
     }
-    pub fn PushEmptyRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn PushEmptyRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) HRESULT {
         return self.vtable.PushEmptyRetrievalFilter(self, Producer);
     }
-    pub fn PushDenyAllRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn PushDenyAllRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) HRESULT {
         return self.vtable.PushDenyAllRetrievalFilter(self, Producer);
     }
-    pub fn PushCopyOfRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn PushCopyOfRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) HRESULT {
         return self.vtable.PushCopyOfRetrievalFilter(self, Producer);
     }
-    pub fn PushRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn PushRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER) HRESULT {
         return self.vtable.PushRetrievalFilter(self, Producer, pFilter);
     }
-    pub fn PopRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") void {
+    pub inline fn PopRetrievalFilter(self: *const IDXGIInfoQueue, Producer: Guid) void {
         return self.vtable.PopRetrievalFilter(self, Producer);
     }
-    pub fn GetRetrievalFilterStackSize(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") u32 {
+    pub inline fn GetRetrievalFilterStackSize(self: *const IDXGIInfoQueue, Producer: Guid) u32 {
         return self.vtable.GetRetrievalFilterStackSize(self, Producer);
     }
-    pub fn AddMessage(self: *const IDXGIInfoQueue, Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, ID: i32, pDescription: ?[*:0]const u8) callconv(.@"inline") HRESULT {
+    pub inline fn AddMessage(self: *const IDXGIInfoQueue, Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, ID: i32, pDescription: ?[*:0]const u8) HRESULT {
         return self.vtable.AddMessage(self, Producer, Category, Severity, ID, pDescription);
     }
-    pub fn AddApplicationMessage(self: *const IDXGIInfoQueue, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, pDescription: ?[*:0]const u8) callconv(.@"inline") HRESULT {
+    pub inline fn AddApplicationMessage(self: *const IDXGIInfoQueue, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, pDescription: ?[*:0]const u8) HRESULT {
         return self.vtable.AddApplicationMessage(self, Severity, pDescription);
     }
-    pub fn SetBreakOnCategory(self: *const IDXGIInfoQueue, Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY, bEnable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetBreakOnCategory(self: *const IDXGIInfoQueue, Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY, bEnable: BOOL) HRESULT {
         return self.vtable.SetBreakOnCategory(self, Producer, Category, bEnable);
     }
-    pub fn SetBreakOnSeverity(self: *const IDXGIInfoQueue, Producer: Guid, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, bEnable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetBreakOnSeverity(self: *const IDXGIInfoQueue, Producer: Guid, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, bEnable: BOOL) HRESULT {
         return self.vtable.SetBreakOnSeverity(self, Producer, Severity, bEnable);
     }
-    pub fn SetBreakOnID(self: *const IDXGIInfoQueue, Producer: Guid, ID: i32, bEnable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetBreakOnID(self: *const IDXGIInfoQueue, Producer: Guid, ID: i32, bEnable: BOOL) HRESULT {
         return self.vtable.SetBreakOnID(self, Producer, ID, bEnable);
     }
-    pub fn GetBreakOnCategory(self: *const IDXGIInfoQueue, Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY) callconv(.@"inline") BOOL {
+    pub inline fn GetBreakOnCategory(self: *const IDXGIInfoQueue, Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY) BOOL {
         return self.vtable.GetBreakOnCategory(self, Producer, Category);
     }
-    pub fn GetBreakOnSeverity(self: *const IDXGIInfoQueue, Producer: Guid, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY) callconv(.@"inline") BOOL {
+    pub inline fn GetBreakOnSeverity(self: *const IDXGIInfoQueue, Producer: Guid, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY) BOOL {
         return self.vtable.GetBreakOnSeverity(self, Producer, Severity);
     }
-    pub fn GetBreakOnID(self: *const IDXGIInfoQueue, Producer: Guid, ID: i32) callconv(.@"inline") BOOL {
+    pub inline fn GetBreakOnID(self: *const IDXGIInfoQueue, Producer: Guid, ID: i32) BOOL {
         return self.vtable.GetBreakOnID(self, Producer, ID);
     }
-    pub fn SetMuteDebugOutput(self: *const IDXGIInfoQueue, Producer: Guid, bMute: BOOL) callconv(.@"inline") void {
+    pub inline fn SetMuteDebugOutput(self: *const IDXGIInfoQueue, Producer: Guid, bMute: BOOL) void {
         return self.vtable.SetMuteDebugOutput(self, Producer, bMute);
     }
-    pub fn GetMuteDebugOutput(self: *const IDXGIInfoQueue, Producer: Guid) callconv(.@"inline") BOOL {
+    pub inline fn GetMuteDebugOutput(self: *const IDXGIInfoQueue, Producer: Guid) BOOL {
         return self.vtable.GetMuteDebugOutput(self, Producer);
     }
 };
@@ -2648,12 +2648,12 @@ pub const IID_IDXGIKeyedMutex = &IID_IDXGIKeyedMutex_Value;
 pub const IDXGIKeyedMutex = extern union {
     pub const VTable = extern struct {
         base: IDXGIDeviceSubObject.VTable,
-        AcquireSync: *const fn(
+        AcquireSync: *const fn (
             self: *const IDXGIKeyedMutex,
             Key: u64,
             dwMilliseconds: u32,
         ) callconv(.winapi) HRESULT,
-        ReleaseSync: *const fn(
+        ReleaseSync: *const fn (
             self: *const IDXGIKeyedMutex,
             Key: u64,
         ) callconv(.winapi) HRESULT,
@@ -2662,10 +2662,10 @@ pub const IDXGIKeyedMutex = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn AcquireSync(self: *const IDXGIKeyedMutex, Key: u64, dwMilliseconds: u32) callconv(.@"inline") HRESULT {
+    pub inline fn AcquireSync(self: *const IDXGIKeyedMutex, Key: u64, dwMilliseconds: u32) HRESULT {
         return self.vtable.AcquireSync(self, Key, dwMilliseconds);
     }
-    pub fn ReleaseSync(self: *const IDXGIKeyedMutex, Key: u64) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseSync(self: *const IDXGIKeyedMutex, Key: u64) HRESULT {
         return self.vtable.ReleaseSync(self, Key);
     }
 };
@@ -2675,26 +2675,26 @@ pub const IID_IDXGIObject = &IID_IDXGIObject_Value;
 pub const IDXGIObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetPrivateData: *const fn(
+        SetPrivateData: *const fn (
             self: *const IDXGIObject,
             Name: ?*const Guid,
             DataSize: u32,
             /// parameter "DataSize" is the size in bytes
             pData: ?*const anyopaque,
         ) callconv(.winapi) HRESULT,
-        SetPrivateDataInterface: *const fn(
+        SetPrivateDataInterface: *const fn (
             self: *const IDXGIObject,
             Name: ?*const Guid,
             pUnknown: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetPrivateData: *const fn(
+        GetPrivateData: *const fn (
             self: *const IDXGIObject,
             Name: ?*const Guid,
             pDataSize: ?*u32,
             /// parameter "pDataSize" is the size in bytes
             pData: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetParent: *const fn(
+        GetParent: *const fn (
             self: *const IDXGIObject,
             riid: ?*const Guid,
             ppParent: **anyopaque,
@@ -2702,16 +2702,16 @@ pub const IDXGIObject = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetPrivateData(self: *const IDXGIObject, Name: ?*const Guid, DataSize: u32, pData: ?*const anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrivateData(self: *const IDXGIObject, Name: ?*const Guid, DataSize: u32, pData: ?*const anyopaque) HRESULT {
         return self.vtable.SetPrivateData(self, Name, DataSize, pData);
     }
-    pub fn SetPrivateDataInterface(self: *const IDXGIObject, Name: ?*const Guid, pUnknown: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrivateDataInterface(self: *const IDXGIObject, Name: ?*const Guid, pUnknown: ?*IUnknown) HRESULT {
         return self.vtable.SetPrivateDataInterface(self, Name, pUnknown);
     }
-    pub fn GetPrivateData(self: *const IDXGIObject, Name: ?*const Guid, pDataSize: ?*u32, pData: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrivateData(self: *const IDXGIObject, Name: ?*const Guid, pDataSize: ?*u32, pData: ?*anyopaque) HRESULT {
         return self.vtable.GetPrivateData(self, Name, pDataSize, pData);
     }
-    pub fn GetParent(self: *const IDXGIObject, riid: ?*const Guid, ppParent: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetParent(self: *const IDXGIObject, riid: ?*const Guid, ppParent: **anyopaque) HRESULT {
         return self.vtable.GetParent(self, riid, ppParent);
     }
 };
@@ -2721,55 +2721,55 @@ pub const IID_IDXGIOutput = &IID_IDXGIOutput_Value;
 pub const IDXGIOutput = extern union {
     pub const VTable = extern struct {
         base: IDXGIObject.VTable,
-        GetDesc: *const fn(
+        GetDesc: *const fn (
             self: *const IDXGIOutput,
             pDesc: ?*DXGI_OUTPUT_DESC,
         ) callconv(.winapi) HRESULT,
-        GetDisplayModeList: *const fn(
+        GetDisplayModeList: *const fn (
             self: *const IDXGIOutput,
             EnumFormat: DXGI_FORMAT,
             Flags: u32,
             pNumModes: ?*u32,
             pDesc: ?[*]DXGI_MODE_DESC,
         ) callconv(.winapi) HRESULT,
-        FindClosestMatchingMode: *const fn(
+        FindClosestMatchingMode: *const fn (
             self: *const IDXGIOutput,
             pModeToMatch: ?*const DXGI_MODE_DESC,
             pClosestMatch: ?*DXGI_MODE_DESC,
             pConcernedDevice: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        WaitForVBlank: *const fn(
+        WaitForVBlank: *const fn (
             self: *const IDXGIOutput,
         ) callconv(.winapi) HRESULT,
-        TakeOwnership: *const fn(
+        TakeOwnership: *const fn (
             self: *const IDXGIOutput,
             pDevice: ?*IUnknown,
             Exclusive: BOOL,
         ) callconv(.winapi) HRESULT,
-        ReleaseOwnership: *const fn(
+        ReleaseOwnership: *const fn (
             self: *const IDXGIOutput,
         ) callconv(.winapi) void,
-        GetGammaControlCapabilities: *const fn(
+        GetGammaControlCapabilities: *const fn (
             self: *const IDXGIOutput,
             pGammaCaps: ?*DXGI_GAMMA_CONTROL_CAPABILITIES,
         ) callconv(.winapi) HRESULT,
-        SetGammaControl: *const fn(
+        SetGammaControl: *const fn (
             self: *const IDXGIOutput,
             pArray: ?*const DXGI_GAMMA_CONTROL,
         ) callconv(.winapi) HRESULT,
-        GetGammaControl: *const fn(
+        GetGammaControl: *const fn (
             self: *const IDXGIOutput,
             pArray: ?*DXGI_GAMMA_CONTROL,
         ) callconv(.winapi) HRESULT,
-        SetDisplaySurface: *const fn(
+        SetDisplaySurface: *const fn (
             self: *const IDXGIOutput,
             pScanoutSurface: ?*IDXGISurface,
         ) callconv(.winapi) HRESULT,
-        GetDisplaySurfaceData: *const fn(
+        GetDisplaySurfaceData: *const fn (
             self: *const IDXGIOutput,
             pDestination: ?*IDXGISurface,
         ) callconv(.winapi) HRESULT,
-        GetFrameStatistics: *const fn(
+        GetFrameStatistics: *const fn (
             self: *const IDXGIOutput,
             pStats: ?*DXGI_FRAME_STATISTICS,
         ) callconv(.winapi) HRESULT,
@@ -2777,40 +2777,40 @@ pub const IDXGIOutput = extern union {
     vtable: *const VTable,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc(self: *const IDXGIOutput, pDesc: ?*DXGI_OUTPUT_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc(self: *const IDXGIOutput, pDesc: ?*DXGI_OUTPUT_DESC) HRESULT {
         return self.vtable.GetDesc(self, pDesc);
     }
-    pub fn GetDisplayModeList(self: *const IDXGIOutput, EnumFormat: DXGI_FORMAT, Flags: u32, pNumModes: ?*u32, pDesc: ?[*]DXGI_MODE_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayModeList(self: *const IDXGIOutput, EnumFormat: DXGI_FORMAT, Flags: u32, pNumModes: ?*u32, pDesc: ?[*]DXGI_MODE_DESC) HRESULT {
         return self.vtable.GetDisplayModeList(self, EnumFormat, Flags, pNumModes, pDesc);
     }
-    pub fn FindClosestMatchingMode(self: *const IDXGIOutput, pModeToMatch: ?*const DXGI_MODE_DESC, pClosestMatch: ?*DXGI_MODE_DESC, pConcernedDevice: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn FindClosestMatchingMode(self: *const IDXGIOutput, pModeToMatch: ?*const DXGI_MODE_DESC, pClosestMatch: ?*DXGI_MODE_DESC, pConcernedDevice: ?*IUnknown) HRESULT {
         return self.vtable.FindClosestMatchingMode(self, pModeToMatch, pClosestMatch, pConcernedDevice);
     }
-    pub fn WaitForVBlank(self: *const IDXGIOutput) callconv(.@"inline") HRESULT {
+    pub inline fn WaitForVBlank(self: *const IDXGIOutput) HRESULT {
         return self.vtable.WaitForVBlank(self);
     }
-    pub fn TakeOwnership(self: *const IDXGIOutput, pDevice: ?*IUnknown, Exclusive: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn TakeOwnership(self: *const IDXGIOutput, pDevice: ?*IUnknown, Exclusive: BOOL) HRESULT {
         return self.vtable.TakeOwnership(self, pDevice, Exclusive);
     }
-    pub fn ReleaseOwnership(self: *const IDXGIOutput) callconv(.@"inline") void {
+    pub inline fn ReleaseOwnership(self: *const IDXGIOutput) void {
         return self.vtable.ReleaseOwnership(self);
     }
-    pub fn GetGammaControlCapabilities(self: *const IDXGIOutput, pGammaCaps: ?*DXGI_GAMMA_CONTROL_CAPABILITIES) callconv(.@"inline") HRESULT {
+    pub inline fn GetGammaControlCapabilities(self: *const IDXGIOutput, pGammaCaps: ?*DXGI_GAMMA_CONTROL_CAPABILITIES) HRESULT {
         return self.vtable.GetGammaControlCapabilities(self, pGammaCaps);
     }
-    pub fn SetGammaControl(self: *const IDXGIOutput, pArray: ?*const DXGI_GAMMA_CONTROL) callconv(.@"inline") HRESULT {
+    pub inline fn SetGammaControl(self: *const IDXGIOutput, pArray: ?*const DXGI_GAMMA_CONTROL) HRESULT {
         return self.vtable.SetGammaControl(self, pArray);
     }
-    pub fn GetGammaControl(self: *const IDXGIOutput, pArray: ?*DXGI_GAMMA_CONTROL) callconv(.@"inline") HRESULT {
+    pub inline fn GetGammaControl(self: *const IDXGIOutput, pArray: ?*DXGI_GAMMA_CONTROL) HRESULT {
         return self.vtable.GetGammaControl(self, pArray);
     }
-    pub fn SetDisplaySurface(self: *const IDXGIOutput, pScanoutSurface: ?*IDXGISurface) callconv(.@"inline") HRESULT {
+    pub inline fn SetDisplaySurface(self: *const IDXGIOutput, pScanoutSurface: ?*IDXGISurface) HRESULT {
         return self.vtable.SetDisplaySurface(self, pScanoutSurface);
     }
-    pub fn GetDisplaySurfaceData(self: *const IDXGIOutput, pDestination: ?*IDXGISurface) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplaySurfaceData(self: *const IDXGIOutput, pDestination: ?*IDXGISurface) HRESULT {
         return self.vtable.GetDisplaySurfaceData(self, pDestination);
     }
-    pub fn GetFrameStatistics(self: *const IDXGIOutput, pStats: ?*DXGI_FRAME_STATISTICS) callconv(.@"inline") HRESULT {
+    pub inline fn GetFrameStatistics(self: *const IDXGIOutput, pStats: ?*DXGI_FRAME_STATISTICS) HRESULT {
         return self.vtable.GetFrameStatistics(self, pStats);
     }
 };
@@ -2821,24 +2821,24 @@ pub const IID_IDXGIOutput1 = &IID_IDXGIOutput1_Value;
 pub const IDXGIOutput1 = extern union {
     pub const VTable = extern struct {
         base: IDXGIOutput.VTable,
-        GetDisplayModeList1: *const fn(
+        GetDisplayModeList1: *const fn (
             self: *const IDXGIOutput1,
             EnumFormat: DXGI_FORMAT,
             Flags: u32,
             pNumModes: ?*u32,
             pDesc: ?[*]DXGI_MODE_DESC1,
         ) callconv(.winapi) HRESULT,
-        FindClosestMatchingMode1: *const fn(
+        FindClosestMatchingMode1: *const fn (
             self: *const IDXGIOutput1,
             pModeToMatch: ?*const DXGI_MODE_DESC1,
             pClosestMatch: ?*DXGI_MODE_DESC1,
             pConcernedDevice: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetDisplaySurfaceData1: *const fn(
+        GetDisplaySurfaceData1: *const fn (
             self: *const IDXGIOutput1,
             pDestination: ?*IDXGIResource,
         ) callconv(.winapi) HRESULT,
-        DuplicateOutput: *const fn(
+        DuplicateOutput: *const fn (
             self: *const IDXGIOutput1,
             pDevice: ?*IUnknown,
             ppOutputDuplication: **IDXGIOutputDuplication,
@@ -2848,16 +2848,16 @@ pub const IDXGIOutput1 = extern union {
     IDXGIOutput: IDXGIOutput,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDisplayModeList1(self: *const IDXGIOutput1, EnumFormat: DXGI_FORMAT, Flags: u32, pNumModes: ?*u32, pDesc: ?[*]DXGI_MODE_DESC1) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayModeList1(self: *const IDXGIOutput1, EnumFormat: DXGI_FORMAT, Flags: u32, pNumModes: ?*u32, pDesc: ?[*]DXGI_MODE_DESC1) HRESULT {
         return self.vtable.GetDisplayModeList1(self, EnumFormat, Flags, pNumModes, pDesc);
     }
-    pub fn FindClosestMatchingMode1(self: *const IDXGIOutput1, pModeToMatch: ?*const DXGI_MODE_DESC1, pClosestMatch: ?*DXGI_MODE_DESC1, pConcernedDevice: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn FindClosestMatchingMode1(self: *const IDXGIOutput1, pModeToMatch: ?*const DXGI_MODE_DESC1, pClosestMatch: ?*DXGI_MODE_DESC1, pConcernedDevice: ?*IUnknown) HRESULT {
         return self.vtable.FindClosestMatchingMode1(self, pModeToMatch, pClosestMatch, pConcernedDevice);
     }
-    pub fn GetDisplaySurfaceData1(self: *const IDXGIOutput1, pDestination: ?*IDXGIResource) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplaySurfaceData1(self: *const IDXGIOutput1, pDestination: ?*IDXGIResource) HRESULT {
         return self.vtable.GetDisplaySurfaceData1(self, pDestination);
     }
-    pub fn DuplicateOutput(self: *const IDXGIOutput1, pDevice: ?*IUnknown, ppOutputDuplication: **IDXGIOutputDuplication) callconv(.@"inline") HRESULT {
+    pub inline fn DuplicateOutput(self: *const IDXGIOutput1, pDevice: ?*IUnknown, ppOutputDuplication: **IDXGIOutputDuplication) HRESULT {
         return self.vtable.DuplicateOutput(self, pDevice, ppOutputDuplication);
     }
 };
@@ -2868,7 +2868,7 @@ pub const IID_IDXGIOutput2 = &IID_IDXGIOutput2_Value;
 pub const IDXGIOutput2 = extern union {
     pub const VTable = extern struct {
         base: IDXGIOutput1.VTable,
-        SupportsOverlays: *const fn(
+        SupportsOverlays: *const fn (
             self: *const IDXGIOutput2,
         ) callconv(.winapi) BOOL,
     };
@@ -2877,7 +2877,7 @@ pub const IDXGIOutput2 = extern union {
     IDXGIOutput: IDXGIOutput,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn SupportsOverlays(self: *const IDXGIOutput2) callconv(.@"inline") BOOL {
+    pub inline fn SupportsOverlays(self: *const IDXGIOutput2) BOOL {
         return self.vtable.SupportsOverlays(self);
     }
 };
@@ -2888,7 +2888,7 @@ pub const IID_IDXGIOutput3 = &IID_IDXGIOutput3_Value;
 pub const IDXGIOutput3 = extern union {
     pub const VTable = extern struct {
         base: IDXGIOutput2.VTable,
-        CheckOverlaySupport: *const fn(
+        CheckOverlaySupport: *const fn (
             self: *const IDXGIOutput3,
             EnumFormat: DXGI_FORMAT,
             pConcernedDevice: ?*IUnknown,
@@ -2901,7 +2901,7 @@ pub const IDXGIOutput3 = extern union {
     IDXGIOutput: IDXGIOutput,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn CheckOverlaySupport(self: *const IDXGIOutput3, EnumFormat: DXGI_FORMAT, pConcernedDevice: ?*IUnknown, pFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CheckOverlaySupport(self: *const IDXGIOutput3, EnumFormat: DXGI_FORMAT, pConcernedDevice: ?*IUnknown, pFlags: ?*u32) HRESULT {
         return self.vtable.CheckOverlaySupport(self, EnumFormat, pConcernedDevice, pFlags);
     }
 };
@@ -2912,7 +2912,7 @@ pub const IID_IDXGIOutput4 = &IID_IDXGIOutput4_Value;
 pub const IDXGIOutput4 = extern union {
     pub const VTable = extern struct {
         base: IDXGIOutput3.VTable,
-        CheckOverlayColorSpaceSupport: *const fn(
+        CheckOverlayColorSpaceSupport: *const fn (
             self: *const IDXGIOutput4,
             Format: DXGI_FORMAT,
             ColorSpace: DXGI_COLOR_SPACE_TYPE,
@@ -2927,7 +2927,7 @@ pub const IDXGIOutput4 = extern union {
     IDXGIOutput: IDXGIOutput,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn CheckOverlayColorSpaceSupport(self: *const IDXGIOutput4, Format: DXGI_FORMAT, ColorSpace: DXGI_COLOR_SPACE_TYPE, pConcernedDevice: ?*IUnknown, pFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CheckOverlayColorSpaceSupport(self: *const IDXGIOutput4, Format: DXGI_FORMAT, ColorSpace: DXGI_COLOR_SPACE_TYPE, pConcernedDevice: ?*IUnknown, pFlags: ?*u32) HRESULT {
         return self.vtable.CheckOverlayColorSpaceSupport(self, Format, ColorSpace, pConcernedDevice, pFlags);
     }
 };
@@ -2938,7 +2938,7 @@ pub const IID_IDXGIOutput5 = &IID_IDXGIOutput5_Value;
 pub const IDXGIOutput5 = extern union {
     pub const VTable = extern struct {
         base: IDXGIOutput4.VTable,
-        DuplicateOutput1: *const fn(
+        DuplicateOutput1: *const fn (
             self: *const IDXGIOutput5,
             pDevice: ?*IUnknown,
             Flags: u32,
@@ -2955,7 +2955,7 @@ pub const IDXGIOutput5 = extern union {
     IDXGIOutput: IDXGIOutput,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn DuplicateOutput1(self: *const IDXGIOutput5, pDevice: ?*IUnknown, Flags: u32, SupportedFormatsCount: u32, pSupportedFormats: [*]const DXGI_FORMAT, ppOutputDuplication: **IDXGIOutputDuplication) callconv(.@"inline") HRESULT {
+    pub inline fn DuplicateOutput1(self: *const IDXGIOutput5, pDevice: ?*IUnknown, Flags: u32, SupportedFormatsCount: u32, pSupportedFormats: [*]const DXGI_FORMAT, ppOutputDuplication: **IDXGIOutputDuplication) HRESULT {
         return self.vtable.DuplicateOutput1(self, pDevice, Flags, SupportedFormatsCount, pSupportedFormats, ppOutputDuplication);
     }
 };
@@ -2966,11 +2966,11 @@ pub const IID_IDXGIOutput6 = &IID_IDXGIOutput6_Value;
 pub const IDXGIOutput6 = extern union {
     pub const VTable = extern struct {
         base: IDXGIOutput5.VTable,
-        GetDesc1: *const fn(
+        GetDesc1: *const fn (
             self: *const IDXGIOutput6,
             pDesc: ?*DXGI_OUTPUT_DESC1,
         ) callconv(.winapi) HRESULT,
-        CheckHardwareCompositionSupport: *const fn(
+        CheckHardwareCompositionSupport: *const fn (
             self: *const IDXGIOutput6,
             pFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -2984,10 +2984,10 @@ pub const IDXGIOutput6 = extern union {
     IDXGIOutput: IDXGIOutput,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc1(self: *const IDXGIOutput6, pDesc: ?*DXGI_OUTPUT_DESC1) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc1(self: *const IDXGIOutput6, pDesc: ?*DXGI_OUTPUT_DESC1) HRESULT {
         return self.vtable.GetDesc1(self, pDesc);
     }
-    pub fn CheckHardwareCompositionSupport(self: *const IDXGIOutput6, pFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CheckHardwareCompositionSupport(self: *const IDXGIOutput6, pFlags: ?*u32) HRESULT {
         return self.vtable.CheckHardwareCompositionSupport(self, pFlags);
     }
 };
@@ -2998,31 +2998,31 @@ pub const IID_IDXGIOutputDuplication = &IID_IDXGIOutputDuplication_Value;
 pub const IDXGIOutputDuplication = extern union {
     pub const VTable = extern struct {
         base: IDXGIObject.VTable,
-        GetDesc: *const fn(
+        GetDesc: *const fn (
             self: *const IDXGIOutputDuplication,
             pDesc: ?*DXGI_OUTDUPL_DESC,
         ) callconv(.winapi) void,
-        AcquireNextFrame: *const fn(
+        AcquireNextFrame: *const fn (
             self: *const IDXGIOutputDuplication,
             TimeoutInMilliseconds: u32,
             pFrameInfo: ?*DXGI_OUTDUPL_FRAME_INFO,
             ppDesktopResource: **IDXGIResource,
         ) callconv(.winapi) HRESULT,
-        GetFrameDirtyRects: *const fn(
+        GetFrameDirtyRects: *const fn (
             self: *const IDXGIOutputDuplication,
             DirtyRectsBufferSize: u32,
             /// parameter "DirtyRectsBufferSize" is the size in bytes
             pDirtyRectsBuffer: ?*RECT,
             pDirtyRectsBufferSizeRequired: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFrameMoveRects: *const fn(
+        GetFrameMoveRects: *const fn (
             self: *const IDXGIOutputDuplication,
             MoveRectsBufferSize: u32,
             /// parameter "MoveRectsBufferSize" is the size in bytes
             pMoveRectBuffer: ?*DXGI_OUTDUPL_MOVE_RECT,
             pMoveRectsBufferSizeRequired: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFramePointerShape: *const fn(
+        GetFramePointerShape: *const fn (
             self: *const IDXGIOutputDuplication,
             PointerShapeBufferSize: u32,
             /// parameter "PointerShapeBufferSize" is the size in bytes
@@ -3030,42 +3030,42 @@ pub const IDXGIOutputDuplication = extern union {
             pPointerShapeBufferSizeRequired: ?*u32,
             pPointerShapeInfo: ?*DXGI_OUTDUPL_POINTER_SHAPE_INFO,
         ) callconv(.winapi) HRESULT,
-        MapDesktopSurface: *const fn(
+        MapDesktopSurface: *const fn (
             self: *const IDXGIOutputDuplication,
             pLockedRect: ?*DXGI_MAPPED_RECT,
         ) callconv(.winapi) HRESULT,
-        UnMapDesktopSurface: *const fn(
+        UnMapDesktopSurface: *const fn (
             self: *const IDXGIOutputDuplication,
         ) callconv(.winapi) HRESULT,
-        ReleaseFrame: *const fn(
+        ReleaseFrame: *const fn (
             self: *const IDXGIOutputDuplication,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc(self: *const IDXGIOutputDuplication, pDesc: ?*DXGI_OUTDUPL_DESC) callconv(.@"inline") void {
+    pub inline fn GetDesc(self: *const IDXGIOutputDuplication, pDesc: ?*DXGI_OUTDUPL_DESC) void {
         return self.vtable.GetDesc(self, pDesc);
     }
-    pub fn AcquireNextFrame(self: *const IDXGIOutputDuplication, TimeoutInMilliseconds: u32, pFrameInfo: ?*DXGI_OUTDUPL_FRAME_INFO, ppDesktopResource: **IDXGIResource) callconv(.@"inline") HRESULT {
+    pub inline fn AcquireNextFrame(self: *const IDXGIOutputDuplication, TimeoutInMilliseconds: u32, pFrameInfo: ?*DXGI_OUTDUPL_FRAME_INFO, ppDesktopResource: **IDXGIResource) HRESULT {
         return self.vtable.AcquireNextFrame(self, TimeoutInMilliseconds, pFrameInfo, ppDesktopResource);
     }
-    pub fn GetFrameDirtyRects(self: *const IDXGIOutputDuplication, DirtyRectsBufferSize: u32, pDirtyRectsBuffer: ?*RECT, pDirtyRectsBufferSizeRequired: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFrameDirtyRects(self: *const IDXGIOutputDuplication, DirtyRectsBufferSize: u32, pDirtyRectsBuffer: ?*RECT, pDirtyRectsBufferSizeRequired: ?*u32) HRESULT {
         return self.vtable.GetFrameDirtyRects(self, DirtyRectsBufferSize, pDirtyRectsBuffer, pDirtyRectsBufferSizeRequired);
     }
-    pub fn GetFrameMoveRects(self: *const IDXGIOutputDuplication, MoveRectsBufferSize: u32, pMoveRectBuffer: ?*DXGI_OUTDUPL_MOVE_RECT, pMoveRectsBufferSizeRequired: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFrameMoveRects(self: *const IDXGIOutputDuplication, MoveRectsBufferSize: u32, pMoveRectBuffer: ?*DXGI_OUTDUPL_MOVE_RECT, pMoveRectsBufferSizeRequired: ?*u32) HRESULT {
         return self.vtable.GetFrameMoveRects(self, MoveRectsBufferSize, pMoveRectBuffer, pMoveRectsBufferSizeRequired);
     }
-    pub fn GetFramePointerShape(self: *const IDXGIOutputDuplication, PointerShapeBufferSize: u32, pPointerShapeBuffer: ?*anyopaque, pPointerShapeBufferSizeRequired: ?*u32, pPointerShapeInfo: ?*DXGI_OUTDUPL_POINTER_SHAPE_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetFramePointerShape(self: *const IDXGIOutputDuplication, PointerShapeBufferSize: u32, pPointerShapeBuffer: ?*anyopaque, pPointerShapeBufferSizeRequired: ?*u32, pPointerShapeInfo: ?*DXGI_OUTDUPL_POINTER_SHAPE_INFO) HRESULT {
         return self.vtable.GetFramePointerShape(self, PointerShapeBufferSize, pPointerShapeBuffer, pPointerShapeBufferSizeRequired, pPointerShapeInfo);
     }
-    pub fn MapDesktopSurface(self: *const IDXGIOutputDuplication, pLockedRect: ?*DXGI_MAPPED_RECT) callconv(.@"inline") HRESULT {
+    pub inline fn MapDesktopSurface(self: *const IDXGIOutputDuplication, pLockedRect: ?*DXGI_MAPPED_RECT) HRESULT {
         return self.vtable.MapDesktopSurface(self, pLockedRect);
     }
-    pub fn UnMapDesktopSurface(self: *const IDXGIOutputDuplication) callconv(.@"inline") HRESULT {
+    pub inline fn UnMapDesktopSurface(self: *const IDXGIOutputDuplication) HRESULT {
         return self.vtable.UnMapDesktopSurface(self);
     }
-    pub fn ReleaseFrame(self: *const IDXGIOutputDuplication) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseFrame(self: *const IDXGIOutputDuplication) HRESULT {
         return self.vtable.ReleaseFrame(self);
     }
 };
@@ -3075,19 +3075,19 @@ pub const IID_IDXGIResource = &IID_IDXGIResource_Value;
 pub const IDXGIResource = extern union {
     pub const VTable = extern struct {
         base: IDXGIDeviceSubObject.VTable,
-        GetSharedHandle: *const fn(
+        GetSharedHandle: *const fn (
             self: *const IDXGIResource,
             pSharedHandle: ?*?HANDLE,
         ) callconv(.winapi) HRESULT,
-        GetUsage: *const fn(
+        GetUsage: *const fn (
             self: *const IDXGIResource,
             pUsage: ?*DXGI_USAGE,
         ) callconv(.winapi) HRESULT,
-        SetEvictionPriority: *const fn(
+        SetEvictionPriority: *const fn (
             self: *const IDXGIResource,
             EvictionPriority: DXGI_RESOURCE_PRIORITY,
         ) callconv(.winapi) HRESULT,
-        GetEvictionPriority: *const fn(
+        GetEvictionPriority: *const fn (
             self: *const IDXGIResource,
             pEvictionPriority: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -3096,16 +3096,16 @@ pub const IDXGIResource = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetSharedHandle(self: *const IDXGIResource, pSharedHandle: ?*?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn GetSharedHandle(self: *const IDXGIResource, pSharedHandle: ?*?HANDLE) HRESULT {
         return self.vtable.GetSharedHandle(self, pSharedHandle);
     }
-    pub fn GetUsage(self: *const IDXGIResource, pUsage: ?*DXGI_USAGE) callconv(.@"inline") HRESULT {
+    pub inline fn GetUsage(self: *const IDXGIResource, pUsage: ?*DXGI_USAGE) HRESULT {
         return self.vtable.GetUsage(self, pUsage);
     }
-    pub fn SetEvictionPriority(self: *const IDXGIResource, EvictionPriority: DXGI_RESOURCE_PRIORITY) callconv(.@"inline") HRESULT {
+    pub inline fn SetEvictionPriority(self: *const IDXGIResource, EvictionPriority: DXGI_RESOURCE_PRIORITY) HRESULT {
         return self.vtable.SetEvictionPriority(self, EvictionPriority);
     }
-    pub fn GetEvictionPriority(self: *const IDXGIResource, pEvictionPriority: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetEvictionPriority(self: *const IDXGIResource, pEvictionPriority: ?*u32) HRESULT {
         return self.vtable.GetEvictionPriority(self, pEvictionPriority);
     }
 };
@@ -3116,12 +3116,12 @@ pub const IID_IDXGIResource1 = &IID_IDXGIResource1_Value;
 pub const IDXGIResource1 = extern union {
     pub const VTable = extern struct {
         base: IDXGIResource.VTable,
-        CreateSubresourceSurface: *const fn(
+        CreateSubresourceSurface: *const fn (
             self: *const IDXGIResource1,
             index: u32,
             ppSurface: **IDXGISurface2,
         ) callconv(.winapi) HRESULT,
-        CreateSharedHandle: *const fn(
+        CreateSharedHandle: *const fn (
             self: *const IDXGIResource1,
             pAttributes: ?*const SECURITY_ATTRIBUTES,
             dwAccess: u32,
@@ -3134,10 +3134,10 @@ pub const IDXGIResource1 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn CreateSubresourceSurface(self: *const IDXGIResource1, index: u32, ppSurface: **IDXGISurface2) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSubresourceSurface(self: *const IDXGIResource1, index: u32, ppSurface: **IDXGISurface2) HRESULT {
         return self.vtable.CreateSubresourceSurface(self, index, ppSurface);
     }
-    pub fn CreateSharedHandle(self: *const IDXGIResource1, pAttributes: ?*const SECURITY_ATTRIBUTES, dwAccess: u32, lpName: ?[*:0]const u16, pHandle: ?*?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSharedHandle(self: *const IDXGIResource1, pAttributes: ?*const SECURITY_ATTRIBUTES, dwAccess: u32, lpName: ?[*:0]const u16, pHandle: ?*?HANDLE) HRESULT {
         return self.vtable.CreateSharedHandle(self, pAttributes, dwAccess, lpName, pHandle);
     }
 };
@@ -3147,16 +3147,16 @@ pub const IID_IDXGISurface = &IID_IDXGISurface_Value;
 pub const IDXGISurface = extern union {
     pub const VTable = extern struct {
         base: IDXGIDeviceSubObject.VTable,
-        GetDesc: *const fn(
+        GetDesc: *const fn (
             self: *const IDXGISurface,
             pDesc: ?*DXGI_SURFACE_DESC,
         ) callconv(.winapi) HRESULT,
-        Map: *const fn(
+        Map: *const fn (
             self: *const IDXGISurface,
             pLockedRect: ?*DXGI_MAPPED_RECT,
             MapFlags: u32,
         ) callconv(.winapi) HRESULT,
-        Unmap: *const fn(
+        Unmap: *const fn (
             self: *const IDXGISurface,
         ) callconv(.winapi) HRESULT,
     };
@@ -3164,13 +3164,13 @@ pub const IDXGISurface = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc(self: *const IDXGISurface, pDesc: ?*DXGI_SURFACE_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc(self: *const IDXGISurface, pDesc: ?*DXGI_SURFACE_DESC) HRESULT {
         return self.vtable.GetDesc(self, pDesc);
     }
-    pub fn Map(self: *const IDXGISurface, pLockedRect: ?*DXGI_MAPPED_RECT, MapFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Map(self: *const IDXGISurface, pLockedRect: ?*DXGI_MAPPED_RECT, MapFlags: u32) HRESULT {
         return self.vtable.Map(self, pLockedRect, MapFlags);
     }
-    pub fn Unmap(self: *const IDXGISurface) callconv(.@"inline") HRESULT {
+    pub inline fn Unmap(self: *const IDXGISurface) HRESULT {
         return self.vtable.Unmap(self);
     }
 };
@@ -3181,12 +3181,12 @@ pub const IID_IDXGISurface1 = &IID_IDXGISurface1_Value;
 pub const IDXGISurface1 = extern union {
     pub const VTable = extern struct {
         base: IDXGISurface.VTable,
-        GetDC: *const fn(
+        GetDC: *const fn (
             self: *const IDXGISurface1,
             Discard: BOOL,
             phdc: ?*?HDC,
         ) callconv(.winapi) HRESULT,
-        ReleaseDC: *const fn(
+        ReleaseDC: *const fn (
             self: *const IDXGISurface1,
             pDirtyRect: ?*RECT,
         ) callconv(.winapi) HRESULT,
@@ -3196,10 +3196,10 @@ pub const IDXGISurface1 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDC(self: *const IDXGISurface1, Discard: BOOL, phdc: ?*?HDC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDC(self: *const IDXGISurface1, Discard: BOOL, phdc: ?*?HDC) HRESULT {
         return self.vtable.GetDC(self, Discard, phdc);
     }
-    pub fn ReleaseDC(self: *const IDXGISurface1, pDirtyRect: ?*RECT) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseDC(self: *const IDXGISurface1, pDirtyRect: ?*RECT) HRESULT {
         return self.vtable.ReleaseDC(self, pDirtyRect);
     }
 };
@@ -3210,7 +3210,7 @@ pub const IID_IDXGISurface2 = &IID_IDXGISurface2_Value;
 pub const IDXGISurface2 = extern union {
     pub const VTable = extern struct {
         base: IDXGISurface1.VTable,
-        GetResource: *const fn(
+        GetResource: *const fn (
             self: *const IDXGISurface2,
             riid: ?*const Guid,
             ppParentResource: **anyopaque,
@@ -3223,7 +3223,7 @@ pub const IDXGISurface2 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetResource(self: *const IDXGISurface2, riid: ?*const Guid, ppParentResource: **anyopaque, pSubresourceIndex: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetResource(self: *const IDXGISurface2, riid: ?*const Guid, ppParentResource: **anyopaque, pSubresourceIndex: ?*u32) HRESULT {
         return self.vtable.GetResource(self, riid, ppParentResource, pSubresourceIndex);
     }
 };
@@ -3233,32 +3233,32 @@ pub const IID_IDXGISwapChain = &IID_IDXGISwapChain_Value;
 pub const IDXGISwapChain = extern union {
     pub const VTable = extern struct {
         base: IDXGIDeviceSubObject.VTable,
-        Present: *const fn(
+        Present: *const fn (
             self: *const IDXGISwapChain,
             SyncInterval: u32,
             Flags: u32,
         ) callconv(.winapi) HRESULT,
-        GetBuffer: *const fn(
+        GetBuffer: *const fn (
             self: *const IDXGISwapChain,
             Buffer: u32,
             riid: ?*const Guid,
             ppSurface: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        SetFullscreenState: *const fn(
+        SetFullscreenState: *const fn (
             self: *const IDXGISwapChain,
             Fullscreen: BOOL,
             pTarget: ?*IDXGIOutput,
         ) callconv(.winapi) HRESULT,
-        GetFullscreenState: *const fn(
+        GetFullscreenState: *const fn (
             self: *const IDXGISwapChain,
             pFullscreen: ?*BOOL,
             ppTarget: ?**IDXGIOutput,
         ) callconv(.winapi) HRESULT,
-        GetDesc: *const fn(
+        GetDesc: *const fn (
             self: *const IDXGISwapChain,
             pDesc: ?*DXGI_SWAP_CHAIN_DESC,
         ) callconv(.winapi) HRESULT,
-        ResizeBuffers: *const fn(
+        ResizeBuffers: *const fn (
             self: *const IDXGISwapChain,
             BufferCount: u32,
             Width: u32,
@@ -3266,19 +3266,19 @@ pub const IDXGISwapChain = extern union {
             NewFormat: DXGI_FORMAT,
             SwapChainFlags: u32,
         ) callconv(.winapi) HRESULT,
-        ResizeTarget: *const fn(
+        ResizeTarget: *const fn (
             self: *const IDXGISwapChain,
             pNewTargetParameters: ?*const DXGI_MODE_DESC,
         ) callconv(.winapi) HRESULT,
-        GetContainingOutput: *const fn(
+        GetContainingOutput: *const fn (
             self: *const IDXGISwapChain,
             ppOutput: **IDXGIOutput,
         ) callconv(.winapi) HRESULT,
-        GetFrameStatistics: *const fn(
+        GetFrameStatistics: *const fn (
             self: *const IDXGISwapChain,
             pStats: ?*DXGI_FRAME_STATISTICS,
         ) callconv(.winapi) HRESULT,
-        GetLastPresentCount: *const fn(
+        GetLastPresentCount: *const fn (
             self: *const IDXGISwapChain,
             pLastPresentCount: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -3287,34 +3287,34 @@ pub const IDXGISwapChain = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn Present(self: *const IDXGISwapChain, SyncInterval: u32, Flags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Present(self: *const IDXGISwapChain, SyncInterval: u32, Flags: u32) HRESULT {
         return self.vtable.Present(self, SyncInterval, Flags);
     }
-    pub fn GetBuffer(self: *const IDXGISwapChain, Buffer: u32, riid: ?*const Guid, ppSurface: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetBuffer(self: *const IDXGISwapChain, Buffer: u32, riid: ?*const Guid, ppSurface: **anyopaque) HRESULT {
         return self.vtable.GetBuffer(self, Buffer, riid, ppSurface);
     }
-    pub fn SetFullscreenState(self: *const IDXGISwapChain, Fullscreen: BOOL, pTarget: ?*IDXGIOutput) callconv(.@"inline") HRESULT {
+    pub inline fn SetFullscreenState(self: *const IDXGISwapChain, Fullscreen: BOOL, pTarget: ?*IDXGIOutput) HRESULT {
         return self.vtable.SetFullscreenState(self, Fullscreen, pTarget);
     }
-    pub fn GetFullscreenState(self: *const IDXGISwapChain, pFullscreen: ?*BOOL, ppTarget: ?**IDXGIOutput) callconv(.@"inline") HRESULT {
+    pub inline fn GetFullscreenState(self: *const IDXGISwapChain, pFullscreen: ?*BOOL, ppTarget: ?**IDXGIOutput) HRESULT {
         return self.vtable.GetFullscreenState(self, pFullscreen, ppTarget);
     }
-    pub fn GetDesc(self: *const IDXGISwapChain, pDesc: ?*DXGI_SWAP_CHAIN_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc(self: *const IDXGISwapChain, pDesc: ?*DXGI_SWAP_CHAIN_DESC) HRESULT {
         return self.vtable.GetDesc(self, pDesc);
     }
-    pub fn ResizeBuffers(self: *const IDXGISwapChain, BufferCount: u32, Width: u32, Height: u32, NewFormat: DXGI_FORMAT, SwapChainFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ResizeBuffers(self: *const IDXGISwapChain, BufferCount: u32, Width: u32, Height: u32, NewFormat: DXGI_FORMAT, SwapChainFlags: u32) HRESULT {
         return self.vtable.ResizeBuffers(self, BufferCount, Width, Height, NewFormat, SwapChainFlags);
     }
-    pub fn ResizeTarget(self: *const IDXGISwapChain, pNewTargetParameters: ?*const DXGI_MODE_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn ResizeTarget(self: *const IDXGISwapChain, pNewTargetParameters: ?*const DXGI_MODE_DESC) HRESULT {
         return self.vtable.ResizeTarget(self, pNewTargetParameters);
     }
-    pub fn GetContainingOutput(self: *const IDXGISwapChain, ppOutput: **IDXGIOutput) callconv(.@"inline") HRESULT {
+    pub inline fn GetContainingOutput(self: *const IDXGISwapChain, ppOutput: **IDXGIOutput) HRESULT {
         return self.vtable.GetContainingOutput(self, ppOutput);
     }
-    pub fn GetFrameStatistics(self: *const IDXGISwapChain, pStats: ?*DXGI_FRAME_STATISTICS) callconv(.@"inline") HRESULT {
+    pub inline fn GetFrameStatistics(self: *const IDXGISwapChain, pStats: ?*DXGI_FRAME_STATISTICS) HRESULT {
         return self.vtable.GetFrameStatistics(self, pStats);
     }
-    pub fn GetLastPresentCount(self: *const IDXGISwapChain, pLastPresentCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLastPresentCount(self: *const IDXGISwapChain, pLastPresentCount: ?*u32) HRESULT {
         return self.vtable.GetLastPresentCount(self, pLastPresentCount);
     }
 };
@@ -3325,49 +3325,49 @@ pub const IID_IDXGISwapChain1 = &IID_IDXGISwapChain1_Value;
 pub const IDXGISwapChain1 = extern union {
     pub const VTable = extern struct {
         base: IDXGISwapChain.VTable,
-        GetDesc1: *const fn(
+        GetDesc1: *const fn (
             self: *const IDXGISwapChain1,
             pDesc: ?*DXGI_SWAP_CHAIN_DESC1,
         ) callconv(.winapi) HRESULT,
-        GetFullscreenDesc: *const fn(
+        GetFullscreenDesc: *const fn (
             self: *const IDXGISwapChain1,
             pDesc: ?*DXGI_SWAP_CHAIN_FULLSCREEN_DESC,
         ) callconv(.winapi) HRESULT,
-        GetHwnd: *const fn(
+        GetHwnd: *const fn (
             self: *const IDXGISwapChain1,
             pHwnd: ?*?HWND,
         ) callconv(.winapi) HRESULT,
-        GetCoreWindow: *const fn(
+        GetCoreWindow: *const fn (
             self: *const IDXGISwapChain1,
             refiid: ?*const Guid,
             ppUnk: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        Present1: *const fn(
+        Present1: *const fn (
             self: *const IDXGISwapChain1,
             SyncInterval: u32,
             PresentFlags: u32,
             pPresentParameters: ?*const DXGI_PRESENT_PARAMETERS,
         ) callconv(.winapi) HRESULT,
-        IsTemporaryMonoSupported: *const fn(
+        IsTemporaryMonoSupported: *const fn (
             self: *const IDXGISwapChain1,
         ) callconv(.winapi) BOOL,
-        GetRestrictToOutput: *const fn(
+        GetRestrictToOutput: *const fn (
             self: *const IDXGISwapChain1,
             ppRestrictToOutput: ?*?*IDXGIOutput,
         ) callconv(.winapi) HRESULT,
-        SetBackgroundColor: *const fn(
+        SetBackgroundColor: *const fn (
             self: *const IDXGISwapChain1,
             pColor: ?*const DXGI_RGBA,
         ) callconv(.winapi) HRESULT,
-        GetBackgroundColor: *const fn(
+        GetBackgroundColor: *const fn (
             self: *const IDXGISwapChain1,
             pColor: ?*DXGI_RGBA,
         ) callconv(.winapi) HRESULT,
-        SetRotation: *const fn(
+        SetRotation: *const fn (
             self: *const IDXGISwapChain1,
             Rotation: DXGI_MODE_ROTATION,
         ) callconv(.winapi) HRESULT,
-        GetRotation: *const fn(
+        GetRotation: *const fn (
             self: *const IDXGISwapChain1,
             pRotation: ?*DXGI_MODE_ROTATION,
         ) callconv(.winapi) HRESULT,
@@ -3377,37 +3377,37 @@ pub const IDXGISwapChain1 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetDesc1(self: *const IDXGISwapChain1, pDesc: ?*DXGI_SWAP_CHAIN_DESC1) callconv(.@"inline") HRESULT {
+    pub inline fn GetDesc1(self: *const IDXGISwapChain1, pDesc: ?*DXGI_SWAP_CHAIN_DESC1) HRESULT {
         return self.vtable.GetDesc1(self, pDesc);
     }
-    pub fn GetFullscreenDesc(self: *const IDXGISwapChain1, pDesc: ?*DXGI_SWAP_CHAIN_FULLSCREEN_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetFullscreenDesc(self: *const IDXGISwapChain1, pDesc: ?*DXGI_SWAP_CHAIN_FULLSCREEN_DESC) HRESULT {
         return self.vtable.GetFullscreenDesc(self, pDesc);
     }
-    pub fn GetHwnd(self: *const IDXGISwapChain1, pHwnd: ?*?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn GetHwnd(self: *const IDXGISwapChain1, pHwnd: ?*?HWND) HRESULT {
         return self.vtable.GetHwnd(self, pHwnd);
     }
-    pub fn GetCoreWindow(self: *const IDXGISwapChain1, refiid: ?*const Guid, ppUnk: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetCoreWindow(self: *const IDXGISwapChain1, refiid: ?*const Guid, ppUnk: **anyopaque) HRESULT {
         return self.vtable.GetCoreWindow(self, refiid, ppUnk);
     }
-    pub fn Present1(self: *const IDXGISwapChain1, SyncInterval: u32, PresentFlags: u32, pPresentParameters: ?*const DXGI_PRESENT_PARAMETERS) callconv(.@"inline") HRESULT {
+    pub inline fn Present1(self: *const IDXGISwapChain1, SyncInterval: u32, PresentFlags: u32, pPresentParameters: ?*const DXGI_PRESENT_PARAMETERS) HRESULT {
         return self.vtable.Present1(self, SyncInterval, PresentFlags, pPresentParameters);
     }
-    pub fn IsTemporaryMonoSupported(self: *const IDXGISwapChain1) callconv(.@"inline") BOOL {
+    pub inline fn IsTemporaryMonoSupported(self: *const IDXGISwapChain1) BOOL {
         return self.vtable.IsTemporaryMonoSupported(self);
     }
-    pub fn GetRestrictToOutput(self: *const IDXGISwapChain1, ppRestrictToOutput: ?*?*IDXGIOutput) callconv(.@"inline") HRESULT {
+    pub inline fn GetRestrictToOutput(self: *const IDXGISwapChain1, ppRestrictToOutput: ?*?*IDXGIOutput) HRESULT {
         return self.vtable.GetRestrictToOutput(self, ppRestrictToOutput);
     }
-    pub fn SetBackgroundColor(self: *const IDXGISwapChain1, pColor: ?*const DXGI_RGBA) callconv(.@"inline") HRESULT {
+    pub inline fn SetBackgroundColor(self: *const IDXGISwapChain1, pColor: ?*const DXGI_RGBA) HRESULT {
         return self.vtable.SetBackgroundColor(self, pColor);
     }
-    pub fn GetBackgroundColor(self: *const IDXGISwapChain1, pColor: ?*DXGI_RGBA) callconv(.@"inline") HRESULT {
+    pub inline fn GetBackgroundColor(self: *const IDXGISwapChain1, pColor: ?*DXGI_RGBA) HRESULT {
         return self.vtable.GetBackgroundColor(self, pColor);
     }
-    pub fn SetRotation(self: *const IDXGISwapChain1, Rotation: DXGI_MODE_ROTATION) callconv(.@"inline") HRESULT {
+    pub inline fn SetRotation(self: *const IDXGISwapChain1, Rotation: DXGI_MODE_ROTATION) HRESULT {
         return self.vtable.SetRotation(self, Rotation);
     }
-    pub fn GetRotation(self: *const IDXGISwapChain1, pRotation: ?*DXGI_MODE_ROTATION) callconv(.@"inline") HRESULT {
+    pub inline fn GetRotation(self: *const IDXGISwapChain1, pRotation: ?*DXGI_MODE_ROTATION) HRESULT {
         return self.vtable.GetRotation(self, pRotation);
     }
 };
@@ -3418,32 +3418,32 @@ pub const IID_IDXGISwapChain2 = &IID_IDXGISwapChain2_Value;
 pub const IDXGISwapChain2 = extern union {
     pub const VTable = extern struct {
         base: IDXGISwapChain1.VTable,
-        SetSourceSize: *const fn(
+        SetSourceSize: *const fn (
             self: *const IDXGISwapChain2,
             Width: u32,
             Height: u32,
         ) callconv(.winapi) HRESULT,
-        GetSourceSize: *const fn(
+        GetSourceSize: *const fn (
             self: *const IDXGISwapChain2,
             pWidth: ?*u32,
             pHeight: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetMaximumFrameLatency: *const fn(
+        SetMaximumFrameLatency: *const fn (
             self: *const IDXGISwapChain2,
             MaxLatency: u32,
         ) callconv(.winapi) HRESULT,
-        GetMaximumFrameLatency: *const fn(
+        GetMaximumFrameLatency: *const fn (
             self: *const IDXGISwapChain2,
             pMaxLatency: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFrameLatencyWaitableObject: *const fn(
+        GetFrameLatencyWaitableObject: *const fn (
             self: *const IDXGISwapChain2,
         ) callconv(.winapi) ?HANDLE,
-        SetMatrixTransform: *const fn(
+        SetMatrixTransform: *const fn (
             self: *const IDXGISwapChain2,
             pMatrix: ?*const DXGI_MATRIX_3X2_F,
         ) callconv(.winapi) HRESULT,
-        GetMatrixTransform: *const fn(
+        GetMatrixTransform: *const fn (
             self: *const IDXGISwapChain2,
             pMatrix: ?*DXGI_MATRIX_3X2_F,
         ) callconv(.winapi) HRESULT,
@@ -3454,25 +3454,25 @@ pub const IDXGISwapChain2 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn SetSourceSize(self: *const IDXGISwapChain2, Width: u32, Height: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetSourceSize(self: *const IDXGISwapChain2, Width: u32, Height: u32) HRESULT {
         return self.vtable.SetSourceSize(self, Width, Height);
     }
-    pub fn GetSourceSize(self: *const IDXGISwapChain2, pWidth: ?*u32, pHeight: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSourceSize(self: *const IDXGISwapChain2, pWidth: ?*u32, pHeight: ?*u32) HRESULT {
         return self.vtable.GetSourceSize(self, pWidth, pHeight);
     }
-    pub fn SetMaximumFrameLatency(self: *const IDXGISwapChain2, MaxLatency: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetMaximumFrameLatency(self: *const IDXGISwapChain2, MaxLatency: u32) HRESULT {
         return self.vtable.SetMaximumFrameLatency(self, MaxLatency);
     }
-    pub fn GetMaximumFrameLatency(self: *const IDXGISwapChain2, pMaxLatency: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetMaximumFrameLatency(self: *const IDXGISwapChain2, pMaxLatency: ?*u32) HRESULT {
         return self.vtable.GetMaximumFrameLatency(self, pMaxLatency);
     }
-    pub fn GetFrameLatencyWaitableObject(self: *const IDXGISwapChain2) callconv(.@"inline") ?HANDLE {
+    pub inline fn GetFrameLatencyWaitableObject(self: *const IDXGISwapChain2) ?HANDLE {
         return self.vtable.GetFrameLatencyWaitableObject(self);
     }
-    pub fn SetMatrixTransform(self: *const IDXGISwapChain2, pMatrix: ?*const DXGI_MATRIX_3X2_F) callconv(.@"inline") HRESULT {
+    pub inline fn SetMatrixTransform(self: *const IDXGISwapChain2, pMatrix: ?*const DXGI_MATRIX_3X2_F) HRESULT {
         return self.vtable.SetMatrixTransform(self, pMatrix);
     }
-    pub fn GetMatrixTransform(self: *const IDXGISwapChain2, pMatrix: ?*DXGI_MATRIX_3X2_F) callconv(.@"inline") HRESULT {
+    pub inline fn GetMatrixTransform(self: *const IDXGISwapChain2, pMatrix: ?*DXGI_MATRIX_3X2_F) HRESULT {
         return self.vtable.GetMatrixTransform(self, pMatrix);
     }
 };
@@ -3483,19 +3483,19 @@ pub const IID_IDXGISwapChain3 = &IID_IDXGISwapChain3_Value;
 pub const IDXGISwapChain3 = extern union {
     pub const VTable = extern struct {
         base: IDXGISwapChain2.VTable,
-        GetCurrentBackBufferIndex: *const fn(
+        GetCurrentBackBufferIndex: *const fn (
             self: *const IDXGISwapChain3,
         ) callconv(.winapi) u32,
-        CheckColorSpaceSupport: *const fn(
+        CheckColorSpaceSupport: *const fn (
             self: *const IDXGISwapChain3,
             ColorSpace: DXGI_COLOR_SPACE_TYPE,
             pColorSpaceSupport: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetColorSpace1: *const fn(
+        SetColorSpace1: *const fn (
             self: *const IDXGISwapChain3,
             ColorSpace: DXGI_COLOR_SPACE_TYPE,
         ) callconv(.winapi) HRESULT,
-        ResizeBuffers1: *const fn(
+        ResizeBuffers1: *const fn (
             self: *const IDXGISwapChain3,
             BufferCount: u32,
             Width: u32,
@@ -3513,16 +3513,16 @@ pub const IDXGISwapChain3 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn GetCurrentBackBufferIndex(self: *const IDXGISwapChain3) callconv(.@"inline") u32 {
+    pub inline fn GetCurrentBackBufferIndex(self: *const IDXGISwapChain3) u32 {
         return self.vtable.GetCurrentBackBufferIndex(self);
     }
-    pub fn CheckColorSpaceSupport(self: *const IDXGISwapChain3, ColorSpace: DXGI_COLOR_SPACE_TYPE, pColorSpaceSupport: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CheckColorSpaceSupport(self: *const IDXGISwapChain3, ColorSpace: DXGI_COLOR_SPACE_TYPE, pColorSpaceSupport: ?*u32) HRESULT {
         return self.vtable.CheckColorSpaceSupport(self, ColorSpace, pColorSpaceSupport);
     }
-    pub fn SetColorSpace1(self: *const IDXGISwapChain3, ColorSpace: DXGI_COLOR_SPACE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn SetColorSpace1(self: *const IDXGISwapChain3, ColorSpace: DXGI_COLOR_SPACE_TYPE) HRESULT {
         return self.vtable.SetColorSpace1(self, ColorSpace);
     }
-    pub fn ResizeBuffers1(self: *const IDXGISwapChain3, BufferCount: u32, Width: u32, Height: u32, Format: DXGI_FORMAT, SwapChainFlags: u32, pCreationNodeMask: [*]const u32, ppPresentQueue: [*]?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn ResizeBuffers1(self: *const IDXGISwapChain3, BufferCount: u32, Width: u32, Height: u32, Format: DXGI_FORMAT, SwapChainFlags: u32, pCreationNodeMask: [*]const u32, ppPresentQueue: [*]?*IUnknown) HRESULT {
         return self.vtable.ResizeBuffers1(self, BufferCount, Width, Height, Format, SwapChainFlags, pCreationNodeMask, ppPresentQueue);
     }
 };
@@ -3532,7 +3532,7 @@ pub const IID_IDXGISwapChain4 = &IID_IDXGISwapChain4_Value;
 pub const IDXGISwapChain4 = extern union {
     pub const VTable = extern struct {
         base: IDXGISwapChain3.VTable,
-        SetHDRMetaData: *const fn(
+        SetHDRMetaData: *const fn (
             self: *const IDXGISwapChain4,
             Type: DXGI_HDR_METADATA_TYPE,
             Size: u32,
@@ -3547,7 +3547,7 @@ pub const IDXGISwapChain4 = extern union {
     IDXGIDeviceSubObject: IDXGIDeviceSubObject,
     IDXGIObject: IDXGIObject,
     IUnknown: IUnknown,
-    pub fn SetHDRMetaData(self: *const IDXGISwapChain4, Type: DXGI_HDR_METADATA_TYPE, Size: u32, pMetaData: ?[*]u8) callconv(.@"inline") HRESULT {
+    pub inline fn SetHDRMetaData(self: *const IDXGISwapChain4, Type: DXGI_HDR_METADATA_TYPE, Size: u32, pMetaData: ?[*]u8) HRESULT {
         return self.vtable.SetHDRMetaData(self, Type, Size, pMetaData);
     }
 };
@@ -3558,15 +3558,15 @@ pub const IID_IDXGISwapChainMedia = &IID_IDXGISwapChainMedia_Value;
 pub const IDXGISwapChainMedia = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetFrameStatisticsMedia: *const fn(
+        GetFrameStatisticsMedia: *const fn (
             self: *const IDXGISwapChainMedia,
             pStats: ?*DXGI_FRAME_STATISTICS_MEDIA,
         ) callconv(.winapi) HRESULT,
-        SetPresentDuration: *const fn(
+        SetPresentDuration: *const fn (
             self: *const IDXGISwapChainMedia,
             Duration: u32,
         ) callconv(.winapi) HRESULT,
-        CheckPresentDurationSupport: *const fn(
+        CheckPresentDurationSupport: *const fn (
             self: *const IDXGISwapChainMedia,
             DesiredPresentDuration: u32,
             pClosestSmallerPresentDuration: ?*u32,
@@ -3575,13 +3575,13 @@ pub const IDXGISwapChainMedia = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetFrameStatisticsMedia(self: *const IDXGISwapChainMedia, pStats: ?*DXGI_FRAME_STATISTICS_MEDIA) callconv(.@"inline") HRESULT {
+    pub inline fn GetFrameStatisticsMedia(self: *const IDXGISwapChainMedia, pStats: ?*DXGI_FRAME_STATISTICS_MEDIA) HRESULT {
         return self.vtable.GetFrameStatisticsMedia(self, pStats);
     }
-    pub fn SetPresentDuration(self: *const IDXGISwapChainMedia, Duration: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetPresentDuration(self: *const IDXGISwapChainMedia, Duration: u32) HRESULT {
         return self.vtable.SetPresentDuration(self, Duration);
     }
-    pub fn CheckPresentDurationSupport(self: *const IDXGISwapChainMedia, DesiredPresentDuration: u32, pClosestSmallerPresentDuration: ?*u32, pClosestLargerPresentDuration: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CheckPresentDurationSupport(self: *const IDXGISwapChainMedia, DesiredPresentDuration: u32, pClosestSmallerPresentDuration: ?*u32, pClosestLargerPresentDuration: ?*u32) HRESULT {
         return self.vtable.CheckPresentDurationSupport(self, DesiredPresentDuration, pClosestSmallerPresentDuration, pClosestLargerPresentDuration);
     }
 };
@@ -3591,57 +3591,31 @@ pub const IID_IDXGraphicsAnalysis = &IID_IDXGraphicsAnalysis_Value;
 pub const IDXGraphicsAnalysis = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        BeginCapture: *const fn(
+        BeginCapture: *const fn (
             self: *const IDXGraphicsAnalysis,
         ) callconv(.winapi) void,
-        EndCapture: *const fn(
+        EndCapture: *const fn (
             self: *const IDXGraphicsAnalysis,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn BeginCapture(self: *const IDXGraphicsAnalysis) callconv(.@"inline") void {
+    pub inline fn BeginCapture(self: *const IDXGraphicsAnalysis) void {
         return self.vtable.BeginCapture(self);
     }
-    pub fn EndCapture(self: *const IDXGraphicsAnalysis) callconv(.@"inline") void {
+    pub inline fn EndCapture(self: *const IDXGraphicsAnalysis) void {
         return self.vtable.EndCapture(self);
     }
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (25)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const DXGI_ALPHA_MODE = @import("../graphics/dxgi/common.zig").DXGI_ALPHA_MODE;
-const DXGI_COLOR_SPACE_TYPE = @import("../graphics/dxgi/common.zig").DXGI_COLOR_SPACE_TYPE;
-const DXGI_FORMAT = @import("../graphics/dxgi/common.zig").DXGI_FORMAT;
-const DXGI_GAMMA_CONTROL = @import("../graphics/dxgi/common.zig").DXGI_GAMMA_CONTROL;
-const DXGI_GAMMA_CONTROL_CAPABILITIES = @import("../graphics/dxgi/common.zig").DXGI_GAMMA_CONTROL_CAPABILITIES;
-const DXGI_MODE_DESC = @import("../graphics/dxgi/common.zig").DXGI_MODE_DESC;
-const DXGI_MODE_ROTATION = @import("../graphics/dxgi/common.zig").DXGI_MODE_ROTATION;
-const DXGI_MODE_SCALING = @import("../graphics/dxgi/common.zig").DXGI_MODE_SCALING;
-const DXGI_MODE_SCANLINE_ORDER = @import("../graphics/dxgi/common.zig").DXGI_MODE_SCANLINE_ORDER;
-const DXGI_RATIONAL = @import("../graphics/dxgi/common.zig").DXGI_RATIONAL;
-const DXGI_SAMPLE_DESC = @import("../graphics/dxgi/common.zig").DXGI_SAMPLE_DESC;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HDC = @import("../graphics/gdi.zig").HDC;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HMONITOR = @import("../graphics/gdi.zig").HMONITOR;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const LUID = @import("../foundation.zig").LUID;
-const POINT = @import("../foundation.zig").POINT;
-const RECT = @import("../foundation.zig").RECT;
-const SECURITY_ATTRIBUTES = @import("../security.zig").SECURITY_ATTRIBUTES;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -3654,4 +3628,29 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (1)
 //--------------------------------------------------------------------------------
+
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const HWND = @import("../foundation.zig").HWND;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const LUID = @import("../foundation.zig").LUID;
+const POINT = @import("../foundation.zig").POINT;
+const RECT = @import("../foundation.zig").RECT;
+const DXGI_ALPHA_MODE = @import("../graphics/dxgi/common.zig").DXGI_ALPHA_MODE;
+const DXGI_COLOR_SPACE_TYPE = @import("../graphics/dxgi/common.zig").DXGI_COLOR_SPACE_TYPE;
+const DXGI_FORMAT = @import("../graphics/dxgi/common.zig").DXGI_FORMAT;
+const DXGI_GAMMA_CONTROL = @import("../graphics/dxgi/common.zig").DXGI_GAMMA_CONTROL;
+const DXGI_GAMMA_CONTROL_CAPABILITIES = @import("../graphics/dxgi/common.zig").DXGI_GAMMA_CONTROL_CAPABILITIES;
+const DXGI_MODE_DESC = @import("../graphics/dxgi/common.zig").DXGI_MODE_DESC;
+const DXGI_MODE_ROTATION = @import("../graphics/dxgi/common.zig").DXGI_MODE_ROTATION;
+const DXGI_MODE_SCALING = @import("../graphics/dxgi/common.zig").DXGI_MODE_SCALING;
+const DXGI_MODE_SCANLINE_ORDER = @import("../graphics/dxgi/common.zig").DXGI_MODE_SCANLINE_ORDER;
+const DXGI_RATIONAL = @import("../graphics/dxgi/common.zig").DXGI_RATIONAL;
+const DXGI_SAMPLE_DESC = @import("../graphics/dxgi/common.zig").DXGI_SAMPLE_DESC;
+const HDC = @import("../graphics/gdi.zig").HDC;
+const HMONITOR = @import("../graphics/gdi.zig").HMONITOR;
+const SECURITY_ATTRIBUTES = @import("../security.zig").SECURITY_ATTRIBUTES;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const common = @import("dxgi/common.zig");

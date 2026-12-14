@@ -135,7 +135,7 @@ pub const ACCESS_REASONS = extern struct {
     Data: [32]u32,
 };
 
-pub const ACE_FLAGS = packed struct(u32) {
+pub const ACE_FLAGS = bitpack struct(u32) {
     OBJECT_INHERIT_ACE: u1 = 0,
     CONTAINER_INHERIT_ACE: u1 = 0,
     NO_PROPAGATE_INHERIT_ACE: u1 = 0,
@@ -188,7 +188,7 @@ pub const SUB_CONTAINERS_ONLY_INHERIT = ACE_FLAGS{ .CONTAINER_INHERIT_ACE = 1 };
 pub const SUB_OBJECTS_ONLY_INHERIT = ACE_FLAGS{ .OBJECT_INHERIT_ACE = 1 };
 pub const INHERIT_NO_PROPAGATE = ACE_FLAGS{ .NO_PROPAGATE_INHERIT_ACE = 1 };
 pub const INHERIT_ONLY = ACE_FLAGS{ .INHERIT_ONLY_ACE = 1 };
-pub const NO_INHERITANCE = ACE_FLAGS{ };
+pub const NO_INHERITANCE = ACE_FLAGS{};
 
 pub const ACE_HEADER = extern struct {
     AceType: u8,
@@ -235,7 +235,7 @@ pub const AUDIT_EVENT_TYPE = enum(i32) {
 pub const AuditEventObjectAccess = AUDIT_EVENT_TYPE.ObjectAccess;
 pub const AuditEventDirectoryServiceAccess = AUDIT_EVENT_TYPE.DirectoryServiceAccess;
 
-pub const CLAIM_SECURITY_ATTRIBUTE_FLAGS = packed struct(u32) {
+pub const CLAIM_SECURITY_ATTRIBUTE_FLAGS = bitpack struct(u32) {
     NON_INHERITABLE: u1 = 0,
     VALUE_CASE_SENSITIVE: u1 = 0,
     USE_FOR_DENY_ONLY: u1 = 0,
@@ -342,7 +342,7 @@ pub const CLAIM_SECURITY_ATTRIBUTES_INFORMATION = extern struct {
     },
 };
 
-pub const CREATE_RESTRICTED_TOKEN_FLAGS = packed struct(u32) {
+pub const CREATE_RESTRICTED_TOKEN_FLAGS = bitpack struct(u32) {
     DISABLE_MAX_PRIVILEGE: u1 = 0,
     SANDBOX_INERT: u1 = 0,
     LUA_TOKEN: u1 = 0,
@@ -486,7 +486,7 @@ pub const NCRYPT_DESCRIPTOR_HANDLE = isize;
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const NCRYPT_STREAM_HANDLE = isize;
 
-pub const OBJECT_SECURITY_INFORMATION = packed struct(u32) {
+pub const OBJECT_SECURITY_INFORMATION = bitpack struct(u32) {
     OWNER_SECURITY_INFORMATION: u1 = 0,
     GROUP_SECURITY_INFORMATION: u1 = 0,
     DACL_SECURITY_INFORMATION: u1 = 0,
@@ -539,7 +539,7 @@ pub const OBJECT_TYPE_LIST = extern struct {
     ObjectType: ?*Guid,
 };
 
-pub const PLSA_AP_CALL_PACKAGE_UNTRUSTED = *const fn(
+pub const PLSA_AP_CALL_PACKAGE_UNTRUSTED = *const fn (
     ClientRequest: ?*?*anyopaque,
     /// parameter "SubmitBufferLength" is the size in bytes
     ProtocolSubmitBuffer: ?*anyopaque,
@@ -612,7 +612,7 @@ pub const SE_SID = extern union {
     Buffer: [68]u8,
 };
 
-pub const SEC_THREAD_START = *const fn(
+pub const SEC_THREAD_START = *const fn (
     lpThreadParameter: ?*anyopaque,
 ) callconv(.winapi) u32;
 
@@ -622,7 +622,7 @@ pub const SECURITY_ATTRIBUTES = extern struct {
     bInheritHandle: BOOL,
 };
 
-pub const SECURITY_AUTO_INHERIT_FLAGS = packed struct(u32) {
+pub const SECURITY_AUTO_INHERIT_FLAGS = bitpack struct(u32) {
     DACL_AUTO_INHERIT: u1 = 0,
     SACL_AUTO_INHERIT: u1 = 0,
     DEFAULT_DESCRIPTOR_FOR_OBJECT: u1 = 0,
@@ -685,7 +685,7 @@ pub const SECURITY_DESCRIPTOR = extern struct {
     Dacl: ?*ACL,
 };
 
-pub const SECURITY_DESCRIPTOR_CONTROL = packed struct(u16) {
+pub const SECURITY_DESCRIPTOR_CONTROL = bitpack struct(u16) {
     OWNER_DEFAULTED: u1 = 0,
     GROUP_DEFAULTED: u1 = 0,
     DACL_PRESENT: u1 = 0,
@@ -859,7 +859,7 @@ pub const SYSTEM_AUDIT_OBJECT_ACE = extern struct {
     SidStart: u32,
 };
 
-pub const SYSTEM_AUDIT_OBJECT_ACE_FLAGS = packed struct(u32) {
+pub const SYSTEM_AUDIT_OBJECT_ACE_FLAGS = bitpack struct(u32) {
     OBJECT_TYPE_PRESENT: u1 = 0,
     INHERITED_OBJECT_TYPE_PRESENT: u1 = 0,
     _2: u1 = 0,
@@ -936,7 +936,7 @@ pub const TOKEN_ACCESS_INFORMATION = extern struct {
     SecurityAttributes: ?*anyopaque,
 };
 
-pub const TOKEN_ACCESS_MASK = packed struct(u32) {
+pub const TOKEN_ACCESS_MASK = bitpack struct(u32) {
     ASSIGN_PRIMARY: u1 = 0,
     DUPLICATE: u1 = 0,
     IMPERSONATE: u1 = 0,
@@ -1218,7 +1218,7 @@ pub const TOKEN_PRIVILEGES = extern struct {
     Privileges: [1]LUID_AND_ATTRIBUTES,
 };
 
-pub const TOKEN_PRIVILEGES_ATTRIBUTES = packed struct(u32) {
+pub const TOKEN_PRIVILEGES_ATTRIBUTES = bitpack struct(u32) {
     ENABLED_BY_DEFAULT: u1 = 0,
     ENABLED: u1 = 0,
     REMOVED: u1 = 0,
@@ -1533,28 +1533,23 @@ pub const WinAuthenticationKeyPropertyAttestationSid = WELL_KNOWN_SID_TYPE.Authe
 pub const WinAuthenticationFreshKeyAuthSid = WELL_KNOWN_SID_TYPE.AuthenticationFreshKeyAuthSid;
 pub const WinBuiltinDeviceOwnersSid = WELL_KNOWN_SID_TYPE.BuiltinDeviceOwnersSid;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (9)
 //--------------------------------------------------------------------------------
-const Guid = @import("zig.zig").Guid;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const FILETIME = @import("foundation.zig").FILETIME;
-const HANDLE = @import("foundation.zig").HANDLE;
-const LARGE_INTEGER = @import("foundation.zig").LARGE_INTEGER;
-const LUID = @import("foundation.zig").LUID;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
-const PSID = @import("foundation.zig").PSID;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PLSA_AP_CALL_PACKAGE_UNTRUSTED")) { _ = PLSA_AP_CALL_PACKAGE_UNTRUSTED; }
-    if (@hasDecl(@This(), "SEC_THREAD_START")) { _ = SEC_THREAD_START; }
+    if (@hasDecl(@This(), "PLSA_AP_CALL_PACKAGE_UNTRUSTED")) {
+        _ = PLSA_AP_CALL_PACKAGE_UNTRUSTED;
+    }
+    if (@hasDecl(@This(), "SEC_THREAD_START")) {
+        _ = SEC_THREAD_START;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -1567,6 +1562,15 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (16)
 //--------------------------------------------------------------------------------
+
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const FILETIME = @import("foundation.zig").FILETIME;
+const Guid = @import("zig.zig").Guid;
+const HANDLE = @import("foundation.zig").HANDLE;
+const LARGE_INTEGER = @import("foundation.zig").LARGE_INTEGER;
+const LUID = @import("foundation.zig").LUID;
+const PSID = @import("foundation.zig").PSID;
 pub const app_locker = @import("security/app_locker.zig");
 pub const authentication = @import("security/authentication.zig");
 pub const authorization = @import("security/authorization.zig");

@@ -2,6 +2,22 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (281)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const PSID = @import("../foundation.zig").PSID;
+const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
+const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
+const GENERIC_MAPPING = @import("../security.zig").GENERIC_MAPPING;
+const PRIVILEGE_SET = @import("../security.zig").PRIVILEGE_SET;
+const PSECURITY_DESCRIPTOR = @import("../security.zig").PSECURITY_DESCRIPTOR;
+const SECURITY_ATTRIBUTES = @import("../security.zig").SECURITY_ATTRIBUTES;
+const SID = @import("../security.zig").SID;
+const IConnectionPointContainer = @import("../system/com.zig").IConnectionPointContainer;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const _FT_TYPES_DEFINITION_ = @as(u32, 1);
 pub const CLFS_BASELOG_EXTENSION = ".blf";
 pub const CLFS_CONTAINER_RELATIVE_PREFIX = "%BLF%\\";
@@ -300,7 +316,7 @@ pub const BY_HANDLE_FILE_INFORMATION = extern struct {
     nFileIndexLow: u32,
 };
 
-pub const CACHE_ACCESS_CHECK = *const fn(
+pub const CACHE_ACCESS_CHECK = *const fn (
     pSecurityDescriptor: ?PSECURITY_DESCRIPTOR,
     hClientToken: ?HANDLE,
     dwDesiredAccess: u32,
@@ -311,48 +327,48 @@ pub const CACHE_ACCESS_CHECK = *const fn(
     AccessStatus: ?*i32,
 ) callconv(.winapi) BOOL;
 
-pub const CACHE_DESTROY_CALLBACK = *const fn(
+pub const CACHE_DESTROY_CALLBACK = *const fn (
     cb: u32,
     lpb: ?*u8,
 ) callconv(.winapi) void;
 
-pub const CACHE_KEY_COMPARE = *const fn(
+pub const CACHE_KEY_COMPARE = *const fn (
     cbKey1: u32,
     lpbKey1: ?*u8,
     cbKey2: u32,
     lpbKey2: ?*u8,
 ) callconv(.winapi) i32;
 
-pub const CACHE_KEY_HASH = *const fn(
+pub const CACHE_KEY_HASH = *const fn (
     lpbKey: ?*u8,
     cbKey: u32,
 ) callconv(.winapi) u32;
 
-pub const CACHE_READ_CALLBACK = *const fn(
+pub const CACHE_READ_CALLBACK = *const fn (
     cb: u32,
     lpb: ?*u8,
     lpvContext: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const CLAIMMEDIALABEL = *const fn(
+pub const CLAIMMEDIALABEL = *const fn (
     pBuffer: ?*const u8,
     nBufferSize: u32,
     pLabelInfo: ?*MediaLabelInfo,
 ) callconv(.winapi) u32;
 
-pub const CLAIMMEDIALABELEX = *const fn(
+pub const CLAIMMEDIALABELEX = *const fn (
     pBuffer: ?*const u8,
     nBufferSize: u32,
     pLabelInfo: ?*MediaLabelInfo,
     LabelGuid: ?*Guid,
 ) callconv(.winapi) u32;
 
-pub const CLFS_BLOCK_ALLOCATION = *const fn(
+pub const CLFS_BLOCK_ALLOCATION = *const fn (
     cbBufferLength: u32,
     pvUserContext: ?*anyopaque,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const CLFS_BLOCK_DEALLOCATION = *const fn(
+pub const CLFS_BLOCK_DEALLOCATION = *const fn (
     pvBuffer: ?*anyopaque,
     pvUserContext: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -368,7 +384,7 @@ pub const ClfsContextUndoNext = CLFS_CONTEXT_MODE.UndoNext;
 pub const ClfsContextPrevious = CLFS_CONTEXT_MODE.Previous;
 pub const ClfsContextForward = CLFS_CONTEXT_MODE.Forward;
 
-pub const CLFS_FLAG = packed struct(u32) {
+pub const CLFS_FLAG = bitpack struct(u32) {
     FORCE_APPEND: u1 = 0,
     FORCE_FLUSH: u1 = 0,
     USE_RESERVATION: u1 = 0,
@@ -404,7 +420,7 @@ pub const CLFS_FLAG = packed struct(u32) {
 };
 pub const CLFS_FLAG_FORCE_APPEND = CLFS_FLAG{ .FORCE_APPEND = 1 };
 pub const CLFS_FLAG_FORCE_FLUSH = CLFS_FLAG{ .FORCE_FLUSH = 1 };
-pub const CLFS_FLAG_NO_FLAGS = CLFS_FLAG{ };
+pub const CLFS_FLAG_NO_FLAGS = CLFS_FLAG{};
 pub const CLFS_FLAG_USE_RESERVATION = CLFS_FLAG{ .USE_RESERVATION = 1 };
 
 pub const CLFS_IOSTATS_CLASS = enum(i32) {
@@ -813,7 +829,7 @@ pub const CREATEFILE2_EXTENDED_PARAMETERS = extern struct {
     hTemplateFile: ?HANDLE,
 };
 
-pub const DEFINE_DOS_DEVICE_FLAGS = packed struct(u32) {
+pub const DEFINE_DOS_DEVICE_FLAGS = bitpack struct(u32) {
     RAW_TARGET_PATH: u1 = 0,
     REMOVE_DEFINITION: u1 = 0,
     EXACT_MATCH_ON_REMOVE: u1 = 0,
@@ -981,14 +997,14 @@ pub const ERASE_TAPE_TYPE = enum(i32) {
 pub const TAPE_ERASE_LONG = ERASE_TAPE_TYPE.LONG;
 pub const TAPE_ERASE_SHORT = ERASE_TAPE_TYPE.SHORT;
 
-pub const FCACHE_CREATE_CALLBACK = *const fn(
+pub const FCACHE_CREATE_CALLBACK = *const fn (
     lpstrName: ?[*:0]u8,
     lpvData: ?*anyopaque,
     cbFileSize: ?*u32,
     cbFileSizeHigh: ?*u32,
 ) callconv(.winapi) ?HANDLE;
 
-pub const FCACHE_RICHCREATE_CALLBACK = *const fn(
+pub const FCACHE_RICHCREATE_CALLBACK = *const fn (
     lpstrName: ?[*:0]u8,
     lpvData: ?*anyopaque,
     cbFileSize: ?*u32,
@@ -1012,7 +1028,7 @@ pub const FH_OVERLAPPED = extern struct {
     Reserved4: usize,
 };
 
-pub const FILE_ACCESS_FLAGS = packed struct(u32) {
+pub const FILE_ACCESS_FLAGS = bitpack struct(u32) {
     FILE_READ_DATA: u1 = 0,
     FILE_WRITE_DATA: u1 = 0,
     FILE_APPEND_DATA: u1 = 0,
@@ -1225,7 +1241,7 @@ pub const FILE_EXTENT = extern struct {
     ExtentLength: u64,
 };
 
-pub const FILE_FLAGS_AND_ATTRIBUTES = packed struct(u32) {
+pub const FILE_FLAGS_AND_ATTRIBUTES = bitpack struct(u32) {
     FILE_ATTRIBUTE_READONLY: u1 = 0,
     FILE_ATTRIBUTE_HIDDEN: u1 = 0,
     FILE_ATTRIBUTE_SYSTEM: u1 = 0,
@@ -1309,7 +1325,7 @@ pub const PIPE_ACCESS_DUPLEX = FILE_FLAGS_AND_ATTRIBUTES{
 };
 pub const PIPE_ACCESS_INBOUND = FILE_FLAGS_AND_ATTRIBUTES{ .FILE_ATTRIBUTE_READONLY = 1 };
 pub const PIPE_ACCESS_OUTBOUND = FILE_FLAGS_AND_ATTRIBUTES{ .FILE_ATTRIBUTE_HIDDEN = 1 };
-pub const SECURITY_ANONYMOUS = FILE_FLAGS_AND_ATTRIBUTES{ };
+pub const SECURITY_ANONYMOUS = FILE_FLAGS_AND_ATTRIBUTES{};
 pub const SECURITY_IDENTIFICATION = FILE_FLAGS_AND_ATTRIBUTES{ .FILE_ATTRIBUTE_VIRTUAL = 1 };
 pub const SECURITY_IMPERSONATION = FILE_FLAGS_AND_ATTRIBUTES{ .FILE_ATTRIBUTE_NO_SCRUB_DATA = 1 };
 pub const SECURITY_DELEGATION = FILE_FLAGS_AND_ATTRIBUTES{
@@ -1474,7 +1490,7 @@ pub const FileCaseSensitiveInfo = FILE_INFO_BY_HANDLE_CLASS.FileCaseSensitiveInf
 pub const FileNormalizedNameInfo = FILE_INFO_BY_HANDLE_CLASS.FileNormalizedNameInfo;
 pub const MaximumFileInfoByHandleClass = FILE_INFO_BY_HANDLE_CLASS.MaximumFileInfoByHandleClass;
 
-pub const FILE_INFO_FLAGS_PERMISSIONS = packed struct(u32) {
+pub const FILE_INFO_FLAGS_PERMISSIONS = bitpack struct(u32) {
     READ: u1 = 0,
     WRITE: u1 = 0,
     CREATE: u1 = 0,
@@ -1528,7 +1544,7 @@ pub const FILE_NAME_INFO = extern struct {
     FileName: [1]u16,
 };
 
-pub const FILE_NOTIFY_CHANGE = packed struct(u32) {
+pub const FILE_NOTIFY_CHANGE = bitpack struct(u32) {
     FILE_NAME: u1 = 0,
     DIR_NAME: u1 = 0,
     ATTRIBUTES: u1 = 0,
@@ -1636,7 +1652,7 @@ pub const FILE_SEGMENT_ELEMENT = extern union {
     Alignment: u64,
 };
 
-pub const FILE_SHARE_MODE = packed struct(u32) {
+pub const FILE_SHARE_MODE = bitpack struct(u32) {
     READ: u1 = 0,
     WRITE: u1 = 0,
     DELETE: u1 = 0,
@@ -1670,7 +1686,7 @@ pub const FILE_SHARE_MODE = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const FILE_SHARE_NONE = FILE_SHARE_MODE{ };
+pub const FILE_SHARE_NONE = FILE_SHARE_MODE{};
 pub const FILE_SHARE_DELETE = FILE_SHARE_MODE{ .DELETE = 1 };
 pub const FILE_SHARE_READ = FILE_SHARE_MODE{ .READ = 1 };
 pub const FILE_SHARE_WRITE = FILE_SHARE_MODE{ .WRITE = 1 };
@@ -1714,7 +1730,7 @@ pub const FILE_TYPE_CHAR = FILE_TYPE.CHAR;
 pub const FILE_TYPE_PIPE = FILE_TYPE.PIPE;
 pub const FILE_TYPE_REMOTE = FILE_TYPE.REMOTE;
 
-pub const FIND_FIRST_EX_FLAGS = packed struct(u32) {
+pub const FIND_FIRST_EX_FLAGS = bitpack struct(u32) {
     CASE_SENSITIVE: u1 = 0,
     LARGE_FETCH: u1 = 0,
     ON_DISK_ENTRIES_ONLY: u1 = 0,
@@ -1804,7 +1820,7 @@ pub const FIO_CONTEXT = extern struct {
     m_dwHeaderLength: u32,
 };
 
-pub const GET_FILE_VERSION_INFO_FLAGS = packed struct(u32) {
+pub const GET_FILE_VERSION_INFO_FLAGS = bitpack struct(u32) {
     LOCALISED: u1 = 0,
     NEUTRAL: u1 = 0,
     PREFETCHED: u1 = 0,
@@ -1866,166 +1882,166 @@ pub const IID_IDiskQuotaControl = &IID_IDiskQuotaControl_Value;
 pub const IDiskQuotaControl = extern union {
     pub const VTable = extern struct {
         base: IConnectionPointContainer.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IDiskQuotaControl,
             pszPath: ?[*:0]const u16,
             bReadWrite: BOOL,
         ) callconv(.winapi) HRESULT,
-        SetQuotaState: *const fn(
+        SetQuotaState: *const fn (
             self: *const IDiskQuotaControl,
             dwState: u32,
         ) callconv(.winapi) HRESULT,
-        GetQuotaState: *const fn(
+        GetQuotaState: *const fn (
             self: *const IDiskQuotaControl,
             pdwState: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetQuotaLogFlags: *const fn(
+        SetQuotaLogFlags: *const fn (
             self: *const IDiskQuotaControl,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        GetQuotaLogFlags: *const fn(
+        GetQuotaLogFlags: *const fn (
             self: *const IDiskQuotaControl,
             pdwFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetDefaultQuotaThreshold: *const fn(
+        SetDefaultQuotaThreshold: *const fn (
             self: *const IDiskQuotaControl,
             llThreshold: i64,
         ) callconv(.winapi) HRESULT,
-        GetDefaultQuotaThreshold: *const fn(
+        GetDefaultQuotaThreshold: *const fn (
             self: *const IDiskQuotaControl,
             pllThreshold: ?*i64,
         ) callconv(.winapi) HRESULT,
-        GetDefaultQuotaThresholdText: *const fn(
+        GetDefaultQuotaThresholdText: *const fn (
             self: *const IDiskQuotaControl,
             pszText: ?[*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        SetDefaultQuotaLimit: *const fn(
+        SetDefaultQuotaLimit: *const fn (
             self: *const IDiskQuotaControl,
             llLimit: i64,
         ) callconv(.winapi) HRESULT,
-        GetDefaultQuotaLimit: *const fn(
+        GetDefaultQuotaLimit: *const fn (
             self: *const IDiskQuotaControl,
             pllLimit: ?*i64,
         ) callconv(.winapi) HRESULT,
-        GetDefaultQuotaLimitText: *const fn(
+        GetDefaultQuotaLimitText: *const fn (
             self: *const IDiskQuotaControl,
             pszText: ?[*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        AddUserSid: *const fn(
+        AddUserSid: *const fn (
             self: *const IDiskQuotaControl,
             pUserSid: ?PSID,
             fNameResolution: DISKQUOTA_USERNAME_RESOLVE,
             ppUser: ?*?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        AddUserName: *const fn(
+        AddUserName: *const fn (
             self: *const IDiskQuotaControl,
             pszLogonName: ?[*:0]const u16,
             fNameResolution: DISKQUOTA_USERNAME_RESOLVE,
             ppUser: ?*?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        DeleteUser: *const fn(
+        DeleteUser: *const fn (
             self: *const IDiskQuotaControl,
             pUser: ?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        FindUserSid: *const fn(
+        FindUserSid: *const fn (
             self: *const IDiskQuotaControl,
             pUserSid: ?PSID,
             fNameResolution: DISKQUOTA_USERNAME_RESOLVE,
             ppUser: ?*?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        FindUserName: *const fn(
+        FindUserName: *const fn (
             self: *const IDiskQuotaControl,
             pszLogonName: ?[*:0]const u16,
             ppUser: ?*?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        CreateEnumUsers: *const fn(
+        CreateEnumUsers: *const fn (
             self: *const IDiskQuotaControl,
             rgpUserSids: ?*?PSID,
             cpSids: u32,
             fNameResolution: DISKQUOTA_USERNAME_RESOLVE,
             ppEnum: ?*?*IEnumDiskQuotaUsers,
         ) callconv(.winapi) HRESULT,
-        CreateUserBatch: *const fn(
+        CreateUserBatch: *const fn (
             self: *const IDiskQuotaControl,
             ppBatch: ?*?*IDiskQuotaUserBatch,
         ) callconv(.winapi) HRESULT,
-        InvalidateSidNameCache: *const fn(
+        InvalidateSidNameCache: *const fn (
             self: *const IDiskQuotaControl,
         ) callconv(.winapi) HRESULT,
-        GiveUserNameResolutionPriority: *const fn(
+        GiveUserNameResolutionPriority: *const fn (
             self: *const IDiskQuotaControl,
             pUser: ?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        ShutdownNameResolution: *const fn(
+        ShutdownNameResolution: *const fn (
             self: *const IDiskQuotaControl,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IConnectionPointContainer: IConnectionPointContainer,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IDiskQuotaControl, pszPath: ?[*:0]const u16, bReadWrite: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IDiskQuotaControl, pszPath: ?[*:0]const u16, bReadWrite: BOOL) HRESULT {
         return self.vtable.Initialize(self, pszPath, bReadWrite);
     }
-    pub fn SetQuotaState(self: *const IDiskQuotaControl, dwState: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetQuotaState(self: *const IDiskQuotaControl, dwState: u32) HRESULT {
         return self.vtable.SetQuotaState(self, dwState);
     }
-    pub fn GetQuotaState(self: *const IDiskQuotaControl, pdwState: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaState(self: *const IDiskQuotaControl, pdwState: ?*u32) HRESULT {
         return self.vtable.GetQuotaState(self, pdwState);
     }
-    pub fn SetQuotaLogFlags(self: *const IDiskQuotaControl, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetQuotaLogFlags(self: *const IDiskQuotaControl, dwFlags: u32) HRESULT {
         return self.vtable.SetQuotaLogFlags(self, dwFlags);
     }
-    pub fn GetQuotaLogFlags(self: *const IDiskQuotaControl, pdwFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaLogFlags(self: *const IDiskQuotaControl, pdwFlags: ?*u32) HRESULT {
         return self.vtable.GetQuotaLogFlags(self, pdwFlags);
     }
-    pub fn SetDefaultQuotaThreshold(self: *const IDiskQuotaControl, llThreshold: i64) callconv(.@"inline") HRESULT {
+    pub inline fn SetDefaultQuotaThreshold(self: *const IDiskQuotaControl, llThreshold: i64) HRESULT {
         return self.vtable.SetDefaultQuotaThreshold(self, llThreshold);
     }
-    pub fn GetDefaultQuotaThreshold(self: *const IDiskQuotaControl, pllThreshold: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultQuotaThreshold(self: *const IDiskQuotaControl, pllThreshold: ?*i64) HRESULT {
         return self.vtable.GetDefaultQuotaThreshold(self, pllThreshold);
     }
-    pub fn GetDefaultQuotaThresholdText(self: *const IDiskQuotaControl, pszText: ?[*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultQuotaThresholdText(self: *const IDiskQuotaControl, pszText: ?[*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetDefaultQuotaThresholdText(self, pszText, cchText);
     }
-    pub fn SetDefaultQuotaLimit(self: *const IDiskQuotaControl, llLimit: i64) callconv(.@"inline") HRESULT {
+    pub inline fn SetDefaultQuotaLimit(self: *const IDiskQuotaControl, llLimit: i64) HRESULT {
         return self.vtable.SetDefaultQuotaLimit(self, llLimit);
     }
-    pub fn GetDefaultQuotaLimit(self: *const IDiskQuotaControl, pllLimit: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultQuotaLimit(self: *const IDiskQuotaControl, pllLimit: ?*i64) HRESULT {
         return self.vtable.GetDefaultQuotaLimit(self, pllLimit);
     }
-    pub fn GetDefaultQuotaLimitText(self: *const IDiskQuotaControl, pszText: ?[*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultQuotaLimitText(self: *const IDiskQuotaControl, pszText: ?[*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetDefaultQuotaLimitText(self, pszText, cchText);
     }
-    pub fn AddUserSid(self: *const IDiskQuotaControl, pUserSid: ?PSID, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppUser: ?*?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn AddUserSid(self: *const IDiskQuotaControl, pUserSid: ?PSID, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppUser: ?*?*IDiskQuotaUser) HRESULT {
         return self.vtable.AddUserSid(self, pUserSid, fNameResolution, ppUser);
     }
-    pub fn AddUserName(self: *const IDiskQuotaControl, pszLogonName: ?[*:0]const u16, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppUser: ?*?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn AddUserName(self: *const IDiskQuotaControl, pszLogonName: ?[*:0]const u16, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppUser: ?*?*IDiskQuotaUser) HRESULT {
         return self.vtable.AddUserName(self, pszLogonName, fNameResolution, ppUser);
     }
-    pub fn DeleteUser(self: *const IDiskQuotaControl, pUser: ?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteUser(self: *const IDiskQuotaControl, pUser: ?*IDiskQuotaUser) HRESULT {
         return self.vtable.DeleteUser(self, pUser);
     }
-    pub fn FindUserSid(self: *const IDiskQuotaControl, pUserSid: ?PSID, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppUser: ?*?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn FindUserSid(self: *const IDiskQuotaControl, pUserSid: ?PSID, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppUser: ?*?*IDiskQuotaUser) HRESULT {
         return self.vtable.FindUserSid(self, pUserSid, fNameResolution, ppUser);
     }
-    pub fn FindUserName(self: *const IDiskQuotaControl, pszLogonName: ?[*:0]const u16, ppUser: ?*?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn FindUserName(self: *const IDiskQuotaControl, pszLogonName: ?[*:0]const u16, ppUser: ?*?*IDiskQuotaUser) HRESULT {
         return self.vtable.FindUserName(self, pszLogonName, ppUser);
     }
-    pub fn CreateEnumUsers(self: *const IDiskQuotaControl, rgpUserSids: ?*?PSID, cpSids: u32, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppEnum: ?*?*IEnumDiskQuotaUsers) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEnumUsers(self: *const IDiskQuotaControl, rgpUserSids: ?*?PSID, cpSids: u32, fNameResolution: DISKQUOTA_USERNAME_RESOLVE, ppEnum: ?*?*IEnumDiskQuotaUsers) HRESULT {
         return self.vtable.CreateEnumUsers(self, rgpUserSids, cpSids, fNameResolution, ppEnum);
     }
-    pub fn CreateUserBatch(self: *const IDiskQuotaControl, ppBatch: ?*?*IDiskQuotaUserBatch) callconv(.@"inline") HRESULT {
+    pub inline fn CreateUserBatch(self: *const IDiskQuotaControl, ppBatch: ?*?*IDiskQuotaUserBatch) HRESULT {
         return self.vtable.CreateUserBatch(self, ppBatch);
     }
-    pub fn InvalidateSidNameCache(self: *const IDiskQuotaControl) callconv(.@"inline") HRESULT {
+    pub inline fn InvalidateSidNameCache(self: *const IDiskQuotaControl) HRESULT {
         return self.vtable.InvalidateSidNameCache(self);
     }
-    pub fn GiveUserNameResolutionPriority(self: *const IDiskQuotaControl, pUser: ?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn GiveUserNameResolutionPriority(self: *const IDiskQuotaControl, pUser: ?*IDiskQuotaUser) HRESULT {
         return self.vtable.GiveUserNameResolutionPriority(self, pUser);
     }
-    pub fn ShutdownNameResolution(self: *const IDiskQuotaControl) callconv(.@"inline") HRESULT {
+    pub inline fn ShutdownNameResolution(self: *const IDiskQuotaControl) HRESULT {
         return self.vtable.ShutdownNameResolution(self);
     }
 };
@@ -2036,14 +2052,14 @@ pub const IID_IDiskQuotaEvents = &IID_IDiskQuotaEvents_Value;
 pub const IDiskQuotaEvents = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnUserNameChanged: *const fn(
+        OnUserNameChanged: *const fn (
             self: *const IDiskQuotaEvents,
             pUser: ?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnUserNameChanged(self: *const IDiskQuotaEvents, pUser: ?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn OnUserNameChanged(self: *const IDiskQuotaEvents, pUser: ?*IDiskQuotaUser) HRESULT {
         return self.vtable.OnUserNameChanged(self, pUser);
     }
 };
@@ -2054,11 +2070,11 @@ pub const IID_IDiskQuotaUser = &IID_IDiskQuotaUser_Value;
 pub const IDiskQuotaUser = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetID: *const fn(
+        GetID: *const fn (
             self: *const IDiskQuotaUser,
             pulID: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IDiskQuotaUser,
             pszAccountContainer: ?[*:0]u16,
             cchAccountContainer: u32,
@@ -2067,110 +2083,110 @@ pub const IDiskQuotaUser = extern union {
             pszDisplayName: ?[*:0]u16,
             cchDisplayName: u32,
         ) callconv(.winapi) HRESULT,
-        GetSidLength: *const fn(
+        GetSidLength: *const fn (
             self: *const IDiskQuotaUser,
             pdwLength: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetSid: *const fn(
+        GetSid: *const fn (
             self: *const IDiskQuotaUser,
             pbSidBuffer: ?*u8,
             cbSidBuffer: u32,
         ) callconv(.winapi) HRESULT,
-        GetQuotaThreshold: *const fn(
+        GetQuotaThreshold: *const fn (
             self: *const IDiskQuotaUser,
             pllThreshold: ?*i64,
         ) callconv(.winapi) HRESULT,
-        GetQuotaThresholdText: *const fn(
+        GetQuotaThresholdText: *const fn (
             self: *const IDiskQuotaUser,
             pszText: ?[*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetQuotaLimit: *const fn(
+        GetQuotaLimit: *const fn (
             self: *const IDiskQuotaUser,
             pllLimit: ?*i64,
         ) callconv(.winapi) HRESULT,
-        GetQuotaLimitText: *const fn(
+        GetQuotaLimitText: *const fn (
             self: *const IDiskQuotaUser,
             pszText: ?[*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetQuotaUsed: *const fn(
+        GetQuotaUsed: *const fn (
             self: *const IDiskQuotaUser,
             pllUsed: ?*i64,
         ) callconv(.winapi) HRESULT,
-        GetQuotaUsedText: *const fn(
+        GetQuotaUsedText: *const fn (
             self: *const IDiskQuotaUser,
             pszText: ?[*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetQuotaInformation: *const fn(
+        GetQuotaInformation: *const fn (
             self: *const IDiskQuotaUser,
             pbQuotaInfo: ?*anyopaque,
             cbQuotaInfo: u32,
         ) callconv(.winapi) HRESULT,
-        SetQuotaThreshold: *const fn(
+        SetQuotaThreshold: *const fn (
             self: *const IDiskQuotaUser,
             llThreshold: i64,
             fWriteThrough: BOOL,
         ) callconv(.winapi) HRESULT,
-        SetQuotaLimit: *const fn(
+        SetQuotaLimit: *const fn (
             self: *const IDiskQuotaUser,
             llLimit: i64,
             fWriteThrough: BOOL,
         ) callconv(.winapi) HRESULT,
-        Invalidate: *const fn(
+        Invalidate: *const fn (
             self: *const IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        GetAccountStatus: *const fn(
+        GetAccountStatus: *const fn (
             self: *const IDiskQuotaUser,
             pdwStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetID(self: *const IDiskQuotaUser, pulID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetID(self: *const IDiskQuotaUser, pulID: ?*u32) HRESULT {
         return self.vtable.GetID(self, pulID);
     }
-    pub fn GetName(self: *const IDiskQuotaUser, pszAccountContainer: ?[*:0]u16, cchAccountContainer: u32, pszLogonName: ?[*:0]u16, cchLogonName: u32, pszDisplayName: ?[*:0]u16, cchDisplayName: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IDiskQuotaUser, pszAccountContainer: ?[*:0]u16, cchAccountContainer: u32, pszLogonName: ?[*:0]u16, cchLogonName: u32, pszDisplayName: ?[*:0]u16, cchDisplayName: u32) HRESULT {
         return self.vtable.GetName(self, pszAccountContainer, cchAccountContainer, pszLogonName, cchLogonName, pszDisplayName, cchDisplayName);
     }
-    pub fn GetSidLength(self: *const IDiskQuotaUser, pdwLength: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSidLength(self: *const IDiskQuotaUser, pdwLength: ?*u32) HRESULT {
         return self.vtable.GetSidLength(self, pdwLength);
     }
-    pub fn GetSid(self: *const IDiskQuotaUser, pbSidBuffer: ?*u8, cbSidBuffer: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSid(self: *const IDiskQuotaUser, pbSidBuffer: ?*u8, cbSidBuffer: u32) HRESULT {
         return self.vtable.GetSid(self, pbSidBuffer, cbSidBuffer);
     }
-    pub fn GetQuotaThreshold(self: *const IDiskQuotaUser, pllThreshold: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaThreshold(self: *const IDiskQuotaUser, pllThreshold: ?*i64) HRESULT {
         return self.vtable.GetQuotaThreshold(self, pllThreshold);
     }
-    pub fn GetQuotaThresholdText(self: *const IDiskQuotaUser, pszText: ?[*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaThresholdText(self: *const IDiskQuotaUser, pszText: ?[*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetQuotaThresholdText(self, pszText, cchText);
     }
-    pub fn GetQuotaLimit(self: *const IDiskQuotaUser, pllLimit: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaLimit(self: *const IDiskQuotaUser, pllLimit: ?*i64) HRESULT {
         return self.vtable.GetQuotaLimit(self, pllLimit);
     }
-    pub fn GetQuotaLimitText(self: *const IDiskQuotaUser, pszText: ?[*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaLimitText(self: *const IDiskQuotaUser, pszText: ?[*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetQuotaLimitText(self, pszText, cchText);
     }
-    pub fn GetQuotaUsed(self: *const IDiskQuotaUser, pllUsed: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaUsed(self: *const IDiskQuotaUser, pllUsed: ?*i64) HRESULT {
         return self.vtable.GetQuotaUsed(self, pllUsed);
     }
-    pub fn GetQuotaUsedText(self: *const IDiskQuotaUser, pszText: ?[*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaUsedText(self: *const IDiskQuotaUser, pszText: ?[*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetQuotaUsedText(self, pszText, cchText);
     }
-    pub fn GetQuotaInformation(self: *const IDiskQuotaUser, pbQuotaInfo: ?*anyopaque, cbQuotaInfo: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetQuotaInformation(self: *const IDiskQuotaUser, pbQuotaInfo: ?*anyopaque, cbQuotaInfo: u32) HRESULT {
         return self.vtable.GetQuotaInformation(self, pbQuotaInfo, cbQuotaInfo);
     }
-    pub fn SetQuotaThreshold(self: *const IDiskQuotaUser, llThreshold: i64, fWriteThrough: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetQuotaThreshold(self: *const IDiskQuotaUser, llThreshold: i64, fWriteThrough: BOOL) HRESULT {
         return self.vtable.SetQuotaThreshold(self, llThreshold, fWriteThrough);
     }
-    pub fn SetQuotaLimit(self: *const IDiskQuotaUser, llLimit: i64, fWriteThrough: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetQuotaLimit(self: *const IDiskQuotaUser, llLimit: i64, fWriteThrough: BOOL) HRESULT {
         return self.vtable.SetQuotaLimit(self, llLimit, fWriteThrough);
     }
-    pub fn Invalidate(self: *const IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn Invalidate(self: *const IDiskQuotaUser) HRESULT {
         return self.vtable.Invalidate(self);
     }
-    pub fn GetAccountStatus(self: *const IDiskQuotaUser, pdwStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetAccountStatus(self: *const IDiskQuotaUser, pdwStatus: ?*u32) HRESULT {
         return self.vtable.GetAccountStatus(self, pdwStatus);
     }
 };
@@ -2181,33 +2197,33 @@ pub const IID_IDiskQuotaUserBatch = &IID_IDiskQuotaUserBatch_Value;
 pub const IDiskQuotaUserBatch = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Add: *const fn(
+        Add: *const fn (
             self: *const IDiskQuotaUserBatch,
             pUser: ?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IDiskQuotaUserBatch,
             pUser: ?*IDiskQuotaUser,
         ) callconv(.winapi) HRESULT,
-        RemoveAll: *const fn(
+        RemoveAll: *const fn (
             self: *const IDiskQuotaUserBatch,
         ) callconv(.winapi) HRESULT,
-        FlushToDisk: *const fn(
+        FlushToDisk: *const fn (
             self: *const IDiskQuotaUserBatch,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Add(self: *const IDiskQuotaUserBatch, pUser: ?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const IDiskQuotaUserBatch, pUser: ?*IDiskQuotaUser) HRESULT {
         return self.vtable.Add(self, pUser);
     }
-    pub fn Remove(self: *const IDiskQuotaUserBatch, pUser: ?*IDiskQuotaUser) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IDiskQuotaUserBatch, pUser: ?*IDiskQuotaUser) HRESULT {
         return self.vtable.Remove(self, pUser);
     }
-    pub fn RemoveAll(self: *const IDiskQuotaUserBatch) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAll(self: *const IDiskQuotaUserBatch) HRESULT {
         return self.vtable.RemoveAll(self);
     }
-    pub fn FlushToDisk(self: *const IDiskQuotaUserBatch) callconv(.@"inline") HRESULT {
+    pub inline fn FlushToDisk(self: *const IDiskQuotaUserBatch) HRESULT {
         return self.vtable.FlushToDisk(self);
     }
 };
@@ -2218,36 +2234,36 @@ pub const IID_IEnumDiskQuotaUsers = &IID_IEnumDiskQuotaUsers_Value;
 pub const IEnumDiskQuotaUsers = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumDiskQuotaUsers,
             cUsers: u32,
             rgUsers: ?*?*IDiskQuotaUser,
             pcUsersFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumDiskQuotaUsers,
             cUsers: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumDiskQuotaUsers,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumDiskQuotaUsers,
             ppEnum: ?*?*IEnumDiskQuotaUsers,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumDiskQuotaUsers, cUsers: u32, rgUsers: ?*?*IDiskQuotaUser, pcUsersFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumDiskQuotaUsers, cUsers: u32, rgUsers: ?*?*IDiskQuotaUser, pcUsersFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, cUsers, rgUsers, pcUsersFetched);
     }
-    pub fn Skip(self: *const IEnumDiskQuotaUsers, cUsers: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumDiskQuotaUsers, cUsers: u32) HRESULT {
         return self.vtable.Skip(self, cUsers);
     }
-    pub fn Reset(self: *const IEnumDiskQuotaUsers) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumDiskQuotaUsers) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumDiskQuotaUsers, ppEnum: ?*?*IEnumDiskQuotaUsers) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumDiskQuotaUsers, ppEnum: ?*?*IEnumDiskQuotaUsers) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
 };
@@ -2380,7 +2396,7 @@ pub const KCRM_TRANSACTION_BLOB = extern struct {
     Description: [64]u16,
 };
 
-pub const LOCK_FILE_FLAGS = packed struct(u32) {
+pub const LOCK_FILE_FLAGS = bitpack struct(u32) {
     FAIL_IMMEDIATELY: u1 = 0,
     EXCLUSIVE_LOCK: u1 = 0,
     _2: u1 = 0,
@@ -2424,7 +2440,7 @@ pub const LOG_MANAGEMENT_CALLBACKS = extern struct {
     LogUnpinnedCallback: ?PLOG_UNPINNED_CALLBACK,
 };
 
-pub const LPPROGRESS_ROUTINE = *const fn(
+pub const LPPROGRESS_ROUTINE = *const fn (
     TotalFileSize: LARGE_INTEGER,
     TotalBytesTransferred: LARGE_INTEGER,
     StreamSize: LARGE_INTEGER,
@@ -2443,7 +2459,7 @@ pub const LPPROGRESS_ROUTINE_CALLBACK_REASON = enum(u32) {
 pub const CALLBACK_CHUNK_FINISHED = LPPROGRESS_ROUTINE_CALLBACK_REASON.CHUNK_FINISHED;
 pub const CALLBACK_STREAM_SWITCH = LPPROGRESS_ROUTINE_CALLBACK_REASON.STREAM_SWITCH;
 
-pub const LZOPENFILE_STYLE = packed struct(u16) {
+pub const LZOPENFILE_STYLE = bitpack struct(u16) {
     WRITE: u1 = 0,
     READWRITE: u1 = 0,
     _2: u1 = 0,
@@ -2467,7 +2483,7 @@ pub const OF_DELETE = LZOPENFILE_STYLE{ .DELETE = 1 };
 pub const OF_EXIST = LZOPENFILE_STYLE{ .EXIST = 1 };
 pub const OF_PARSE = LZOPENFILE_STYLE{ .PARSE = 1 };
 pub const OF_PROMPT = LZOPENFILE_STYLE{ .PROMPT = 1 };
-pub const OF_READ = LZOPENFILE_STYLE{ };
+pub const OF_READ = LZOPENFILE_STYLE{};
 pub const OF_READWRITE = LZOPENFILE_STYLE{ .READWRITE = 1 };
 pub const OF_REOPEN = LZOPENFILE_STYLE{ .REOPEN = 1 };
 pub const OF_SHARE_DENY_NONE = LZOPENFILE_STYLE{ .SHARE_DENY_NONE = 1 };
@@ -2478,10 +2494,10 @@ pub const OF_SHARE_DENY_READ = LZOPENFILE_STYLE{
 pub const OF_SHARE_DENY_WRITE = LZOPENFILE_STYLE{ .SHARE_DENY_WRITE = 1 };
 pub const OF_SHARE_EXCLUSIVE = LZOPENFILE_STYLE{ .SHARE_EXCLUSIVE = 1 };
 pub const OF_WRITE = LZOPENFILE_STYLE{ .WRITE = 1 };
-pub const OF_SHARE_COMPAT = LZOPENFILE_STYLE{ };
+pub const OF_SHARE_COMPAT = LZOPENFILE_STYLE{};
 pub const OF_VERIFY = LZOPENFILE_STYLE{ .VERIFY = 1 };
 
-pub const MAXMEDIALABEL = *const fn(
+pub const MAXMEDIALABEL = *const fn (
     pMaxSize: ?*u32,
 ) callconv(.winapi) u32;
 
@@ -2492,7 +2508,7 @@ pub const MediaLabelInfo = extern struct {
     LabelAppDescr: [256]u16,
 };
 
-pub const MOVE_FILE_FLAGS = packed struct(u32) {
+pub const MOVE_FILE_FLAGS = bitpack struct(u32) {
     REPLACE_EXISTING: u1 = 0,
     COPY_ALLOWED: u1 = 0,
     DELAY_UNTIL_REBOOT: u1 = 0,
@@ -3686,24 +3702,24 @@ pub const OFSTRUCT = extern struct {
     szPathName: [128]u8,
 };
 
-pub const PCLFS_COMPLETION_ROUTINE = *const fn(
+pub const PCLFS_COMPLETION_ROUTINE = *const fn (
     pvOverlapped: ?*anyopaque,
     ulReserved: u32,
 ) callconv(.winapi) void;
 
-pub const PCOPYFILE2_PROGRESS_ROUTINE = *const fn(
+pub const PCOPYFILE2_PROGRESS_ROUTINE = *const fn (
     pMessage: ?*const COPYFILE2_MESSAGE,
     pvCallbackContext: ?*anyopaque,
 ) callconv(.winapi) COPYFILE2_MESSAGE_ACTION;
 
-pub const PFE_EXPORT_FUNC = *const fn(
+pub const PFE_EXPORT_FUNC = *const fn (
     /// parameter "ulLength" is the size in bytes
     pbData: ?*u8,
     pvCallbackContext: ?*anyopaque,
     ulLength: u32,
 ) callconv(.winapi) u32;
 
-pub const PFE_IMPORT_FUNC = *const fn(
+pub const PFE_IMPORT_FUNC = *const fn (
     /// parameter "ulLength" is the size in bytes
     pbData: ?*u8,
     pvCallbackContext: ?*anyopaque,
@@ -3711,22 +3727,22 @@ pub const PFE_IMPORT_FUNC = *const fn(
 ) callconv(.winapi) u32;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_IO_COMPLETION = *const fn() callconv(.winapi) void;
+pub const PFN_IO_COMPLETION = *const fn () callconv(.winapi) void;
 
-pub const PLOG_FULL_HANDLER_CALLBACK = *const fn(
+pub const PLOG_FULL_HANDLER_CALLBACK = *const fn (
     hLogFile: ?HANDLE,
     dwError: u32,
     fLogIsPinned: BOOL,
     pvClientContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PLOG_TAIL_ADVANCE_CALLBACK = *const fn(
+pub const PLOG_TAIL_ADVANCE_CALLBACK = *const fn (
     hLogFile: ?HANDLE,
     lsnTarget: CLS_LSN,
     pvClientContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PLOG_UNPINNED_CALLBACK = *const fn(
+pub const PLOG_UNPINNED_CALLBACK = *const fn (
     hLogFile: ?HANDLE,
     pvClientContext: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -3774,7 +3790,7 @@ pub const REPARSE_GUID_DATA_BUFFER = extern struct {
     },
 };
 
-pub const REPLACE_FILE_FLAGS = packed struct(u32) {
+pub const REPLACE_FILE_FLAGS = bitpack struct(u32) {
     WRITE_THROUGH: u1 = 0,
     IGNORE_MERGE_ERRORS: u1 = 0,
     IGNORE_ACL_ERRORS: u1 = 0,
@@ -3991,7 +4007,7 @@ pub const ACCESS_ATRIB = SHARE_INFO_PERMISSIONS.ATRIB;
 pub const ACCESS_PERM = SHARE_INFO_PERMISSIONS.PERM;
 pub const ACCESS_ALL = SHARE_INFO_PERMISSIONS.ALL;
 
-pub const SHARE_TYPE = packed struct(u32) {
+pub const SHARE_TYPE = bitpack struct(u32) {
     PRINTQ: u1 = 0,
     DEVICE: u1 = 0,
     _2: u1 = 0,
@@ -4025,7 +4041,7 @@ pub const SHARE_TYPE = packed struct(u32) {
     TEMPORARY: u1 = 0,
     SPECIAL: u1 = 0,
 };
-pub const STYPE_DISKTREE = SHARE_TYPE{ };
+pub const STYPE_DISKTREE = SHARE_TYPE{};
 pub const STYPE_PRINTQ = SHARE_TYPE{ .PRINTQ = 1 };
 pub const STYPE_DEVICE = SHARE_TYPE{ .DEVICE = 1 };
 pub const STYPE_IPC = SHARE_TYPE{
@@ -4162,7 +4178,7 @@ pub const STREAM_INFO_LEVELS = enum(i32) {
 pub const FindStreamInfoStandard = STREAM_INFO_LEVELS.Standard;
 pub const FindStreamInfoMaxInfoLevel = STREAM_INFO_LEVELS.MaxInfoLevel;
 
-pub const SYMBOLIC_LINK_FLAGS = packed struct(u32) {
+pub const SYMBOLIC_LINK_FLAGS = bitpack struct(u32) {
     DIRECTORY: u1 = 0,
     ALLOW_UNPRIVILEGED_CREATE: u1 = 0,
     _2: u1 = 0,
@@ -4388,7 +4404,7 @@ pub const VER_FIND_FILE_FLAGS = enum(u32) {
 };
 pub const VFFF_ISSHAREDFILE = VER_FIND_FILE_FLAGS.E;
 
-pub const VER_FIND_FILE_STATUS = packed struct(u32) {
+pub const VER_FIND_FILE_STATUS = bitpack struct(u32) {
     CURNEDEST: u1 = 0,
     FILEINUSE: u1 = 0,
     BUFFTOOSMALL: u1 = 0,
@@ -4433,7 +4449,7 @@ pub const VER_INSTALL_FILE_FLAGS = enum(u32) {
 pub const VIFF_FORCEINSTALL = VER_INSTALL_FILE_FLAGS.FORCEINSTALL;
 pub const VIFF_DONTDELETEOLD = VER_INSTALL_FILE_FLAGS.DONTDELETEOLD;
 
-pub const VER_INSTALL_FILE_STATUS = packed struct(u32) {
+pub const VER_INSTALL_FILE_STATUS = bitpack struct(u32) {
     TEMPFILE: u1 = 0,
     MISMATCH: u1 = 0,
     SRCOLD: u1 = 0,
@@ -4599,7 +4615,7 @@ pub const VS_FIXEDFILEINFO = extern struct {
     dwFileDateLS: u32,
 };
 
-pub const VS_FIXEDFILEINFO_FILE_FLAGS = packed struct(u32) {
+pub const VS_FIXEDFILEINFO_FILE_FLAGS = bitpack struct(u32) {
     DEBUG: u1 = 0,
     PRERELEASE: u1 = 0,
     PATCHED: u1 = 0,
@@ -4823,67 +4839,94 @@ pub const WOF_FILE_COMPRESSION_INFO_V1 = extern struct {
     Flags: u32,
 };
 
-pub const WofEnumEntryProc = *const fn(
+pub const WofEnumEntryProc = *const fn (
     EntryInfo: ?*const anyopaque,
     UserData: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const WofEnumFilesProc = *const fn(
+pub const WofEnumFilesProc = *const fn (
     FilePath: ?[*:0]const u16,
     ExternalFileInfo: ?*anyopaque,
     UserData: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (17)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const GENERIC_MAPPING = @import("../security.zig").GENERIC_MAPPING;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const IConnectionPointContainer = @import("../system/com.zig").IConnectionPointContainer;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const PRIVILEGE_SET = @import("../security.zig").PRIVILEGE_SET;
-const PSECURITY_DESCRIPTOR = @import("../security.zig").PSECURITY_DESCRIPTOR;
-const PSID = @import("../foundation.zig").PSID;
-const SECURITY_ATTRIBUTES = @import("../security.zig").SECURITY_ATTRIBUTES;
-const SID = @import("../security.zig").SID;
-const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
-const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CACHE_ACCESS_CHECK")) { _ = CACHE_ACCESS_CHECK; }
-    if (@hasDecl(@This(), "CACHE_DESTROY_CALLBACK")) { _ = CACHE_DESTROY_CALLBACK; }
-    if (@hasDecl(@This(), "CACHE_KEY_COMPARE")) { _ = CACHE_KEY_COMPARE; }
-    if (@hasDecl(@This(), "CACHE_KEY_HASH")) { _ = CACHE_KEY_HASH; }
-    if (@hasDecl(@This(), "CACHE_READ_CALLBACK")) { _ = CACHE_READ_CALLBACK; }
-    if (@hasDecl(@This(), "CLAIMMEDIALABEL")) { _ = CLAIMMEDIALABEL; }
-    if (@hasDecl(@This(), "CLAIMMEDIALABELEX")) { _ = CLAIMMEDIALABELEX; }
-    if (@hasDecl(@This(), "CLFS_BLOCK_ALLOCATION")) { _ = CLFS_BLOCK_ALLOCATION; }
-    if (@hasDecl(@This(), "CLFS_BLOCK_DEALLOCATION")) { _ = CLFS_BLOCK_DEALLOCATION; }
-    if (@hasDecl(@This(), "FCACHE_CREATE_CALLBACK")) { _ = FCACHE_CREATE_CALLBACK; }
-    if (@hasDecl(@This(), "FCACHE_RICHCREATE_CALLBACK")) { _ = FCACHE_RICHCREATE_CALLBACK; }
-    if (@hasDecl(@This(), "LPPROGRESS_ROUTINE")) { _ = LPPROGRESS_ROUTINE; }
-    if (@hasDecl(@This(), "MAXMEDIALABEL")) { _ = MAXMEDIALABEL; }
-    if (@hasDecl(@This(), "PCLFS_COMPLETION_ROUTINE")) { _ = PCLFS_COMPLETION_ROUTINE; }
-    if (@hasDecl(@This(), "PCOPYFILE2_PROGRESS_ROUTINE")) { _ = PCOPYFILE2_PROGRESS_ROUTINE; }
-    if (@hasDecl(@This(), "PFE_EXPORT_FUNC")) { _ = PFE_EXPORT_FUNC; }
-    if (@hasDecl(@This(), "PFE_IMPORT_FUNC")) { _ = PFE_IMPORT_FUNC; }
-    if (@hasDecl(@This(), "PLOG_FULL_HANDLER_CALLBACK")) { _ = PLOG_FULL_HANDLER_CALLBACK; }
-    if (@hasDecl(@This(), "PLOG_TAIL_ADVANCE_CALLBACK")) { _ = PLOG_TAIL_ADVANCE_CALLBACK; }
-    if (@hasDecl(@This(), "PLOG_UNPINNED_CALLBACK")) { _ = PLOG_UNPINNED_CALLBACK; }
-    if (@hasDecl(@This(), "WofEnumEntryProc")) { _ = WofEnumEntryProc; }
-    if (@hasDecl(@This(), "WofEnumFilesProc")) { _ = WofEnumFilesProc; }
+    if (@hasDecl(@This(), "CACHE_ACCESS_CHECK")) {
+        _ = CACHE_ACCESS_CHECK;
+    }
+    if (@hasDecl(@This(), "CACHE_DESTROY_CALLBACK")) {
+        _ = CACHE_DESTROY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "CACHE_KEY_COMPARE")) {
+        _ = CACHE_KEY_COMPARE;
+    }
+    if (@hasDecl(@This(), "CACHE_KEY_HASH")) {
+        _ = CACHE_KEY_HASH;
+    }
+    if (@hasDecl(@This(), "CACHE_READ_CALLBACK")) {
+        _ = CACHE_READ_CALLBACK;
+    }
+    if (@hasDecl(@This(), "CLAIMMEDIALABEL")) {
+        _ = CLAIMMEDIALABEL;
+    }
+    if (@hasDecl(@This(), "CLAIMMEDIALABELEX")) {
+        _ = CLAIMMEDIALABELEX;
+    }
+    if (@hasDecl(@This(), "CLFS_BLOCK_ALLOCATION")) {
+        _ = CLFS_BLOCK_ALLOCATION;
+    }
+    if (@hasDecl(@This(), "CLFS_BLOCK_DEALLOCATION")) {
+        _ = CLFS_BLOCK_DEALLOCATION;
+    }
+    if (@hasDecl(@This(), "FCACHE_CREATE_CALLBACK")) {
+        _ = FCACHE_CREATE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "FCACHE_RICHCREATE_CALLBACK")) {
+        _ = FCACHE_RICHCREATE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "LPPROGRESS_ROUTINE")) {
+        _ = LPPROGRESS_ROUTINE;
+    }
+    if (@hasDecl(@This(), "MAXMEDIALABEL")) {
+        _ = MAXMEDIALABEL;
+    }
+    if (@hasDecl(@This(), "PCLFS_COMPLETION_ROUTINE")) {
+        _ = PCLFS_COMPLETION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PCOPYFILE2_PROGRESS_ROUTINE")) {
+        _ = PCOPYFILE2_PROGRESS_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PFE_EXPORT_FUNC")) {
+        _ = PFE_EXPORT_FUNC;
+    }
+    if (@hasDecl(@This(), "PFE_IMPORT_FUNC")) {
+        _ = PFE_IMPORT_FUNC;
+    }
+    if (@hasDecl(@This(), "PLOG_FULL_HANDLER_CALLBACK")) {
+        _ = PLOG_FULL_HANDLER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PLOG_TAIL_ADVANCE_CALLBACK")) {
+        _ = PLOG_TAIL_ADVANCE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PLOG_UNPINNED_CALLBACK")) {
+        _ = PLOG_UNPINNED_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WofEnumEntryProc")) {
+        _ = WofEnumEntryProc;
+    }
+    if (@hasDecl(@This(), "WofEnumFilesProc")) {
+        _ = WofEnumFilesProc;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

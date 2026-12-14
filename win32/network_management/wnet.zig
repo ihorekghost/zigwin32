@@ -2,6 +2,11 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (83)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const LUID = @import("../foundation.zig").LUID;
+const WIN32_ERROR = @import("../foundation.zig").WIN32_ERROR;
+
 pub const CONNECT_CRED_RESET = @as(u32, 8192);
 pub const CONNECT_CURRENT_MEDIA = @as(u32, 512);
 pub const CONNECT_GLOBAL_MAPPING = @as(u32, 262144);
@@ -89,7 +94,7 @@ pub const WNTYPE_PRINTER = @as(u32, 3);
 //--------------------------------------------------------------------------------
 // Section: Types (59)
 //--------------------------------------------------------------------------------
-pub const CONNECTDLGSTRUCT_FLAGS = packed struct(u32) {
+pub const CONNECTDLGSTRUCT_FLAGS = bitpack struct(u32) {
     RO_PATH: u1 = 0,
     CONN_POINT: u1 = 0,
     USE_MRU: u1 = 0,
@@ -146,7 +151,7 @@ pub const CONNECTDLGSTRUCTW = extern struct {
     dwDevNum: u32,
 };
 
-pub const DISCDLGSTRUCT_FLAGS = packed struct(u32) {
+pub const DISCDLGSTRUCT_FLAGS = bitpack struct(u32) {
     UPDATE_PROFILE: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -210,7 +215,7 @@ pub const RESOURCE_CONTEXT = NET_RESOURCE_SCOPE.CONTEXT;
 pub const RESOURCE_GLOBALNET = NET_RESOURCE_SCOPE.GLOBALNET;
 pub const RESOURCE_REMEMBERED = NET_RESOURCE_SCOPE.REMEMBERED;
 
-pub const NET_RESOURCE_TYPE = packed struct(u32) {
+pub const NET_RESOURCE_TYPE = bitpack struct(u32) {
     DISK: u1 = 0,
     PRINT: u1 = 0,
     _2: u1 = 0,
@@ -244,11 +249,11 @@ pub const NET_RESOURCE_TYPE = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const RESOURCETYPE_ANY = NET_RESOURCE_TYPE{ };
+pub const RESOURCETYPE_ANY = NET_RESOURCE_TYPE{};
 pub const RESOURCETYPE_DISK = NET_RESOURCE_TYPE{ .DISK = 1 };
 pub const RESOURCETYPE_PRINT = NET_RESOURCE_TYPE{ .PRINT = 1 };
 
-pub const NET_USE_CONNECT_FLAGS = packed struct(u32) {
+pub const NET_USE_CONNECT_FLAGS = bitpack struct(u32) {
     UPDATE_PROFILE: u1 = 0,
     UPDATE_RECENT: u1 = 0,
     TEMPORARY: u1 = 0,
@@ -315,7 +320,7 @@ pub const NETINFOSTRUCT = extern struct {
     dwDrives: u32,
 };
 
-pub const NETINFOSTRUCT_CHARACTERISTICS = packed struct(u32) {
+pub const NETINFOSTRUCT_CHARACTERISTICS = bitpack struct(u32) {
     DLL16: u1 = 0,
     _1: u1 = 0,
     DISKRED: u1 = 0,
@@ -419,23 +424,23 @@ pub const WNDN_MKDIR = NPDIRECTORY_NOTIFY_OPERATION.MKDIR;
 pub const WNDN_RMDIR = NPDIRECTORY_NOTIFY_OPERATION.RMDIR;
 pub const WNDN_MVDIR = NPDIRECTORY_NOTIFY_OPERATION.MVDIR;
 
-pub const PF_AddConnectNotify = *const fn(
+pub const PF_AddConnectNotify = *const fn (
     lpNotifyInfo: ?*NOTIFYINFO,
     lpAddInfo: ?*NOTIFYADD,
 ) callconv(.winapi) u32;
 
-pub const PF_CancelConnectNotify = *const fn(
+pub const PF_CancelConnectNotify = *const fn (
     lpNotifyInfo: ?*NOTIFYINFO,
     lpCancelInfo: ?*NOTIFYCANCEL,
 ) callconv(.winapi) u32;
 
-pub const PF_NPAddConnection = *const fn(
+pub const PF_NPAddConnection = *const fn (
     lpNetResource: ?*NETRESOURCEW,
     lpPassword: ?[*:0]u16,
     lpUserName: ?[*:0]u16,
 ) callconv(.winapi) u32;
 
-pub const PF_NPAddConnection3 = *const fn(
+pub const PF_NPAddConnection3 = *const fn (
     hwndOwner: ?HWND,
     lpNetResource: ?*NETRESOURCEW,
     lpPassword: ?[*:0]u16,
@@ -443,7 +448,7 @@ pub const PF_NPAddConnection3 = *const fn(
     dwFlags: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPAddConnection4 = *const fn(
+pub const PF_NPAddConnection4 = *const fn (
     hwndOwner: ?HWND,
     lpNetResource: ?*NETRESOURCEW,
     /// parameter "cbAuthBuffer" is the size in bytes
@@ -455,32 +460,32 @@ pub const PF_NPAddConnection4 = *const fn(
     cbUseOptions: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPCancelConnection = *const fn(
+pub const PF_NPCancelConnection = *const fn (
     lpName: ?[*:0]u16,
     fForce: BOOL,
 ) callconv(.winapi) u32;
 
-pub const PF_NPCancelConnection2 = *const fn(
+pub const PF_NPCancelConnection2 = *const fn (
     lpName: ?[*:0]u16,
     fForce: BOOL,
     dwFlags: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPCloseEnum = *const fn(
+pub const PF_NPCloseEnum = *const fn (
     hEnum: ?HANDLE,
 ) callconv(.winapi) u32;
 
-pub const PF_NPDeviceMode = *const fn(
+pub const PF_NPDeviceMode = *const fn (
     hParent: ?HWND,
 ) callconv(.winapi) u32;
 
-pub const PF_NPDirectoryNotify = *const fn(
+pub const PF_NPDirectoryNotify = *const fn (
     hwnd: ?HWND,
     lpDir: ?[*:0]u16,
     dwOper: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPEnumResource = *const fn(
+pub const PF_NPEnumResource = *const fn (
     hEnum: ?HANDLE,
     lpcCount: ?*u32,
     /// parameter "lpBufferSize" is the size in bytes
@@ -488,17 +493,17 @@ pub const PF_NPEnumResource = *const fn(
     lpBufferSize: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPFMXEditPerm = *const fn(
+pub const PF_NPFMXEditPerm = *const fn (
     lpDriveName: ?[*:0]u16,
     hwndFMX: ?HWND,
     nDialogType: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPFMXGetPermCaps = *const fn(
+pub const PF_NPFMXGetPermCaps = *const fn (
     lpDriveName: ?[*:0]u16,
 ) callconv(.winapi) u32;
 
-pub const PF_NPFMXGetPermHelp = *const fn(
+pub const PF_NPFMXGetPermHelp = *const fn (
     lpDriveName: ?[*:0]u16,
     nDialogType: u32,
     fDirectory: BOOL,
@@ -507,7 +512,7 @@ pub const PF_NPFMXGetPermHelp = *const fn(
     lpnHelpContext: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPFormatNetworkName = *const fn(
+pub const PF_NPFormatNetworkName = *const fn (
     lpRemoteName: ?[*:0]u16,
     lpFormattedName: [*:0]u16,
     lpnLength: ?*u32,
@@ -515,17 +520,17 @@ pub const PF_NPFormatNetworkName = *const fn(
     dwAveCharPerLine: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetCaps = *const fn(
+pub const PF_NPGetCaps = *const fn (
     ndex: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetConnection = *const fn(
+pub const PF_NPGetConnection = *const fn (
     lpLocalName: ?[*:0]u16,
     lpRemoteName: ?[*:0]u16,
     lpnBufferLen: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetConnection3 = *const fn(
+pub const PF_NPGetConnection3 = *const fn (
     lpLocalName: ?[*:0]const u16,
     dwLevel: u32,
     /// parameter "lpBufferSize" is the size in bytes
@@ -533,18 +538,18 @@ pub const PF_NPGetConnection3 = *const fn(
     lpBufferSize: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetConnectionPerformance = *const fn(
+pub const PF_NPGetConnectionPerformance = *const fn (
     lpRemoteName: ?[*:0]const u16,
     lpNetConnectInfo: ?*NETCONNECTINFOSTRUCT,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetDirectoryType = *const fn(
+pub const PF_NPGetDirectoryType = *const fn (
     lpName: ?[*:0]u16,
     lpType: ?*i32,
     bFlushCache: BOOL,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetPersistentUseOptionsForConnection = *const fn(
+pub const PF_NPGetPersistentUseOptionsForConnection = *const fn (
     lpRemotePath: ?[*:0]u16,
     /// parameter "cbReadUseOptions" is the size in bytes
     lpReadUseOptions: ?*u8,
@@ -554,7 +559,7 @@ pub const PF_NPGetPersistentUseOptionsForConnection = *const fn(
     lpSizeWriteUseOptions: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetPropertyText = *const fn(
+pub const PF_NPGetPropertyText = *const fn (
     iButton: u32,
     nPropSel: u32,
     lpName: ?[*:0]u16,
@@ -563,7 +568,7 @@ pub const PF_NPGetPropertyText = *const fn(
     nType: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetResourceInformation = *const fn(
+pub const PF_NPGetResourceInformation = *const fn (
     lpNetResource: ?*NETRESOURCEW,
     /// parameter "lpBufferSize" is the size in bytes
     lpBuffer: ?*anyopaque,
@@ -571,14 +576,14 @@ pub const PF_NPGetResourceInformation = *const fn(
     lplpSystem: ?*?[*:0]u16,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetResourceParent = *const fn(
+pub const PF_NPGetResourceParent = *const fn (
     lpNetResource: ?*NETRESOURCEW,
     /// parameter "lpBufferSize" is the size in bytes
     lpBuffer: ?*anyopaque,
     lpBufferSize: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetUniversalName = *const fn(
+pub const PF_NPGetUniversalName = *const fn (
     lpLocalPath: ?[*:0]const u16,
     dwInfoLevel: u32,
     /// parameter "lpnBufferSize" is the size in bytes
@@ -586,13 +591,13 @@ pub const PF_NPGetUniversalName = *const fn(
     lpnBufferSize: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPGetUser = *const fn(
+pub const PF_NPGetUser = *const fn (
     lpName: ?[*:0]u16,
     lpUserName: [*:0]u16,
     lpnBufferLen: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPLogonNotify = *const fn(
+pub const PF_NPLogonNotify = *const fn (
     lpLogonId: ?*LUID,
     lpAuthentInfoType: ?[*:0]const u16,
     lpAuthentInfo: ?*anyopaque,
@@ -603,7 +608,7 @@ pub const PF_NPLogonNotify = *const fn(
     lpLogonScript: ?*?[*:0]u16,
 ) callconv(.winapi) u32;
 
-pub const PF_NPOpenEnum = *const fn(
+pub const PF_NPOpenEnum = *const fn (
     dwScope: u32,
     dwType: u32,
     dwUsage: u32,
@@ -611,7 +616,7 @@ pub const PF_NPOpenEnum = *const fn(
     lphEnum: ?*?HANDLE,
 ) callconv(.winapi) u32;
 
-pub const PF_NPPasswordChangeNotify = *const fn(
+pub const PF_NPPasswordChangeNotify = *const fn (
     lpAuthentInfoType: ?[*:0]const u16,
     lpAuthentInfo: ?*anyopaque,
     lpPreviousAuthentInfoType: ?[*:0]const u16,
@@ -621,7 +626,7 @@ pub const PF_NPPasswordChangeNotify = *const fn(
     dwChangeInfo: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPPropertyDialog = *const fn(
+pub const PF_NPPropertyDialog = *const fn (
     hwndParent: ?HWND,
     iButtonDlg: u32,
     nPropSel: u32,
@@ -629,7 +634,7 @@ pub const PF_NPPropertyDialog = *const fn(
     nType: u32,
 ) callconv(.winapi) u32;
 
-pub const PF_NPSearchDialog = *const fn(
+pub const PF_NPSearchDialog = *const fn (
     hwndParent: ?HWND,
     lpNetResource: ?*NETRESOURCEW,
     lpBuffer: [*]u8,
@@ -664,7 +669,7 @@ pub const UNIVERSAL_NAME_INFOW = extern struct {
     lpUniversalName: ?[*:0]u16,
 };
 
-pub const WNET_OPEN_ENUM_USAGE = packed struct(u32) {
+pub const WNET_OPEN_ENUM_USAGE = bitpack struct(u32) {
     CONNECTABLE: u1 = 0,
     CONTAINER: u1 = 0,
     _2: u1 = 0,
@@ -698,7 +703,7 @@ pub const WNET_OPEN_ENUM_USAGE = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const RESOURCEUSAGE_NONE = WNET_OPEN_ENUM_USAGE{ };
+pub const RESOURCEUSAGE_NONE = WNET_OPEN_ENUM_USAGE{};
 pub const RESOURCEUSAGE_CONNECTABLE = WNET_OPEN_ENUM_USAGE{ .CONNECTABLE = 1 };
 pub const RESOURCEUSAGE_CONTAINER = WNET_OPEN_ENUM_USAGE{ .CONTAINER = 1 };
 pub const RESOURCEUSAGE_ATTACHED = WNET_OPEN_ENUM_USAGE{ .ATTACHED = 1 };
@@ -717,53 +722,108 @@ pub const WNPERM_DLG_PERM = WNPERM_DLG.PERM;
 pub const WNPERM_DLG_AUDIT = WNPERM_DLG.AUDIT;
 pub const WNPERM_DLG_OWNER = WNPERM_DLG.OWNER;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HWND = @import("../foundation.zig").HWND;
-const LUID = @import("../foundation.zig").LUID;
-const WIN32_ERROR = @import("../foundation.zig").WIN32_ERROR;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PF_AddConnectNotify")) { _ = PF_AddConnectNotify; }
-    if (@hasDecl(@This(), "PF_CancelConnectNotify")) { _ = PF_CancelConnectNotify; }
-    if (@hasDecl(@This(), "PF_NPAddConnection")) { _ = PF_NPAddConnection; }
-    if (@hasDecl(@This(), "PF_NPAddConnection3")) { _ = PF_NPAddConnection3; }
-    if (@hasDecl(@This(), "PF_NPAddConnection4")) { _ = PF_NPAddConnection4; }
-    if (@hasDecl(@This(), "PF_NPCancelConnection")) { _ = PF_NPCancelConnection; }
-    if (@hasDecl(@This(), "PF_NPCancelConnection2")) { _ = PF_NPCancelConnection2; }
-    if (@hasDecl(@This(), "PF_NPCloseEnum")) { _ = PF_NPCloseEnum; }
-    if (@hasDecl(@This(), "PF_NPDeviceMode")) { _ = PF_NPDeviceMode; }
-    if (@hasDecl(@This(), "PF_NPDirectoryNotify")) { _ = PF_NPDirectoryNotify; }
-    if (@hasDecl(@This(), "PF_NPEnumResource")) { _ = PF_NPEnumResource; }
-    if (@hasDecl(@This(), "PF_NPFMXEditPerm")) { _ = PF_NPFMXEditPerm; }
-    if (@hasDecl(@This(), "PF_NPFMXGetPermCaps")) { _ = PF_NPFMXGetPermCaps; }
-    if (@hasDecl(@This(), "PF_NPFMXGetPermHelp")) { _ = PF_NPFMXGetPermHelp; }
-    if (@hasDecl(@This(), "PF_NPFormatNetworkName")) { _ = PF_NPFormatNetworkName; }
-    if (@hasDecl(@This(), "PF_NPGetCaps")) { _ = PF_NPGetCaps; }
-    if (@hasDecl(@This(), "PF_NPGetConnection")) { _ = PF_NPGetConnection; }
-    if (@hasDecl(@This(), "PF_NPGetConnection3")) { _ = PF_NPGetConnection3; }
-    if (@hasDecl(@This(), "PF_NPGetConnectionPerformance")) { _ = PF_NPGetConnectionPerformance; }
-    if (@hasDecl(@This(), "PF_NPGetDirectoryType")) { _ = PF_NPGetDirectoryType; }
-    if (@hasDecl(@This(), "PF_NPGetPersistentUseOptionsForConnection")) { _ = PF_NPGetPersistentUseOptionsForConnection; }
-    if (@hasDecl(@This(), "PF_NPGetPropertyText")) { _ = PF_NPGetPropertyText; }
-    if (@hasDecl(@This(), "PF_NPGetResourceInformation")) { _ = PF_NPGetResourceInformation; }
-    if (@hasDecl(@This(), "PF_NPGetResourceParent")) { _ = PF_NPGetResourceParent; }
-    if (@hasDecl(@This(), "PF_NPGetUniversalName")) { _ = PF_NPGetUniversalName; }
-    if (@hasDecl(@This(), "PF_NPGetUser")) { _ = PF_NPGetUser; }
-    if (@hasDecl(@This(), "PF_NPLogonNotify")) { _ = PF_NPLogonNotify; }
-    if (@hasDecl(@This(), "PF_NPOpenEnum")) { _ = PF_NPOpenEnum; }
-    if (@hasDecl(@This(), "PF_NPPasswordChangeNotify")) { _ = PF_NPPasswordChangeNotify; }
-    if (@hasDecl(@This(), "PF_NPPropertyDialog")) { _ = PF_NPPropertyDialog; }
-    if (@hasDecl(@This(), "PF_NPSearchDialog")) { _ = PF_NPSearchDialog; }
+    if (@hasDecl(@This(), "PF_AddConnectNotify")) {
+        _ = PF_AddConnectNotify;
+    }
+    if (@hasDecl(@This(), "PF_CancelConnectNotify")) {
+        _ = PF_CancelConnectNotify;
+    }
+    if (@hasDecl(@This(), "PF_NPAddConnection")) {
+        _ = PF_NPAddConnection;
+    }
+    if (@hasDecl(@This(), "PF_NPAddConnection3")) {
+        _ = PF_NPAddConnection3;
+    }
+    if (@hasDecl(@This(), "PF_NPAddConnection4")) {
+        _ = PF_NPAddConnection4;
+    }
+    if (@hasDecl(@This(), "PF_NPCancelConnection")) {
+        _ = PF_NPCancelConnection;
+    }
+    if (@hasDecl(@This(), "PF_NPCancelConnection2")) {
+        _ = PF_NPCancelConnection2;
+    }
+    if (@hasDecl(@This(), "PF_NPCloseEnum")) {
+        _ = PF_NPCloseEnum;
+    }
+    if (@hasDecl(@This(), "PF_NPDeviceMode")) {
+        _ = PF_NPDeviceMode;
+    }
+    if (@hasDecl(@This(), "PF_NPDirectoryNotify")) {
+        _ = PF_NPDirectoryNotify;
+    }
+    if (@hasDecl(@This(), "PF_NPEnumResource")) {
+        _ = PF_NPEnumResource;
+    }
+    if (@hasDecl(@This(), "PF_NPFMXEditPerm")) {
+        _ = PF_NPFMXEditPerm;
+    }
+    if (@hasDecl(@This(), "PF_NPFMXGetPermCaps")) {
+        _ = PF_NPFMXGetPermCaps;
+    }
+    if (@hasDecl(@This(), "PF_NPFMXGetPermHelp")) {
+        _ = PF_NPFMXGetPermHelp;
+    }
+    if (@hasDecl(@This(), "PF_NPFormatNetworkName")) {
+        _ = PF_NPFormatNetworkName;
+    }
+    if (@hasDecl(@This(), "PF_NPGetCaps")) {
+        _ = PF_NPGetCaps;
+    }
+    if (@hasDecl(@This(), "PF_NPGetConnection")) {
+        _ = PF_NPGetConnection;
+    }
+    if (@hasDecl(@This(), "PF_NPGetConnection3")) {
+        _ = PF_NPGetConnection3;
+    }
+    if (@hasDecl(@This(), "PF_NPGetConnectionPerformance")) {
+        _ = PF_NPGetConnectionPerformance;
+    }
+    if (@hasDecl(@This(), "PF_NPGetDirectoryType")) {
+        _ = PF_NPGetDirectoryType;
+    }
+    if (@hasDecl(@This(), "PF_NPGetPersistentUseOptionsForConnection")) {
+        _ = PF_NPGetPersistentUseOptionsForConnection;
+    }
+    if (@hasDecl(@This(), "PF_NPGetPropertyText")) {
+        _ = PF_NPGetPropertyText;
+    }
+    if (@hasDecl(@This(), "PF_NPGetResourceInformation")) {
+        _ = PF_NPGetResourceInformation;
+    }
+    if (@hasDecl(@This(), "PF_NPGetResourceParent")) {
+        _ = PF_NPGetResourceParent;
+    }
+    if (@hasDecl(@This(), "PF_NPGetUniversalName")) {
+        _ = PF_NPGetUniversalName;
+    }
+    if (@hasDecl(@This(), "PF_NPGetUser")) {
+        _ = PF_NPGetUser;
+    }
+    if (@hasDecl(@This(), "PF_NPLogonNotify")) {
+        _ = PF_NPLogonNotify;
+    }
+    if (@hasDecl(@This(), "PF_NPOpenEnum")) {
+        _ = PF_NPOpenEnum;
+    }
+    if (@hasDecl(@This(), "PF_NPPasswordChangeNotify")) {
+        _ = PF_NPPasswordChangeNotify;
+    }
+    if (@hasDecl(@This(), "PF_NPPropertyDialog")) {
+        _ = PF_NPPropertyDialog;
+    }
+    if (@hasDecl(@This(), "PF_NPSearchDialog")) {
+        _ = PF_NPSearchDialog;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

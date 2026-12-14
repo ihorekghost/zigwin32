@@ -3082,7 +3082,7 @@ pub const BCRYPT_OID_LIST = extern struct {
     pOIDs: ?*BCRYPT_OID,
 };
 
-pub const BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS = packed struct(u32) {
+pub const BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS = bitpack struct(u32) {
     PROV_DISPATCH: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -3120,7 +3120,7 @@ pub const BCRYPT_ALG_HANDLE_HMAC_FLAG = BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS{ .A
 pub const BCRYPT_PROV_DISPATCH = BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS{ .PROV_DISPATCH = 1 };
 pub const BCRYPT_HASH_REUSABLE_FLAG = BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS{ .HASH_REUSABLE_FLAG = 1 };
 
-pub const BCRYPT_OPERATION = packed struct(u32) {
+pub const BCRYPT_OPERATION = bitpack struct(u32) {
     CIPHER_OPERATION: u1 = 0,
     HASH_OPERATION: u1 = 0,
     ASYMMETRIC_ENCRYPTION_OPERATION: u1 = 0,
@@ -3185,7 +3185,7 @@ pub const CRYPT_UM = BCRYPT_QUERY_PROVIDER_MODE.UM;
 pub const CRYPT_KM = BCRYPT_QUERY_PROVIDER_MODE.KM;
 pub const CRYPT_MM = BCRYPT_QUERY_PROVIDER_MODE.MM;
 
-pub const BCRYPT_RESOLVE_PROVIDERS_FLAGS = packed struct(u32) {
+pub const BCRYPT_RESOLVE_PROVIDERS_FLAGS = bitpack struct(u32) {
     FUNCTIONS: u1 = 0,
     PROVIDERS: u1 = 0,
     _2: u1 = 0,
@@ -3542,7 +3542,7 @@ pub const CERT_CREATE_CONTEXT_PARA = extern struct {
     pvSort: ?*anyopaque,
 };
 
-pub const CERT_CREATE_SELFSIGN_FLAGS = packed struct(u32) {
+pub const CERT_CREATE_SELFSIGN_FLAGS = bitpack struct(u32) {
     SIGN: u1 = 0,
     KEY_INFO: u1 = 0,
     _2: u1 = 0,
@@ -3611,7 +3611,7 @@ pub const CERT_EXTENSIONS = extern struct {
     rgExtension: ?*CERT_EXTENSION,
 };
 
-pub const CERT_FIND_CHAIN_IN_STORE_FLAGS = packed struct(u32) {
+pub const CERT_FIND_CHAIN_IN_STORE_FLAGS = bitpack struct(u32) {
     COMPARE_KEY_FLAG: u1 = 0,
     COMPLEX_CHAIN_FLAG: u1 = 0,
     CACHE_ONLY_URL_FLAG: u1 = 0,
@@ -3652,7 +3652,7 @@ pub const CERT_CHAIN_FIND_BY_ISSUER_CACHE_ONLY_URL_FLAG = CERT_FIND_CHAIN_IN_STO
 pub const CERT_CHAIN_FIND_BY_ISSUER_LOCAL_MACHINE_FLAG = CERT_FIND_CHAIN_IN_STORE_FLAGS{ .LOCAL_MACHINE_FLAG = 1 };
 pub const CERT_CHAIN_FIND_BY_ISSUER_NO_KEY_FLAG = CERT_FIND_CHAIN_IN_STORE_FLAGS{ .NO_KEY_FLAG = 1 };
 
-pub const CERT_FIND_FLAGS = packed struct(u32) {
+pub const CERT_FIND_FLAGS = bitpack struct(u32) {
     OPTIONAL_ENHKEY_USAGE_FLAG: u1 = 0,
     EXT_ONLY_ENHKEY_USAGE_FLAG: u1 = 0,
     PROP_ONLY_ENHKEY_USAGE_FLAG: u1 = 0,
@@ -3693,7 +3693,7 @@ pub const CERT_FIND_FLAGS = packed struct(u32) {
     // OR_CTL_USAGE_FLAG (bit index 4) conflicts with OR_ENHKEY_USAGE_FLAG
     // VALID_CTL_USAGE_FLAG (bit index 5) conflicts with VALID_ENHKEY_USAGE_FLAG
 };
-pub const CERT_FIND_ANY = CERT_FIND_FLAGS{ };
+pub const CERT_FIND_ANY = CERT_FIND_FLAGS{};
 pub const CERT_FIND_CERT_ID = CERT_FIND_FLAGS{ .CERT_ID = 1 };
 pub const CERT_FIND_CTL_USAGE = CERT_FIND_FLAGS{
     ._17 = 1,
@@ -4261,7 +4261,7 @@ pub const CERT_QUERY_CONTENT_FLAG_PFX_AND_LOAD = CERT_QUERY_CONTENT_TYPE_FLAGS.P
 pub const CERT_QUERY_CONTENT_FLAG_ALL = CERT_QUERY_CONTENT_TYPE_FLAGS.ALL;
 pub const CERT_QUERY_CONTENT_FLAG_ALL_ISSUER_CERT = CERT_QUERY_CONTENT_TYPE_FLAGS.ALL_ISSUER_CERT;
 
-pub const CERT_QUERY_ENCODING_TYPE = packed struct(u32) {
+pub const CERT_QUERY_ENCODING_TYPE = bitpack struct(u32) {
     X509_ASN_ENCODING: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -4459,7 +4459,7 @@ pub const CRL_REASON_CESSATION_OF_OPERATION = CERT_REVOCATION_STATUS_REASON.CESS
 pub const CRL_REASON_CERTIFICATE_HOLD = CERT_REVOCATION_STATUS_REASON.CERTIFICATE_HOLD;
 pub const CRL_REASON_REMOVE_FROM_CRL = CERT_REVOCATION_STATUS_REASON.REMOVE_FROM_CRL;
 
-pub const CERT_ROOT_PROGRAM_FLAGS = packed struct(u32) {
+pub const CERT_ROOT_PROGRAM_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -4575,7 +4575,7 @@ pub const CERT_STORE_PROV_FIND_INFO = extern struct {
     pvFindPara: ?*const anyopaque,
 };
 
-pub const CERT_STORE_PROV_FLAGS = packed struct(u32) {
+pub const CERT_STORE_PROV_FLAGS = bitpack struct(u32) {
     EXTERNAL_FLAG: u1 = 0,
     DELETED_FLAG: u1 = 0,
     NO_PERSIST_FLAG: u1 = 0,
@@ -4653,7 +4653,7 @@ pub const CERT_SIMPLE_NAME_STR = CERT_STRING_TYPE.SIMPLE_NAME_STR;
 pub const CERT_OID_NAME_STR = CERT_STRING_TYPE.OID_NAME_STR;
 pub const CERT_X500_NAME_STR = CERT_STRING_TYPE.X500_NAME_STR;
 
-pub const CERT_STRONG_SIGN_FLAGS = packed struct(u32) {
+pub const CERT_STRONG_SIGN_FLAGS = bitpack struct(u32) {
     CRL_CHECK: u1 = 0,
     OCSP_CHECK: u1 = 0,
     _2: u1 = 0,
@@ -5355,7 +5355,7 @@ pub const CRYPT_3DES_KEY_STATE = extern struct {
     Feedback: [8]u8,
 };
 
-pub const CRYPT_ACQUIRE_FLAGS = packed struct(u32) {
+pub const CRYPT_ACQUIRE_FLAGS = bitpack struct(u32) {
     CACHE_FLAG: u1 = 0,
     USE_PROV_INFO_FLAG: u1 = 0,
     COMPARE_KEY_FLAG: u1 = 0,
@@ -5464,7 +5464,7 @@ pub const CRYPT_CONTEXT_CONFIG = extern struct {
     dwReserved: u32,
 };
 
-pub const CRYPT_CONTEXT_CONFIG_FLAGS = packed struct(u32) {
+pub const CRYPT_CONTEXT_CONFIG_FLAGS = bitpack struct(u32) {
     EXCLUSIVE: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5546,7 +5546,7 @@ pub const CRYPT_DECRYPT_MESSAGE_PARA = extern struct {
     rghCertStore: ?*?HCERTSTORE,
 };
 
-pub const CRYPT_DEFAULT_CONTEXT_FLAGS = packed struct(u32) {
+pub const CRYPT_DEFAULT_CONTEXT_FLAGS = bitpack struct(u32) {
     AUTO_RELEASE_FLAG: u1 = 0,
     PROCESS_FLAG: u1 = 0,
     _2: u1 = 0,
@@ -5614,7 +5614,7 @@ pub const CRYPT_ECC_PRIVATE_KEY_INFO = extern struct {
     PublicKey: CRYPT_BIT_BLOB,
 };
 
-pub const CRYPT_ENCODE_OBJECT_FLAGS = packed struct(u32) {
+pub const CRYPT_ENCODE_OBJECT_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5699,7 +5699,7 @@ pub const CRYPT_GET_TIME_VALID_OBJECT_EXTRA_INFO = extern struct {
     pDeltaCrlIndicator: ?*CRYPT_INTEGER_BLOB,
 };
 
-pub const CRYPT_GET_URL_FLAGS = packed struct(u32) {
+pub const CRYPT_GET_URL_FLAGS = bitpack struct(u32) {
     PROPERTY: u1 = 0,
     EXTENSION: u1 = 0,
     UNAUTH_ATTRIBUTE: u1 = 0,
@@ -5756,7 +5756,7 @@ pub const CRYPT_IMAGE_REF = extern struct {
     dwFlags: CRYPT_IMAGE_REF_FLAGS,
 };
 
-pub const CRYPT_IMAGE_REF_FLAGS = packed struct(u32) {
+pub const CRYPT_IMAGE_REF_FLAGS = bitpack struct(u32) {
     MIN_DEPENDENCIES: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5799,7 +5799,7 @@ pub const CRYPT_IMAGE_REG = extern struct {
     rgpInterfaces: ?*?*CRYPT_INTERFACE_REG,
 };
 
-pub const CRYPT_IMPORT_PUBLIC_KEY_FLAGS = packed struct(u32) {
+pub const CRYPT_IMPORT_PUBLIC_KEY_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5848,7 +5848,7 @@ pub const CRYPT_INTERFACE_REG = extern struct {
     rgpszFunctions: ?*?[*:0]u16,
 };
 
-pub const CRYPT_KEY_FLAGS = packed struct(u32) {
+pub const CRYPT_KEY_FLAGS = bitpack struct(u32) {
     CRYPT_EXPORTABLE: u1 = 0,
     CRYPT_USER_PROTECTED: u1 = 0,
     CRYPT_CREATE_SALT: u1 = 0,
@@ -6700,7 +6700,7 @@ pub const CRYPT_XML_TRANSFORM_CHAIN_CONFIG = extern struct {
     rgpTransformInfo: ?*?*CRYPT_XML_TRANSFORM_INFO,
 };
 
-pub const CRYPT_XML_TRANSFORM_FLAGS = packed struct(u32) {
+pub const CRYPT_XML_TRANSFORM_FLAGS = bitpack struct(u32) {
     ON_STREAM: u1 = 0,
     ON_NODESET: u1 = 0,
     _2: u1 = 0,
@@ -6814,61 +6814,61 @@ pub const CRYPTPROTECT_PROMPTSTRUCT = extern struct {
     szPrompt: ?[*:0]const u16,
 };
 
-pub const CryptXmlDllCloseDigest = *const fn(
+pub const CryptXmlDllCloseDigest = *const fn (
     hDigest: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllCreateDigest = *const fn(
+pub const CryptXmlDllCreateDigest = *const fn (
     pDigestMethod: ?*const CRYPT_XML_ALGORITHM,
     pcbSize: ?*u32,
     phDigest: ?*?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllCreateKey = *const fn(
+pub const CryptXmlDllCreateKey = *const fn (
     pEncoded: ?*const CRYPT_XML_BLOB,
     phKey: ?*BCRYPT_KEY_HANDLE,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllDigestData = *const fn(
+pub const CryptXmlDllDigestData = *const fn (
     hDigest: ?*anyopaque,
     /// parameter "cbData" is the size in bytes
     pbData: ?*const u8,
     cbData: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllEncodeAlgorithm = *const fn(
+pub const CryptXmlDllEncodeAlgorithm = *const fn (
     pAlgInfo: ?*const CRYPT_XML_ALGORITHM_INFO,
     dwCharset: CRYPT_XML_CHARSET,
     pvCallbackState: ?*anyopaque,
     pfnWrite: ?PFN_CRYPT_XML_WRITE_CALLBACK,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllEncodeKeyValue = *const fn(
+pub const CryptXmlDllEncodeKeyValue = *const fn (
     hKey: NCRYPT_KEY_HANDLE,
     dwCharset: CRYPT_XML_CHARSET,
     pvCallbackState: ?*anyopaque,
     pfnWrite: ?PFN_CRYPT_XML_WRITE_CALLBACK,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllFinalizeDigest = *const fn(
+pub const CryptXmlDllFinalizeDigest = *const fn (
     hDigest: ?*anyopaque,
     /// parameter "cbDigest" is the size in bytes
     pbDigest: ?*u8,
     cbDigest: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllGetAlgorithmInfo = *const fn(
+pub const CryptXmlDllGetAlgorithmInfo = *const fn (
     pXmlAlgorithm: ?*const CRYPT_XML_ALGORITHM,
     ppAlgInfo: ?*?*CRYPT_XML_ALGORITHM_INFO,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllGetInterface = *const fn(
+pub const CryptXmlDllGetInterface = *const fn (
     dwFlags: u32,
     pMethod: ?*const CRYPT_XML_ALGORITHM_INFO,
     pInterface: ?*CRYPT_XML_CRYPTOGRAPHIC_INTERFACE,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllSignData = *const fn(
+pub const CryptXmlDllSignData = *const fn (
     pSignatureMethod: ?*const CRYPT_XML_ALGORITHM,
     hCryptProvOrNCryptKey: HCRYPTPROV_OR_NCRYPT_KEY_HANDLE,
     dwKeySpec: u32,
@@ -6881,7 +6881,7 @@ pub const CryptXmlDllSignData = *const fn(
     pcbResult: ?*u32,
 ) callconv(.winapi) HRESULT;
 
-pub const CryptXmlDllVerifySignature = *const fn(
+pub const CryptXmlDllVerifySignature = *const fn (
     pSignatureMethod: ?*const CRYPT_XML_ALGORITHM,
     hKey: BCRYPT_KEY_HANDLE,
     /// parameter "cbInput" is the size in bytes
@@ -7055,7 +7055,7 @@ pub const DSA_HASH_ALGORITHM_SHA512 = HASHALGORITHM_ENUM.@"512";
 
 // TODO: this type has a FreeFunc 'CertFreeCertificateChainEngine', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HCERTCHAINENGINE = *opaque{};
+pub const HCERTCHAINENGINE = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const HCERTSTORE = *anyopaque;
@@ -7065,7 +7065,7 @@ pub const HCERTSTOREPROV = *anyopaque;
 
 // TODO: this type has a FreeFunc 'CryptCloseAsyncHandle', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HCRYPTASYNC = *opaque{};
+pub const HCRYPTASYNC = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const HCRYPTPROV_LEGACY = usize;
@@ -7105,27 +7105,27 @@ pub const ICertificateEnrollmentPolicyServerSetup = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ErrorString: *const fn(
+        get_ErrorString: *const fn (
             self: *const ICertificateEnrollmentPolicyServerSetup,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        InitializeInstallDefaults: *const fn(
+        InitializeInstallDefaults: *const fn (
             self: *const ICertificateEnrollmentPolicyServerSetup,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
-            self: *const ICertificateEnrollmentPolicyServerSetup,
-            propertyId: CEPSetupProperty,
-            pPropertyValue: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const ICertificateEnrollmentPolicyServerSetup,
             propertyId: CEPSetupProperty,
             pPropertyValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        Install: *const fn(
+        SetProperty: *const fn (
+            self: *const ICertificateEnrollmentPolicyServerSetup,
+            propertyId: CEPSetupProperty,
+            pPropertyValue: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        Install: *const fn (
             self: *const ICertificateEnrollmentPolicyServerSetup,
         ) callconv(.winapi) HRESULT,
-        UnInstall: *const fn(
+        UnInstall: *const fn (
             self: *const ICertificateEnrollmentPolicyServerSetup,
             pAuthKeyBasedRenewal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
@@ -7133,22 +7133,22 @@ pub const ICertificateEnrollmentPolicyServerSetup = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ErrorString(self: *const ICertificateEnrollmentPolicyServerSetup, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ErrorString(self: *const ICertificateEnrollmentPolicyServerSetup, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_ErrorString(self, pVal);
     }
-    pub fn InitializeInstallDefaults(self: *const ICertificateEnrollmentPolicyServerSetup) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeInstallDefaults(self: *const ICertificateEnrollmentPolicyServerSetup) HRESULT {
         return self.vtable.InitializeInstallDefaults(self);
     }
-    pub fn GetProperty(self: *const ICertificateEnrollmentPolicyServerSetup, propertyId: CEPSetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const ICertificateEnrollmentPolicyServerSetup, propertyId: CEPSetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, propertyId, pPropertyValue);
     }
-    pub fn SetProperty(self: *const ICertificateEnrollmentPolicyServerSetup, propertyId: CEPSetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const ICertificateEnrollmentPolicyServerSetup, propertyId: CEPSetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.SetProperty(self, propertyId, pPropertyValue);
     }
-    pub fn Install(self: *const ICertificateEnrollmentPolicyServerSetup) callconv(.@"inline") HRESULT {
+    pub inline fn Install(self: *const ICertificateEnrollmentPolicyServerSetup) HRESULT {
         return self.vtable.Install(self);
     }
-    pub fn UnInstall(self: *const ICertificateEnrollmentPolicyServerSetup, pAuthKeyBasedRenewal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn UnInstall(self: *const ICertificateEnrollmentPolicyServerSetup, pAuthKeyBasedRenewal: ?*VARIANT) HRESULT {
         return self.vtable.UnInstall(self, pAuthKeyBasedRenewal);
     }
 };
@@ -7160,32 +7160,32 @@ pub const ICertificateEnrollmentServerSetup = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ErrorString: *const fn(
+        get_ErrorString: *const fn (
             self: *const ICertificateEnrollmentServerSetup,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        InitializeInstallDefaults: *const fn(
+        InitializeInstallDefaults: *const fn (
             self: *const ICertificateEnrollmentServerSetup,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
-            self: *const ICertificateEnrollmentServerSetup,
-            propertyId: CESSetupProperty,
-            pPropertyValue: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const ICertificateEnrollmentServerSetup,
             propertyId: CESSetupProperty,
             pPropertyValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetApplicationPoolCredentials: *const fn(
+        SetProperty: *const fn (
+            self: *const ICertificateEnrollmentServerSetup,
+            propertyId: CESSetupProperty,
+            pPropertyValue: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        SetApplicationPoolCredentials: *const fn (
             self: *const ICertificateEnrollmentServerSetup,
             bstrUsername: ?BSTR,
             bstrPassword: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Install: *const fn(
+        Install: *const fn (
             self: *const ICertificateEnrollmentServerSetup,
         ) callconv(.winapi) HRESULT,
-        UnInstall: *const fn(
+        UnInstall: *const fn (
             self: *const ICertificateEnrollmentServerSetup,
             pCAConfig: ?*VARIANT,
             pAuthentication: ?*VARIANT,
@@ -7194,25 +7194,25 @@ pub const ICertificateEnrollmentServerSetup = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ErrorString(self: *const ICertificateEnrollmentServerSetup, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ErrorString(self: *const ICertificateEnrollmentServerSetup, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_ErrorString(self, pVal);
     }
-    pub fn InitializeInstallDefaults(self: *const ICertificateEnrollmentServerSetup) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeInstallDefaults(self: *const ICertificateEnrollmentServerSetup) HRESULT {
         return self.vtable.InitializeInstallDefaults(self);
     }
-    pub fn GetProperty(self: *const ICertificateEnrollmentServerSetup, propertyId: CESSetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const ICertificateEnrollmentServerSetup, propertyId: CESSetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, propertyId, pPropertyValue);
     }
-    pub fn SetProperty(self: *const ICertificateEnrollmentServerSetup, propertyId: CESSetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const ICertificateEnrollmentServerSetup, propertyId: CESSetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.SetProperty(self, propertyId, pPropertyValue);
     }
-    pub fn SetApplicationPoolCredentials(self: *const ICertificateEnrollmentServerSetup, bstrUsername: ?BSTR, bstrPassword: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetApplicationPoolCredentials(self: *const ICertificateEnrollmentServerSetup, bstrUsername: ?BSTR, bstrPassword: ?BSTR) HRESULT {
         return self.vtable.SetApplicationPoolCredentials(self, bstrUsername, bstrPassword);
     }
-    pub fn Install(self: *const ICertificateEnrollmentServerSetup) callconv(.@"inline") HRESULT {
+    pub inline fn Install(self: *const ICertificateEnrollmentServerSetup) HRESULT {
         return self.vtable.Install(self);
     }
-    pub fn UnInstall(self: *const ICertificateEnrollmentServerSetup, pCAConfig: ?*VARIANT, pAuthentication: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn UnInstall(self: *const ICertificateEnrollmentServerSetup, pCAConfig: ?*VARIANT, pAuthentication: ?*VARIANT) HRESULT {
         return self.vtable.UnInstall(self, pCAConfig, pAuthentication);
     }
 };
@@ -7224,163 +7224,163 @@ pub const ICertSrvSetup = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CAErrorId: *const fn(
+        get_CAErrorId: *const fn (
             self: *const ICertSrvSetup,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CAErrorString: *const fn(
+        get_CAErrorString: *const fn (
             self: *const ICertSrvSetup,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        InitializeDefaults: *const fn(
+        InitializeDefaults: *const fn (
             self: *const ICertSrvSetup,
             bServer: VARIANT_BOOL,
             bClient: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetCASetupProperty: *const fn(
+        GetCASetupProperty: *const fn (
             self: *const ICertSrvSetup,
             propertyId: CASetupProperty,
             pPropertyValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetCASetupProperty: *const fn(
+        SetCASetupProperty: *const fn (
             self: *const ICertSrvSetup,
             propertyId: CASetupProperty,
             pPropertyValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        IsPropertyEditable: *const fn(
+        IsPropertyEditable: *const fn (
             self: *const ICertSrvSetup,
             propertyId: CASetupProperty,
             pbEditable: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetSupportedCATypes: *const fn(
+        GetSupportedCATypes: *const fn (
             self: *const ICertSrvSetup,
             pCATypes: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetProviderNameList: *const fn(
+        GetProviderNameList: *const fn (
             self: *const ICertSrvSetup,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetKeyLengthList: *const fn(
-            self: *const ICertSrvSetup,
-            bstrProviderName: ?BSTR,
-            pVal: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        GetHashAlgorithmList: *const fn(
+        GetKeyLengthList: *const fn (
             self: *const ICertSrvSetup,
             bstrProviderName: ?BSTR,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetPrivateKeyContainerList: *const fn(
+        GetHashAlgorithmList: *const fn (
             self: *const ICertSrvSetup,
             bstrProviderName: ?BSTR,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetExistingCACertificates: *const fn(
+        GetPrivateKeyContainerList: *const fn (
+            self: *const ICertSrvSetup,
+            bstrProviderName: ?BSTR,
+            pVal: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        GetExistingCACertificates: *const fn (
             self: *const ICertSrvSetup,
             ppVal: ?*?*ICertSrvSetupKeyInformationCollection,
         ) callconv(.winapi) HRESULT,
-        CAImportPFX: *const fn(
+        CAImportPFX: *const fn (
             self: *const ICertSrvSetup,
             bstrFileName: ?BSTR,
             bstrPasswd: ?BSTR,
             bOverwriteExistingKey: VARIANT_BOOL,
             ppVal: ?*?*ICertSrvSetupKeyInformation,
         ) callconv(.winapi) HRESULT,
-        SetCADistinguishedName: *const fn(
+        SetCADistinguishedName: *const fn (
             self: *const ICertSrvSetup,
             bstrCADN: ?BSTR,
             bIgnoreUnicode: VARIANT_BOOL,
             bOverwriteExistingKey: VARIANT_BOOL,
             bOverwriteExistingCAInDS: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        SetDatabaseInformation: *const fn(
+        SetDatabaseInformation: *const fn (
             self: *const ICertSrvSetup,
             bstrDBDirectory: ?BSTR,
             bstrLogDirectory: ?BSTR,
             bstrSharedFolder: ?BSTR,
             bForceOverwrite: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        SetParentCAInformation: *const fn(
+        SetParentCAInformation: *const fn (
             self: *const ICertSrvSetup,
             bstrCAConfiguration: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetWebCAInformation: *const fn(
+        SetWebCAInformation: *const fn (
             self: *const ICertSrvSetup,
             bstrCAConfiguration: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Install: *const fn(
+        Install: *const fn (
             self: *const ICertSrvSetup,
         ) callconv(.winapi) HRESULT,
-        PreUnInstall: *const fn(
+        PreUnInstall: *const fn (
             self: *const ICertSrvSetup,
             bClientOnly: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        PostUnInstall: *const fn(
+        PostUnInstall: *const fn (
             self: *const ICertSrvSetup,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_CAErrorId(self: *const ICertSrvSetup, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_CAErrorId(self: *const ICertSrvSetup, pVal: ?*i32) HRESULT {
         return self.vtable.get_CAErrorId(self, pVal);
     }
-    pub fn get_CAErrorString(self: *const ICertSrvSetup, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_CAErrorString(self: *const ICertSrvSetup, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_CAErrorString(self, pVal);
     }
-    pub fn InitializeDefaults(self: *const ICertSrvSetup, bServer: VARIANT_BOOL, bClient: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeDefaults(self: *const ICertSrvSetup, bServer: VARIANT_BOOL, bClient: VARIANT_BOOL) HRESULT {
         return self.vtable.InitializeDefaults(self, bServer, bClient);
     }
-    pub fn GetCASetupProperty(self: *const ICertSrvSetup, propertyId: CASetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetCASetupProperty(self: *const ICertSrvSetup, propertyId: CASetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.GetCASetupProperty(self, propertyId, pPropertyValue);
     }
-    pub fn SetCASetupProperty(self: *const ICertSrvSetup, propertyId: CASetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetCASetupProperty(self: *const ICertSrvSetup, propertyId: CASetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.SetCASetupProperty(self, propertyId, pPropertyValue);
     }
-    pub fn IsPropertyEditable(self: *const ICertSrvSetup, propertyId: CASetupProperty, pbEditable: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsPropertyEditable(self: *const ICertSrvSetup, propertyId: CASetupProperty, pbEditable: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsPropertyEditable(self, propertyId, pbEditable);
     }
-    pub fn GetSupportedCATypes(self: *const ICertSrvSetup, pCATypes: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetSupportedCATypes(self: *const ICertSrvSetup, pCATypes: ?*VARIANT) HRESULT {
         return self.vtable.GetSupportedCATypes(self, pCATypes);
     }
-    pub fn GetProviderNameList(self: *const ICertSrvSetup, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProviderNameList(self: *const ICertSrvSetup, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetProviderNameList(self, pVal);
     }
-    pub fn GetKeyLengthList(self: *const ICertSrvSetup, bstrProviderName: ?BSTR, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetKeyLengthList(self: *const ICertSrvSetup, bstrProviderName: ?BSTR, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetKeyLengthList(self, bstrProviderName, pVal);
     }
-    pub fn GetHashAlgorithmList(self: *const ICertSrvSetup, bstrProviderName: ?BSTR, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetHashAlgorithmList(self: *const ICertSrvSetup, bstrProviderName: ?BSTR, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetHashAlgorithmList(self, bstrProviderName, pVal);
     }
-    pub fn GetPrivateKeyContainerList(self: *const ICertSrvSetup, bstrProviderName: ?BSTR, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrivateKeyContainerList(self: *const ICertSrvSetup, bstrProviderName: ?BSTR, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetPrivateKeyContainerList(self, bstrProviderName, pVal);
     }
-    pub fn GetExistingCACertificates(self: *const ICertSrvSetup, ppVal: ?*?*ICertSrvSetupKeyInformationCollection) callconv(.@"inline") HRESULT {
+    pub inline fn GetExistingCACertificates(self: *const ICertSrvSetup, ppVal: ?*?*ICertSrvSetupKeyInformationCollection) HRESULT {
         return self.vtable.GetExistingCACertificates(self, ppVal);
     }
-    pub fn CAImportPFX(self: *const ICertSrvSetup, bstrFileName: ?BSTR, bstrPasswd: ?BSTR, bOverwriteExistingKey: VARIANT_BOOL, ppVal: ?*?*ICertSrvSetupKeyInformation) callconv(.@"inline") HRESULT {
+    pub inline fn CAImportPFX(self: *const ICertSrvSetup, bstrFileName: ?BSTR, bstrPasswd: ?BSTR, bOverwriteExistingKey: VARIANT_BOOL, ppVal: ?*?*ICertSrvSetupKeyInformation) HRESULT {
         return self.vtable.CAImportPFX(self, bstrFileName, bstrPasswd, bOverwriteExistingKey, ppVal);
     }
-    pub fn SetCADistinguishedName(self: *const ICertSrvSetup, bstrCADN: ?BSTR, bIgnoreUnicode: VARIANT_BOOL, bOverwriteExistingKey: VARIANT_BOOL, bOverwriteExistingCAInDS: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetCADistinguishedName(self: *const ICertSrvSetup, bstrCADN: ?BSTR, bIgnoreUnicode: VARIANT_BOOL, bOverwriteExistingKey: VARIANT_BOOL, bOverwriteExistingCAInDS: VARIANT_BOOL) HRESULT {
         return self.vtable.SetCADistinguishedName(self, bstrCADN, bIgnoreUnicode, bOverwriteExistingKey, bOverwriteExistingCAInDS);
     }
-    pub fn SetDatabaseInformation(self: *const ICertSrvSetup, bstrDBDirectory: ?BSTR, bstrLogDirectory: ?BSTR, bstrSharedFolder: ?BSTR, bForceOverwrite: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetDatabaseInformation(self: *const ICertSrvSetup, bstrDBDirectory: ?BSTR, bstrLogDirectory: ?BSTR, bstrSharedFolder: ?BSTR, bForceOverwrite: VARIANT_BOOL) HRESULT {
         return self.vtable.SetDatabaseInformation(self, bstrDBDirectory, bstrLogDirectory, bstrSharedFolder, bForceOverwrite);
     }
-    pub fn SetParentCAInformation(self: *const ICertSrvSetup, bstrCAConfiguration: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetParentCAInformation(self: *const ICertSrvSetup, bstrCAConfiguration: ?BSTR) HRESULT {
         return self.vtable.SetParentCAInformation(self, bstrCAConfiguration);
     }
-    pub fn SetWebCAInformation(self: *const ICertSrvSetup, bstrCAConfiguration: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetWebCAInformation(self: *const ICertSrvSetup, bstrCAConfiguration: ?BSTR) HRESULT {
         return self.vtable.SetWebCAInformation(self, bstrCAConfiguration);
     }
-    pub fn Install(self: *const ICertSrvSetup) callconv(.@"inline") HRESULT {
+    pub inline fn Install(self: *const ICertSrvSetup) HRESULT {
         return self.vtable.Install(self);
     }
-    pub fn PreUnInstall(self: *const ICertSrvSetup, bClientOnly: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn PreUnInstall(self: *const ICertSrvSetup, bClientOnly: VARIANT_BOOL) HRESULT {
         return self.vtable.PreUnInstall(self, bClientOnly);
     }
-    pub fn PostUnInstall(self: *const ICertSrvSetup) callconv(.@"inline") HRESULT {
+    pub inline fn PostUnInstall(self: *const ICertSrvSetup) HRESULT {
         return self.vtable.PostUnInstall(self);
     }
 };
@@ -7392,62 +7392,62 @@ pub const ICertSrvSetupKeyInformation = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProviderName: *const fn(
+        get_ProviderName: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ProviderName: *const fn(
+        put_ProviderName: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             bstrVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Length: *const fn(
+        get_Length: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Length: *const fn(
+        put_Length: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             lVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Existing: *const fn(
+        get_Existing: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             pVal: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Existing: *const fn(
+        put_Existing: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             bVal: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ContainerName: *const fn(
+        get_ContainerName: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ContainerName: *const fn(
+        put_ContainerName: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             bstrVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_HashAlgorithm: *const fn(
+        get_HashAlgorithm: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_HashAlgorithm: *const fn(
+        put_HashAlgorithm: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             bstrVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExistingCACertificate: *const fn(
+        get_ExistingCACertificate: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ExistingCACertificate: *const fn(
+        put_ExistingCACertificate: *const fn (
             self: *const ICertSrvSetupKeyInformation,
             varVal: VARIANT,
         ) callconv(.winapi) HRESULT,
@@ -7455,40 +7455,40 @@ pub const ICertSrvSetupKeyInformation = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ProviderName(self: *const ICertSrvSetupKeyInformation, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProviderName(self: *const ICertSrvSetupKeyInformation, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_ProviderName(self, pVal);
     }
-    pub fn put_ProviderName(self: *const ICertSrvSetupKeyInformation, bstrVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ProviderName(self: *const ICertSrvSetupKeyInformation, bstrVal: ?BSTR) HRESULT {
         return self.vtable.put_ProviderName(self, bstrVal);
     }
-    pub fn get_Length(self: *const ICertSrvSetupKeyInformation, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Length(self: *const ICertSrvSetupKeyInformation, pVal: ?*i32) HRESULT {
         return self.vtable.get_Length(self, pVal);
     }
-    pub fn put_Length(self: *const ICertSrvSetupKeyInformation, lVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Length(self: *const ICertSrvSetupKeyInformation, lVal: i32) HRESULT {
         return self.vtable.put_Length(self, lVal);
     }
-    pub fn get_Existing(self: *const ICertSrvSetupKeyInformation, pVal: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Existing(self: *const ICertSrvSetupKeyInformation, pVal: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Existing(self, pVal);
     }
-    pub fn put_Existing(self: *const ICertSrvSetupKeyInformation, bVal: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Existing(self: *const ICertSrvSetupKeyInformation, bVal: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Existing(self, bVal);
     }
-    pub fn get_ContainerName(self: *const ICertSrvSetupKeyInformation, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ContainerName(self: *const ICertSrvSetupKeyInformation, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_ContainerName(self, pVal);
     }
-    pub fn put_ContainerName(self: *const ICertSrvSetupKeyInformation, bstrVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_ContainerName(self: *const ICertSrvSetupKeyInformation, bstrVal: ?BSTR) HRESULT {
         return self.vtable.put_ContainerName(self, bstrVal);
     }
-    pub fn get_HashAlgorithm(self: *const ICertSrvSetupKeyInformation, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_HashAlgorithm(self: *const ICertSrvSetupKeyInformation, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_HashAlgorithm(self, pVal);
     }
-    pub fn put_HashAlgorithm(self: *const ICertSrvSetupKeyInformation, bstrVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_HashAlgorithm(self: *const ICertSrvSetupKeyInformation, bstrVal: ?BSTR) HRESULT {
         return self.vtable.put_HashAlgorithm(self, bstrVal);
     }
-    pub fn get_ExistingCACertificate(self: *const ICertSrvSetupKeyInformation, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExistingCACertificate(self: *const ICertSrvSetupKeyInformation, pVal: ?*VARIANT) HRESULT {
         return self.vtable.get_ExistingCACertificate(self, pVal);
     }
-    pub fn put_ExistingCACertificate(self: *const ICertSrvSetupKeyInformation, varVal: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_ExistingCACertificate(self: *const ICertSrvSetupKeyInformation, varVal: VARIANT) HRESULT {
         return self.vtable.put_ExistingCACertificate(self, varVal);
     }
 };
@@ -7500,21 +7500,21 @@ pub const ICertSrvSetupKeyInformationCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ICertSrvSetupKeyInformationCollection,
             ppVal: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const ICertSrvSetupKeyInformationCollection,
             Index: i32,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ICertSrvSetupKeyInformationCollection,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ICertSrvSetupKeyInformationCollection,
             pIKeyInformation: ?*ICertSrvSetupKeyInformation,
         ) callconv(.winapi) HRESULT,
@@ -7522,16 +7522,16 @@ pub const ICertSrvSetupKeyInformationCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ICertSrvSetupKeyInformationCollection, ppVal: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ICertSrvSetupKeyInformationCollection, ppVal: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppVal);
     }
-    pub fn get_Item(self: *const ICertSrvSetupKeyInformationCollection, Index: i32, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const ICertSrvSetupKeyInformationCollection, Index: i32, pVal: ?*VARIANT) HRESULT {
         return self.vtable.get_Item(self, Index, pVal);
     }
-    pub fn get_Count(self: *const ICertSrvSetupKeyInformationCollection, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ICertSrvSetupKeyInformationCollection, pVal: ?*i32) HRESULT {
         return self.vtable.get_Count(self, pVal);
     }
-    pub fn Add(self: *const ICertSrvSetupKeyInformationCollection, pIKeyInformation: ?*ICertSrvSetupKeyInformation) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ICertSrvSetupKeyInformationCollection, pIKeyInformation: ?*ICertSrvSetupKeyInformation) HRESULT {
         return self.vtable.Add(self, pIKeyInformation);
     }
 };
@@ -7543,95 +7543,95 @@ pub const IMSCEPSetup = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MSCEPErrorId: *const fn(
+        get_MSCEPErrorId: *const fn (
             self: *const IMSCEPSetup,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MSCEPErrorString: *const fn(
+        get_MSCEPErrorString: *const fn (
             self: *const IMSCEPSetup,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        InitializeDefaults: *const fn(
+        InitializeDefaults: *const fn (
             self: *const IMSCEPSetup,
         ) callconv(.winapi) HRESULT,
-        GetMSCEPSetupProperty: *const fn(
+        GetMSCEPSetupProperty: *const fn (
             self: *const IMSCEPSetup,
             propertyId: MSCEPSetupProperty,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetMSCEPSetupProperty: *const fn(
+        SetMSCEPSetupProperty: *const fn (
             self: *const IMSCEPSetup,
             propertyId: MSCEPSetupProperty,
             pPropertyValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetAccountInformation: *const fn(
+        SetAccountInformation: *const fn (
             self: *const IMSCEPSetup,
             bstrUserName: ?BSTR,
             bstrPassword: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        IsMSCEPStoreEmpty: *const fn(
+        IsMSCEPStoreEmpty: *const fn (
             self: *const IMSCEPSetup,
             pbEmpty: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetProviderNameList: *const fn(
+        GetProviderNameList: *const fn (
             self: *const IMSCEPSetup,
             bExchange: VARIANT_BOOL,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetKeyLengthList: *const fn(
+        GetKeyLengthList: *const fn (
             self: *const IMSCEPSetup,
             bExchange: VARIANT_BOOL,
             bstrProviderName: ?BSTR,
             pVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        Install: *const fn(
+        Install: *const fn (
             self: *const IMSCEPSetup,
         ) callconv(.winapi) HRESULT,
-        PreUnInstall: *const fn(
+        PreUnInstall: *const fn (
             self: *const IMSCEPSetup,
         ) callconv(.winapi) HRESULT,
-        PostUnInstall: *const fn(
+        PostUnInstall: *const fn (
             self: *const IMSCEPSetup,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_MSCEPErrorId(self: *const IMSCEPSetup, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MSCEPErrorId(self: *const IMSCEPSetup, pVal: ?*i32) HRESULT {
         return self.vtable.get_MSCEPErrorId(self, pVal);
     }
-    pub fn get_MSCEPErrorString(self: *const IMSCEPSetup, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_MSCEPErrorString(self: *const IMSCEPSetup, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_MSCEPErrorString(self, pVal);
     }
-    pub fn InitializeDefaults(self: *const IMSCEPSetup) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeDefaults(self: *const IMSCEPSetup) HRESULT {
         return self.vtable.InitializeDefaults(self);
     }
-    pub fn GetMSCEPSetupProperty(self: *const IMSCEPSetup, propertyId: MSCEPSetupProperty, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetMSCEPSetupProperty(self: *const IMSCEPSetup, propertyId: MSCEPSetupProperty, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetMSCEPSetupProperty(self, propertyId, pVal);
     }
-    pub fn SetMSCEPSetupProperty(self: *const IMSCEPSetup, propertyId: MSCEPSetupProperty, pPropertyValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetMSCEPSetupProperty(self: *const IMSCEPSetup, propertyId: MSCEPSetupProperty, pPropertyValue: ?*VARIANT) HRESULT {
         return self.vtable.SetMSCEPSetupProperty(self, propertyId, pPropertyValue);
     }
-    pub fn SetAccountInformation(self: *const IMSCEPSetup, bstrUserName: ?BSTR, bstrPassword: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetAccountInformation(self: *const IMSCEPSetup, bstrUserName: ?BSTR, bstrPassword: ?BSTR) HRESULT {
         return self.vtable.SetAccountInformation(self, bstrUserName, bstrPassword);
     }
-    pub fn IsMSCEPStoreEmpty(self: *const IMSCEPSetup, pbEmpty: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsMSCEPStoreEmpty(self: *const IMSCEPSetup, pbEmpty: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsMSCEPStoreEmpty(self, pbEmpty);
     }
-    pub fn GetProviderNameList(self: *const IMSCEPSetup, bExchange: VARIANT_BOOL, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProviderNameList(self: *const IMSCEPSetup, bExchange: VARIANT_BOOL, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetProviderNameList(self, bExchange, pVal);
     }
-    pub fn GetKeyLengthList(self: *const IMSCEPSetup, bExchange: VARIANT_BOOL, bstrProviderName: ?BSTR, pVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetKeyLengthList(self: *const IMSCEPSetup, bExchange: VARIANT_BOOL, bstrProviderName: ?BSTR, pVal: ?*VARIANT) HRESULT {
         return self.vtable.GetKeyLengthList(self, bExchange, bstrProviderName, pVal);
     }
-    pub fn Install(self: *const IMSCEPSetup) callconv(.@"inline") HRESULT {
+    pub inline fn Install(self: *const IMSCEPSetup) HRESULT {
         return self.vtable.Install(self);
     }
-    pub fn PreUnInstall(self: *const IMSCEPSetup) callconv(.@"inline") HRESULT {
+    pub inline fn PreUnInstall(self: *const IMSCEPSetup) HRESULT {
         return self.vtable.PreUnInstall(self);
     }
-    pub fn PostUnInstall(self: *const IMSCEPSetup) callconv(.@"inline") HRESULT {
+    pub inline fn PostUnInstall(self: *const IMSCEPSetup) HRESULT {
         return self.vtable.PostUnInstall(self);
     }
 };
@@ -7742,7 +7742,7 @@ pub const NCRYPT_EXPORTED_ISOLATED_KEY_HEADER = extern struct {
     cbIsolatedKey: u32,
 };
 
-pub const NCRYPT_FLAGS = packed struct(u32) {
+pub const NCRYPT_FLAGS = bitpack struct(u32) {
     BCRYPT_PAD_NONE: u1 = 0,
     BCRYPT_PAD_PKCS1: u1 = 0,
     BCRYPT_PAD_OAEP: u1 = 0,
@@ -7844,7 +7844,7 @@ pub const NCRYPT_KEY_BLOB_HEADER = extern struct {
 //      in Zig so for now I'm just defining it as an alias
 pub const NCRYPT_KEY_HANDLE = NCRYPT_HANDLE;
 
-pub const NCRYPT_OPERATION = packed struct(u32) {
+pub const NCRYPT_OPERATION = bitpack struct(u32) {
     CIPHER_OPERATION: u1 = 0,
     HASH_OPERATION: u1 = 0,
     ASYMMETRIC_ENCRYPTION_OPERATION: u1 = 0,
@@ -8091,7 +8091,7 @@ pub const PaddingMode = enum(i32) {
 };
 // NOTE: not creating aliases because this enum is 'Scoped'
 
-pub const PCRYPT_DECRYPT_PRIVATE_KEY_FUNC = *const fn(
+pub const PCRYPT_DECRYPT_PRIVATE_KEY_FUNC = *const fn (
     Algorithm: CRYPT_ALGORITHM_IDENTIFIER,
     EncryptedPrivateKey: CRYPT_INTEGER_BLOB,
     /// parameter "pcbClearTextKey" is the size in bytes
@@ -8100,7 +8100,7 @@ pub const PCRYPT_DECRYPT_PRIVATE_KEY_FUNC = *const fn(
     pVoidDecryptFunc: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC = *const fn(
+pub const PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC = *const fn (
     pAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
     pClearTextPrivateKey: ?*CRYPT_INTEGER_BLOB,
     /// parameter "pcbEncryptedKey" is the size in bytes
@@ -8109,29 +8109,29 @@ pub const PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC = *const fn(
     pVoidEncryptFunc: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PCRYPT_RESOLVE_HCRYPTPROV_FUNC = *const fn(
+pub const PCRYPT_RESOLVE_HCRYPTPROV_FUNC = *const fn (
     pPrivateKeyInfo: ?*CRYPT_PRIVATE_KEY_INFO,
     phCryptProv: ?*usize,
     pVoidResolveFunc: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CANCEL_ASYNC_RETRIEVAL_FUNC = *const fn(
+pub const PFN_CANCEL_ASYNC_RETRIEVAL_FUNC = *const fn (
     hAsyncRetrieve: ?HCRYPTASYNC,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK = *const fn(
+pub const PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK = *const fn (
     pCert: ?*const CERT_CONTEXT,
     pvFindArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_CREATE_CONTEXT_SORT_FUNC = *const fn(
+pub const PFN_CERT_CREATE_CONTEXT_SORT_FUNC = *const fn (
     cbTotalEncoded: u32,
     cbRemainEncoded: u32,
     cEntry: u32,
     pvSort: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_DLL_OPEN_STORE_PROV_FUNC = *const fn(
+pub const PFN_CERT_DLL_OPEN_STORE_PROV_FUNC = *const fn (
     lpszStoreProvider: ?[*:0]const u8,
     dwEncodingType: CERT_QUERY_ENCODING_TYPE,
     hCryptProv: HCRYPTPROV_LEGACY,
@@ -8141,7 +8141,7 @@ pub const PFN_CERT_DLL_OPEN_STORE_PROV_FUNC = *const fn(
     pStoreProvInfo: ?*CERT_STORE_PROV_INFO,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_ENUM_PHYSICAL_STORE = *const fn(
+pub const PFN_CERT_ENUM_PHYSICAL_STORE = *const fn (
     pvSystemStore: ?*const anyopaque,
     dwFlags: u32,
     pwszStoreName: ?[*:0]const u16,
@@ -8150,7 +8150,7 @@ pub const PFN_CERT_ENUM_PHYSICAL_STORE = *const fn(
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_ENUM_SYSTEM_STORE = *const fn(
+pub const PFN_CERT_ENUM_SYSTEM_STORE = *const fn (
     pvSystemStore: ?*const anyopaque,
     dwFlags: CERT_SYSTEM_STORE_FLAGS,
     pStoreInfo: ?*CERT_SYSTEM_STORE_INFO,
@@ -8158,14 +8158,14 @@ pub const PFN_CERT_ENUM_SYSTEM_STORE = *const fn(
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_ENUM_SYSTEM_STORE_LOCATION = *const fn(
+pub const PFN_CERT_ENUM_SYSTEM_STORE_LOCATION = *const fn (
     pwszStoreLocation: ?[*:0]const u16,
     dwFlags: u32,
     pvReserved: ?*anyopaque,
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_IS_WEAK_HASH = *const fn(
+pub const PFN_CERT_IS_WEAK_HASH = *const fn (
     dwHashUseType: u32,
     pwszCNGHashAlgid: ?[*:0]const u16,
     dwChainFlags: u32,
@@ -8174,7 +8174,7 @@ pub const PFN_CERT_IS_WEAK_HASH = *const fn(
     pwszFileName: ?[*:0]const u16,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK = *const fn(
+pub const PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK = *const fn (
     pChainContext: ?*CERT_CHAIN_CONTEXT,
     pServerOcspResponseContext: ?*CERT_SERVER_OCSP_RESPONSE_CONTEXT,
     pNewCrlContext: ?*CRL_CONTEXT,
@@ -8183,37 +8183,37 @@ pub const PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK = *const fn(
     dwWriteOcspFileError: u32,
 ) callconv(.winapi) void;
 
-pub const PFN_CERT_STORE_PROV_CLOSE = *const fn(
+pub const PFN_CERT_STORE_PROV_CLOSE = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     dwFlags: u32,
 ) callconv(.winapi) void;
 
-pub const PFN_CERT_STORE_PROV_CONTROL = *const fn(
+pub const PFN_CERT_STORE_PROV_CONTROL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     dwFlags: u32,
     dwCtrlType: u32,
     pvCtrlPara: ?*const anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_DELETE_CERT = *const fn(
+pub const PFN_CERT_STORE_PROV_DELETE_CERT = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCertContext: ?*const CERT_CONTEXT,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_DELETE_CRL = *const fn(
+pub const PFN_CERT_STORE_PROV_DELETE_CRL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCrlContext: ?*CRL_CONTEXT,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_DELETE_CTL = *const fn(
+pub const PFN_CERT_STORE_PROV_DELETE_CTL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCtlContext: ?*CTL_CONTEXT,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_FIND_CERT = *const fn(
+pub const PFN_CERT_STORE_PROV_FIND_CERT = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pFindInfo: ?*CERT_STORE_PROV_FIND_INFO,
     pPrevCertContext: ?*const CERT_CONTEXT,
@@ -8222,7 +8222,7 @@ pub const PFN_CERT_STORE_PROV_FIND_CERT = *const fn(
     ppProvCertContext: ?*?*CERT_CONTEXT,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_FIND_CRL = *const fn(
+pub const PFN_CERT_STORE_PROV_FIND_CRL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pFindInfo: ?*CERT_STORE_PROV_FIND_INFO,
     pPrevCrlContext: ?*CRL_CONTEXT,
@@ -8231,7 +8231,7 @@ pub const PFN_CERT_STORE_PROV_FIND_CRL = *const fn(
     ppProvCrlContext: ?*?*CRL_CONTEXT,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_FIND_CTL = *const fn(
+pub const PFN_CERT_STORE_PROV_FIND_CTL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pFindInfo: ?*CERT_STORE_PROV_FIND_INFO,
     pPrevCtlContext: ?*CTL_CONTEXT,
@@ -8240,28 +8240,28 @@ pub const PFN_CERT_STORE_PROV_FIND_CTL = *const fn(
     ppProvCtlContext: ?*?*CTL_CONTEXT,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_FREE_FIND_CERT = *const fn(
+pub const PFN_CERT_STORE_PROV_FREE_FIND_CERT = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCertContext: ?*const CERT_CONTEXT,
     pvStoreProvFindInfo: ?*anyopaque,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_FREE_FIND_CRL = *const fn(
+pub const PFN_CERT_STORE_PROV_FREE_FIND_CRL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCrlContext: ?*CRL_CONTEXT,
     pvStoreProvFindInfo: ?*anyopaque,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_FREE_FIND_CTL = *const fn(
+pub const PFN_CERT_STORE_PROV_FREE_FIND_CTL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCtlContext: ?*CTL_CONTEXT,
     pvStoreProvFindInfo: ?*anyopaque,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_GET_CERT_PROPERTY = *const fn(
+pub const PFN_CERT_STORE_PROV_GET_CERT_PROPERTY = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCertContext: ?*const CERT_CONTEXT,
     dwPropId: u32,
@@ -8271,7 +8271,7 @@ pub const PFN_CERT_STORE_PROV_GET_CERT_PROPERTY = *const fn(
     pcbData: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_GET_CRL_PROPERTY = *const fn(
+pub const PFN_CERT_STORE_PROV_GET_CRL_PROPERTY = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCrlContext: ?*CRL_CONTEXT,
     dwPropId: u32,
@@ -8281,7 +8281,7 @@ pub const PFN_CERT_STORE_PROV_GET_CRL_PROPERTY = *const fn(
     pcbData: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_GET_CTL_PROPERTY = *const fn(
+pub const PFN_CERT_STORE_PROV_GET_CTL_PROPERTY = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCtlContext: ?*CTL_CONTEXT,
     dwPropId: u32,
@@ -8291,28 +8291,28 @@ pub const PFN_CERT_STORE_PROV_GET_CTL_PROPERTY = *const fn(
     pcbData: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_READ_CERT = *const fn(
+pub const PFN_CERT_STORE_PROV_READ_CERT = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pStoreCertContext: ?*const CERT_CONTEXT,
     dwFlags: u32,
     ppProvCertContext: ?*?*CERT_CONTEXT,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_READ_CRL = *const fn(
+pub const PFN_CERT_STORE_PROV_READ_CRL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pStoreCrlContext: ?*CRL_CONTEXT,
     dwFlags: u32,
     ppProvCrlContext: ?*?*CRL_CONTEXT,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_READ_CTL = *const fn(
+pub const PFN_CERT_STORE_PROV_READ_CTL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pStoreCtlContext: ?*CTL_CONTEXT,
     dwFlags: u32,
     ppProvCtlContext: ?*?*CTL_CONTEXT,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_SET_CERT_PROPERTY = *const fn(
+pub const PFN_CERT_STORE_PROV_SET_CERT_PROPERTY = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCertContext: ?*const CERT_CONTEXT,
     dwPropId: u32,
@@ -8320,7 +8320,7 @@ pub const PFN_CERT_STORE_PROV_SET_CERT_PROPERTY = *const fn(
     pvData: ?*const anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_SET_CRL_PROPERTY = *const fn(
+pub const PFN_CERT_STORE_PROV_SET_CRL_PROPERTY = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCrlContext: ?*CRL_CONTEXT,
     dwPropId: u32,
@@ -8328,7 +8328,7 @@ pub const PFN_CERT_STORE_PROV_SET_CRL_PROPERTY = *const fn(
     pvData: ?*const anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_SET_CTL_PROPERTY = *const fn(
+pub const PFN_CERT_STORE_PROV_SET_CTL_PROPERTY = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCtlContext: ?*CTL_CONTEXT,
     dwPropId: u32,
@@ -8336,49 +8336,49 @@ pub const PFN_CERT_STORE_PROV_SET_CTL_PROPERTY = *const fn(
     pvData: ?*const anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_WRITE_CERT = *const fn(
+pub const PFN_CERT_STORE_PROV_WRITE_CERT = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCertContext: ?*const CERT_CONTEXT,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_WRITE_CRL = *const fn(
+pub const PFN_CERT_STORE_PROV_WRITE_CRL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCrlContext: ?*CRL_CONTEXT,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CERT_STORE_PROV_WRITE_CTL = *const fn(
+pub const PFN_CERT_STORE_PROV_WRITE_CTL = *const fn (
     hStoreProv: ?HCERTSTOREPROV,
     pCtlContext: ?*CTL_CONTEXT,
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_ALLOC = *const fn(
+pub const PFN_CMSG_ALLOC = *const fn (
     cb: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY = *const fn(
+pub const PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY = *const fn (
     pCNGContentDecryptInfo: ?*CMSG_CNG_CONTENT_DECRYPT_INFO,
     dwFlags: u32,
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_CNG_IMPORT_KEY_AGREE = *const fn(
+pub const PFN_CMSG_CNG_IMPORT_KEY_AGREE = *const fn (
     pCNGContentDecryptInfo: ?*CMSG_CNG_CONTENT_DECRYPT_INFO,
     pKeyAgreeDecryptPara: ?*CMSG_CTRL_KEY_AGREE_DECRYPT_PARA,
     dwFlags: u32,
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_CNG_IMPORT_KEY_TRANS = *const fn(
+pub const PFN_CMSG_CNG_IMPORT_KEY_TRANS = *const fn (
     pCNGContentDecryptInfo: ?*CMSG_CNG_CONTENT_DECRYPT_INFO,
     pKeyTransDecryptPara: ?*CMSG_CTRL_KEY_TRANS_DECRYPT_PARA,
     dwFlags: u32,
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_EXPORT_ENCRYPT_KEY = *const fn(
+pub const PFN_CMSG_EXPORT_ENCRYPT_KEY = *const fn (
     hCryptProv: usize,
     hEncryptKey: usize,
     pPublicKeyInfo: ?*CERT_PUBLIC_KEY_INFO,
@@ -8387,7 +8387,7 @@ pub const PFN_CMSG_EXPORT_ENCRYPT_KEY = *const fn(
     pcbData: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_EXPORT_KEY_AGREE = *const fn(
+pub const PFN_CMSG_EXPORT_KEY_AGREE = *const fn (
     pContentEncryptInfo: ?*CMSG_CONTENT_ENCRYPT_INFO,
     pKeyAgreeEncodeInfo: ?*CMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO,
     pKeyAgreeEncryptInfo: ?*CMSG_KEY_AGREE_ENCRYPT_INFO,
@@ -8395,7 +8395,7 @@ pub const PFN_CMSG_EXPORT_KEY_AGREE = *const fn(
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_EXPORT_KEY_TRANS = *const fn(
+pub const PFN_CMSG_EXPORT_KEY_TRANS = *const fn (
     pContentEncryptInfo: ?*CMSG_CONTENT_ENCRYPT_INFO,
     pKeyTransEncodeInfo: ?*CMSG_KEY_TRANS_RECIPIENT_ENCODE_INFO,
     pKeyTransEncryptInfo: ?*CMSG_KEY_TRANS_ENCRYPT_INFO,
@@ -8403,7 +8403,7 @@ pub const PFN_CMSG_EXPORT_KEY_TRANS = *const fn(
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_EXPORT_MAIL_LIST = *const fn(
+pub const PFN_CMSG_EXPORT_MAIL_LIST = *const fn (
     pContentEncryptInfo: ?*CMSG_CONTENT_ENCRYPT_INFO,
     pMailListEncodeInfo: ?*CMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO,
     pMailListEncryptInfo: ?*CMSG_MAIL_LIST_ENCRYPT_INFO,
@@ -8411,17 +8411,17 @@ pub const PFN_CMSG_EXPORT_MAIL_LIST = *const fn(
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_FREE = *const fn(
+pub const PFN_CMSG_FREE = *const fn (
     pv: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY = *const fn(
+pub const PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY = *const fn (
     pContentEncryptInfo: ?*CMSG_CONTENT_ENCRYPT_INFO,
     dwFlags: u32,
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_GEN_ENCRYPT_KEY = *const fn(
+pub const PFN_CMSG_GEN_ENCRYPT_KEY = *const fn (
     phCryptProv: ?*usize,
     paiEncrypt: ?*CRYPT_ALGORITHM_IDENTIFIER,
     pvEncryptAuxInfo: ?*anyopaque,
@@ -8432,7 +8432,7 @@ pub const PFN_CMSG_GEN_ENCRYPT_KEY = *const fn(
     pcbEncryptParameters: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_IMPORT_ENCRYPT_KEY = *const fn(
+pub const PFN_CMSG_IMPORT_ENCRYPT_KEY = *const fn (
     hCryptProv: usize,
     dwKeySpec: u32,
     paiEncrypt: ?*CRYPT_ALGORITHM_IDENTIFIER,
@@ -8443,7 +8443,7 @@ pub const PFN_CMSG_IMPORT_ENCRYPT_KEY = *const fn(
     phEncryptKey: ?*usize,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_IMPORT_KEY_AGREE = *const fn(
+pub const PFN_CMSG_IMPORT_KEY_AGREE = *const fn (
     pContentEncryptionAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
     pKeyAgreeDecryptPara: ?*CMSG_CTRL_KEY_AGREE_DECRYPT_PARA,
     dwFlags: u32,
@@ -8451,7 +8451,7 @@ pub const PFN_CMSG_IMPORT_KEY_AGREE = *const fn(
     phContentEncryptKey: ?*usize,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_IMPORT_KEY_TRANS = *const fn(
+pub const PFN_CMSG_IMPORT_KEY_TRANS = *const fn (
     pContentEncryptionAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
     pKeyTransDecryptPara: ?*CMSG_CTRL_KEY_TRANS_DECRYPT_PARA,
     dwFlags: u32,
@@ -8459,7 +8459,7 @@ pub const PFN_CMSG_IMPORT_KEY_TRANS = *const fn(
     phContentEncryptKey: ?*usize,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_IMPORT_MAIL_LIST = *const fn(
+pub const PFN_CMSG_IMPORT_MAIL_LIST = *const fn (
     pContentEncryptionAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
     pMailListDecryptPara: ?*CMSG_CTRL_MAIL_LIST_DECRYPT_PARA,
     dwFlags: u32,
@@ -8467,7 +8467,7 @@ pub const PFN_CMSG_IMPORT_MAIL_LIST = *const fn(
     phContentEncryptKey: ?*usize,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CMSG_STREAM_OUTPUT = *const fn(
+pub const PFN_CMSG_STREAM_OUTPUT = *const fn (
     pvArg: ?*const anyopaque,
     /// parameter "cbData" is the size in bytes
     pbData: ?*u8,
@@ -8475,16 +8475,16 @@ pub const PFN_CMSG_STREAM_OUTPUT = *const fn(
     fFinal: BOOL,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_ALLOC = *const fn(
+pub const PFN_CRYPT_ALLOC = *const fn (
     cbSize: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFN_CRYPT_ASYNC_PARAM_FREE_FUNC = *const fn(
+pub const PFN_CRYPT_ASYNC_PARAM_FREE_FUNC = *const fn (
     pszParamOid: ?[*:0]u8,
     pvParam: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC = *const fn(
+pub const PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC = *const fn (
     pvCompletion: ?*anyopaque,
     dwCompletionCode: u32,
     pszUrl: ?[*:0]const u8,
@@ -8492,12 +8492,12 @@ pub const PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC = *const fn(
     pvObject: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_CANCEL_RETRIEVAL = *const fn(
+pub const PFN_CRYPT_CANCEL_RETRIEVAL = *const fn (
     dwFlags: u32,
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_ENUM_KEYID_PROP = *const fn(
+pub const PFN_CRYPT_ENUM_KEYID_PROP = *const fn (
     pKeyIdentifier: ?*const CRYPT_INTEGER_BLOB,
     dwFlags: u32,
     pvReserved: ?*anyopaque,
@@ -8508,7 +8508,7 @@ pub const PFN_CRYPT_ENUM_KEYID_PROP = *const fn(
     rgcbData: [*]u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_ENUM_OID_FUNC = *const fn(
+pub const PFN_CRYPT_ENUM_OID_FUNC = *const fn (
     dwEncodingType: u32,
     pszFuncName: ?[*:0]const u8,
     pszOID: ?[*:0]const u8,
@@ -8520,12 +8520,12 @@ pub const PFN_CRYPT_ENUM_OID_FUNC = *const fn(
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_ENUM_OID_INFO = *const fn(
+pub const PFN_CRYPT_ENUM_OID_INFO = *const fn (
     pInfo: ?*CRYPT_OID_INFO,
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC = *const fn(
+pub const PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC = *const fn (
     hNCryptKey: NCRYPT_KEY_HANDLE,
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pszPublicKeyObjId: ?[*:0]u8,
@@ -8536,7 +8536,7 @@ pub const PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC = *const fn(
     pcbInfo: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC = *const fn(
+pub const PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC = *const fn (
     hBCryptKey: BCRYPT_KEY_HANDLE,
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pszPublicKeyObjId: ?[*:0]u8,
@@ -8547,46 +8547,46 @@ pub const PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC = *const fn(
     pcbInfo: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC = *const fn(
+pub const PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC = *const fn (
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pSignatureAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
     ppvDecodedSignPara: ?*?*anyopaque,
     ppwszCNGHashAlgid: ?*?[*:0]u16,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_FREE = *const fn(
+pub const PFN_CRYPT_FREE = *const fn (
     pv: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_GET_SIGNER_CERTIFICATE = *const fn(
+pub const PFN_CRYPT_GET_SIGNER_CERTIFICATE = *const fn (
     pvGetArg: ?*anyopaque,
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pSignerId: ?*CERT_INFO,
     hMsgCertStore: ?HCERTSTORE,
 ) callconv(.winapi) ?*CERT_CONTEXT;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH = *const fn (
     pContext: ?*anyopaque,
     rgIdentifierOrNameList: [*]?*CRYPT_INTEGER_BLOB,
     dwIdentifierOrNameListCount: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE = *const fn (
     pPluginContext: ?*anyopaque,
     pbData: ?*u8,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER = *const fn (
     pPluginContext: ?*anyopaque,
     pIdentifier: ?*CRYPT_INTEGER_BLOB,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD = *const fn (
     pPluginContext: ?*anyopaque,
     pwszPassword: ?[*:0]const u16,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET = *const fn (
     pPluginContext: ?*anyopaque,
     pIdentifier: ?*CRYPT_INTEGER_BLOB,
     dwNameType: u32,
@@ -8597,7 +8597,7 @@ pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET = *const fn(
     ppIdentifier: ?*?*CRYPT_INTEGER_BLOB,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE = *const fn (
     pfnFlush: ?PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH,
     pContext: ?*anyopaque,
     pdwExpectedObjectCount: ?*u32,
@@ -8605,12 +8605,12 @@ pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE = *const fn(
     ppPluginContext: ?*?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE = *const fn(
+pub const PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE = *const fn (
     dwReason: CRYPT_OBJECT_LOCATOR_RELEASE_REASON,
     pPluginContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC = *const fn(
+pub const PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC = *const fn (
     hKey: NCRYPT_KEY_HANDLE,
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pSignatureAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
@@ -8625,7 +8625,7 @@ pub const PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC = *const fn(
     pcbSignature: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC = *const fn(
+pub const PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC = *const fn (
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pPubKeyInfo: ?*CERT_PUBLIC_KEY_INFO,
     pSignatureAlgorithm: ?*CRYPT_ALGORITHM_IDENTIFIER,
@@ -8640,17 +8640,17 @@ pub const PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC = *const fn(
     cbSignature: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_XML_CREATE_TRANSFORM = *const fn(
+pub const PFN_CRYPT_XML_CREATE_TRANSFORM = *const fn (
     pTransform: ?*const CRYPT_XML_ALGORITHM,
     pProviderIn: ?*CRYPT_XML_DATA_PROVIDER,
     pProviderOut: ?*CRYPT_XML_DATA_PROVIDER,
 ) callconv(.winapi) HRESULT;
 
-pub const PFN_CRYPT_XML_DATA_PROVIDER_CLOSE = *const fn(
+pub const PFN_CRYPT_XML_DATA_PROVIDER_CLOSE = *const fn (
     pvCallbackState: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const PFN_CRYPT_XML_DATA_PROVIDER_READ = *const fn(
+pub const PFN_CRYPT_XML_DATA_PROVIDER_READ = *const fn (
     pvCallbackState: ?*anyopaque,
     /// parameter "cbData" is the size in bytes
     pbData: ?*u8,
@@ -8658,19 +8658,19 @@ pub const PFN_CRYPT_XML_DATA_PROVIDER_READ = *const fn(
     pcbRead: ?*u32,
 ) callconv(.winapi) HRESULT;
 
-pub const PFN_CRYPT_XML_ENUM_ALG_INFO = *const fn(
+pub const PFN_CRYPT_XML_ENUM_ALG_INFO = *const fn (
     pInfo: ?*const CRYPT_XML_ALGORITHM_INFO,
     pvArg: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_CRYPT_XML_WRITE_CALLBACK = *const fn(
+pub const PFN_CRYPT_XML_WRITE_CALLBACK = *const fn (
     pvCallbackState: ?*anyopaque,
     /// parameter "cbData" is the size in bytes
     pbData: ?*const u8,
     cbData: u32,
 ) callconv(.winapi) HRESULT;
 
-pub const PFN_EXPORT_PRIV_KEY_FUNC = *const fn(
+pub const PFN_EXPORT_PRIV_KEY_FUNC = *const fn (
     hCryptProv: usize,
     dwKeySpec: u32,
     pszPrivateKeyObjId: ?[*:0]u8,
@@ -8681,20 +8681,20 @@ pub const PFN_EXPORT_PRIV_KEY_FUNC = *const fn(
     pcbPrivateKeyInfo: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_FREE_ENCODED_OBJECT_FUNC = *const fn(
+pub const PFN_FREE_ENCODED_OBJECT_FUNC = *const fn (
     pszObjectOid: ?[*:0]const u8,
     pObject: ?*CRYPT_BLOB_ARRAY,
     pvFreeContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFN_IMPORT_PRIV_KEY_FUNC = *const fn(
+pub const PFN_IMPORT_PRIV_KEY_FUNC = *const fn (
     hCryptProv: usize,
     pPrivateKeyInfo: ?*CRYPT_PRIVATE_KEY_INFO,
     dwFlags: u32,
     pvAuxInfo: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC = *const fn(
+pub const PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC = *const fn (
     dwCertEncodingType: CERT_QUERY_ENCODING_TYPE,
     pInfo: ?*CERT_PUBLIC_KEY_INFO,
     dwFlags: u32,
@@ -8702,15 +8702,15 @@ pub const PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC = *const fn(
     phKey: ?*BCRYPT_KEY_HANDLE,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_NCRYPT_ALLOC = *const fn(
+pub const PFN_NCRYPT_ALLOC = *const fn (
     cbSize: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFN_NCRYPT_FREE = *const fn(
+pub const PFN_NCRYPT_FREE = *const fn (
     pv: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PFNCryptStreamOutputCallback = *const fn(
+pub const PFNCryptStreamOutputCallback = *const fn (
     pvCallbackCtxt: ?*anyopaque,
     /// parameter "cbData" is the size in bytes
     pbData: ?*const u8,
@@ -8718,7 +8718,7 @@ pub const PFNCryptStreamOutputCallback = *const fn(
     fFinal: BOOL,
 ) callconv(.winapi) HRESULT;
 
-pub const PFNCryptStreamOutputCallbackEx = *const fn(
+pub const PFNCryptStreamOutputCallbackEx = *const fn (
     pvCallbackCtxt: ?*anyopaque,
     /// parameter "cbData" is the size in bytes
     pbData: ?*const u8,
@@ -8861,125 +8861,307 @@ pub const SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS = extern struct {
     wszErrorText: [512]u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (12)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BSTR = *u16;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HKEY = @import("../system/registry.zig").HKEY;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const NCRYPT_DESCRIPTOR_HANDLE = @import("../security.zig").NCRYPT_DESCRIPTOR_HANDLE;
-const VARIANT = @import("../system/com.zig").VARIANT;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CryptXmlDllCloseDigest")) { _ = CryptXmlDllCloseDigest; }
-    if (@hasDecl(@This(), "CryptXmlDllCreateDigest")) { _ = CryptXmlDllCreateDigest; }
-    if (@hasDecl(@This(), "CryptXmlDllCreateKey")) { _ = CryptXmlDllCreateKey; }
-    if (@hasDecl(@This(), "CryptXmlDllDigestData")) { _ = CryptXmlDllDigestData; }
-    if (@hasDecl(@This(), "CryptXmlDllEncodeAlgorithm")) { _ = CryptXmlDllEncodeAlgorithm; }
-    if (@hasDecl(@This(), "CryptXmlDllEncodeKeyValue")) { _ = CryptXmlDllEncodeKeyValue; }
-    if (@hasDecl(@This(), "CryptXmlDllFinalizeDigest")) { _ = CryptXmlDllFinalizeDigest; }
-    if (@hasDecl(@This(), "CryptXmlDllGetAlgorithmInfo")) { _ = CryptXmlDllGetAlgorithmInfo; }
-    if (@hasDecl(@This(), "CryptXmlDllGetInterface")) { _ = CryptXmlDllGetInterface; }
-    if (@hasDecl(@This(), "CryptXmlDllSignData")) { _ = CryptXmlDllSignData; }
-    if (@hasDecl(@This(), "CryptXmlDllVerifySignature")) { _ = CryptXmlDllVerifySignature; }
-    if (@hasDecl(@This(), "PCRYPT_DECRYPT_PRIVATE_KEY_FUNC")) { _ = PCRYPT_DECRYPT_PRIVATE_KEY_FUNC; }
-    if (@hasDecl(@This(), "PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC")) { _ = PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC; }
-    if (@hasDecl(@This(), "PCRYPT_RESOLVE_HCRYPTPROV_FUNC")) { _ = PCRYPT_RESOLVE_HCRYPTPROV_FUNC; }
-    if (@hasDecl(@This(), "PFN_CANCEL_ASYNC_RETRIEVAL_FUNC")) { _ = PFN_CANCEL_ASYNC_RETRIEVAL_FUNC; }
-    if (@hasDecl(@This(), "PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK")) { _ = PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK; }
-    if (@hasDecl(@This(), "PFN_CERT_CREATE_CONTEXT_SORT_FUNC")) { _ = PFN_CERT_CREATE_CONTEXT_SORT_FUNC; }
-    if (@hasDecl(@This(), "PFN_CERT_DLL_OPEN_STORE_PROV_FUNC")) { _ = PFN_CERT_DLL_OPEN_STORE_PROV_FUNC; }
-    if (@hasDecl(@This(), "PFN_CERT_ENUM_PHYSICAL_STORE")) { _ = PFN_CERT_ENUM_PHYSICAL_STORE; }
-    if (@hasDecl(@This(), "PFN_CERT_ENUM_SYSTEM_STORE")) { _ = PFN_CERT_ENUM_SYSTEM_STORE; }
-    if (@hasDecl(@This(), "PFN_CERT_ENUM_SYSTEM_STORE_LOCATION")) { _ = PFN_CERT_ENUM_SYSTEM_STORE_LOCATION; }
-    if (@hasDecl(@This(), "PFN_CERT_IS_WEAK_HASH")) { _ = PFN_CERT_IS_WEAK_HASH; }
-    if (@hasDecl(@This(), "PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK")) { _ = PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_CLOSE")) { _ = PFN_CERT_STORE_PROV_CLOSE; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_CONTROL")) { _ = PFN_CERT_STORE_PROV_CONTROL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_DELETE_CERT")) { _ = PFN_CERT_STORE_PROV_DELETE_CERT; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_DELETE_CRL")) { _ = PFN_CERT_STORE_PROV_DELETE_CRL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_DELETE_CTL")) { _ = PFN_CERT_STORE_PROV_DELETE_CTL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FIND_CERT")) { _ = PFN_CERT_STORE_PROV_FIND_CERT; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FIND_CRL")) { _ = PFN_CERT_STORE_PROV_FIND_CRL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FIND_CTL")) { _ = PFN_CERT_STORE_PROV_FIND_CTL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FREE_FIND_CERT")) { _ = PFN_CERT_STORE_PROV_FREE_FIND_CERT; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FREE_FIND_CRL")) { _ = PFN_CERT_STORE_PROV_FREE_FIND_CRL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FREE_FIND_CTL")) { _ = PFN_CERT_STORE_PROV_FREE_FIND_CTL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_GET_CERT_PROPERTY")) { _ = PFN_CERT_STORE_PROV_GET_CERT_PROPERTY; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_GET_CRL_PROPERTY")) { _ = PFN_CERT_STORE_PROV_GET_CRL_PROPERTY; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_GET_CTL_PROPERTY")) { _ = PFN_CERT_STORE_PROV_GET_CTL_PROPERTY; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_READ_CERT")) { _ = PFN_CERT_STORE_PROV_READ_CERT; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_READ_CRL")) { _ = PFN_CERT_STORE_PROV_READ_CRL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_READ_CTL")) { _ = PFN_CERT_STORE_PROV_READ_CTL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_SET_CERT_PROPERTY")) { _ = PFN_CERT_STORE_PROV_SET_CERT_PROPERTY; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_SET_CRL_PROPERTY")) { _ = PFN_CERT_STORE_PROV_SET_CRL_PROPERTY; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_SET_CTL_PROPERTY")) { _ = PFN_CERT_STORE_PROV_SET_CTL_PROPERTY; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_WRITE_CERT")) { _ = PFN_CERT_STORE_PROV_WRITE_CERT; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_WRITE_CRL")) { _ = PFN_CERT_STORE_PROV_WRITE_CRL; }
-    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_WRITE_CTL")) { _ = PFN_CERT_STORE_PROV_WRITE_CTL; }
-    if (@hasDecl(@This(), "PFN_CMSG_ALLOC")) { _ = PFN_CMSG_ALLOC; }
-    if (@hasDecl(@This(), "PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY")) { _ = PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY; }
-    if (@hasDecl(@This(), "PFN_CMSG_CNG_IMPORT_KEY_AGREE")) { _ = PFN_CMSG_CNG_IMPORT_KEY_AGREE; }
-    if (@hasDecl(@This(), "PFN_CMSG_CNG_IMPORT_KEY_TRANS")) { _ = PFN_CMSG_CNG_IMPORT_KEY_TRANS; }
-    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_ENCRYPT_KEY")) { _ = PFN_CMSG_EXPORT_ENCRYPT_KEY; }
-    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_KEY_AGREE")) { _ = PFN_CMSG_EXPORT_KEY_AGREE; }
-    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_KEY_TRANS")) { _ = PFN_CMSG_EXPORT_KEY_TRANS; }
-    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_MAIL_LIST")) { _ = PFN_CMSG_EXPORT_MAIL_LIST; }
-    if (@hasDecl(@This(), "PFN_CMSG_FREE")) { _ = PFN_CMSG_FREE; }
-    if (@hasDecl(@This(), "PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY")) { _ = PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY; }
-    if (@hasDecl(@This(), "PFN_CMSG_GEN_ENCRYPT_KEY")) { _ = PFN_CMSG_GEN_ENCRYPT_KEY; }
-    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_ENCRYPT_KEY")) { _ = PFN_CMSG_IMPORT_ENCRYPT_KEY; }
-    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_KEY_AGREE")) { _ = PFN_CMSG_IMPORT_KEY_AGREE; }
-    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_KEY_TRANS")) { _ = PFN_CMSG_IMPORT_KEY_TRANS; }
-    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_MAIL_LIST")) { _ = PFN_CMSG_IMPORT_MAIL_LIST; }
-    if (@hasDecl(@This(), "PFN_CMSG_STREAM_OUTPUT")) { _ = PFN_CMSG_STREAM_OUTPUT; }
-    if (@hasDecl(@This(), "PFN_CRYPT_ALLOC")) { _ = PFN_CRYPT_ALLOC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_ASYNC_PARAM_FREE_FUNC")) { _ = PFN_CRYPT_ASYNC_PARAM_FREE_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC")) { _ = PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_CANCEL_RETRIEVAL")) { _ = PFN_CRYPT_CANCEL_RETRIEVAL; }
-    if (@hasDecl(@This(), "PFN_CRYPT_ENUM_KEYID_PROP")) { _ = PFN_CRYPT_ENUM_KEYID_PROP; }
-    if (@hasDecl(@This(), "PFN_CRYPT_ENUM_OID_FUNC")) { _ = PFN_CRYPT_ENUM_OID_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_ENUM_OID_INFO")) { _ = PFN_CRYPT_ENUM_OID_INFO; }
-    if (@hasDecl(@This(), "PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC")) { _ = PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC")) { _ = PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC")) { _ = PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_FREE")) { _ = PFN_CRYPT_FREE; }
-    if (@hasDecl(@This(), "PFN_CRYPT_GET_SIGNER_CERTIFICATE")) { _ = PFN_CRYPT_GET_SIGNER_CERTIFICATE; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE; }
-    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE")) { _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE; }
-    if (@hasDecl(@This(), "PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC")) { _ = PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC")) { _ = PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC; }
-    if (@hasDecl(@This(), "PFN_CRYPT_XML_CREATE_TRANSFORM")) { _ = PFN_CRYPT_XML_CREATE_TRANSFORM; }
-    if (@hasDecl(@This(), "PFN_CRYPT_XML_DATA_PROVIDER_CLOSE")) { _ = PFN_CRYPT_XML_DATA_PROVIDER_CLOSE; }
-    if (@hasDecl(@This(), "PFN_CRYPT_XML_DATA_PROVIDER_READ")) { _ = PFN_CRYPT_XML_DATA_PROVIDER_READ; }
-    if (@hasDecl(@This(), "PFN_CRYPT_XML_ENUM_ALG_INFO")) { _ = PFN_CRYPT_XML_ENUM_ALG_INFO; }
-    if (@hasDecl(@This(), "PFN_CRYPT_XML_WRITE_CALLBACK")) { _ = PFN_CRYPT_XML_WRITE_CALLBACK; }
-    if (@hasDecl(@This(), "PFN_EXPORT_PRIV_KEY_FUNC")) { _ = PFN_EXPORT_PRIV_KEY_FUNC; }
-    if (@hasDecl(@This(), "PFN_FREE_ENCODED_OBJECT_FUNC")) { _ = PFN_FREE_ENCODED_OBJECT_FUNC; }
-    if (@hasDecl(@This(), "PFN_IMPORT_PRIV_KEY_FUNC")) { _ = PFN_IMPORT_PRIV_KEY_FUNC; }
-    if (@hasDecl(@This(), "PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC")) { _ = PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC; }
-    if (@hasDecl(@This(), "PFN_NCRYPT_ALLOC")) { _ = PFN_NCRYPT_ALLOC; }
-    if (@hasDecl(@This(), "PFN_NCRYPT_FREE")) { _ = PFN_NCRYPT_FREE; }
-    if (@hasDecl(@This(), "PFNCryptStreamOutputCallback")) { _ = PFNCryptStreamOutputCallback; }
-    if (@hasDecl(@This(), "PFNCryptStreamOutputCallbackEx")) { _ = PFNCryptStreamOutputCallbackEx; }
+    if (@hasDecl(@This(), "CryptXmlDllCloseDigest")) {
+        _ = CryptXmlDllCloseDigest;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllCreateDigest")) {
+        _ = CryptXmlDllCreateDigest;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllCreateKey")) {
+        _ = CryptXmlDllCreateKey;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllDigestData")) {
+        _ = CryptXmlDllDigestData;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllEncodeAlgorithm")) {
+        _ = CryptXmlDllEncodeAlgorithm;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllEncodeKeyValue")) {
+        _ = CryptXmlDllEncodeKeyValue;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllFinalizeDigest")) {
+        _ = CryptXmlDllFinalizeDigest;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllGetAlgorithmInfo")) {
+        _ = CryptXmlDllGetAlgorithmInfo;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllGetInterface")) {
+        _ = CryptXmlDllGetInterface;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllSignData")) {
+        _ = CryptXmlDllSignData;
+    }
+    if (@hasDecl(@This(), "CryptXmlDllVerifySignature")) {
+        _ = CryptXmlDllVerifySignature;
+    }
+    if (@hasDecl(@This(), "PCRYPT_DECRYPT_PRIVATE_KEY_FUNC")) {
+        _ = PCRYPT_DECRYPT_PRIVATE_KEY_FUNC;
+    }
+    if (@hasDecl(@This(), "PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC")) {
+        _ = PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC;
+    }
+    if (@hasDecl(@This(), "PCRYPT_RESOLVE_HCRYPTPROV_FUNC")) {
+        _ = PCRYPT_RESOLVE_HCRYPTPROV_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CANCEL_ASYNC_RETRIEVAL_FUNC")) {
+        _ = PFN_CANCEL_ASYNC_RETRIEVAL_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK")) {
+        _ = PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_CREATE_CONTEXT_SORT_FUNC")) {
+        _ = PFN_CERT_CREATE_CONTEXT_SORT_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_DLL_OPEN_STORE_PROV_FUNC")) {
+        _ = PFN_CERT_DLL_OPEN_STORE_PROV_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_ENUM_PHYSICAL_STORE")) {
+        _ = PFN_CERT_ENUM_PHYSICAL_STORE;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_ENUM_SYSTEM_STORE")) {
+        _ = PFN_CERT_ENUM_SYSTEM_STORE;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_ENUM_SYSTEM_STORE_LOCATION")) {
+        _ = PFN_CERT_ENUM_SYSTEM_STORE_LOCATION;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_IS_WEAK_HASH")) {
+        _ = PFN_CERT_IS_WEAK_HASH;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK")) {
+        _ = PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_CLOSE")) {
+        _ = PFN_CERT_STORE_PROV_CLOSE;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_CONTROL")) {
+        _ = PFN_CERT_STORE_PROV_CONTROL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_DELETE_CERT")) {
+        _ = PFN_CERT_STORE_PROV_DELETE_CERT;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_DELETE_CRL")) {
+        _ = PFN_CERT_STORE_PROV_DELETE_CRL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_DELETE_CTL")) {
+        _ = PFN_CERT_STORE_PROV_DELETE_CTL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FIND_CERT")) {
+        _ = PFN_CERT_STORE_PROV_FIND_CERT;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FIND_CRL")) {
+        _ = PFN_CERT_STORE_PROV_FIND_CRL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FIND_CTL")) {
+        _ = PFN_CERT_STORE_PROV_FIND_CTL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FREE_FIND_CERT")) {
+        _ = PFN_CERT_STORE_PROV_FREE_FIND_CERT;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FREE_FIND_CRL")) {
+        _ = PFN_CERT_STORE_PROV_FREE_FIND_CRL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_FREE_FIND_CTL")) {
+        _ = PFN_CERT_STORE_PROV_FREE_FIND_CTL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_GET_CERT_PROPERTY")) {
+        _ = PFN_CERT_STORE_PROV_GET_CERT_PROPERTY;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_GET_CRL_PROPERTY")) {
+        _ = PFN_CERT_STORE_PROV_GET_CRL_PROPERTY;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_GET_CTL_PROPERTY")) {
+        _ = PFN_CERT_STORE_PROV_GET_CTL_PROPERTY;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_READ_CERT")) {
+        _ = PFN_CERT_STORE_PROV_READ_CERT;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_READ_CRL")) {
+        _ = PFN_CERT_STORE_PROV_READ_CRL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_READ_CTL")) {
+        _ = PFN_CERT_STORE_PROV_READ_CTL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_SET_CERT_PROPERTY")) {
+        _ = PFN_CERT_STORE_PROV_SET_CERT_PROPERTY;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_SET_CRL_PROPERTY")) {
+        _ = PFN_CERT_STORE_PROV_SET_CRL_PROPERTY;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_SET_CTL_PROPERTY")) {
+        _ = PFN_CERT_STORE_PROV_SET_CTL_PROPERTY;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_WRITE_CERT")) {
+        _ = PFN_CERT_STORE_PROV_WRITE_CERT;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_WRITE_CRL")) {
+        _ = PFN_CERT_STORE_PROV_WRITE_CRL;
+    }
+    if (@hasDecl(@This(), "PFN_CERT_STORE_PROV_WRITE_CTL")) {
+        _ = PFN_CERT_STORE_PROV_WRITE_CTL;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_ALLOC")) {
+        _ = PFN_CMSG_ALLOC;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY")) {
+        _ = PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_CNG_IMPORT_KEY_AGREE")) {
+        _ = PFN_CMSG_CNG_IMPORT_KEY_AGREE;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_CNG_IMPORT_KEY_TRANS")) {
+        _ = PFN_CMSG_CNG_IMPORT_KEY_TRANS;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_ENCRYPT_KEY")) {
+        _ = PFN_CMSG_EXPORT_ENCRYPT_KEY;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_KEY_AGREE")) {
+        _ = PFN_CMSG_EXPORT_KEY_AGREE;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_KEY_TRANS")) {
+        _ = PFN_CMSG_EXPORT_KEY_TRANS;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_EXPORT_MAIL_LIST")) {
+        _ = PFN_CMSG_EXPORT_MAIL_LIST;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_FREE")) {
+        _ = PFN_CMSG_FREE;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY")) {
+        _ = PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_GEN_ENCRYPT_KEY")) {
+        _ = PFN_CMSG_GEN_ENCRYPT_KEY;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_ENCRYPT_KEY")) {
+        _ = PFN_CMSG_IMPORT_ENCRYPT_KEY;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_KEY_AGREE")) {
+        _ = PFN_CMSG_IMPORT_KEY_AGREE;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_KEY_TRANS")) {
+        _ = PFN_CMSG_IMPORT_KEY_TRANS;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_IMPORT_MAIL_LIST")) {
+        _ = PFN_CMSG_IMPORT_MAIL_LIST;
+    }
+    if (@hasDecl(@This(), "PFN_CMSG_STREAM_OUTPUT")) {
+        _ = PFN_CMSG_STREAM_OUTPUT;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_ALLOC")) {
+        _ = PFN_CRYPT_ALLOC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_ASYNC_PARAM_FREE_FUNC")) {
+        _ = PFN_CRYPT_ASYNC_PARAM_FREE_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC")) {
+        _ = PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_CANCEL_RETRIEVAL")) {
+        _ = PFN_CRYPT_CANCEL_RETRIEVAL;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_ENUM_KEYID_PROP")) {
+        _ = PFN_CRYPT_ENUM_KEYID_PROP;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_ENUM_OID_FUNC")) {
+        _ = PFN_CRYPT_ENUM_OID_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_ENUM_OID_INFO")) {
+        _ = PFN_CRYPT_ENUM_OID_INFO;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC")) {
+        _ = PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC")) {
+        _ = PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC")) {
+        _ = PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_FREE")) {
+        _ = PFN_CRYPT_FREE;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_GET_SIGNER_CERTIFICATE")) {
+        _ = PFN_CRYPT_GET_SIGNER_CERTIFICATE;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE")) {
+        _ = PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC")) {
+        _ = PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC")) {
+        _ = PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_XML_CREATE_TRANSFORM")) {
+        _ = PFN_CRYPT_XML_CREATE_TRANSFORM;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_XML_DATA_PROVIDER_CLOSE")) {
+        _ = PFN_CRYPT_XML_DATA_PROVIDER_CLOSE;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_XML_DATA_PROVIDER_READ")) {
+        _ = PFN_CRYPT_XML_DATA_PROVIDER_READ;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_XML_ENUM_ALG_INFO")) {
+        _ = PFN_CRYPT_XML_ENUM_ALG_INFO;
+    }
+    if (@hasDecl(@This(), "PFN_CRYPT_XML_WRITE_CALLBACK")) {
+        _ = PFN_CRYPT_XML_WRITE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PFN_EXPORT_PRIV_KEY_FUNC")) {
+        _ = PFN_EXPORT_PRIV_KEY_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_FREE_ENCODED_OBJECT_FUNC")) {
+        _ = PFN_FREE_ENCODED_OBJECT_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_IMPORT_PRIV_KEY_FUNC")) {
+        _ = PFN_IMPORT_PRIV_KEY_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC")) {
+        _ = PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC;
+    }
+    if (@hasDecl(@This(), "PFN_NCRYPT_ALLOC")) {
+        _ = PFN_NCRYPT_ALLOC;
+    }
+    if (@hasDecl(@This(), "PFN_NCRYPT_FREE")) {
+        _ = PFN_NCRYPT_FREE;
+    }
+    if (@hasDecl(@This(), "PFNCryptStreamOutputCallback")) {
+        _ = PFNCryptStreamOutputCallback;
+    }
+    if (@hasDecl(@This(), "PFNCryptStreamOutputCallbackEx")) {
+        _ = PFNCryptStreamOutputCallbackEx;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -8992,6 +9174,16 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (4)
 //--------------------------------------------------------------------------------
+
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HWND = @import("../foundation.zig").HWND;
+const NCRYPT_DESCRIPTOR_HANDLE = @import("../security.zig").NCRYPT_DESCRIPTOR_HANDLE;
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const VARIANT = @import("../system/com.zig").VARIANT;
+const HKEY = @import("../system/registry.zig").HKEY;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const catalog = @import("cryptography/catalog.zig");
 pub const certificates = @import("cryptography/certificates.zig");
 pub const sip = @import("cryptography/sip.zig");

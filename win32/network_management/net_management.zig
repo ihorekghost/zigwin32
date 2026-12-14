@@ -2,6 +2,17 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (2068)
 //--------------------------------------------------------------------------------
+const IXMLDOMNodeList = @import("../data/xml/ms_xml.zig").IXMLDOMNodeList;
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HWND = @import("../foundation.zig").HWND;
+const PSID = @import("../foundation.zig").PSID;
+const SID_NAME_USE = @import("../security.zig").SID_NAME_USE;
+const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const HKEY = @import("../system/registry.zig").HKEY;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const AA_A_ACL = @as(u32, 32768);
 pub const AA_A_CREATE = @as(u32, 8192);
 pub const AA_A_DELETE = @as(u32, 16384);
@@ -2168,7 +2179,7 @@ pub const AE_SRVSTATUS_CONFLICT_ = usize;
 // WARNING: this type symbol conflicts with a const!
 pub const AE_UASMOD_CONFLICT_ = usize;
 
-pub const AF_OP = packed struct(u32) {
+pub const AF_OP = bitpack struct(u32) {
     PRINT: u1 = 0,
     COMM: u1 = 0,
     SERVER: u1 = 0,
@@ -2426,36 +2437,36 @@ pub const IID_IEnumNetCfgBindingInterface = &IID_IEnumNetCfgBindingInterface_Val
 pub const IEnumNetCfgBindingInterface = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetCfgBindingInterface,
             celt: u32,
             rgelt: [*]?*INetCfgBindingInterface,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetCfgBindingInterface,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetCfgBindingInterface,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetCfgBindingInterface,
             ppenum: ?*?*IEnumNetCfgBindingInterface,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetCfgBindingInterface, celt: u32, rgelt: [*]?*INetCfgBindingInterface, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetCfgBindingInterface, celt: u32, rgelt: [*]?*INetCfgBindingInterface, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetCfgBindingInterface, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetCfgBindingInterface, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetCfgBindingInterface) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetCfgBindingInterface) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetCfgBindingInterface, ppenum: ?*?*IEnumNetCfgBindingInterface) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetCfgBindingInterface, ppenum: ?*?*IEnumNetCfgBindingInterface) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2465,36 +2476,36 @@ pub const IID_IEnumNetCfgBindingPath = &IID_IEnumNetCfgBindingPath_Value;
 pub const IEnumNetCfgBindingPath = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetCfgBindingPath,
             celt: u32,
             rgelt: [*]?*INetCfgBindingPath,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetCfgBindingPath,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetCfgBindingPath,
             ppenum: ?*?*IEnumNetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetCfgBindingPath, celt: u32, rgelt: [*]?*INetCfgBindingPath, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetCfgBindingPath, celt: u32, rgelt: [*]?*INetCfgBindingPath, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetCfgBindingPath, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetCfgBindingPath, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetCfgBindingPath) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetCfgBindingPath, ppenum: ?*?*IEnumNetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetCfgBindingPath, ppenum: ?*?*IEnumNetCfgBindingPath) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2504,36 +2515,36 @@ pub const IID_IEnumNetCfgComponent = &IID_IEnumNetCfgComponent_Value;
 pub const IEnumNetCfgComponent = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumNetCfgComponent,
             celt: u32,
             rgelt: [*]?*INetCfgComponent,
             pceltFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumNetCfgComponent,
             celt: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumNetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumNetCfgComponent,
             ppenum: ?*?*IEnumNetCfgComponent,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumNetCfgComponent, celt: u32, rgelt: [*]?*INetCfgComponent, pceltFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumNetCfgComponent, celt: u32, rgelt: [*]?*INetCfgComponent, pceltFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, celt, rgelt, pceltFetched);
     }
-    pub fn Skip(self: *const IEnumNetCfgComponent, celt: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumNetCfgComponent, celt: u32) HRESULT {
         return self.vtable.Skip(self, celt);
     }
-    pub fn Reset(self: *const IEnumNetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumNetCfgComponent) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumNetCfgComponent, ppenum: ?*?*IEnumNetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumNetCfgComponent, ppenum: ?*?*IEnumNetCfgComponent) HRESULT {
         return self.vtable.Clone(self, ppenum);
     }
 };
@@ -2543,30 +2554,30 @@ pub const IID_INetCfg = &IID_INetCfg_Value;
 pub const INetCfg = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const INetCfg,
             pvReserved: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        Uninitialize: *const fn(
+        Uninitialize: *const fn (
             self: *const INetCfg,
         ) callconv(.winapi) HRESULT,
-        Apply: *const fn(
+        Apply: *const fn (
             self: *const INetCfg,
         ) callconv(.winapi) HRESULT,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const INetCfg,
         ) callconv(.winapi) HRESULT,
-        EnumComponents: *const fn(
+        EnumComponents: *const fn (
             self: *const INetCfg,
             pguidClass: ?*const Guid,
             ppenumComponent: ?*?*IEnumNetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        FindComponent: *const fn(
+        FindComponent: *const fn (
             self: *const INetCfg,
             pszwInfId: ?[*:0]const u16,
             pComponent: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        QueryNetCfgClass: *const fn(
+        QueryNetCfgClass: *const fn (
             self: *const INetCfg,
             pguidClass: ?*const Guid,
             riid: ?*const Guid,
@@ -2575,25 +2586,25 @@ pub const INetCfg = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const INetCfg, pvReserved: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const INetCfg, pvReserved: ?*anyopaque) HRESULT {
         return self.vtable.Initialize(self, pvReserved);
     }
-    pub fn Uninitialize(self: *const INetCfg) callconv(.@"inline") HRESULT {
+    pub inline fn Uninitialize(self: *const INetCfg) HRESULT {
         return self.vtable.Uninitialize(self);
     }
-    pub fn Apply(self: *const INetCfg) callconv(.@"inline") HRESULT {
+    pub inline fn Apply(self: *const INetCfg) HRESULT {
         return self.vtable.Apply(self);
     }
-    pub fn Cancel(self: *const INetCfg) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const INetCfg) HRESULT {
         return self.vtable.Cancel(self);
     }
-    pub fn EnumComponents(self: *const INetCfg, pguidClass: ?*const Guid, ppenumComponent: ?*?*IEnumNetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn EnumComponents(self: *const INetCfg, pguidClass: ?*const Guid, ppenumComponent: ?*?*IEnumNetCfgComponent) HRESULT {
         return self.vtable.EnumComponents(self, pguidClass, ppenumComponent);
     }
-    pub fn FindComponent(self: *const INetCfg, pszwInfId: ?[*:0]const u16, pComponent: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn FindComponent(self: *const INetCfg, pszwInfId: ?[*:0]const u16, pComponent: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.FindComponent(self, pszwInfId, pComponent);
     }
-    pub fn QueryNetCfgClass(self: *const INetCfg, pguidClass: ?*const Guid, riid: ?*const Guid, ppvObject: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn QueryNetCfgClass(self: *const INetCfg, pguidClass: ?*const Guid, riid: ?*const Guid, ppvObject: ?*?*anyopaque) HRESULT {
         return self.vtable.QueryNetCfgClass(self, pguidClass, riid, ppvObject);
     }
 };
@@ -2603,28 +2614,28 @@ pub const IID_INetCfgBindingInterface = &IID_INetCfgBindingInterface_Value;
 pub const INetCfgBindingInterface = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const INetCfgBindingInterface,
             ppszwInterfaceName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetUpperComponent: *const fn(
+        GetUpperComponent: *const fn (
             self: *const INetCfgBindingInterface,
             ppnccItem: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        GetLowerComponent: *const fn(
+        GetLowerComponent: *const fn (
             self: *const INetCfgBindingInterface,
             ppnccItem: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetName(self: *const INetCfgBindingInterface, ppszwInterfaceName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const INetCfgBindingInterface, ppszwInterfaceName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, ppszwInterfaceName);
     }
-    pub fn GetUpperComponent(self: *const INetCfgBindingInterface, ppnccItem: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn GetUpperComponent(self: *const INetCfgBindingInterface, ppnccItem: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.GetUpperComponent(self, ppnccItem);
     }
-    pub fn GetLowerComponent(self: *const INetCfgBindingInterface, ppnccItem: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn GetLowerComponent(self: *const INetCfgBindingInterface, ppnccItem: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.GetLowerComponent(self, ppnccItem);
     }
 };
@@ -2634,62 +2645,62 @@ pub const IID_INetCfgBindingPath = &IID_INetCfgBindingPath_Value;
 pub const INetCfgBindingPath = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        IsSamePathAs: *const fn(
+        IsSamePathAs: *const fn (
             self: *const INetCfgBindingPath,
             pPath: ?*INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        IsSubPathOf: *const fn(
+        IsSubPathOf: *const fn (
             self: *const INetCfgBindingPath,
             pPath: ?*INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        IsEnabled: *const fn(
+        IsEnabled: *const fn (
             self: *const INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        Enable: *const fn(
+        Enable: *const fn (
             self: *const INetCfgBindingPath,
             fEnable: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetPathToken: *const fn(
+        GetPathToken: *const fn (
             self: *const INetCfgBindingPath,
             ppszwPathToken: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetOwner: *const fn(
+        GetOwner: *const fn (
             self: *const INetCfgBindingPath,
             ppComponent: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        GetDepth: *const fn(
+        GetDepth: *const fn (
             self: *const INetCfgBindingPath,
             pcInterfaces: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumBindingInterfaces: *const fn(
+        EnumBindingInterfaces: *const fn (
             self: *const INetCfgBindingPath,
             ppenumInterface: ?*?*IEnumNetCfgBindingInterface,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn IsSamePathAs(self: *const INetCfgBindingPath, pPath: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn IsSamePathAs(self: *const INetCfgBindingPath, pPath: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.IsSamePathAs(self, pPath);
     }
-    pub fn IsSubPathOf(self: *const INetCfgBindingPath, pPath: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn IsSubPathOf(self: *const INetCfgBindingPath, pPath: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.IsSubPathOf(self, pPath);
     }
-    pub fn IsEnabled(self: *const INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn IsEnabled(self: *const INetCfgBindingPath) HRESULT {
         return self.vtable.IsEnabled(self);
     }
-    pub fn Enable(self: *const INetCfgBindingPath, fEnable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Enable(self: *const INetCfgBindingPath, fEnable: BOOL) HRESULT {
         return self.vtable.Enable(self, fEnable);
     }
-    pub fn GetPathToken(self: *const INetCfgBindingPath, ppszwPathToken: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPathToken(self: *const INetCfgBindingPath, ppszwPathToken: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPathToken(self, ppszwPathToken);
     }
-    pub fn GetOwner(self: *const INetCfgBindingPath, ppComponent: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn GetOwner(self: *const INetCfgBindingPath, ppComponent: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.GetOwner(self, ppComponent);
     }
-    pub fn GetDepth(self: *const INetCfgBindingPath, pcInterfaces: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDepth(self: *const INetCfgBindingPath, pcInterfaces: ?*u32) HRESULT {
         return self.vtable.GetDepth(self, pcInterfaces);
     }
-    pub fn EnumBindingInterfaces(self: *const INetCfgBindingPath, ppenumInterface: ?*?*IEnumNetCfgBindingInterface) callconv(.@"inline") HRESULT {
+    pub inline fn EnumBindingInterfaces(self: *const INetCfgBindingPath, ppenumInterface: ?*?*IEnumNetCfgBindingInterface) HRESULT {
         return self.vtable.EnumBindingInterfaces(self, ppenumInterface);
     }
 };
@@ -2699,22 +2710,22 @@ pub const IID_INetCfgClass = &IID_INetCfgClass_Value;
 pub const INetCfgClass = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        FindComponent: *const fn(
+        FindComponent: *const fn (
             self: *const INetCfgClass,
             pszwInfId: ?[*:0]const u16,
             ppnccItem: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        EnumComponents: *const fn(
+        EnumComponents: *const fn (
             self: *const INetCfgClass,
             ppenumComponent: ?*?*IEnumNetCfgComponent,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn FindComponent(self: *const INetCfgClass, pszwInfId: ?[*:0]const u16, ppnccItem: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn FindComponent(self: *const INetCfgClass, pszwInfId: ?[*:0]const u16, ppnccItem: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.FindComponent(self, pszwInfId, ppnccItem);
     }
-    pub fn EnumComponents(self: *const INetCfgClass, ppenumComponent: ?*?*IEnumNetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn EnumComponents(self: *const INetCfgClass, ppenumComponent: ?*?*IEnumNetCfgComponent) HRESULT {
         return self.vtable.EnumComponents(self, ppenumComponent);
     }
 };
@@ -2724,13 +2735,13 @@ pub const IID_INetCfgClassSetup = &IID_INetCfgClassSetup_Value;
 pub const INetCfgClassSetup = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SelectAndInstall: *const fn(
+        SelectAndInstall: *const fn (
             self: *const INetCfgClassSetup,
             hwndParent: ?HWND,
             pOboToken: ?*OBO_TOKEN,
             ppnccItem: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        Install: *const fn(
+        Install: *const fn (
             self: *const INetCfgClassSetup,
             pszwInfId: ?[*:0]const u16,
             pOboToken: ?*OBO_TOKEN,
@@ -2740,7 +2751,7 @@ pub const INetCfgClassSetup = extern union {
             pszwAnswerSections: ?[*:0]const u16,
             ppnccItem: ?*?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        DeInstall: *const fn(
+        DeInstall: *const fn (
             self: *const INetCfgClassSetup,
             pComponent: ?*INetCfgComponent,
             pOboToken: ?*OBO_TOKEN,
@@ -2749,13 +2760,13 @@ pub const INetCfgClassSetup = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SelectAndInstall(self: *const INetCfgClassSetup, hwndParent: ?HWND, pOboToken: ?*OBO_TOKEN, ppnccItem: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn SelectAndInstall(self: *const INetCfgClassSetup, hwndParent: ?HWND, pOboToken: ?*OBO_TOKEN, ppnccItem: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.SelectAndInstall(self, hwndParent, pOboToken, ppnccItem);
     }
-    pub fn Install(self: *const INetCfgClassSetup, pszwInfId: ?[*:0]const u16, pOboToken: ?*OBO_TOKEN, dwSetupFlags: u32, dwUpgradeFromBuildNo: u32, pszwAnswerFile: ?[*:0]const u16, pszwAnswerSections: ?[*:0]const u16, ppnccItem: ?*?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn Install(self: *const INetCfgClassSetup, pszwInfId: ?[*:0]const u16, pOboToken: ?*OBO_TOKEN, dwSetupFlags: u32, dwUpgradeFromBuildNo: u32, pszwAnswerFile: ?[*:0]const u16, pszwAnswerSections: ?[*:0]const u16, ppnccItem: ?*?*INetCfgComponent) HRESULT {
         return self.vtable.Install(self, pszwInfId, pOboToken, dwSetupFlags, dwUpgradeFromBuildNo, pszwAnswerFile, pszwAnswerSections, ppnccItem);
     }
-    pub fn DeInstall(self: *const INetCfgClassSetup, pComponent: ?*INetCfgComponent, pOboToken: ?*OBO_TOKEN, pmszwRefs: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn DeInstall(self: *const INetCfgClassSetup, pComponent: ?*INetCfgComponent, pOboToken: ?*OBO_TOKEN, pmszwRefs: ?*?[*:0]u16) HRESULT {
         return self.vtable.DeInstall(self, pComponent, pOboToken, pmszwRefs);
     }
 };
@@ -2765,7 +2776,7 @@ pub const IID_INetCfgClassSetup2 = &IID_INetCfgClassSetup2_Value;
 pub const INetCfgClassSetup2 = extern union {
     pub const VTable = extern struct {
         base: INetCfgClassSetup.VTable,
-        UpdateNonEnumeratedComponent: *const fn(
+        UpdateNonEnumeratedComponent: *const fn (
             self: *const INetCfgClassSetup2,
             pIComp: ?*INetCfgComponent,
             dwSetupFlags: u32,
@@ -2775,7 +2786,7 @@ pub const INetCfgClassSetup2 = extern union {
     vtable: *const VTable,
     INetCfgClassSetup: INetCfgClassSetup,
     IUnknown: IUnknown,
-    pub fn UpdateNonEnumeratedComponent(self: *const INetCfgClassSetup2, pIComp: ?*INetCfgComponent, dwSetupFlags: u32, dwUpgradeFromBuildNo: u32) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateNonEnumeratedComponent(self: *const INetCfgClassSetup2, pIComp: ?*INetCfgComponent, dwSetupFlags: u32, dwUpgradeFromBuildNo: u32) HRESULT {
         return self.vtable.UpdateNonEnumeratedComponent(self, pIComp, dwSetupFlags, dwUpgradeFromBuildNo);
     }
 };
@@ -2785,51 +2796,51 @@ pub const IID_INetCfgComponent = &IID_INetCfgComponent_Value;
 pub const INetCfgComponent = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDisplayName: *const fn(
+        GetDisplayName: *const fn (
             self: *const INetCfgComponent,
             ppszwDisplayName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetDisplayName: *const fn(
+        SetDisplayName: *const fn (
             self: *const INetCfgComponent,
             pszwDisplayName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetHelpText: *const fn(
+        GetHelpText: *const fn (
             self: *const INetCfgComponent,
             pszwHelpText: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetId: *const fn(
+        GetId: *const fn (
             self: *const INetCfgComponent,
             ppszwId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetCharacteristics: *const fn(
+        GetCharacteristics: *const fn (
             self: *const INetCfgComponent,
             pdwCharacteristics: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetInstanceGuid: *const fn(
+        GetInstanceGuid: *const fn (
             self: *const INetCfgComponent,
             pGuid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetPnpDevNodeId: *const fn(
+        GetPnpDevNodeId: *const fn (
             self: *const INetCfgComponent,
             ppszwDevNodeId: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetClassGuid: *const fn(
+        GetClassGuid: *const fn (
             self: *const INetCfgComponent,
             pGuid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetBindName: *const fn(
+        GetBindName: *const fn (
             self: *const INetCfgComponent,
             ppszwBindName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetDeviceStatus: *const fn(
+        GetDeviceStatus: *const fn (
             self: *const INetCfgComponent,
             pulStatus: ?*u32,
         ) callconv(.winapi) HRESULT,
-        OpenParamKey: *const fn(
+        OpenParamKey: *const fn (
             self: *const INetCfgComponent,
             phkey: ?*?HKEY,
         ) callconv(.winapi) HRESULT,
-        RaisePropertyUi: *const fn(
+        RaisePropertyUi: *const fn (
             self: *const INetCfgComponent,
             hwndParent: ?HWND,
             dwFlags: u32,
@@ -2838,40 +2849,40 @@ pub const INetCfgComponent = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDisplayName(self: *const INetCfgComponent, ppszwDisplayName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayName(self: *const INetCfgComponent, ppszwDisplayName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDisplayName(self, ppszwDisplayName);
     }
-    pub fn SetDisplayName(self: *const INetCfgComponent, pszwDisplayName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetDisplayName(self: *const INetCfgComponent, pszwDisplayName: ?[*:0]const u16) HRESULT {
         return self.vtable.SetDisplayName(self, pszwDisplayName);
     }
-    pub fn GetHelpText(self: *const INetCfgComponent, pszwHelpText: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetHelpText(self: *const INetCfgComponent, pszwHelpText: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetHelpText(self, pszwHelpText);
     }
-    pub fn GetId(self: *const INetCfgComponent, ppszwId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetId(self: *const INetCfgComponent, ppszwId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetId(self, ppszwId);
     }
-    pub fn GetCharacteristics(self: *const INetCfgComponent, pdwCharacteristics: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCharacteristics(self: *const INetCfgComponent, pdwCharacteristics: ?*u32) HRESULT {
         return self.vtable.GetCharacteristics(self, pdwCharacteristics);
     }
-    pub fn GetInstanceGuid(self: *const INetCfgComponent, pGuid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetInstanceGuid(self: *const INetCfgComponent, pGuid: ?*Guid) HRESULT {
         return self.vtable.GetInstanceGuid(self, pGuid);
     }
-    pub fn GetPnpDevNodeId(self: *const INetCfgComponent, ppszwDevNodeId: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPnpDevNodeId(self: *const INetCfgComponent, ppszwDevNodeId: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetPnpDevNodeId(self, ppszwDevNodeId);
     }
-    pub fn GetClassGuid(self: *const INetCfgComponent, pGuid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetClassGuid(self: *const INetCfgComponent, pGuid: ?*Guid) HRESULT {
         return self.vtable.GetClassGuid(self, pGuid);
     }
-    pub fn GetBindName(self: *const INetCfgComponent, ppszwBindName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetBindName(self: *const INetCfgComponent, ppszwBindName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetBindName(self, ppszwBindName);
     }
-    pub fn GetDeviceStatus(self: *const INetCfgComponent, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDeviceStatus(self: *const INetCfgComponent, pulStatus: ?*u32) HRESULT {
         return self.vtable.GetDeviceStatus(self, pulStatus);
     }
-    pub fn OpenParamKey(self: *const INetCfgComponent, phkey: ?*?HKEY) callconv(.@"inline") HRESULT {
+    pub inline fn OpenParamKey(self: *const INetCfgComponent, phkey: ?*?HKEY) HRESULT {
         return self.vtable.OpenParamKey(self, phkey);
     }
-    pub fn RaisePropertyUi(self: *const INetCfgComponent, hwndParent: ?HWND, dwFlags: u32, punkContext: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn RaisePropertyUi(self: *const INetCfgComponent, hwndParent: ?HWND, dwFlags: u32, punkContext: ?*IUnknown) HRESULT {
         return self.vtable.RaisePropertyUi(self, hwndParent, dwFlags, punkContext);
     }
 };
@@ -2881,38 +2892,38 @@ pub const IID_INetCfgComponentBindings = &IID_INetCfgComponentBindings_Value;
 pub const INetCfgComponentBindings = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        BindTo: *const fn(
+        BindTo: *const fn (
             self: *const INetCfgComponentBindings,
             pnccItem: ?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        UnbindFrom: *const fn(
+        UnbindFrom: *const fn (
             self: *const INetCfgComponentBindings,
             pnccItem: ?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        SupportsBindingInterface: *const fn(
+        SupportsBindingInterface: *const fn (
             self: *const INetCfgComponentBindings,
             dwFlags: u32,
             pszwInterfaceName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        IsBoundTo: *const fn(
+        IsBoundTo: *const fn (
             self: *const INetCfgComponentBindings,
             pnccItem: ?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        IsBindableTo: *const fn(
+        IsBindableTo: *const fn (
             self: *const INetCfgComponentBindings,
             pnccItem: ?*INetCfgComponent,
         ) callconv(.winapi) HRESULT,
-        EnumBindingPaths: *const fn(
+        EnumBindingPaths: *const fn (
             self: *const INetCfgComponentBindings,
             dwFlags: u32,
             ppIEnum: ?*?*IEnumNetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        MoveBefore: *const fn(
+        MoveBefore: *const fn (
             self: *const INetCfgComponentBindings,
             pncbItemSrc: ?*INetCfgBindingPath,
             pncbItemDest: ?*INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        MoveAfter: *const fn(
+        MoveAfter: *const fn (
             self: *const INetCfgComponentBindings,
             pncbItemSrc: ?*INetCfgBindingPath,
             pncbItemDest: ?*INetCfgBindingPath,
@@ -2920,28 +2931,28 @@ pub const INetCfgComponentBindings = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn BindTo(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn BindTo(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) HRESULT {
         return self.vtable.BindTo(self, pnccItem);
     }
-    pub fn UnbindFrom(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn UnbindFrom(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) HRESULT {
         return self.vtable.UnbindFrom(self, pnccItem);
     }
-    pub fn SupportsBindingInterface(self: *const INetCfgComponentBindings, dwFlags: u32, pszwInterfaceName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SupportsBindingInterface(self: *const INetCfgComponentBindings, dwFlags: u32, pszwInterfaceName: ?[*:0]const u16) HRESULT {
         return self.vtable.SupportsBindingInterface(self, dwFlags, pszwInterfaceName);
     }
-    pub fn IsBoundTo(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn IsBoundTo(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) HRESULT {
         return self.vtable.IsBoundTo(self, pnccItem);
     }
-    pub fn IsBindableTo(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn IsBindableTo(self: *const INetCfgComponentBindings, pnccItem: ?*INetCfgComponent) HRESULT {
         return self.vtable.IsBindableTo(self, pnccItem);
     }
-    pub fn EnumBindingPaths(self: *const INetCfgComponentBindings, dwFlags: u32, ppIEnum: ?*?*IEnumNetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn EnumBindingPaths(self: *const INetCfgComponentBindings, dwFlags: u32, ppIEnum: ?*?*IEnumNetCfgBindingPath) HRESULT {
         return self.vtable.EnumBindingPaths(self, dwFlags, ppIEnum);
     }
-    pub fn MoveBefore(self: *const INetCfgComponentBindings, pncbItemSrc: ?*INetCfgBindingPath, pncbItemDest: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn MoveBefore(self: *const INetCfgComponentBindings, pncbItemSrc: ?*INetCfgBindingPath, pncbItemDest: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.MoveBefore(self, pncbItemSrc, pncbItemDest);
     }
-    pub fn MoveAfter(self: *const INetCfgComponentBindings, pncbItemSrc: ?*INetCfgBindingPath, pncbItemDest: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn MoveAfter(self: *const INetCfgComponentBindings, pncbItemSrc: ?*INetCfgBindingPath, pncbItemDest: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.MoveAfter(self, pncbItemSrc, pncbItemDest);
     }
 };
@@ -2951,35 +2962,35 @@ pub const IID_INetCfgComponentControl = &IID_INetCfgComponentControl_Value;
 pub const INetCfgComponentControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const INetCfgComponentControl,
             pIComp: ?*INetCfgComponent,
             pINetCfg: ?*INetCfg,
             fInstalling: BOOL,
         ) callconv(.winapi) HRESULT,
-        ApplyRegistryChanges: *const fn(
+        ApplyRegistryChanges: *const fn (
             self: *const INetCfgComponentControl,
         ) callconv(.winapi) HRESULT,
-        ApplyPnpChanges: *const fn(
+        ApplyPnpChanges: *const fn (
             self: *const INetCfgComponentControl,
             pICallback: ?*INetCfgPnpReconfigCallback,
         ) callconv(.winapi) HRESULT,
-        CancelChanges: *const fn(
+        CancelChanges: *const fn (
             self: *const INetCfgComponentControl,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const INetCfgComponentControl, pIComp: ?*INetCfgComponent, pINetCfg: ?*INetCfg, fInstalling: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const INetCfgComponentControl, pIComp: ?*INetCfgComponent, pINetCfg: ?*INetCfg, fInstalling: BOOL) HRESULT {
         return self.vtable.Initialize(self, pIComp, pINetCfg, fInstalling);
     }
-    pub fn ApplyRegistryChanges(self: *const INetCfgComponentControl) callconv(.@"inline") HRESULT {
+    pub inline fn ApplyRegistryChanges(self: *const INetCfgComponentControl) HRESULT {
         return self.vtable.ApplyRegistryChanges(self);
     }
-    pub fn ApplyPnpChanges(self: *const INetCfgComponentControl, pICallback: ?*INetCfgPnpReconfigCallback) callconv(.@"inline") HRESULT {
+    pub inline fn ApplyPnpChanges(self: *const INetCfgComponentControl, pICallback: ?*INetCfgPnpReconfigCallback) HRESULT {
         return self.vtable.ApplyPnpChanges(self, pICallback);
     }
-    pub fn CancelChanges(self: *const INetCfgComponentControl) callconv(.@"inline") HRESULT {
+    pub inline fn CancelChanges(self: *const INetCfgComponentControl) HRESULT {
         return self.vtable.CancelChanges(self);
     }
 };
@@ -2989,12 +3000,12 @@ pub const IID_INetCfgComponentNotifyBinding = &IID_INetCfgComponentNotifyBinding
 pub const INetCfgComponentNotifyBinding = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryBindingPath: *const fn(
+        QueryBindingPath: *const fn (
             self: *const INetCfgComponentNotifyBinding,
             dwChangeFlag: u32,
             pIPath: ?*INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        NotifyBindingPath: *const fn(
+        NotifyBindingPath: *const fn (
             self: *const INetCfgComponentNotifyBinding,
             dwChangeFlag: u32,
             pIPath: ?*INetCfgBindingPath,
@@ -3002,10 +3013,10 @@ pub const INetCfgComponentNotifyBinding = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryBindingPath(self: *const INetCfgComponentNotifyBinding, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn QueryBindingPath(self: *const INetCfgComponentNotifyBinding, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.QueryBindingPath(self, dwChangeFlag, pIPath);
     }
-    pub fn NotifyBindingPath(self: *const INetCfgComponentNotifyBinding, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyBindingPath(self: *const INetCfgComponentNotifyBinding, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.NotifyBindingPath(self, dwChangeFlag, pIPath);
     }
 };
@@ -3015,21 +3026,21 @@ pub const IID_INetCfgComponentNotifyGlobal = &IID_INetCfgComponentNotifyGlobal_V
 pub const INetCfgComponentNotifyGlobal = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSupportedNotifications: *const fn(
+        GetSupportedNotifications: *const fn (
             self: *const INetCfgComponentNotifyGlobal,
             dwNotifications: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SysQueryBindingPath: *const fn(
+        SysQueryBindingPath: *const fn (
             self: *const INetCfgComponentNotifyGlobal,
             dwChangeFlag: u32,
             pIPath: ?*INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        SysNotifyBindingPath: *const fn(
+        SysNotifyBindingPath: *const fn (
             self: *const INetCfgComponentNotifyGlobal,
             dwChangeFlag: u32,
             pIPath: ?*INetCfgBindingPath,
         ) callconv(.winapi) HRESULT,
-        SysNotifyComponent: *const fn(
+        SysNotifyComponent: *const fn (
             self: *const INetCfgComponentNotifyGlobal,
             dwChangeFlag: u32,
             pIComp: ?*INetCfgComponent,
@@ -3037,16 +3048,16 @@ pub const INetCfgComponentNotifyGlobal = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSupportedNotifications(self: *const INetCfgComponentNotifyGlobal, dwNotifications: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSupportedNotifications(self: *const INetCfgComponentNotifyGlobal, dwNotifications: ?*u32) HRESULT {
         return self.vtable.GetSupportedNotifications(self, dwNotifications);
     }
-    pub fn SysQueryBindingPath(self: *const INetCfgComponentNotifyGlobal, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn SysQueryBindingPath(self: *const INetCfgComponentNotifyGlobal, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.SysQueryBindingPath(self, dwChangeFlag, pIPath);
     }
-    pub fn SysNotifyBindingPath(self: *const INetCfgComponentNotifyGlobal, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) callconv(.@"inline") HRESULT {
+    pub inline fn SysNotifyBindingPath(self: *const INetCfgComponentNotifyGlobal, dwChangeFlag: u32, pIPath: ?*INetCfgBindingPath) HRESULT {
         return self.vtable.SysNotifyBindingPath(self, dwChangeFlag, pIPath);
     }
-    pub fn SysNotifyComponent(self: *const INetCfgComponentNotifyGlobal, dwChangeFlag: u32, pIComp: ?*INetCfgComponent) callconv(.@"inline") HRESULT {
+    pub inline fn SysNotifyComponent(self: *const INetCfgComponentNotifyGlobal, dwChangeFlag: u32, pIComp: ?*INetCfgComponent) HRESULT {
         return self.vtable.SysNotifyComponent(self, dwChangeFlag, pIComp);
     }
 };
@@ -3056,15 +3067,15 @@ pub const IID_INetCfgComponentPropertyUi = &IID_INetCfgComponentPropertyUi_Value
 pub const INetCfgComponentPropertyUi = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryPropertyUi: *const fn(
+        QueryPropertyUi: *const fn (
             self: *const INetCfgComponentPropertyUi,
             pUnkReserved: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        SetContext: *const fn(
+        SetContext: *const fn (
             self: *const INetCfgComponentPropertyUi,
             pUnkReserved: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        MergePropPages: *const fn(
+        MergePropPages: *const fn (
             self: *const INetCfgComponentPropertyUi,
             pdwDefPages: ?*u32,
             pahpspPrivate: ?*?*u8,
@@ -3072,35 +3083,35 @@ pub const INetCfgComponentPropertyUi = extern union {
             hwndParent: ?HWND,
             pszStartPage: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        ValidateProperties: *const fn(
+        ValidateProperties: *const fn (
             self: *const INetCfgComponentPropertyUi,
             hwndSheet: ?HWND,
         ) callconv(.winapi) HRESULT,
-        ApplyProperties: *const fn(
+        ApplyProperties: *const fn (
             self: *const INetCfgComponentPropertyUi,
         ) callconv(.winapi) HRESULT,
-        CancelProperties: *const fn(
+        CancelProperties: *const fn (
             self: *const INetCfgComponentPropertyUi,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryPropertyUi(self: *const INetCfgComponentPropertyUi, pUnkReserved: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn QueryPropertyUi(self: *const INetCfgComponentPropertyUi, pUnkReserved: ?*IUnknown) HRESULT {
         return self.vtable.QueryPropertyUi(self, pUnkReserved);
     }
-    pub fn SetContext(self: *const INetCfgComponentPropertyUi, pUnkReserved: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetContext(self: *const INetCfgComponentPropertyUi, pUnkReserved: ?*IUnknown) HRESULT {
         return self.vtable.SetContext(self, pUnkReserved);
     }
-    pub fn MergePropPages(self: *const INetCfgComponentPropertyUi, pdwDefPages: ?*u32, pahpspPrivate: ?*?*u8, pcPages: ?*u32, hwndParent: ?HWND, pszStartPage: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn MergePropPages(self: *const INetCfgComponentPropertyUi, pdwDefPages: ?*u32, pahpspPrivate: ?*?*u8, pcPages: ?*u32, hwndParent: ?HWND, pszStartPage: ?*?[*:0]u16) HRESULT {
         return self.vtable.MergePropPages(self, pdwDefPages, pahpspPrivate, pcPages, hwndParent, pszStartPage);
     }
-    pub fn ValidateProperties(self: *const INetCfgComponentPropertyUi, hwndSheet: ?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn ValidateProperties(self: *const INetCfgComponentPropertyUi, hwndSheet: ?HWND) HRESULT {
         return self.vtable.ValidateProperties(self, hwndSheet);
     }
-    pub fn ApplyProperties(self: *const INetCfgComponentPropertyUi) callconv(.@"inline") HRESULT {
+    pub inline fn ApplyProperties(self: *const INetCfgComponentPropertyUi) HRESULT {
         return self.vtable.ApplyProperties(self);
     }
-    pub fn CancelProperties(self: *const INetCfgComponentPropertyUi) callconv(.@"inline") HRESULT {
+    pub inline fn CancelProperties(self: *const INetCfgComponentPropertyUi) HRESULT {
         return self.vtable.CancelProperties(self);
     }
 };
@@ -3110,36 +3121,36 @@ pub const IID_INetCfgComponentSetup = &IID_INetCfgComponentSetup_Value;
 pub const INetCfgComponentSetup = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Install: *const fn(
+        Install: *const fn (
             self: *const INetCfgComponentSetup,
             dwSetupFlags: u32,
         ) callconv(.winapi) HRESULT,
-        Upgrade: *const fn(
+        Upgrade: *const fn (
             self: *const INetCfgComponentSetup,
             dwSetupFlags: u32,
             dwUpgradeFomBuildNo: u32,
         ) callconv(.winapi) HRESULT,
-        ReadAnswerFile: *const fn(
+        ReadAnswerFile: *const fn (
             self: *const INetCfgComponentSetup,
             pszwAnswerFile: ?[*:0]const u16,
             pszwAnswerSections: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Removing: *const fn(
+        Removing: *const fn (
             self: *const INetCfgComponentSetup,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Install(self: *const INetCfgComponentSetup, dwSetupFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Install(self: *const INetCfgComponentSetup, dwSetupFlags: u32) HRESULT {
         return self.vtable.Install(self, dwSetupFlags);
     }
-    pub fn Upgrade(self: *const INetCfgComponentSetup, dwSetupFlags: u32, dwUpgradeFomBuildNo: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Upgrade(self: *const INetCfgComponentSetup, dwSetupFlags: u32, dwUpgradeFomBuildNo: u32) HRESULT {
         return self.vtable.Upgrade(self, dwSetupFlags, dwUpgradeFomBuildNo);
     }
-    pub fn ReadAnswerFile(self: *const INetCfgComponentSetup, pszwAnswerFile: ?[*:0]const u16, pszwAnswerSections: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn ReadAnswerFile(self: *const INetCfgComponentSetup, pszwAnswerFile: ?[*:0]const u16, pszwAnswerSections: ?[*:0]const u16) HRESULT {
         return self.vtable.ReadAnswerFile(self, pszwAnswerFile, pszwAnswerSections);
     }
-    pub fn Removing(self: *const INetCfgComponentSetup) callconv(.@"inline") HRESULT {
+    pub inline fn Removing(self: *const INetCfgComponentSetup) HRESULT {
         return self.vtable.Removing(self);
     }
 };
@@ -3149,13 +3160,13 @@ pub const IID_INetCfgComponentSysPrep = &IID_INetCfgComponentSysPrep_Value;
 pub const INetCfgComponentSysPrep = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SaveAdapterParameters: *const fn(
+        SaveAdapterParameters: *const fn (
             self: *const INetCfgComponentSysPrep,
             pncsp: ?*INetCfgSysPrep,
             pszwAnswerSections: ?[*:0]const u16,
             pAdapterInstanceGuid: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        RestoreAdapterParameters: *const fn(
+        RestoreAdapterParameters: *const fn (
             self: *const INetCfgComponentSysPrep,
             pszwAnswerFile: ?[*:0]const u16,
             pszwAnswerSection: ?[*:0]const u16,
@@ -3164,10 +3175,10 @@ pub const INetCfgComponentSysPrep = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SaveAdapterParameters(self: *const INetCfgComponentSysPrep, pncsp: ?*INetCfgSysPrep, pszwAnswerSections: ?[*:0]const u16, pAdapterInstanceGuid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SaveAdapterParameters(self: *const INetCfgComponentSysPrep, pncsp: ?*INetCfgSysPrep, pszwAnswerSections: ?[*:0]const u16, pAdapterInstanceGuid: ?*Guid) HRESULT {
         return self.vtable.SaveAdapterParameters(self, pncsp, pszwAnswerSections, pAdapterInstanceGuid);
     }
-    pub fn RestoreAdapterParameters(self: *const INetCfgComponentSysPrep, pszwAnswerFile: ?[*:0]const u16, pszwAnswerSection: ?[*:0]const u16, pAdapterInstanceGuid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RestoreAdapterParameters(self: *const INetCfgComponentSysPrep, pszwAnswerFile: ?[*:0]const u16, pszwAnswerSection: ?[*:0]const u16, pAdapterInstanceGuid: ?*Guid) HRESULT {
         return self.vtable.RestoreAdapterParameters(self, pszwAnswerFile, pszwAnswerSection, pAdapterInstanceGuid);
     }
 };
@@ -3177,18 +3188,18 @@ pub const IID_INetCfgComponentUpperEdge = &IID_INetCfgComponentUpperEdge_Value;
 pub const INetCfgComponentUpperEdge = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetInterfaceIdsForAdapter: *const fn(
+        GetInterfaceIdsForAdapter: *const fn (
             self: *const INetCfgComponentUpperEdge,
             pAdapter: ?*INetCfgComponent,
             pdwNumInterfaces: ?*u32,
             ppguidInterfaceIds: ?[*]?*Guid,
         ) callconv(.winapi) HRESULT,
-        AddInterfacesToAdapter: *const fn(
+        AddInterfacesToAdapter: *const fn (
             self: *const INetCfgComponentUpperEdge,
             pAdapter: ?*INetCfgComponent,
             dwNumInterfaces: u32,
         ) callconv(.winapi) HRESULT,
-        RemoveInterfacesFromAdapter: *const fn(
+        RemoveInterfacesFromAdapter: *const fn (
             self: *const INetCfgComponentUpperEdge,
             pAdapter: ?*INetCfgComponent,
             dwNumInterfaces: u32,
@@ -3197,13 +3208,13 @@ pub const INetCfgComponentUpperEdge = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetInterfaceIdsForAdapter(self: *const INetCfgComponentUpperEdge, pAdapter: ?*INetCfgComponent, pdwNumInterfaces: ?*u32, ppguidInterfaceIds: ?[*]?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetInterfaceIdsForAdapter(self: *const INetCfgComponentUpperEdge, pAdapter: ?*INetCfgComponent, pdwNumInterfaces: ?*u32, ppguidInterfaceIds: ?[*]?*Guid) HRESULT {
         return self.vtable.GetInterfaceIdsForAdapter(self, pAdapter, pdwNumInterfaces, ppguidInterfaceIds);
     }
-    pub fn AddInterfacesToAdapter(self: *const INetCfgComponentUpperEdge, pAdapter: ?*INetCfgComponent, dwNumInterfaces: u32) callconv(.@"inline") HRESULT {
+    pub inline fn AddInterfacesToAdapter(self: *const INetCfgComponentUpperEdge, pAdapter: ?*INetCfgComponent, dwNumInterfaces: u32) HRESULT {
         return self.vtable.AddInterfacesToAdapter(self, pAdapter, dwNumInterfaces);
     }
-    pub fn RemoveInterfacesFromAdapter(self: *const INetCfgComponentUpperEdge, pAdapter: ?*INetCfgComponent, dwNumInterfaces: u32, pguidInterfaceIds: [*]const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveInterfacesFromAdapter(self: *const INetCfgComponentUpperEdge, pAdapter: ?*INetCfgComponent, dwNumInterfaces: u32, pguidInterfaceIds: [*]const Guid) HRESULT {
         return self.vtable.RemoveInterfacesFromAdapter(self, pAdapter, dwNumInterfaces, pguidInterfaceIds);
     }
 };
@@ -3213,29 +3224,29 @@ pub const IID_INetCfgLock = &IID_INetCfgLock_Value;
 pub const INetCfgLock = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AcquireWriteLock: *const fn(
+        AcquireWriteLock: *const fn (
             self: *const INetCfgLock,
             cmsTimeout: u32,
             pszwClientDescription: ?[*:0]const u16,
             ppszwClientDescription: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        ReleaseWriteLock: *const fn(
+        ReleaseWriteLock: *const fn (
             self: *const INetCfgLock,
         ) callconv(.winapi) HRESULT,
-        IsWriteLocked: *const fn(
+        IsWriteLocked: *const fn (
             self: *const INetCfgLock,
             ppszwClientDescription: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AcquireWriteLock(self: *const INetCfgLock, cmsTimeout: u32, pszwClientDescription: ?[*:0]const u16, ppszwClientDescription: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn AcquireWriteLock(self: *const INetCfgLock, cmsTimeout: u32, pszwClientDescription: ?[*:0]const u16, ppszwClientDescription: ?*?[*:0]u16) HRESULT {
         return self.vtable.AcquireWriteLock(self, cmsTimeout, pszwClientDescription, ppszwClientDescription);
     }
-    pub fn ReleaseWriteLock(self: *const INetCfgLock) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseWriteLock(self: *const INetCfgLock) HRESULT {
         return self.vtable.ReleaseWriteLock(self);
     }
-    pub fn IsWriteLocked(self: *const INetCfgLock, ppszwClientDescription: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn IsWriteLocked(self: *const INetCfgLock, ppszwClientDescription: ?*?[*:0]u16) HRESULT {
         return self.vtable.IsWriteLocked(self, ppszwClientDescription);
     }
 };
@@ -3245,7 +3256,7 @@ pub const IID_INetCfgPnpReconfigCallback = &IID_INetCfgPnpReconfigCallback_Value
 pub const INetCfgPnpReconfigCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SendPnpReconfig: *const fn(
+        SendPnpReconfig: *const fn (
             self: *const INetCfgPnpReconfigCallback,
             Layer: NCPNP_RECONFIG_LAYER,
             pszwUpper: ?[*:0]const u16,
@@ -3257,7 +3268,7 @@ pub const INetCfgPnpReconfigCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SendPnpReconfig(self: *const INetCfgPnpReconfigCallback, Layer: NCPNP_RECONFIG_LAYER, pszwUpper: ?[*:0]const u16, pszwLower: ?[*:0]const u16, pvData: ?*anyopaque, dwSizeOfData: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SendPnpReconfig(self: *const INetCfgPnpReconfigCallback, Layer: NCPNP_RECONFIG_LAYER, pszwUpper: ?[*:0]const u16, pszwLower: ?[*:0]const u16, pvData: ?*anyopaque, dwSizeOfData: u32) HRESULT {
         return self.vtable.SendPnpReconfig(self, Layer, pszwUpper, pszwLower, pvData, dwSizeOfData);
     }
 };
@@ -3267,25 +3278,25 @@ pub const IID_INetCfgSysPrep = &IID_INetCfgSysPrep_Value;
 pub const INetCfgSysPrep = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        HrSetupSetFirstDword: *const fn(
+        HrSetupSetFirstDword: *const fn (
             self: *const INetCfgSysPrep,
             pwszSection: ?[*:0]const u16,
             pwszKey: ?[*:0]const u16,
             dwValue: u32,
         ) callconv(.winapi) HRESULT,
-        HrSetupSetFirstString: *const fn(
+        HrSetupSetFirstString: *const fn (
             self: *const INetCfgSysPrep,
             pwszSection: ?[*:0]const u16,
             pwszKey: ?[*:0]const u16,
             pwszValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        HrSetupSetFirstStringAsBool: *const fn(
+        HrSetupSetFirstStringAsBool: *const fn (
             self: *const INetCfgSysPrep,
             pwszSection: ?[*:0]const u16,
             pwszKey: ?[*:0]const u16,
             fValue: BOOL,
         ) callconv(.winapi) HRESULT,
-        HrSetupSetFirstMultiSzField: *const fn(
+        HrSetupSetFirstMultiSzField: *const fn (
             self: *const INetCfgSysPrep,
             pwszSection: ?[*:0]const u16,
             pwszKey: ?[*:0]const u16,
@@ -3294,16 +3305,16 @@ pub const INetCfgSysPrep = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn HrSetupSetFirstDword(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, dwValue: u32) callconv(.@"inline") HRESULT {
+    pub inline fn HrSetupSetFirstDword(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, dwValue: u32) HRESULT {
         return self.vtable.HrSetupSetFirstDword(self, pwszSection, pwszKey, dwValue);
     }
-    pub fn HrSetupSetFirstString(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, pwszValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn HrSetupSetFirstString(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, pwszValue: ?[*:0]const u16) HRESULT {
         return self.vtable.HrSetupSetFirstString(self, pwszSection, pwszKey, pwszValue);
     }
-    pub fn HrSetupSetFirstStringAsBool(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, fValue: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn HrSetupSetFirstStringAsBool(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, fValue: BOOL) HRESULT {
         return self.vtable.HrSetupSetFirstStringAsBool(self, pwszSection, pwszKey, fValue);
     }
-    pub fn HrSetupSetFirstMultiSzField(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, pmszValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn HrSetupSetFirstMultiSzField(self: *const INetCfgSysPrep, pwszSection: ?[*:0]const u16, pwszKey: ?[*:0]const u16, pmszValue: ?[*:0]const u16) HRESULT {
         return self.vtable.HrSetupSetFirstMultiSzField(self, pwszSection, pwszKey, pmszValue);
     }
 };
@@ -3313,14 +3324,14 @@ pub const IID_INetLanConnectionUiInfo = &IID_INetLanConnectionUiInfo_Value;
 pub const INetLanConnectionUiInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDeviceGuid: *const fn(
+        GetDeviceGuid: *const fn (
             self: *const INetLanConnectionUiInfo,
             pguid: ?*Guid,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDeviceGuid(self: *const INetLanConnectionUiInfo, pguid: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetDeviceGuid(self: *const INetLanConnectionUiInfo, pguid: ?*Guid) HRESULT {
         return self.vtable.GetDeviceGuid(self, pguid);
     }
 };
@@ -3330,14 +3341,14 @@ pub const IID_INetRasConnectionIpUiInfo = &IID_INetRasConnectionIpUiInfo_Value;
 pub const INetRasConnectionIpUiInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetUiInfo: *const fn(
+        GetUiInfo: *const fn (
             self: *const INetRasConnectionIpUiInfo,
             pInfo: ?*RASCON_IPUI,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetUiInfo(self: *const INetRasConnectionIpUiInfo, pInfo: ?*RASCON_IPUI) callconv(.@"inline") HRESULT {
+    pub inline fn GetUiInfo(self: *const INetRasConnectionIpUiInfo, pInfo: ?*RASCON_IPUI) HRESULT {
         return self.vtable.GetUiInfo(self, pInfo);
     }
 };
@@ -3347,11 +3358,11 @@ pub const IID_IProvisioningDomain = &IID_IProvisioningDomain_Value;
 pub const IProvisioningDomain = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Add: *const fn(
+        Add: *const fn (
             self: *const IProvisioningDomain,
             pszwPathToFolder: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Query: *const fn(
+        Query: *const fn (
             self: *const IProvisioningDomain,
             pszwDomain: ?[*:0]const u16,
             pszwLanguage: ?[*:0]const u16,
@@ -3361,10 +3372,10 @@ pub const IProvisioningDomain = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Add(self: *const IProvisioningDomain, pszwPathToFolder: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const IProvisioningDomain, pszwPathToFolder: ?[*:0]const u16) HRESULT {
         return self.vtable.Add(self, pszwPathToFolder);
     }
-    pub fn Query(self: *const IProvisioningDomain, pszwDomain: ?[*:0]const u16, pszwLanguage: ?[*:0]const u16, pszwXPathQuery: ?[*:0]const u16, Nodes: ?*?*IXMLDOMNodeList) callconv(.@"inline") HRESULT {
+    pub inline fn Query(self: *const IProvisioningDomain, pszwDomain: ?[*:0]const u16, pszwLanguage: ?[*:0]const u16, pszwXPathQuery: ?[*:0]const u16, Nodes: ?*?*IXMLDOMNodeList) HRESULT {
         return self.vtable.Query(self, pszwDomain, pszwLanguage, pszwXPathQuery, Nodes);
     }
 };
@@ -3374,7 +3385,7 @@ pub const IID_IProvisioningProfileWireless = &IID_IProvisioningProfileWireless_V
 pub const IProvisioningProfileWireless = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateProfile: *const fn(
+        CreateProfile: *const fn (
             self: *const IProvisioningProfileWireless,
             bstrXMLWirelessConfigProfile: ?BSTR,
             bstrXMLConnectionConfigProfile: ?BSTR,
@@ -3384,7 +3395,7 @@ pub const IProvisioningProfileWireless = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateProfile(self: *const IProvisioningProfileWireless, bstrXMLWirelessConfigProfile: ?BSTR, bstrXMLConnectionConfigProfile: ?BSTR, pAdapterInstanceGuid: ?*Guid, pulStatus: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn CreateProfile(self: *const IProvisioningProfileWireless, bstrXMLWirelessConfigProfile: ?BSTR, bstrXMLConnectionConfigProfile: ?BSTR, pAdapterInstanceGuid: ?*Guid, pulStatus: ?*u32) HRESULT {
         return self.vtable.CreateProfile(self, bstrXMLWirelessConfigProfile, bstrXMLConnectionConfigProfile, pAdapterInstanceGuid, pulStatus);
     }
 };
@@ -3516,7 +3527,7 @@ pub const NET_DISPLAY_USER = extern struct {
     usri1_next_index: u32,
 };
 
-pub const NET_JOIN_DOMAIN_JOIN_OPTIONS = packed struct(u32) {
+pub const NET_JOIN_DOMAIN_JOIN_OPTIONS = bitpack struct(u32) {
     JOIN_DOMAIN: u1 = 0,
     ACCT_CREATE: u1 = 0,
     _2: u1 = 0,
@@ -3581,7 +3592,7 @@ pub const SUPPORTS_SAM_PROTOCOL = NET_REMOTE_COMPUTER_SUPPORTS_OPTIONS.SAM_PROTO
 pub const SUPPORTS_UNICODE = NET_REMOTE_COMPUTER_SUPPORTS_OPTIONS.UNICODE;
 pub const SUPPORTS_LOCAL = NET_REMOTE_COMPUTER_SUPPORTS_OPTIONS.LOCAL;
 
-pub const NET_REQUEST_PROVISION_OPTIONS = packed struct(u32) {
+pub const NET_REQUEST_PROVISION_OPTIONS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -3617,7 +3628,7 @@ pub const NET_REQUEST_PROVISION_OPTIONS = packed struct(u32) {
 };
 pub const NETSETUP_PROVISION_ONLINE_CALLER = NET_REQUEST_PROVISION_OPTIONS{ .R = 1 };
 
-pub const NET_SERVER_TYPE = packed struct(u32) {
+pub const NET_SERVER_TYPE = bitpack struct(u32) {
     WORKSTATION: u1 = 0,
     SERVER: u1 = 0,
     SQLSERVER: u1 = 0,
@@ -3719,7 +3730,7 @@ pub const SV_TYPE_ALL = NET_SERVER_TYPE{
     .DOMAIN_ENUM = 1,
 };
 
-pub const NET_USER_ENUM_FILTER_FLAGS = packed struct(u32) {
+pub const NET_USER_ENUM_FILTER_FLAGS = bitpack struct(u32) {
     TEMP_DUPLICATE_ACCOUNT: u1 = 0,
     NORMAL_ACCOUNT: u1 = 0,
     _2: u1 = 0,
@@ -3866,7 +3877,7 @@ pub const NetSetupDomain = NETSETUP_NAME_TYPE.Domain;
 pub const NetSetupNonExistentDomain = NETSETUP_NAME_TYPE.NonExistentDomain;
 pub const NetSetupDnsMachine = NETSETUP_NAME_TYPE.DnsMachine;
 
-pub const NETSETUP_PROVISION = packed struct(u32) {
+pub const NETSETUP_PROVISION = bitpack struct(u32) {
     DOWNLEVEL_PRIV_SUPPORT: u1 = 0,
     REUSE_ACCOUNT: u1 = 0,
     USE_DEFAULT_PASSWORD: u1 = 0,
@@ -4994,7 +5005,7 @@ pub const USE_OPTION_TRANSPORT_PARAMETERS = extern struct {
     Reserved: u16,
 };
 
-pub const USER_ACCOUNT_FLAGS = packed struct(u32) {
+pub const USER_ACCOUNT_FLAGS = bitpack struct(u32) {
     SCRIPT: u1 = 0,
     ACCOUNTDISABLE: u1 = 0,
     _2: u1 = 0,
@@ -5656,35 +5667,25 @@ pub const WKSTA_USER_INFO_1101 = extern struct {
     wkui1101_oth_domains: ?[*:0]u16,
 };
 
-pub const WORKERFUNCTION = *const fn(
+pub const WORKERFUNCTION = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) void;
-
 
 //--------------------------------------------------------------------------------
 // Section: Imports (13)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BOOLEAN = u8;
 const BSTR = *u16;
-const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HKEY = @import("../system/registry.zig").HKEY;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const IXMLDOMNodeList = @import("../data/xml/ms_xml.zig").IXMLDOMNodeList;
-const PSID = @import("../foundation.zig").PSID;
-const SID_NAME_USE = @import("../security.zig").SID_NAME_USE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "WORKERFUNCTION")) { _ = WORKERFUNCTION; }
+    if (@hasDecl(@This(), "WORKERFUNCTION")) {
+        _ = WORKERFUNCTION;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

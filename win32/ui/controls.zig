@@ -2126,7 +2126,7 @@ pub const BP_PAINTPARAMS = extern struct {
     pBlendFunction: ?*const BLENDFUNCTION,
 };
 
-pub const BP_PAINTPARAMS_FLAGS = packed struct(u32) {
+pub const BP_PAINTPARAMS_FLAGS = bitpack struct(u32) {
     ERASE: u1 = 0,
     NOCLIP: u1 = 0,
     NONCLIENT: u1 = 0,
@@ -2403,7 +2403,7 @@ pub const COLORSCHEME = extern struct {
     clrBtnShadow: COLORREF,
 };
 
-pub const COMBOBOX_EX_ITEM_FLAGS = packed struct(u32) {
+pub const COMBOBOX_EX_ITEM_FLAGS = bitpack struct(u32) {
     TEXT: u1 = 0,
     IMAGE: u1 = 0,
     SELECTEDIMAGE: u1 = 0,
@@ -2728,7 +2728,7 @@ pub const BST_CHECKED = DLG_BUTTON_CHECK_STATE.CHECKED;
 pub const BST_INDETERMINATE = DLG_BUTTON_CHECK_STATE.INDETERMINATE;
 pub const BST_UNCHECKED = DLG_BUTTON_CHECK_STATE.UNCHECKED;
 
-pub const DLG_DIR_LIST_FILE_TYPE = packed struct(u32) {
+pub const DLG_DIR_LIST_FILE_TYPE = bitpack struct(u32) {
     READONLY: u1 = 0,
     HIDDEN: u1 = 0,
     SYSTEM: u1 = 0,
@@ -2768,7 +2768,7 @@ pub const DDL_DRIVES = DLG_DIR_LIST_FILE_TYPE{ .DRIVES = 1 };
 pub const DDL_EXCLUSIVE = DLG_DIR_LIST_FILE_TYPE{ .EXCLUSIVE = 1 };
 pub const DDL_HIDDEN = DLG_DIR_LIST_FILE_TYPE{ .HIDDEN = 1 };
 pub const DDL_READONLY = DLG_DIR_LIST_FILE_TYPE{ .READONLY = 1 };
-pub const DDL_READWRITE = DLG_DIR_LIST_FILE_TYPE{ };
+pub const DDL_READWRITE = DLG_DIR_LIST_FILE_TYPE{};
 pub const DDL_SYSTEM = DLG_DIR_LIST_FILE_TYPE{ .SYSTEM = 1 };
 pub const DDL_POSTMSGS = DLG_DIR_LIST_FILE_TYPE{ .POSTMSGS = 1 };
 
@@ -2844,7 +2844,7 @@ pub const DL_CANCELDRAG = DRAGLISTINFO_NOTIFICATION_FLAGS.CANCELDRAG;
 pub const DL_DRAGGING = DRAGLISTINFO_NOTIFICATION_FLAGS.DRAGGING;
 pub const DL_DROPPED = DRAGLISTINFO_NOTIFICATION_FLAGS.DROPPED;
 
-pub const DRAW_THEME_PARENT_BACKGROUND_FLAGS = packed struct(u32) {
+pub const DRAW_THEME_PARENT_BACKGROUND_FLAGS = bitpack struct(u32) {
     WINDOWDC: u1 = 0,
     USECTLCOLORSTATIC: u1 = 0,
     USEERASEBKGND: u1 = 0,
@@ -2946,7 +2946,7 @@ pub const DTBGOPTS = extern struct {
     rcClip: RECT,
 };
 
-pub const DTT_CALLBACK_PROC = *const fn(
+pub const DTT_CALLBACK_PROC = *const fn (
     hdc: ?HDC,
     pszText: [*:0]u16,
     cchText: i32,
@@ -2973,7 +2973,7 @@ pub const DTTOPTS = extern struct {
     lParam: LPARAM,
 };
 
-pub const DTTOPTS_FLAGS = packed struct(u32) {
+pub const DTTOPTS_FLAGS = bitpack struct(u32) {
     TEXTCOLOR: u1 = 0,
     BORDERCOLOR: u1 = 0,
     SHADOWCOLOR: u1 = 0,
@@ -3163,14 +3163,14 @@ pub const ETS_READONLY = EDITTEXTSTATES.READONLY;
 pub const ETS_ASSIST = EDITTEXTSTATES.ASSIST;
 pub const ETS_CUEBANNER = EDITTEXTSTATES.CUEBANNER;
 
-pub const EDITWORDBREAKPROCA = *const fn(
+pub const EDITWORDBREAKPROCA = *const fn (
     lpch: ?[*:0]u8,
     ichCurrent: i32,
     cch: i32,
     code: WORD_BREAK_ACTION,
 ) callconv(.winapi) i32;
 
-pub const EDITWORDBREAKPROCW = *const fn(
+pub const EDITWORDBREAKPROCW = *const fn (
     lpch: ?[*:0]u16,
     ichCurrent: i32,
     cch: i32,
@@ -3553,7 +3553,7 @@ pub const HDHITTESTINFO = extern struct {
     iItem: i32,
 };
 
-pub const HDI_MASK = packed struct(u32) {
+pub const HDI_MASK = bitpack struct(u32) {
     WIDTH: u1 = 0,
     TEXT: u1 = 0,
     FORMAT: u1 = 0,
@@ -3636,10 +3636,10 @@ pub const HDLAYOUT = extern struct {
 };
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDPA = *opaque{};
+pub const HDPA = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDSA = *opaque{};
+pub const HDSA = *opaque {};
 
 pub const HEADER_CONTROL_FORMAT_FLAGS = enum(i32) {
     LEFT = 0,
@@ -3701,7 +3701,7 @@ pub const HEADER_CONTROL_NOTIFICATION_BUTTON_LEFT = HEADER_CONTROL_NOTIFICATION_
 pub const HEADER_CONTROL_NOTIFICATION_BUTTON_RIGHT = HEADER_CONTROL_NOTIFICATION_BUTTON.RIGHT;
 pub const HEADER_CONTROL_NOTIFICATION_BUTTON_MIDDLE = HEADER_CONTROL_NOTIFICATION_BUTTON.MIDDLE;
 
-pub const HEADER_HITTEST_INFO_FLAGS = packed struct(u32) {
+pub const HEADER_HITTEST_INFO_FLAGS = bitpack struct(u32) {
     NOWHERE: u1 = 0,
     ONHEADER: u1 = 0,
     ONDIVIDER: u1 = 0,
@@ -3903,7 +3903,7 @@ pub const CPHL_DISABLED = HELPLINKSTATES.DISABLED;
 
 // TODO: this type has a FreeFunc 'ImageList_Destroy', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HIMAGELIST = *opaque{};
+pub const HIMAGELIST = *opaque {};
 
 pub const HIT_TEST_BACKGROUND_OPTIONS = enum(u32) {
     BACKGROUNDSEG = 0,
@@ -3968,16 +3968,16 @@ pub const UTS_PRESSED = HOVERBACKGROUNDSTATES.PRESSED;
 
 // TODO: this type has a FreeFunc 'DestroyPropertySheetPage', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HPROPSHEETPAGE = *opaque{};
+pub const HPROPSHEETPAGE = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HSYNTHETICPOINTERDEVICE = *opaque{};
+pub const HSYNTHETICPOINTERDEVICE = *opaque {};
 
 // TODO: this type has a FreeFunc 'CloseThemeData', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const HTHEME = isize;
 
-pub const HTREEITEM = *opaque{};
+pub const HTREEITEM = *opaque {};
 
 pub const HYPERLINKSTATES = enum(i32) {
     NORMALTEXT = 1,
@@ -4025,62 +4025,62 @@ pub const IID_IImageList = &IID_IImageList_Value;
 pub const IImageList = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Add: *const fn(
+        Add: *const fn (
             self: *const IImageList,
             hbmImage: ?HBITMAP,
             hbmMask: ?HBITMAP,
             pi: ?*i32,
         ) callconv(.winapi) HRESULT,
-        ReplaceIcon: *const fn(
+        ReplaceIcon: *const fn (
             self: *const IImageList,
             i: i32,
             hicon: ?HICON,
             pi: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetOverlayImage: *const fn(
+        SetOverlayImage: *const fn (
             self: *const IImageList,
             iImage: i32,
             iOverlay: i32,
         ) callconv(.winapi) HRESULT,
-        Replace: *const fn(
+        Replace: *const fn (
             self: *const IImageList,
             i: i32,
             hbmImage: ?HBITMAP,
             hbmMask: ?HBITMAP,
         ) callconv(.winapi) HRESULT,
-        AddMasked: *const fn(
+        AddMasked: *const fn (
             self: *const IImageList,
             hbmImage: ?HBITMAP,
             crMask: COLORREF,
             pi: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Draw: *const fn(
+        Draw: *const fn (
             self: *const IImageList,
             pimldp: ?*IMAGELISTDRAWPARAMS,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IImageList,
             i: i32,
         ) callconv(.winapi) HRESULT,
-        GetIcon: *const fn(
+        GetIcon: *const fn (
             self: *const IImageList,
             i: i32,
             flags: u32,
             picon: ?*?HICON,
         ) callconv(.winapi) HRESULT,
-        GetImageInfo: *const fn(
+        GetImageInfo: *const fn (
             self: *const IImageList,
             i: i32,
             pImageInfo: ?*IMAGEINFO,
         ) callconv(.winapi) HRESULT,
-        Copy: *const fn(
+        Copy: *const fn (
             self: *const IImageList,
             iDst: i32,
             punkSrc: ?*IUnknown,
             iSrc: i32,
             uFlags: u32,
         ) callconv(.winapi) HRESULT,
-        Merge: *const fn(
+        Merge: *const fn (
             self: *const IImageList,
             i1: i32,
             punk2: ?*IUnknown,
@@ -4090,91 +4090,91 @@ pub const IImageList = extern union {
             riid: ?*const Guid,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IImageList,
             riid: ?*const Guid,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetImageRect: *const fn(
+        GetImageRect: *const fn (
             self: *const IImageList,
             i: i32,
             prc: ?*RECT,
         ) callconv(.winapi) HRESULT,
-        GetIconSize: *const fn(
+        GetIconSize: *const fn (
             self: *const IImageList,
             cx: ?*i32,
             cy: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetIconSize: *const fn(
+        SetIconSize: *const fn (
             self: *const IImageList,
             cx: i32,
             cy: i32,
         ) callconv(.winapi) HRESULT,
-        GetImageCount: *const fn(
+        GetImageCount: *const fn (
             self: *const IImageList,
             pi: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetImageCount: *const fn(
+        SetImageCount: *const fn (
             self: *const IImageList,
             uNewCount: u32,
         ) callconv(.winapi) HRESULT,
-        SetBkColor: *const fn(
+        SetBkColor: *const fn (
             self: *const IImageList,
             clrBk: COLORREF,
             pclr: ?*COLORREF,
         ) callconv(.winapi) HRESULT,
-        GetBkColor: *const fn(
+        GetBkColor: *const fn (
             self: *const IImageList,
             pclr: ?*COLORREF,
         ) callconv(.winapi) HRESULT,
-        BeginDrag: *const fn(
+        BeginDrag: *const fn (
             self: *const IImageList,
             iTrack: i32,
             dxHotspot: i32,
             dyHotspot: i32,
         ) callconv(.winapi) HRESULT,
-        EndDrag: *const fn(
+        EndDrag: *const fn (
             self: *const IImageList,
         ) callconv(.winapi) HRESULT,
-        DragEnter: *const fn(
+        DragEnter: *const fn (
             self: *const IImageList,
             hwndLock: ?HWND,
             x: i32,
             y: i32,
         ) callconv(.winapi) HRESULT,
-        DragLeave: *const fn(
+        DragLeave: *const fn (
             self: *const IImageList,
             hwndLock: ?HWND,
         ) callconv(.winapi) HRESULT,
-        DragMove: *const fn(
+        DragMove: *const fn (
             self: *const IImageList,
             x: i32,
             y: i32,
         ) callconv(.winapi) HRESULT,
-        SetDragCursorImage: *const fn(
+        SetDragCursorImage: *const fn (
             self: *const IImageList,
             punk: ?*IUnknown,
             iDrag: i32,
             dxHotspot: i32,
             dyHotspot: i32,
         ) callconv(.winapi) HRESULT,
-        DragShowNolock: *const fn(
+        DragShowNolock: *const fn (
             self: *const IImageList,
             fShow: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetDragImage: *const fn(
+        GetDragImage: *const fn (
             self: *const IImageList,
             ppt: ?*POINT,
             pptHotspot: ?*POINT,
             riid: ?*const Guid,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetItemFlags: *const fn(
+        GetItemFlags: *const fn (
             self: *const IImageList,
             i: i32,
             dwFlags: ?*IMAGE_LIST_ITEM_FLAGS,
         ) callconv(.winapi) HRESULT,
-        GetOverlayImage: *const fn(
+        GetOverlayImage: *const fn (
             self: *const IImageList,
             iOverlay: i32,
             piIndex: ?*i32,
@@ -4182,91 +4182,91 @@ pub const IImageList = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Add(self: *const IImageList, hbmImage: ?HBITMAP, hbmMask: ?HBITMAP, pi: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const IImageList, hbmImage: ?HBITMAP, hbmMask: ?HBITMAP, pi: ?*i32) HRESULT {
         return self.vtable.Add(self, hbmImage, hbmMask, pi);
     }
-    pub fn ReplaceIcon(self: *const IImageList, i: i32, hicon: ?HICON, pi: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn ReplaceIcon(self: *const IImageList, i: i32, hicon: ?HICON, pi: ?*i32) HRESULT {
         return self.vtable.ReplaceIcon(self, i, hicon, pi);
     }
-    pub fn SetOverlayImage(self: *const IImageList, iImage: i32, iOverlay: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetOverlayImage(self: *const IImageList, iImage: i32, iOverlay: i32) HRESULT {
         return self.vtable.SetOverlayImage(self, iImage, iOverlay);
     }
-    pub fn Replace(self: *const IImageList, i: i32, hbmImage: ?HBITMAP, hbmMask: ?HBITMAP) callconv(.@"inline") HRESULT {
+    pub inline fn Replace(self: *const IImageList, i: i32, hbmImage: ?HBITMAP, hbmMask: ?HBITMAP) HRESULT {
         return self.vtable.Replace(self, i, hbmImage, hbmMask);
     }
-    pub fn AddMasked(self: *const IImageList, hbmImage: ?HBITMAP, crMask: COLORREF, pi: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AddMasked(self: *const IImageList, hbmImage: ?HBITMAP, crMask: COLORREF, pi: ?*i32) HRESULT {
         return self.vtable.AddMasked(self, hbmImage, crMask, pi);
     }
-    pub fn Draw(self: *const IImageList, pimldp: ?*IMAGELISTDRAWPARAMS) callconv(.@"inline") HRESULT {
+    pub inline fn Draw(self: *const IImageList, pimldp: ?*IMAGELISTDRAWPARAMS) HRESULT {
         return self.vtable.Draw(self, pimldp);
     }
-    pub fn Remove(self: *const IImageList, i: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IImageList, i: i32) HRESULT {
         return self.vtable.Remove(self, i);
     }
-    pub fn GetIcon(self: *const IImageList, i: i32, flags: u32, picon: ?*?HICON) callconv(.@"inline") HRESULT {
+    pub inline fn GetIcon(self: *const IImageList, i: i32, flags: u32, picon: ?*?HICON) HRESULT {
         return self.vtable.GetIcon(self, i, flags, picon);
     }
-    pub fn GetImageInfo(self: *const IImageList, i: i32, pImageInfo: ?*IMAGEINFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetImageInfo(self: *const IImageList, i: i32, pImageInfo: ?*IMAGEINFO) HRESULT {
         return self.vtable.GetImageInfo(self, i, pImageInfo);
     }
-    pub fn Copy(self: *const IImageList, iDst: i32, punkSrc: ?*IUnknown, iSrc: i32, uFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Copy(self: *const IImageList, iDst: i32, punkSrc: ?*IUnknown, iSrc: i32, uFlags: u32) HRESULT {
         return self.vtable.Copy(self, iDst, punkSrc, iSrc, uFlags);
     }
-    pub fn Merge(self: *const IImageList, @"i1": i32, punk2: ?*IUnknown, @"i2": i32, dx: i32, dy: i32, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Merge(self: *const IImageList, @"i1": i32, punk2: ?*IUnknown, @"i2": i32, dx: i32, dy: i32, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.Merge(self, @"i1", punk2, @"i2", dx, dy, riid, ppv);
     }
-    pub fn Clone(self: *const IImageList, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IImageList, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.Clone(self, riid, ppv);
     }
-    pub fn GetImageRect(self: *const IImageList, i: i32, prc: ?*RECT) callconv(.@"inline") HRESULT {
+    pub inline fn GetImageRect(self: *const IImageList, i: i32, prc: ?*RECT) HRESULT {
         return self.vtable.GetImageRect(self, i, prc);
     }
-    pub fn GetIconSize(self: *const IImageList, cx: ?*i32, cy: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetIconSize(self: *const IImageList, cx: ?*i32, cy: ?*i32) HRESULT {
         return self.vtable.GetIconSize(self, cx, cy);
     }
-    pub fn SetIconSize(self: *const IImageList, cx: i32, cy: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetIconSize(self: *const IImageList, cx: i32, cy: i32) HRESULT {
         return self.vtable.SetIconSize(self, cx, cy);
     }
-    pub fn GetImageCount(self: *const IImageList, pi: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetImageCount(self: *const IImageList, pi: ?*i32) HRESULT {
         return self.vtable.GetImageCount(self, pi);
     }
-    pub fn SetImageCount(self: *const IImageList, uNewCount: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetImageCount(self: *const IImageList, uNewCount: u32) HRESULT {
         return self.vtable.SetImageCount(self, uNewCount);
     }
-    pub fn SetBkColor(self: *const IImageList, clrBk: COLORREF, pclr: ?*COLORREF) callconv(.@"inline") HRESULT {
+    pub inline fn SetBkColor(self: *const IImageList, clrBk: COLORREF, pclr: ?*COLORREF) HRESULT {
         return self.vtable.SetBkColor(self, clrBk, pclr);
     }
-    pub fn GetBkColor(self: *const IImageList, pclr: ?*COLORREF) callconv(.@"inline") HRESULT {
+    pub inline fn GetBkColor(self: *const IImageList, pclr: ?*COLORREF) HRESULT {
         return self.vtable.GetBkColor(self, pclr);
     }
-    pub fn BeginDrag(self: *const IImageList, iTrack: i32, dxHotspot: i32, dyHotspot: i32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginDrag(self: *const IImageList, iTrack: i32, dxHotspot: i32, dyHotspot: i32) HRESULT {
         return self.vtable.BeginDrag(self, iTrack, dxHotspot, dyHotspot);
     }
-    pub fn EndDrag(self: *const IImageList) callconv(.@"inline") HRESULT {
+    pub inline fn EndDrag(self: *const IImageList) HRESULT {
         return self.vtable.EndDrag(self);
     }
-    pub fn DragEnter(self: *const IImageList, hwndLock: ?HWND, x: i32, y: i32) callconv(.@"inline") HRESULT {
+    pub inline fn DragEnter(self: *const IImageList, hwndLock: ?HWND, x: i32, y: i32) HRESULT {
         return self.vtable.DragEnter(self, hwndLock, x, y);
     }
-    pub fn DragLeave(self: *const IImageList, hwndLock: ?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn DragLeave(self: *const IImageList, hwndLock: ?HWND) HRESULT {
         return self.vtable.DragLeave(self, hwndLock);
     }
-    pub fn DragMove(self: *const IImageList, x: i32, y: i32) callconv(.@"inline") HRESULT {
+    pub inline fn DragMove(self: *const IImageList, x: i32, y: i32) HRESULT {
         return self.vtable.DragMove(self, x, y);
     }
-    pub fn SetDragCursorImage(self: *const IImageList, punk: ?*IUnknown, iDrag: i32, dxHotspot: i32, dyHotspot: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetDragCursorImage(self: *const IImageList, punk: ?*IUnknown, iDrag: i32, dxHotspot: i32, dyHotspot: i32) HRESULT {
         return self.vtable.SetDragCursorImage(self, punk, iDrag, dxHotspot, dyHotspot);
     }
-    pub fn DragShowNolock(self: *const IImageList, fShow: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn DragShowNolock(self: *const IImageList, fShow: BOOL) HRESULT {
         return self.vtable.DragShowNolock(self, fShow);
     }
-    pub fn GetDragImage(self: *const IImageList, ppt: ?*POINT, pptHotspot: ?*POINT, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDragImage(self: *const IImageList, ppt: ?*POINT, pptHotspot: ?*POINT, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.GetDragImage(self, ppt, pptHotspot, riid, ppv);
     }
-    pub fn GetItemFlags(self: *const IImageList, i: i32, dwFlags: ?*IMAGE_LIST_ITEM_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetItemFlags(self: *const IImageList, i: i32, dwFlags: ?*IMAGE_LIST_ITEM_FLAGS) HRESULT {
         return self.vtable.GetItemFlags(self, i, dwFlags);
     }
-    pub fn GetOverlayImage(self: *const IImageList, iOverlay: i32, piIndex: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOverlayImage(self: *const IImageList, iOverlay: i32, piIndex: ?*i32) HRESULT {
         return self.vtable.GetOverlayImage(self, iOverlay, piIndex);
     }
 };
@@ -4277,53 +4277,53 @@ pub const IID_IImageList2 = &IID_IImageList2_Value;
 pub const IImageList2 = extern union {
     pub const VTable = extern struct {
         base: IImageList.VTable,
-        Resize: *const fn(
+        Resize: *const fn (
             self: *const IImageList2,
             cxNewIconSize: i32,
             cyNewIconSize: i32,
         ) callconv(.winapi) HRESULT,
-        GetOriginalSize: *const fn(
+        GetOriginalSize: *const fn (
             self: *const IImageList2,
             iImage: i32,
             dwFlags: u32,
             pcx: ?*i32,
             pcy: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetOriginalSize: *const fn(
+        SetOriginalSize: *const fn (
             self: *const IImageList2,
             iImage: i32,
             cx: i32,
             cy: i32,
         ) callconv(.winapi) HRESULT,
-        SetCallback: *const fn(
+        SetCallback: *const fn (
             self: *const IImageList2,
             punk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetCallback: *const fn(
+        GetCallback: *const fn (
             self: *const IImageList2,
             riid: ?*const Guid,
             ppv: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        ForceImagePresent: *const fn(
+        ForceImagePresent: *const fn (
             self: *const IImageList2,
             iImage: i32,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        DiscardImages: *const fn(
+        DiscardImages: *const fn (
             self: *const IImageList2,
             iFirstImage: i32,
             iLastImage: i32,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        PreloadImages: *const fn(
+        PreloadImages: *const fn (
             self: *const IImageList2,
             pimldp: ?*IMAGELISTDRAWPARAMS,
         ) callconv(.winapi) HRESULT,
-        GetStatistics: *const fn(
+        GetStatistics: *const fn (
             self: *const IImageList2,
             pils: ?*IMAGELISTSTATS,
         ) callconv(.winapi) HRESULT,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IImageList2,
             cx: i32,
             cy: i32,
@@ -4331,7 +4331,7 @@ pub const IImageList2 = extern union {
             cInitial: i32,
             cGrow: i32,
         ) callconv(.winapi) HRESULT,
-        Replace2: *const fn(
+        Replace2: *const fn (
             self: *const IImageList2,
             i: i32,
             hbmImage: ?HBITMAP,
@@ -4339,7 +4339,7 @@ pub const IImageList2 = extern union {
             punk: ?*IUnknown,
             dwFlags: u32,
         ) callconv(.winapi) HRESULT,
-        ReplaceFromImageList: *const fn(
+        ReplaceFromImageList: *const fn (
             self: *const IImageList2,
             i: i32,
             pil: ?*IImageList,
@@ -4351,40 +4351,40 @@ pub const IImageList2 = extern union {
     vtable: *const VTable,
     IImageList: IImageList,
     IUnknown: IUnknown,
-    pub fn Resize(self: *const IImageList2, cxNewIconSize: i32, cyNewIconSize: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Resize(self: *const IImageList2, cxNewIconSize: i32, cyNewIconSize: i32) HRESULT {
         return self.vtable.Resize(self, cxNewIconSize, cyNewIconSize);
     }
-    pub fn GetOriginalSize(self: *const IImageList2, iImage: i32, dwFlags: u32, pcx: ?*i32, pcy: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOriginalSize(self: *const IImageList2, iImage: i32, dwFlags: u32, pcx: ?*i32, pcy: ?*i32) HRESULT {
         return self.vtable.GetOriginalSize(self, iImage, dwFlags, pcx, pcy);
     }
-    pub fn SetOriginalSize(self: *const IImageList2, iImage: i32, cx: i32, cy: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetOriginalSize(self: *const IImageList2, iImage: i32, cx: i32, cy: i32) HRESULT {
         return self.vtable.SetOriginalSize(self, iImage, cx, cy);
     }
-    pub fn SetCallback(self: *const IImageList2, punk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetCallback(self: *const IImageList2, punk: ?*IUnknown) HRESULT {
         return self.vtable.SetCallback(self, punk);
     }
-    pub fn GetCallback(self: *const IImageList2, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetCallback(self: *const IImageList2, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.GetCallback(self, riid, ppv);
     }
-    pub fn ForceImagePresent(self: *const IImageList2, iImage: i32, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ForceImagePresent(self: *const IImageList2, iImage: i32, dwFlags: u32) HRESULT {
         return self.vtable.ForceImagePresent(self, iImage, dwFlags);
     }
-    pub fn DiscardImages(self: *const IImageList2, iFirstImage: i32, iLastImage: i32, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn DiscardImages(self: *const IImageList2, iFirstImage: i32, iLastImage: i32, dwFlags: u32) HRESULT {
         return self.vtable.DiscardImages(self, iFirstImage, iLastImage, dwFlags);
     }
-    pub fn PreloadImages(self: *const IImageList2, pimldp: ?*IMAGELISTDRAWPARAMS) callconv(.@"inline") HRESULT {
+    pub inline fn PreloadImages(self: *const IImageList2, pimldp: ?*IMAGELISTDRAWPARAMS) HRESULT {
         return self.vtable.PreloadImages(self, pimldp);
     }
-    pub fn GetStatistics(self: *const IImageList2, pils: ?*IMAGELISTSTATS) callconv(.@"inline") HRESULT {
+    pub inline fn GetStatistics(self: *const IImageList2, pils: ?*IMAGELISTSTATS) HRESULT {
         return self.vtable.GetStatistics(self, pils);
     }
-    pub fn Initialize(self: *const IImageList2, cx: i32, cy: i32, flags: IMAGELIST_CREATION_FLAGS, cInitial: i32, cGrow: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IImageList2, cx: i32, cy: i32, flags: IMAGELIST_CREATION_FLAGS, cInitial: i32, cGrow: i32) HRESULT {
         return self.vtable.Initialize(self, cx, cy, flags, cInitial, cGrow);
     }
-    pub fn Replace2(self: *const IImageList2, i: i32, hbmImage: ?HBITMAP, hbmMask: ?HBITMAP, punk: ?*IUnknown, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Replace2(self: *const IImageList2, i: i32, hbmImage: ?HBITMAP, hbmMask: ?HBITMAP, punk: ?*IUnknown, dwFlags: u32) HRESULT {
         return self.vtable.Replace2(self, i, hbmImage, hbmMask, punk, dwFlags);
     }
-    pub fn ReplaceFromImageList(self: *const IImageList2, i: i32, pil: ?*IImageList, iSrc: i32, punk: ?*IUnknown, dwFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ReplaceFromImageList(self: *const IImageList2, i: i32, pil: ?*IImageList, iSrc: i32, punk: ?*IUnknown, dwFlags: u32) HRESULT {
         return self.vtable.ReplaceFromImageList(self, i, pil, iSrc, punk, dwFlags);
     }
 };
@@ -4396,7 +4396,7 @@ pub const IMAGE_LIST_COPY_FLAGS = enum(u32) {
 pub const ILCF_MOVE = IMAGE_LIST_COPY_FLAGS.MOVE;
 pub const ILCF_SWAP = IMAGE_LIST_COPY_FLAGS.SWAP;
 
-pub const IMAGE_LIST_DRAW_STYLE = packed struct(u32) {
+pub const IMAGE_LIST_DRAW_STYLE = bitpack struct(u32) {
     TRANSPARENT: u1 = 0,
     BLEND25: u1 = 0,
     BLEND50: u1 = 0,
@@ -4433,7 +4433,7 @@ pub const IMAGE_LIST_DRAW_STYLE = packed struct(u32) {
     // SELECTED (bit index 2) conflicts with BLEND50
     // BLEND (bit index 2) conflicts with BLEND50
 };
-pub const ILD_NORMAL = IMAGE_LIST_DRAW_STYLE{ };
+pub const ILD_NORMAL = IMAGE_LIST_DRAW_STYLE{};
 pub const ILD_TRANSPARENT = IMAGE_LIST_DRAW_STYLE{ .TRANSPARENT = 1 };
 pub const ILD_BLEND25 = IMAGE_LIST_DRAW_STYLE{ .BLEND25 = 1 };
 pub const ILD_FOCUS = IMAGE_LIST_DRAW_STYLE{ .BLEND25 = 1 };
@@ -4461,7 +4461,7 @@ pub const IMAGE_LIST_ITEM_FLAGS = enum(u32) {
 pub const ILIF_ALPHA = IMAGE_LIST_ITEM_FLAGS.ALPHA;
 pub const ILIF_LOWQUALITY = IMAGE_LIST_ITEM_FLAGS.LOWQUALITY;
 
-pub const IMAGE_LIST_WRITE_STREAM_FLAGS = packed struct(u32) {
+pub const IMAGE_LIST_WRITE_STREAM_FLAGS = bitpack struct(u32) {
     DOWNLEVEL: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -4495,7 +4495,7 @@ pub const IMAGE_LIST_WRITE_STREAM_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const ILP_NORMAL = IMAGE_LIST_WRITE_STREAM_FLAGS{ };
+pub const ILP_NORMAL = IMAGE_LIST_WRITE_STREAM_FLAGS{};
 pub const ILP_DOWNLEVEL = IMAGE_LIST_WRITE_STREAM_FLAGS{ .DOWNLEVEL = 1 };
 
 pub const IMAGEINFO = extern struct {
@@ -4516,7 +4516,7 @@ pub const IL_HORIZONTAL = IMAGELAYOUT.HORIZONTAL;
 const CLSID_ImageList_Value = Guid.initString("7c476ba2-02b1-48f4-8048-b24619ddc058");
 pub const CLSID_ImageList = &CLSID_ImageList_Value;
 
-pub const IMAGELIST_CREATION_FLAGS = packed struct(u32) {
+pub const IMAGELIST_CREATION_FLAGS = bitpack struct(u32) {
     MASK: u1 = 0,
     _1: u1 = 0,
     COLOR4: u1 = 0,
@@ -4551,7 +4551,7 @@ pub const IMAGELIST_CREATION_FLAGS = packed struct(u32) {
     _31: u1 = 0,
 };
 pub const ILC_MASK = IMAGELIST_CREATION_FLAGS{ .MASK = 1 };
-pub const ILC_COLOR = IMAGELIST_CREATION_FLAGS{ };
+pub const ILC_COLOR = IMAGELIST_CREATION_FLAGS{};
 pub const ILC_COLORDDB = IMAGELIST_CREATION_FLAGS{
     ._1 = 1,
     .COLOR4 = 1,
@@ -4616,7 +4616,7 @@ pub const INITCOMMONCONTROLSEX = extern struct {
     dwICC: INITCOMMONCONTROLSEX_ICC,
 };
 
-pub const INITCOMMONCONTROLSEX_ICC = packed struct(u32) {
+pub const INITCOMMONCONTROLSEX_ICC = bitpack struct(u32) {
     LISTVIEW_CLASSES: u1 = 0,
     TREEVIEW_CLASSES: u1 = 0,
     BAR_CLASSES: u1 = 0,
@@ -4728,7 +4728,7 @@ pub const LINKSTATES = enum(i32) {
 pub const FLYOUTLINK_NORMAL = LINKSTATES.NORMAL;
 pub const FLYOUTLINK_HOVER = LINKSTATES.HOVER;
 
-pub const LIST_ITEM_FLAGS = packed struct(u32) {
+pub const LIST_ITEM_FLAGS = bitpack struct(u32) {
     ITEMINDEX: u1 = 0,
     STATE: u1 = 0,
     ITEMID: u1 = 0,
@@ -4767,7 +4767,7 @@ pub const LIF_STATE = LIST_ITEM_FLAGS{ .STATE = 1 };
 pub const LIF_ITEMID = LIST_ITEM_FLAGS{ .ITEMID = 1 };
 pub const LIF_URL = LIST_ITEM_FLAGS{ .URL = 1 };
 
-pub const LIST_ITEM_STATE_FLAGS = packed struct(u32) {
+pub const LIST_ITEM_STATE_FLAGS = bitpack struct(u32) {
     FOCUSED: u1 = 0,
     ENABLED: u1 = 0,
     VISITED: u1 = 0,
@@ -4807,7 +4807,7 @@ pub const LIS_VISITED = LIST_ITEM_STATE_FLAGS{ .VISITED = 1 };
 pub const LIS_HOTTRACK = LIST_ITEM_STATE_FLAGS{ .HOTTRACK = 1 };
 pub const LIS_DEFAULTCOLORS = LIST_ITEM_STATE_FLAGS{ .DEFAULTCOLORS = 1 };
 
-pub const LIST_VIEW_BACKGROUND_IMAGE_FLAGS = packed struct(u32) {
+pub const LIST_VIEW_BACKGROUND_IMAGE_FLAGS = bitpack struct(u32) {
     SOURCE_HBITMAP: u1 = 0,
     SOURCE_URL: u1 = 0,
     _2: u1 = 0,
@@ -4842,21 +4842,21 @@ pub const LIST_VIEW_BACKGROUND_IMAGE_FLAGS = packed struct(u32) {
     _31: u1 = 0,
     // STYLE_MASK (bit index 4) conflicts with STYLE_TILE
 };
-pub const LVBKIF_SOURCE_NONE = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ };
+pub const LVBKIF_SOURCE_NONE = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{};
 pub const LVBKIF_SOURCE_HBITMAP = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .SOURCE_HBITMAP = 1 };
 pub const LVBKIF_SOURCE_URL = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .SOURCE_URL = 1 };
 pub const LVBKIF_SOURCE_MASK = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{
     .SOURCE_HBITMAP = 1,
     .SOURCE_URL = 1,
 };
-pub const LVBKIF_STYLE_NORMAL = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ };
+pub const LVBKIF_STYLE_NORMAL = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{};
 pub const LVBKIF_STYLE_TILE = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .STYLE_TILE = 1 };
 pub const LVBKIF_STYLE_MASK = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .STYLE_TILE = 1 };
 pub const LVBKIF_FLAG_TILEOFFSET = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .FLAG_TILEOFFSET = 1 };
 pub const LVBKIF_TYPE_WATERMARK = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .TYPE_WATERMARK = 1 };
 pub const LVBKIF_FLAG_ALPHABLEND = LIST_VIEW_BACKGROUND_IMAGE_FLAGS{ .FLAG_ALPHABLEND = 1 };
 
-pub const LIST_VIEW_GROUP_ALIGN_FLAGS = packed struct(u32) {
+pub const LIST_VIEW_GROUP_ALIGN_FLAGS = bitpack struct(u32) {
     HEADER_LEFT: u1 = 0,
     HEADER_CENTER: u1 = 0,
     HEADER_RIGHT: u1 = 0,
@@ -4897,7 +4897,7 @@ pub const LVGA_FOOTER_LEFT = LIST_VIEW_GROUP_ALIGN_FLAGS{ .FOOTER_LEFT = 1 };
 pub const LVGA_FOOTER_CENTER = LIST_VIEW_GROUP_ALIGN_FLAGS{ .FOOTER_CENTER = 1 };
 pub const LVGA_FOOTER_RIGHT = LIST_VIEW_GROUP_ALIGN_FLAGS{ .FOOTER_RIGHT = 1 };
 
-pub const LIST_VIEW_GROUP_STATE_FLAGS = packed struct(u32) {
+pub const LIST_VIEW_GROUP_STATE_FLAGS = bitpack struct(u32) {
     COLLAPSED: u1 = 0,
     HIDDEN: u1 = 0,
     NOHEADER: u1 = 0,
@@ -4931,7 +4931,7 @@ pub const LIST_VIEW_GROUP_STATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const LVGS_NORMAL = LIST_VIEW_GROUP_STATE_FLAGS{ };
+pub const LVGS_NORMAL = LIST_VIEW_GROUP_STATE_FLAGS{};
 pub const LVGS_COLLAPSED = LIST_VIEW_GROUP_STATE_FLAGS{ .COLLAPSED = 1 };
 pub const LVGS_HIDDEN = LIST_VIEW_GROUP_STATE_FLAGS{ .HIDDEN = 1 };
 pub const LVGS_NOHEADER = LIST_VIEW_GROUP_STATE_FLAGS{ .NOHEADER = 1 };
@@ -4941,7 +4941,7 @@ pub const LVGS_SELECTED = LIST_VIEW_GROUP_STATE_FLAGS{ .SELECTED = 1 };
 pub const LVGS_SUBSETED = LIST_VIEW_GROUP_STATE_FLAGS{ .SUBSETED = 1 };
 pub const LVGS_SUBSETLINKFOCUSED = LIST_VIEW_GROUP_STATE_FLAGS{ .SUBSETLINKFOCUSED = 1 };
 
-pub const LIST_VIEW_INSERT_MARK_FLAGS = packed struct(u32) {
+pub const LIST_VIEW_INSERT_MARK_FLAGS = bitpack struct(u32) {
     R: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -4977,7 +4977,7 @@ pub const LIST_VIEW_INSERT_MARK_FLAGS = packed struct(u32) {
 };
 pub const LVIM_AFTER = LIST_VIEW_INSERT_MARK_FLAGS{ .R = 1 };
 
-pub const LIST_VIEW_ITEM_COLUMN_FORMAT_FLAGS = packed struct(i32) {
+pub const LIST_VIEW_ITEM_COLUMN_FORMAT_FLAGS = bitpack struct(i32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5020,7 +5020,7 @@ pub const LVCFMT_TILE_PLACEMENTMASK = LIST_VIEW_ITEM_COLUMN_FORMAT_FLAGS{
     .FILL = 1,
 };
 
-pub const LIST_VIEW_ITEM_FLAGS = packed struct(u32) {
+pub const LIST_VIEW_ITEM_FLAGS = bitpack struct(u32) {
     TEXT: u1 = 0,
     IMAGE: u1 = 0,
     PARAM: u1 = 0,
@@ -5153,57 +5153,57 @@ pub const SPLS_NORMAL = LOGOFFBUTTONSSTATES.NORMAL;
 pub const SPLS_HOT = LOGOFFBUTTONSSTATES.HOT;
 pub const SPLS_PRESSED = LOGOFFBUTTONSSTATES.PRESSED;
 
-pub const LPFNADDPROPSHEETPAGES = *const fn(
+pub const LPFNADDPROPSHEETPAGES = *const fn (
     param0: ?*anyopaque,
     param1: ?LPFNSVADDPROPSHEETPAGE,
     param2: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const LPFNCCINFOA = *const fn(
+pub const LPFNCCINFOA = *const fn (
     acci: ?*CCINFOA,
 ) callconv(.winapi) u32;
 
-pub const LPFNCCINFOW = *const fn(
+pub const LPFNCCINFOW = *const fn (
     acci: ?*CCINFOW,
 ) callconv(.winapi) u32;
 
-pub const LPFNCCSIZETOTEXTA = *const fn(
+pub const LPFNCCSIZETOTEXTA = *const fn (
     flStyle: u32,
     flExtStyle: u32,
     hfont: ?HFONT,
     pszText: ?[*:0]u8,
 ) callconv(.winapi) i32;
 
-pub const LPFNCCSIZETOTEXTW = *const fn(
+pub const LPFNCCSIZETOTEXTW = *const fn (
     flStyle: u32,
     flExtStyle: u32,
     hfont: ?HFONT,
     pszText: ?[*:0]u16,
 ) callconv(.winapi) i32;
 
-pub const LPFNCCSTYLEA = *const fn(
+pub const LPFNCCSTYLEA = *const fn (
     hwndParent: ?HWND,
     pccs: ?*CCSTYLEA,
 ) callconv(.winapi) BOOL;
 
-pub const LPFNCCSTYLEW = *const fn(
+pub const LPFNCCSTYLEW = *const fn (
     hwndParent: ?HWND,
     pccs: ?*CCSTYLEW,
 ) callconv(.winapi) BOOL;
 
-pub const LPFNPSPCALLBACKA = *const fn(
+pub const LPFNPSPCALLBACKA = *const fn (
     hwnd: ?HWND,
     uMsg: PSPCB_MESSAGE,
     ppsp: ?*PROPSHEETPAGEA,
 ) callconv(.winapi) u32;
 
-pub const LPFNPSPCALLBACKW = *const fn(
+pub const LPFNPSPCALLBACKW = *const fn (
     hwnd: ?HWND,
     uMsg: PSPCB_MESSAGE,
     ppsp: ?*PROPSHEETPAGEW,
 ) callconv(.winapi) u32;
 
-pub const LPFNSVADDPROPSHEETPAGE = *const fn(
+pub const LPFNSVADDPROPSHEETPAGE = *const fn (
     param0: ?HPROPSHEETPAGE,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
@@ -5254,7 +5254,7 @@ pub const LVCOLUMNW = extern struct {
     cxIdeal: i32,
 };
 
-pub const LVCOLUMNW_FORMAT = packed struct(u32) {
+pub const LVCOLUMNW_FORMAT = bitpack struct(u32) {
     RIGHT: u1 = 0,
     CENTER: u1 = 0,
     _2: u1 = 0,
@@ -5288,7 +5288,7 @@ pub const LVCOLUMNW_FORMAT = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const LVCFMT_LEFT = LVCOLUMNW_FORMAT{ };
+pub const LVCFMT_LEFT = LVCOLUMNW_FORMAT{};
 pub const LVCFMT_RIGHT = LVCOLUMNW_FORMAT{ .RIGHT = 1 };
 pub const LVCFMT_CENTER = LVCOLUMNW_FORMAT{ .CENTER = 1 };
 pub const LVCFMT_JUSTIFYMASK = LVCOLUMNW_FORMAT{
@@ -5303,7 +5303,7 @@ pub const LVCFMT_NO_DPI_SCALE = LVCOLUMNW_FORMAT{ .NO_DPI_SCALE = 1 };
 pub const LVCFMT_FIXED_RATIO = LVCOLUMNW_FORMAT{ .FIXED_RATIO = 1 };
 pub const LVCFMT_SPLITBUTTON = LVCOLUMNW_FORMAT{ .SPLITBUTTON = 1 };
 
-pub const LVCOLUMNW_MASK = packed struct(u32) {
+pub const LVCOLUMNW_MASK = bitpack struct(u32) {
     FMT: u1 = 0,
     WIDTH: u1 = 0,
     TEXT: u1 = 0,
@@ -5363,7 +5363,7 @@ pub const LVFINDINFOW = extern struct {
     vkDirection: u32,
 };
 
-pub const LVFINDINFOW_FLAGS = packed struct(u32) {
+pub const LVFINDINFOW_FLAGS = bitpack struct(u32) {
     PARAM: u1 = 0,
     STRING: u1 = 0,
     SUBSTRING: u1 = 0,
@@ -5454,7 +5454,7 @@ pub const LVGROUP = extern struct {
     cchSubsetTitle: u32,
 };
 
-pub const LVGROUP_MASK = packed struct(u32) {
+pub const LVGROUP_MASK = bitpack struct(u32) {
     HEADER: u1 = 0,
     FOOTER: u1 = 0,
     STATE: u1 = 0,
@@ -5488,7 +5488,7 @@ pub const LVGROUP_MASK = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const LVGF_NONE = LVGROUP_MASK{ };
+pub const LVGF_NONE = LVGROUP_MASK{};
 pub const LVGF_HEADER = LVGROUP_MASK{ .HEADER = 1 };
 pub const LVGF_FOOTER = LVGROUP_MASK{ .FOOTER = 1 };
 pub const LVGF_STATE = LVGROUP_MASK{ .STATE = 1 };
@@ -5516,7 +5516,7 @@ pub const LVHITTESTINFO = extern struct {
     iGroup: i32,
 };
 
-pub const LVHITTESTINFO_FLAGS = packed struct(u32) {
+pub const LVHITTESTINFO_FLAGS = bitpack struct(u32) {
     NOWHERE: u1 = 0,
     ONITEMICON: u1 = 0,
     ONITEMLABEL: u1 = 0,
@@ -5662,7 +5662,7 @@ pub const LVTILEVIEWINFO = extern struct {
     rcLabelMargin: RECT,
 };
 
-pub const LVTILEVIEWINFO_FLAGS = packed struct(u32) {
+pub const LVTILEVIEWINFO_FLAGS = bitpack struct(u32) {
     FIXEDWIDTH: u1 = 0,
     FIXEDHEIGHT: u1 = 0,
     _2: u1 = 0,
@@ -5696,7 +5696,7 @@ pub const LVTILEVIEWINFO_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const LVTVIF_AUTOSIZE = LVTILEVIEWINFO_FLAGS{ };
+pub const LVTVIF_AUTOSIZE = LVTILEVIEWINFO_FLAGS{};
 pub const LVTVIF_FIXEDWIDTH = LVTILEVIEWINFO_FLAGS{ .FIXEDWIDTH = 1 };
 pub const LVTVIF_FIXEDHEIGHT = LVTILEVIEWINFO_FLAGS{ .FIXEDHEIGHT = 1 };
 pub const LVTVIF_FIXEDSIZE = LVTILEVIEWINFO_FLAGS{
@@ -5704,7 +5704,7 @@ pub const LVTVIF_FIXEDSIZE = LVTILEVIEWINFO_FLAGS{
     .FIXEDHEIGHT = 1,
 };
 
-pub const LVTILEVIEWINFO_MASK = packed struct(u32) {
+pub const LVTILEVIEWINFO_MASK = bitpack struct(u32) {
     TILESIZE: u1 = 0,
     COLUMNS: u1 = 0,
     LABELMARGIN: u1 = 0,
@@ -5791,7 +5791,7 @@ pub const MCGRIDINFO = extern struct {
     cchName: usize,
 };
 
-pub const MCGRIDINFO_FLAGS = packed struct(u32) {
+pub const MCGRIDINFO_FLAGS = bitpack struct(u32) {
     DATE: u1 = 0,
     RECT: u1 = 0,
     NAME: u1 = 0,
@@ -5861,7 +5861,7 @@ pub const MCHITTESTINFO = extern struct {
     iCol: i32,
 };
 
-pub const MCHITTESTINFO_HIT_FLAGS = packed struct(u32) {
+pub const MCHITTESTINFO_HIT_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5906,7 +5906,7 @@ pub const MCHT_TODAYLINK = MCHITTESTINFO_HIT_FLAGS{
 pub const MCHT_CALENDARCONTROL = MCHITTESTINFO_HIT_FLAGS{ .CALENDARCONTROL = 1 };
 pub const MCHT_NEXT = MCHITTESTINFO_HIT_FLAGS{ .NEXT = 1 };
 pub const MCHT_PREV = MCHITTESTINFO_HIT_FLAGS{ .PREV = 1 };
-pub const MCHT_NOWHERE = MCHITTESTINFO_HIT_FLAGS{ };
+pub const MCHT_NOWHERE = MCHITTESTINFO_HIT_FLAGS{};
 pub const MCHT_TITLEBK = MCHITTESTINFO_HIT_FLAGS{ .TITLE = 1 };
 pub const MCHT_TITLEMONTH = MCHITTESTINFO_HIT_FLAGS{
     ._0 = 1,
@@ -6229,7 +6229,7 @@ pub const MCNP_HOT = NAVPREVSTATES.HOT;
 pub const MCNP_PRESSED = NAVPREVSTATES.PRESSED;
 pub const MCNP_DISABLED = NAVPREVSTATES.DISABLED;
 
-pub const NM_TREEVIEW_ACTION = packed struct(u32) {
+pub const NM_TREEVIEW_ACTION = bitpack struct(u32) {
     E_COLLAPSE: u1 = 0,
     E_EXPAND: u1 = 0,
     _2: u1 = 0,
@@ -6273,7 +6273,7 @@ pub const TVE_TOGGLE = NM_TREEVIEW_ACTION{
 };
 pub const TVE_EXPANDPARTIAL = NM_TREEVIEW_ACTION{ .E_EXPANDPARTIAL = 1 };
 pub const TVE_COLLAPSERESET = NM_TREEVIEW_ACTION{ .E_COLLAPSERESET = 1 };
-pub const TVC_UNKNOWN = NM_TREEVIEW_ACTION{ };
+pub const TVC_UNKNOWN = NM_TREEVIEW_ACTION{};
 pub const TVC_BYMOUSE = NM_TREEVIEW_ACTION{ .E_COLLAPSE = 1 };
 pub const TVC_BYKEYBOARD = NM_TREEVIEW_ACTION{ .E_EXPAND = 1 };
 
@@ -6361,7 +6361,7 @@ pub const CDDS_ITEMPREERASE = NMCUSTOMDRAW_DRAW_STAGE.ITEMPREERASE;
 pub const CDDS_ITEMPREPAINT = NMCUSTOMDRAW_DRAW_STAGE.ITEMPREPAINT;
 pub const CDDS_SUBITEM = NMCUSTOMDRAW_DRAW_STAGE.SUBITEM;
 
-pub const NMCUSTOMDRAW_DRAW_STATE_FLAGS = packed struct(u32) {
+pub const NMCUSTOMDRAW_DRAW_STATE_FLAGS = bitpack struct(u32) {
     SELECTED: u1 = 0,
     GRAYED: u1 = 0,
     DISABLED: u1 = 0,
@@ -6764,7 +6764,7 @@ pub const PGF_SCROLLLEFT = NMPGSCROLL_DIR.LEFT;
 pub const PGF_SCROLLRIGHT = NMPGSCROLL_DIR.RIGHT;
 pub const PGF_SCROLLUP = NMPGSCROLL_DIR.UP;
 
-pub const NMPGSCROLL_KEYS = packed struct(u16) {
+pub const NMPGSCROLL_KEYS = bitpack struct(u16) {
     SHIFT: u1 = 0,
     CONTROL: u1 = 0,
     MENU: u1 = 0,
@@ -6782,7 +6782,7 @@ pub const NMPGSCROLL_KEYS = packed struct(u16) {
     _14: u1 = 0,
     _15: u1 = 0,
 };
-pub const PGK_NONE = NMPGSCROLL_KEYS{ };
+pub const PGK_NONE = NMPGSCROLL_KEYS{};
 pub const PGK_SHIFT = NMPGSCROLL_KEYS{ .SHIFT = 1 };
 pub const PGK_CONTROL = NMPGSCROLL_KEYS{ .CONTROL = 1 };
 pub const PGK_MENU = NMPGSCROLL_KEYS{ .MENU = 1 };
@@ -6803,7 +6803,7 @@ pub const NMREBAR = extern struct {
     lParam: LPARAM,
 };
 
-pub const NMREBAR_MASK_FLAGS = packed struct(u32) {
+pub const NMREBAR_MASK_FLAGS = bitpack struct(u32) {
     ID: u1 = 0,
     STYLE: u1 = 0,
     LPARAM: u1 = 0,
@@ -6923,7 +6923,7 @@ pub const NMTBDISPINFOW = extern struct {
     cchText: i32,
 };
 
-pub const NMTBDISPINFOW_MASK = packed struct(u32) {
+pub const NMTBDISPINFOW_MASK = bitpack struct(u32) {
     IMAGE: u1 = 0,
     TEXT: u1 = 0,
     _2: u1 = 0,
@@ -6984,7 +6984,7 @@ pub const NMTBHOTITEM = extern struct {
     dwFlags: NMTBHOTITEM_FLAGS,
 };
 
-pub const NMTBHOTITEM_FLAGS = packed struct(u32) {
+pub const NMTBHOTITEM_FLAGS = bitpack struct(u32) {
     MOUSE: u1 = 0,
     ARROWKEYS: u1 = 0,
     ACCELERATOR: u1 = 0,
@@ -7025,7 +7025,7 @@ pub const HICF_ENTERING = NMTBHOTITEM_FLAGS{ .ENTERING = 1 };
 pub const HICF_LEAVING = NMTBHOTITEM_FLAGS{ .LEAVING = 1 };
 pub const HICF_LMOUSE = NMTBHOTITEM_FLAGS{ .LMOUSE = 1 };
 pub const HICF_MOUSE = NMTBHOTITEM_FLAGS{ .MOUSE = 1 };
-pub const HICF_OTHER = NMTBHOTITEM_FLAGS{ };
+pub const HICF_OTHER = NMTBHOTITEM_FLAGS{};
 pub const HICF_RESELECT = NMTBHOTITEM_FLAGS{ .RESELECT = 1 };
 pub const HICF_TOGGLEDROPDOWN = NMTBHOTITEM_FLAGS{ .TOGGLEDROPDOWN = 1 };
 
@@ -7301,7 +7301,7 @@ pub const OT_RIGHTOFLASTBUTTON = OFFSETTYPE.RIGHTOFLASTBUTTON;
 pub const OT_ABOVELASTBUTTON = OFFSETTYPE.ABOVELASTBUTTON;
 pub const OT_BELOWLASTBUTTON = OFFSETTYPE.BELOWLASTBUTTON;
 
-pub const OPEN_THEME_DATA_FLAGS = packed struct(u32) {
+pub const OPEN_THEME_DATA_FLAGS = bitpack struct(u32) {
     FORCE_RECT_SIZING: u1 = 0,
     NONCLIENT: u1 = 0,
     _2: u1 = 0,
@@ -7367,73 +7367,73 @@ pub const PBRANGE = extern struct {
     iHigh: i32,
 };
 
-pub const PFNDACOMPARE = *const fn(
+pub const PFNDACOMPARE = *const fn (
     p1: ?*anyopaque,
     p2: ?*anyopaque,
     lParam: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const PFNDACOMPARECONST = *const fn(
+pub const PFNDACOMPARECONST = *const fn (
     p1: ?*const anyopaque,
     p2: ?*const anyopaque,
     lParam: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const PFNDAENUMCALLBACK = *const fn(
+pub const PFNDAENUMCALLBACK = *const fn (
     p: ?*anyopaque,
     pData: ?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const PFNDAENUMCALLBACKCONST = *const fn(
+pub const PFNDAENUMCALLBACKCONST = *const fn (
     p: ?*const anyopaque,
     pData: ?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const PFNDPAMERGE = *const fn(
+pub const PFNDPAMERGE = *const fn (
     uMsg: DPAMM_MESSAGE,
     pvDest: ?*anyopaque,
     pvSrc: ?*anyopaque,
     lParam: LPARAM,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFNDPAMERGECONST = *const fn(
+pub const PFNDPAMERGECONST = *const fn (
     uMsg: DPAMM_MESSAGE,
     pvDest: ?*const anyopaque,
     pvSrc: ?*const anyopaque,
     lParam: LPARAM,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const PFNDPASTREAM = *const fn(
+pub const PFNDPASTREAM = *const fn (
     pinfo: ?*DPASTREAMINFO,
     pstream: ?*IStream,
     pvInstData: ?*anyopaque,
 ) callconv(.winapi) HRESULT;
 
-pub const PFNLVCOMPARE = *const fn(
+pub const PFNLVCOMPARE = *const fn (
     param0: LPARAM,
     param1: LPARAM,
     param2: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const PFNLVGROUPCOMPARE = *const fn(
+pub const PFNLVGROUPCOMPARE = *const fn (
     param0: i32,
     param1: i32,
     param2: ?*anyopaque,
 ) callconv(.winapi) i32;
 
-pub const PFNPROPSHEETCALLBACK = *const fn(
+pub const PFNPROPSHEETCALLBACK = *const fn (
     param0: ?HWND,
     param1: u32,
     param2: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const PFNTVCOMPARE = *const fn(
+pub const PFNTVCOMPARE = *const fn (
     lParam1: LPARAM,
     lParam2: LPARAM,
     lParamSort: LPARAM,
 ) callconv(.winapi) i32;
 
-pub const PFTASKDIALOGCALLBACK = *const fn(
+pub const PFTASKDIALOGCALLBACK = *const fn (
     hwnd: ?HWND,
     msg: u32,
     wParam: WPARAM,
@@ -8073,7 +8073,7 @@ pub const SECTIONTITLELINKSTATES = enum(i32) {
 pub const CPSTL_NORMAL = SECTIONTITLELINKSTATES.NORMAL;
 pub const CPSTL_HOT = SECTIONTITLELINKSTATES.HOT;
 
-pub const SET_THEME_APP_PROPERTIES_FLAGS = packed struct(u32) {
+pub const SET_THEME_APP_PROPERTIES_FLAGS = bitpack struct(u32) {
     ALLOW_NONCLIENT: u1 = 0,
     ALLOW_CONTROLS: u1 = 0,
     ALLOW_WEBCONTENT: u1 = 0,
@@ -8380,7 +8380,7 @@ pub const TAP_STAGGERDELAYCAP = TA_PROPERTY.STAGGERDELAYCAP;
 pub const TAP_STAGGERDELAYFACTOR = TA_PROPERTY.STAGGERDELAYFACTOR;
 pub const TAP_ZORDER = TA_PROPERTY.ZORDER;
 
-pub const TA_PROPERTY_FLAG = packed struct(u32) {
+pub const TA_PROPERTY_FLAG = bitpack struct(u32) {
     HASSTAGGER: u1 = 0,
     ISRTLAWARE: u1 = 0,
     ALLOWCOLLECTION: u1 = 0,
@@ -8414,7 +8414,7 @@ pub const TA_PROPERTY_FLAG = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const TAPF_NONE = TA_PROPERTY_FLAG{ };
+pub const TAPF_NONE = TA_PROPERTY_FLAG{};
 pub const TAPF_HASSTAGGER = TA_PROPERTY_FLAG{ .HASSTAGGER = 1 };
 pub const TAPF_ISRTLAWARE = TA_PROPERTY_FLAG{ .ISRTLAWARE = 1 };
 pub const TAPF_ALLOWCOLLECTION = TA_PROPERTY_FLAG{ .ALLOWCOLLECTION = 1 };
@@ -8842,8 +8842,6 @@ pub const TBADDBITMAP = extern struct {
     nID: usize,
 };
 
-
-
 pub const TBBUTTONINFOA = extern struct {
     cbSize: u32,
     dwMask: TBBUTTONINFOW_MASK,
@@ -8870,7 +8868,7 @@ pub const TBBUTTONINFOW = extern struct {
     cchText: i32,
 };
 
-pub const TBBUTTONINFOW_MASK = packed struct(u32) {
+pub const TBBUTTONINFOW_MASK = bitpack struct(u32) {
     IMAGE: u1 = 0,
     TEXT: u1 = 0,
     STATE: u1 = 0,
@@ -8993,7 +8991,7 @@ pub const TCITEMHEADERA = extern struct {
     iImage: i32,
 };
 
-pub const TCITEMHEADERA_MASK = packed struct(u32) {
+pub const TCITEMHEADERA_MASK = bitpack struct(u32) {
     TEXT: u1 = 0,
     IMAGE: u1 = 0,
     RTLREADING: u1 = 0,
@@ -9744,7 +9742,7 @@ pub const TS_HOTCHECKED = TOOLBARSTYLESTATES.HOTCHECKED;
 pub const TS_NEARHOT = TOOLBARSTYLESTATES.NEARHOT;
 pub const TS_OTHERSIDEHOT = TOOLBARSTYLESTATES.OTHERSIDEHOT;
 
-pub const TOOLTIP_FLAGS = packed struct(u32) {
+pub const TOOLTIP_FLAGS = bitpack struct(u32) {
     IDISHWND: u1 = 0,
     CENTERTIP: u1 = 0,
     RTLREADING: u1 = 0,
@@ -10089,7 +10087,7 @@ pub const TVHITTESTINFO = extern struct {
     hItem: ?HTREEITEM,
 };
 
-pub const TVHITTESTINFO_FLAGS = packed struct(u32) {
+pub const TVHITTESTINFO_FLAGS = bitpack struct(u32) {
     NOWHERE: u1 = 0,
     ONITEMICON: u1 = 0,
     ONITEMLABEL: u1 = 0,
@@ -10158,7 +10156,7 @@ pub const TVINSERTSTRUCTW = extern struct {
     },
 };
 
-pub const TVITEM_MASK = packed struct(u32) {
+pub const TVITEM_MASK = bitpack struct(u32) {
     TEXT: u1 = 0,
     IMAGE: u1 = 0,
     PARAM: u1 = 0,
@@ -10526,7 +10524,7 @@ pub const WTA_OPTIONS = extern struct {
     dwMask: u32,
 };
 
-pub const TBBUTTON = switch(@import("../zig.zig").arch) {
+pub const TBBUTTON = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         iBitmap: i32,
         idCommand: i32,
@@ -10550,69 +10548,92 @@ pub const TBBUTTON = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (31)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const BLENDFUNCTION = @import("../graphics/gdi.zig").BLENDFUNCTION;
+
 const BOOL = i32;
-const COLORREF = @import("../zig.zig").COLORREF;
-const DLGPROC = @import("../ui/windows_and_messaging.zig").DLGPROC;
-const DLGTEMPLATE = @import("../ui/windows_and_messaging.zig").DLGTEMPLATE;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
-const HBRUSH = @import("../graphics/gdi.zig").HBRUSH;
-const HDC = @import("../graphics/gdi.zig").HDC;
-const HFONT = @import("../graphics/gdi.zig").HFONT;
-const HICON = @import("../ui/windows_and_messaging.zig").HICON;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HKEY = @import("../system/registry.zig").HKEY;
-const HMONITOR = @import("../graphics/gdi.zig").HMONITOR;
-const HPALETTE = @import("../graphics/gdi.zig").HPALETTE;
-const HPEN = @import("../graphics/gdi.zig").HPEN;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IStream = @import("../system/com.zig").IStream;
-const IUnknown = @import("../system/com.zig").IUnknown;
+
 const LPARAM = isize;
-const POINT = @import("../foundation.zig").POINT;
-const POINTER_INPUT_TYPE = @import("../ui/windows_and_messaging.zig").POINTER_INPUT_TYPE;
-const POINTER_PEN_INFO = @import("../ui/input/pointer.zig").POINTER_PEN_INFO;
-const POINTER_TOUCH_INFO = @import("../ui/input/pointer.zig").POINTER_TOUCH_INFO;
-const RECT = @import("../foundation.zig").RECT;
-const SIZE = @import("../foundation.zig").SIZE;
-const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
-const WINDOWPOS = @import("../ui/windows_and_messaging.zig").WINDOWPOS;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "DTT_CALLBACK_PROC")) { _ = DTT_CALLBACK_PROC; }
-    if (@hasDecl(@This(), "EDITWORDBREAKPROCA")) { _ = EDITWORDBREAKPROCA; }
-    if (@hasDecl(@This(), "EDITWORDBREAKPROCW")) { _ = EDITWORDBREAKPROCW; }
-    if (@hasDecl(@This(), "LPFNADDPROPSHEETPAGES")) { _ = LPFNADDPROPSHEETPAGES; }
-    if (@hasDecl(@This(), "LPFNCCINFOA")) { _ = LPFNCCINFOA; }
-    if (@hasDecl(@This(), "LPFNCCINFOW")) { _ = LPFNCCINFOW; }
-    if (@hasDecl(@This(), "LPFNCCSIZETOTEXTA")) { _ = LPFNCCSIZETOTEXTA; }
-    if (@hasDecl(@This(), "LPFNCCSIZETOTEXTW")) { _ = LPFNCCSIZETOTEXTW; }
-    if (@hasDecl(@This(), "LPFNCCSTYLEA")) { _ = LPFNCCSTYLEA; }
-    if (@hasDecl(@This(), "LPFNCCSTYLEW")) { _ = LPFNCCSTYLEW; }
-    if (@hasDecl(@This(), "LPFNPSPCALLBACKA")) { _ = LPFNPSPCALLBACKA; }
-    if (@hasDecl(@This(), "LPFNPSPCALLBACKW")) { _ = LPFNPSPCALLBACKW; }
-    if (@hasDecl(@This(), "LPFNSVADDPROPSHEETPAGE")) { _ = LPFNSVADDPROPSHEETPAGE; }
-    if (@hasDecl(@This(), "PFNDACOMPARE")) { _ = PFNDACOMPARE; }
-    if (@hasDecl(@This(), "PFNDACOMPARECONST")) { _ = PFNDACOMPARECONST; }
-    if (@hasDecl(@This(), "PFNDAENUMCALLBACK")) { _ = PFNDAENUMCALLBACK; }
-    if (@hasDecl(@This(), "PFNDAENUMCALLBACKCONST")) { _ = PFNDAENUMCALLBACKCONST; }
-    if (@hasDecl(@This(), "PFNDPAMERGE")) { _ = PFNDPAMERGE; }
-    if (@hasDecl(@This(), "PFNDPAMERGECONST")) { _ = PFNDPAMERGECONST; }
-    if (@hasDecl(@This(), "PFNDPASTREAM")) { _ = PFNDPASTREAM; }
-    if (@hasDecl(@This(), "PFNLVCOMPARE")) { _ = PFNLVCOMPARE; }
-    if (@hasDecl(@This(), "PFNLVGROUPCOMPARE")) { _ = PFNLVGROUPCOMPARE; }
-    if (@hasDecl(@This(), "PFNPROPSHEETCALLBACK")) { _ = PFNPROPSHEETCALLBACK; }
-    if (@hasDecl(@This(), "PFNTVCOMPARE")) { _ = PFNTVCOMPARE; }
-    if (@hasDecl(@This(), "PFTASKDIALOGCALLBACK")) { _ = PFTASKDIALOGCALLBACK; }
+    if (@hasDecl(@This(), "DTT_CALLBACK_PROC")) {
+        _ = DTT_CALLBACK_PROC;
+    }
+    if (@hasDecl(@This(), "EDITWORDBREAKPROCA")) {
+        _ = EDITWORDBREAKPROCA;
+    }
+    if (@hasDecl(@This(), "EDITWORDBREAKPROCW")) {
+        _ = EDITWORDBREAKPROCW;
+    }
+    if (@hasDecl(@This(), "LPFNADDPROPSHEETPAGES")) {
+        _ = LPFNADDPROPSHEETPAGES;
+    }
+    if (@hasDecl(@This(), "LPFNCCINFOA")) {
+        _ = LPFNCCINFOA;
+    }
+    if (@hasDecl(@This(), "LPFNCCINFOW")) {
+        _ = LPFNCCINFOW;
+    }
+    if (@hasDecl(@This(), "LPFNCCSIZETOTEXTA")) {
+        _ = LPFNCCSIZETOTEXTA;
+    }
+    if (@hasDecl(@This(), "LPFNCCSIZETOTEXTW")) {
+        _ = LPFNCCSIZETOTEXTW;
+    }
+    if (@hasDecl(@This(), "LPFNCCSTYLEA")) {
+        _ = LPFNCCSTYLEA;
+    }
+    if (@hasDecl(@This(), "LPFNCCSTYLEW")) {
+        _ = LPFNCCSTYLEW;
+    }
+    if (@hasDecl(@This(), "LPFNPSPCALLBACKA")) {
+        _ = LPFNPSPCALLBACKA;
+    }
+    if (@hasDecl(@This(), "LPFNPSPCALLBACKW")) {
+        _ = LPFNPSPCALLBACKW;
+    }
+    if (@hasDecl(@This(), "LPFNSVADDPROPSHEETPAGE")) {
+        _ = LPFNSVADDPROPSHEETPAGE;
+    }
+    if (@hasDecl(@This(), "PFNDACOMPARE")) {
+        _ = PFNDACOMPARE;
+    }
+    if (@hasDecl(@This(), "PFNDACOMPARECONST")) {
+        _ = PFNDACOMPARECONST;
+    }
+    if (@hasDecl(@This(), "PFNDAENUMCALLBACK")) {
+        _ = PFNDAENUMCALLBACK;
+    }
+    if (@hasDecl(@This(), "PFNDAENUMCALLBACKCONST")) {
+        _ = PFNDAENUMCALLBACKCONST;
+    }
+    if (@hasDecl(@This(), "PFNDPAMERGE")) {
+        _ = PFNDPAMERGE;
+    }
+    if (@hasDecl(@This(), "PFNDPAMERGECONST")) {
+        _ = PFNDPAMERGECONST;
+    }
+    if (@hasDecl(@This(), "PFNDPASTREAM")) {
+        _ = PFNDPASTREAM;
+    }
+    if (@hasDecl(@This(), "PFNLVCOMPARE")) {
+        _ = PFNLVCOMPARE;
+    }
+    if (@hasDecl(@This(), "PFNLVGROUPCOMPARE")) {
+        _ = PFNLVGROUPCOMPARE;
+    }
+    if (@hasDecl(@This(), "PFNPROPSHEETCALLBACK")) {
+        _ = PFNPROPSHEETCALLBACK;
+    }
+    if (@hasDecl(@This(), "PFNTVCOMPARE")) {
+        _ = PFNTVCOMPARE;
+    }
+    if (@hasDecl(@This(), "PFTASKDIALOGCALLBACK")) {
+        _ = PFTASKDIALOGCALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -10625,5 +10646,34 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (2)
 //--------------------------------------------------------------------------------
+
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const HWND = @import("../foundation.zig").HWND;
+const POINT = @import("../foundation.zig").POINT;
+const RECT = @import("../foundation.zig").RECT;
+const SIZE = @import("../foundation.zig").SIZE;
+const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
+const BLENDFUNCTION = @import("../graphics/gdi.zig").BLENDFUNCTION;
+const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
+const HBRUSH = @import("../graphics/gdi.zig").HBRUSH;
+const HDC = @import("../graphics/gdi.zig").HDC;
+const HFONT = @import("../graphics/gdi.zig").HFONT;
+const HMONITOR = @import("../graphics/gdi.zig").HMONITOR;
+const HPALETTE = @import("../graphics/gdi.zig").HPALETTE;
+const HPEN = @import("../graphics/gdi.zig").HPEN;
+const IStream = @import("../system/com.zig").IStream;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const HKEY = @import("../system/registry.zig").HKEY;
+const POINTER_PEN_INFO = @import("../ui/input/pointer.zig").POINTER_PEN_INFO;
+const POINTER_TOUCH_INFO = @import("../ui/input/pointer.zig").POINTER_TOUCH_INFO;
+const DLGPROC = @import("../ui/windows_and_messaging.zig").DLGPROC;
+const DLGTEMPLATE = @import("../ui/windows_and_messaging.zig").DLGTEMPLATE;
+const HICON = @import("../ui/windows_and_messaging.zig").HICON;
+const POINTER_INPUT_TYPE = @import("../ui/windows_and_messaging.zig").POINTER_INPUT_TYPE;
+const WINDOWPOS = @import("../ui/windows_and_messaging.zig").WINDOWPOS;
+const Guid = @import("../zig.zig").Guid;
+const COLORREF = @import("../zig.zig").COLORREF;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const dialogs = @import("controls/dialogs.zig");
 pub const rich_edit = @import("controls/rich_edit.zig");

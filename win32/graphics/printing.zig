@@ -1400,7 +1400,7 @@ pub const XPS_FP_USER_TOKEN = "UserSecurityToken";
 //--------------------------------------------------------------------------------
 // Section: Types (339)
 //--------------------------------------------------------------------------------
-pub const _CPSUICALLBACK = *const fn(
+pub const _CPSUICALLBACK = *const fn (
     pCPSUICBParam: ?*CPSUICBPARAM,
 ) callconv(.winapi) i32;
 
@@ -2056,7 +2056,7 @@ pub const kLogJobError = EBranchOfficeJobEventType.LogJobError;
 pub const kLogJobPipelineError = EBranchOfficeJobEventType.LogJobPipelineError;
 pub const kLogOfflineFileFull = EBranchOfficeJobEventType.LogOfflineFileFull;
 
-pub const EMFPLAYPROC = *const fn(
+pub const EMFPLAYPROC = *const fn (
     param0: ?HDC,
     param1: i32,
     param2: ?HANDLE,
@@ -2257,7 +2257,7 @@ pub const GLYPHRUN = extern struct {
 pub const IAsyncGetSendNotificationCookie = extern union {
     pub const VTable = extern struct {
         base: IPrintAsyncCookie.VTable,
-        FinishAsyncCallWithData: *const fn(
+        FinishAsyncCallWithData: *const fn (
             self: *const IAsyncGetSendNotificationCookie,
             param0: ?*IPrintAsyncNotifyDataObject,
             param1: BOOL,
@@ -2266,7 +2266,7 @@ pub const IAsyncGetSendNotificationCookie = extern union {
     vtable: *const VTable,
     IPrintAsyncCookie: IPrintAsyncCookie,
     IUnknown: IUnknown,
-    pub fn FinishAsyncCallWithData(self: *const IAsyncGetSendNotificationCookie, param0: ?*IPrintAsyncNotifyDataObject, param1: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn FinishAsyncCallWithData(self: *const IAsyncGetSendNotificationCookie, param0: ?*IPrintAsyncNotifyDataObject, param1: BOOL) HRESULT {
         return self.vtable.FinishAsyncCallWithData(self, param0, param1);
     }
 };
@@ -2274,28 +2274,28 @@ pub const IAsyncGetSendNotificationCookie = extern union {
 pub const IAsyncGetSrvReferralCookie = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        FinishAsyncCall: *const fn(
+        FinishAsyncCall: *const fn (
             self: *const IAsyncGetSrvReferralCookie,
             param0: HRESULT,
         ) callconv(.winapi) HRESULT,
-        CancelAsyncCall: *const fn(
+        CancelAsyncCall: *const fn (
             self: *const IAsyncGetSrvReferralCookie,
             param0: HRESULT,
         ) callconv(.winapi) HRESULT,
-        FinishAsyncCallWithData: *const fn(
+        FinishAsyncCallWithData: *const fn (
             self: *const IAsyncGetSrvReferralCookie,
             param0: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn FinishAsyncCall(self: *const IAsyncGetSrvReferralCookie, param0: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn FinishAsyncCall(self: *const IAsyncGetSrvReferralCookie, param0: HRESULT) HRESULT {
         return self.vtable.FinishAsyncCall(self, param0);
     }
-    pub fn CancelAsyncCall(self: *const IAsyncGetSrvReferralCookie, param0: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn CancelAsyncCall(self: *const IAsyncGetSrvReferralCookie, param0: HRESULT) HRESULT {
         return self.vtable.CancelAsyncCall(self, param0);
     }
-    pub fn FinishAsyncCallWithData(self: *const IAsyncGetSrvReferralCookie, param0: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn FinishAsyncCallWithData(self: *const IAsyncGetSrvReferralCookie, param0: ?[*:0]const u16) HRESULT {
         return self.vtable.FinishAsyncCallWithData(self, param0);
     }
 };
@@ -2305,23 +2305,23 @@ pub const IID_IBidiAsyncNotifyChannel = &IID_IBidiAsyncNotifyChannel_Value;
 pub const IBidiAsyncNotifyChannel = extern union {
     pub const VTable = extern struct {
         base: IPrintAsyncNotifyChannel.VTable,
-        CreateNotificationChannel: *const fn(
+        CreateNotificationChannel: *const fn (
             self: *const IBidiAsyncNotifyChannel,
         ) callconv(.winapi) HRESULT,
-        GetPrintName: *const fn(
-            self: *const IBidiAsyncNotifyChannel,
-            param0: ?*?*IPrintAsyncNotifyDataObject,
-        ) callconv(.winapi) HRESULT,
-        GetChannelNotificationType: *const fn(
+        GetPrintName: *const fn (
             self: *const IBidiAsyncNotifyChannel,
             param0: ?*?*IPrintAsyncNotifyDataObject,
         ) callconv(.winapi) HRESULT,
-        AsyncGetNotificationSendResponse: *const fn(
+        GetChannelNotificationType: *const fn (
+            self: *const IBidiAsyncNotifyChannel,
+            param0: ?*?*IPrintAsyncNotifyDataObject,
+        ) callconv(.winapi) HRESULT,
+        AsyncGetNotificationSendResponse: *const fn (
             self: *const IBidiAsyncNotifyChannel,
             param0: ?*IPrintAsyncNotifyDataObject,
             param1: ?*IAsyncGetSendNotificationCookie,
         ) callconv(.winapi) HRESULT,
-        AsyncCloseChannel: *const fn(
+        AsyncCloseChannel: *const fn (
             self: *const IBidiAsyncNotifyChannel,
             param0: ?*IPrintAsyncNotifyDataObject,
             param1: ?*IPrintAsyncCookie,
@@ -2330,19 +2330,19 @@ pub const IBidiAsyncNotifyChannel = extern union {
     vtable: *const VTable,
     IPrintAsyncNotifyChannel: IPrintAsyncNotifyChannel,
     IUnknown: IUnknown,
-    pub fn CreateNotificationChannel(self: *const IBidiAsyncNotifyChannel) callconv(.@"inline") HRESULT {
+    pub inline fn CreateNotificationChannel(self: *const IBidiAsyncNotifyChannel) HRESULT {
         return self.vtable.CreateNotificationChannel(self);
     }
-    pub fn GetPrintName(self: *const IBidiAsyncNotifyChannel, param0: ?*?*IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintName(self: *const IBidiAsyncNotifyChannel, param0: ?*?*IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.GetPrintName(self, param0);
     }
-    pub fn GetChannelNotificationType(self: *const IBidiAsyncNotifyChannel, param0: ?*?*IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn GetChannelNotificationType(self: *const IBidiAsyncNotifyChannel, param0: ?*?*IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.GetChannelNotificationType(self, param0);
     }
-    pub fn AsyncGetNotificationSendResponse(self: *const IBidiAsyncNotifyChannel, param0: ?*IPrintAsyncNotifyDataObject, param1: ?*IAsyncGetSendNotificationCookie) callconv(.@"inline") HRESULT {
+    pub inline fn AsyncGetNotificationSendResponse(self: *const IBidiAsyncNotifyChannel, param0: ?*IPrintAsyncNotifyDataObject, param1: ?*IAsyncGetSendNotificationCookie) HRESULT {
         return self.vtable.AsyncGetNotificationSendResponse(self, param0, param1);
     }
-    pub fn AsyncCloseChannel(self: *const IBidiAsyncNotifyChannel, param0: ?*IPrintAsyncNotifyDataObject, param1: ?*IPrintAsyncCookie) callconv(.@"inline") HRESULT {
+    pub inline fn AsyncCloseChannel(self: *const IBidiAsyncNotifyChannel, param0: ?*IPrintAsyncNotifyDataObject, param1: ?*IPrintAsyncCookie) HRESULT {
         return self.vtable.AsyncCloseChannel(self, param0, param1);
     }
 };
@@ -2352,21 +2352,21 @@ pub const IID_IBidiRequest = &IID_IBidiRequest_Value;
 pub const IBidiRequest = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetSchema: *const fn(
+        SetSchema: *const fn (
             self: *const IBidiRequest,
             pszSchema: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetInputData: *const fn(
+        SetInputData: *const fn (
             self: *const IBidiRequest,
             dwType: u32,
             pData: ?*const u8,
             uSize: u32,
         ) callconv(.winapi) HRESULT,
-        GetResult: *const fn(
+        GetResult: *const fn (
             self: *const IBidiRequest,
             phr: ?*HRESULT,
         ) callconv(.winapi) HRESULT,
-        GetOutputData: *const fn(
+        GetOutputData: *const fn (
             self: *const IBidiRequest,
             dwIndex: u32,
             ppszSchema: ?*?[*:0]u16,
@@ -2374,26 +2374,26 @@ pub const IBidiRequest = extern union {
             ppData: ?*?*u8,
             uSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetEnumCount: *const fn(
+        GetEnumCount: *const fn (
             self: *const IBidiRequest,
             pdwTotal: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetSchema(self: *const IBidiRequest, pszSchema: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetSchema(self: *const IBidiRequest, pszSchema: ?[*:0]const u16) HRESULT {
         return self.vtable.SetSchema(self, pszSchema);
     }
-    pub fn SetInputData(self: *const IBidiRequest, dwType: u32, pData: ?*const u8, uSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetInputData(self: *const IBidiRequest, dwType: u32, pData: ?*const u8, uSize: u32) HRESULT {
         return self.vtable.SetInputData(self, dwType, pData, uSize);
     }
-    pub fn GetResult(self: *const IBidiRequest, phr: ?*HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn GetResult(self: *const IBidiRequest, phr: ?*HRESULT) HRESULT {
         return self.vtable.GetResult(self, phr);
     }
-    pub fn GetOutputData(self: *const IBidiRequest, dwIndex: u32, ppszSchema: ?*?[*:0]u16, pdwType: ?*u32, ppData: ?*?*u8, uSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOutputData(self: *const IBidiRequest, dwIndex: u32, ppszSchema: ?*?[*:0]u16, pdwType: ?*u32, ppData: ?*?*u8, uSize: ?*u32) HRESULT {
         return self.vtable.GetOutputData(self, dwIndex, ppszSchema, pdwType, ppData, uSize);
     }
-    pub fn GetEnumCount(self: *const IBidiRequest, pdwTotal: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumCount(self: *const IBidiRequest, pdwTotal: ?*u32) HRESULT {
         return self.vtable.GetEnumCount(self, pdwTotal);
     }
 };
@@ -2403,28 +2403,28 @@ pub const IID_IBidiRequestContainer = &IID_IBidiRequestContainer_Value;
 pub const IBidiRequestContainer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddRequest: *const fn(
+        AddRequest: *const fn (
             self: *const IBidiRequestContainer,
             pRequest: ?*IBidiRequest,
         ) callconv(.winapi) HRESULT,
-        GetEnumObject: *const fn(
+        GetEnumObject: *const fn (
             self: *const IBidiRequestContainer,
             ppenum: ?*?*IEnumUnknown,
         ) callconv(.winapi) HRESULT,
-        GetRequestCount: *const fn(
+        GetRequestCount: *const fn (
             self: *const IBidiRequestContainer,
             puCount: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddRequest(self: *const IBidiRequestContainer, pRequest: ?*IBidiRequest) callconv(.@"inline") HRESULT {
+    pub inline fn AddRequest(self: *const IBidiRequestContainer, pRequest: ?*IBidiRequest) HRESULT {
         return self.vtable.AddRequest(self, pRequest);
     }
-    pub fn GetEnumObject(self: *const IBidiRequestContainer, ppenum: ?*?*IEnumUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumObject(self: *const IBidiRequestContainer, ppenum: ?*?*IEnumUnknown) HRESULT {
         return self.vtable.GetEnumObject(self, ppenum);
     }
-    pub fn GetRequestCount(self: *const IBidiRequestContainer, puCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetRequestCount(self: *const IBidiRequestContainer, puCount: ?*u32) HRESULT {
         return self.vtable.GetRequestCount(self, puCount);
     }
 };
@@ -2434,20 +2434,20 @@ pub const IID_IBidiSpl = &IID_IBidiSpl_Value;
 pub const IBidiSpl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        BindDevice: *const fn(
+        BindDevice: *const fn (
             self: *const IBidiSpl,
             pszDeviceName: ?[*:0]const u16,
             dwAccess: u32,
         ) callconv(.winapi) HRESULT,
-        UnbindDevice: *const fn(
+        UnbindDevice: *const fn (
             self: *const IBidiSpl,
         ) callconv(.winapi) HRESULT,
-        SendRecv: *const fn(
+        SendRecv: *const fn (
             self: *const IBidiSpl,
             pszAction: ?[*:0]const u16,
             pRequest: ?*IBidiRequest,
         ) callconv(.winapi) HRESULT,
-        MultiSendRecv: *const fn(
+        MultiSendRecv: *const fn (
             self: *const IBidiSpl,
             pszAction: ?[*:0]const u16,
             pRequestContainer: ?*IBidiRequestContainer,
@@ -2455,16 +2455,16 @@ pub const IBidiSpl = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn BindDevice(self: *const IBidiSpl, pszDeviceName: ?[*:0]const u16, dwAccess: u32) callconv(.@"inline") HRESULT {
+    pub inline fn BindDevice(self: *const IBidiSpl, pszDeviceName: ?[*:0]const u16, dwAccess: u32) HRESULT {
         return self.vtable.BindDevice(self, pszDeviceName, dwAccess);
     }
-    pub fn UnbindDevice(self: *const IBidiSpl) callconv(.@"inline") HRESULT {
+    pub inline fn UnbindDevice(self: *const IBidiSpl) HRESULT {
         return self.vtable.UnbindDevice(self);
     }
-    pub fn SendRecv(self: *const IBidiSpl, pszAction: ?[*:0]const u16, pRequest: ?*IBidiRequest) callconv(.@"inline") HRESULT {
+    pub inline fn SendRecv(self: *const IBidiSpl, pszAction: ?[*:0]const u16, pRequest: ?*IBidiRequest) HRESULT {
         return self.vtable.SendRecv(self, pszAction, pRequest);
     }
-    pub fn MultiSendRecv(self: *const IBidiSpl, pszAction: ?[*:0]const u16, pRequestContainer: ?*IBidiRequestContainer) callconv(.@"inline") HRESULT {
+    pub inline fn MultiSendRecv(self: *const IBidiSpl, pszAction: ?[*:0]const u16, pRequestContainer: ?*IBidiRequestContainer) HRESULT {
         return self.vtable.MultiSendRecv(self, pszAction, pRequestContainer);
     }
 };
@@ -2474,20 +2474,20 @@ pub const IID_IBidiSpl2 = &IID_IBidiSpl2_Value;
 pub const IBidiSpl2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        BindDevice: *const fn(
+        BindDevice: *const fn (
             self: *const IBidiSpl2,
             pszDeviceName: ?[*:0]const u16,
             dwAccess: u32,
         ) callconv(.winapi) HRESULT,
-        UnbindDevice: *const fn(
+        UnbindDevice: *const fn (
             self: *const IBidiSpl2,
         ) callconv(.winapi) HRESULT,
-        SendRecvXMLString: *const fn(
+        SendRecvXMLString: *const fn (
             self: *const IBidiSpl2,
             bstrRequest: ?BSTR,
             pbstrResponse: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SendRecvXMLStream: *const fn(
+        SendRecvXMLStream: *const fn (
             self: *const IBidiSpl2,
             pSRequest: ?*IStream,
             ppSResponse: ?*?*IStream,
@@ -2495,16 +2495,16 @@ pub const IBidiSpl2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn BindDevice(self: *const IBidiSpl2, pszDeviceName: ?[*:0]const u16, dwAccess: u32) callconv(.@"inline") HRESULT {
+    pub inline fn BindDevice(self: *const IBidiSpl2, pszDeviceName: ?[*:0]const u16, dwAccess: u32) HRESULT {
         return self.vtable.BindDevice(self, pszDeviceName, dwAccess);
     }
-    pub fn UnbindDevice(self: *const IBidiSpl2) callconv(.@"inline") HRESULT {
+    pub inline fn UnbindDevice(self: *const IBidiSpl2) HRESULT {
         return self.vtable.UnbindDevice(self);
     }
-    pub fn SendRecvXMLString(self: *const IBidiSpl2, bstrRequest: ?BSTR, pbstrResponse: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SendRecvXMLString(self: *const IBidiSpl2, bstrRequest: ?BSTR, pbstrResponse: ?*?BSTR) HRESULT {
         return self.vtable.SendRecvXMLString(self, bstrRequest, pbstrResponse);
     }
-    pub fn SendRecvXMLStream(self: *const IBidiSpl2, pSRequest: ?*IStream, ppSResponse: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn SendRecvXMLStream(self: *const IBidiSpl2, pSRequest: ?*IStream, ppSResponse: ?*?*IStream) HRESULT {
         return self.vtable.SendRecvXMLStream(self, pSRequest, ppSResponse);
     }
 };
@@ -2514,28 +2514,28 @@ pub const IID_IFixedDocument = &IID_IFixedDocument_Value;
 pub const IFixedDocument = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetUri: *const fn(
+        GetUri: *const fn (
             self: *const IFixedDocument,
             uri: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetPrintTicket: *const fn(
+        GetPrintTicket: *const fn (
             self: *const IFixedDocument,
             ppPrintTicket: ?*?*IPartPrintTicket,
         ) callconv(.winapi) HRESULT,
-        SetPrintTicket: *const fn(
+        SetPrintTicket: *const fn (
             self: *const IFixedDocument,
             pPrintTicket: ?*IPartPrintTicket,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetUri(self: *const IFixedDocument, uri: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUri(self: *const IFixedDocument, uri: ?*?BSTR) HRESULT {
         return self.vtable.GetUri(self, uri);
     }
-    pub fn GetPrintTicket(self: *const IFixedDocument, ppPrintTicket: ?*?*IPartPrintTicket) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintTicket(self: *const IFixedDocument, ppPrintTicket: ?*?*IPartPrintTicket) HRESULT {
         return self.vtable.GetPrintTicket(self, ppPrintTicket);
     }
-    pub fn SetPrintTicket(self: *const IFixedDocument, pPrintTicket: ?*IPartPrintTicket) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrintTicket(self: *const IFixedDocument, pPrintTicket: ?*IPartPrintTicket) HRESULT {
         return self.vtable.SetPrintTicket(self, pPrintTicket);
     }
 };
@@ -2545,28 +2545,28 @@ pub const IID_IFixedDocumentSequence = &IID_IFixedDocumentSequence_Value;
 pub const IFixedDocumentSequence = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetUri: *const fn(
+        GetUri: *const fn (
             self: *const IFixedDocumentSequence,
             uri: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetPrintTicket: *const fn(
+        GetPrintTicket: *const fn (
             self: *const IFixedDocumentSequence,
             ppPrintTicket: ?*?*IPartPrintTicket,
         ) callconv(.winapi) HRESULT,
-        SetPrintTicket: *const fn(
+        SetPrintTicket: *const fn (
             self: *const IFixedDocumentSequence,
             pPrintTicket: ?*IPartPrintTicket,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetUri(self: *const IFixedDocumentSequence, uri: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUri(self: *const IFixedDocumentSequence, uri: ?*?BSTR) HRESULT {
         return self.vtable.GetUri(self, uri);
     }
-    pub fn GetPrintTicket(self: *const IFixedDocumentSequence, ppPrintTicket: ?*?*IPartPrintTicket) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintTicket(self: *const IFixedDocumentSequence, ppPrintTicket: ?*?*IPartPrintTicket) HRESULT {
         return self.vtable.GetPrintTicket(self, ppPrintTicket);
     }
-    pub fn SetPrintTicket(self: *const IFixedDocumentSequence, pPrintTicket: ?*IPartPrintTicket) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrintTicket(self: *const IFixedDocumentSequence, pPrintTicket: ?*IPartPrintTicket) HRESULT {
         return self.vtable.SetPrintTicket(self, pPrintTicket);
     }
 };
@@ -2576,32 +2576,32 @@ pub const IID_IFixedPage = &IID_IFixedPage_Value;
 pub const IFixedPage = extern union {
     pub const VTable = extern struct {
         base: IPartBase.VTable,
-        GetPrintTicket: *const fn(
+        GetPrintTicket: *const fn (
             self: *const IFixedPage,
             ppPrintTicket: ?*?*IPartPrintTicket,
         ) callconv(.winapi) HRESULT,
-        GetPagePart: *const fn(
+        GetPagePart: *const fn (
             self: *const IFixedPage,
             uri: ?[*:0]const u16,
             ppUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetWriteStream: *const fn(
+        GetWriteStream: *const fn (
             self: *const IFixedPage,
             ppWriteStream: ?*?*IPrintWriteStream,
         ) callconv(.winapi) HRESULT,
-        SetPrintTicket: *const fn(
+        SetPrintTicket: *const fn (
             self: *const IFixedPage,
             ppPrintTicket: ?*IPartPrintTicket,
         ) callconv(.winapi) HRESULT,
-        SetPagePart: *const fn(
+        SetPagePart: *const fn (
             self: *const IFixedPage,
             pUnk: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        DeleteResource: *const fn(
+        DeleteResource: *const fn (
             self: *const IFixedPage,
             uri: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetXpsPartIterator: *const fn(
+        GetXpsPartIterator: *const fn (
             self: *const IFixedPage,
             pXpsPartIt: ?*?*IXpsPartIterator,
         ) callconv(.winapi) HRESULT,
@@ -2609,25 +2609,25 @@ pub const IFixedPage = extern union {
     vtable: *const VTable,
     IPartBase: IPartBase,
     IUnknown: IUnknown,
-    pub fn GetPrintTicket(self: *const IFixedPage, ppPrintTicket: ?*?*IPartPrintTicket) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintTicket(self: *const IFixedPage, ppPrintTicket: ?*?*IPartPrintTicket) HRESULT {
         return self.vtable.GetPrintTicket(self, ppPrintTicket);
     }
-    pub fn GetPagePart(self: *const IFixedPage, uri: ?[*:0]const u16, ppUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetPagePart(self: *const IFixedPage, uri: ?[*:0]const u16, ppUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.GetPagePart(self, uri, ppUnk);
     }
-    pub fn GetWriteStream(self: *const IFixedPage, ppWriteStream: ?*?*IPrintWriteStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetWriteStream(self: *const IFixedPage, ppWriteStream: ?*?*IPrintWriteStream) HRESULT {
         return self.vtable.GetWriteStream(self, ppWriteStream);
     }
-    pub fn SetPrintTicket(self: *const IFixedPage, ppPrintTicket: ?*IPartPrintTicket) callconv(.@"inline") HRESULT {
+    pub inline fn SetPrintTicket(self: *const IFixedPage, ppPrintTicket: ?*IPartPrintTicket) HRESULT {
         return self.vtable.SetPrintTicket(self, ppPrintTicket);
     }
-    pub fn SetPagePart(self: *const IFixedPage, pUnk: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetPagePart(self: *const IFixedPage, pUnk: ?*IUnknown) HRESULT {
         return self.vtable.SetPagePart(self, pUnk);
     }
-    pub fn DeleteResource(self: *const IFixedPage, uri: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteResource(self: *const IFixedPage, uri: ?[*:0]const u16) HRESULT {
         return self.vtable.DeleteResource(self, uri);
     }
-    pub fn GetXpsPartIterator(self: *const IFixedPage, pXpsPartIt: ?*?*IXpsPartIterator) callconv(.@"inline") HRESULT {
+    pub inline fn GetXpsPartIterator(self: *const IFixedPage, pXpsPartIt: ?*?*IXpsPartIterator) HRESULT {
         return self.vtable.GetXpsPartIterator(self, pXpsPartIt);
     }
 };
@@ -2637,7 +2637,7 @@ pub const IID_IImgCreateErrorInfo = &IID_IImgCreateErrorInfo_Value;
 pub const IImgCreateErrorInfo = extern union {
     pub const VTable = extern struct {
         base: ICreateErrorInfo.VTable,
-        AttachToErrorInfo: *const fn(
+        AttachToErrorInfo: *const fn (
             self: *const IImgCreateErrorInfo,
             pErrorInfo: ?*ImgErrorInfo,
         ) callconv(.winapi) HRESULT,
@@ -2645,7 +2645,7 @@ pub const IImgCreateErrorInfo = extern union {
     vtable: *const VTable,
     ICreateErrorInfo: ICreateErrorInfo,
     IUnknown: IUnknown,
-    pub fn AttachToErrorInfo(self: *const IImgCreateErrorInfo, pErrorInfo: ?*ImgErrorInfo) callconv(.@"inline") HRESULT {
+    pub inline fn AttachToErrorInfo(self: *const IImgCreateErrorInfo, pErrorInfo: ?*ImgErrorInfo) HRESULT {
         return self.vtable.AttachToErrorInfo(self, pErrorInfo);
     }
 };
@@ -2655,32 +2655,32 @@ pub const IID_IImgErrorInfo = &IID_IImgErrorInfo_Value;
 pub const IImgErrorInfo = extern union {
     pub const VTable = extern struct {
         base: IErrorInfo.VTable,
-        GetDeveloperDescription: *const fn(
+        GetDeveloperDescription: *const fn (
             self: *const IImgErrorInfo,
             pbstrDevDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetUserErrorId: *const fn(
+        GetUserErrorId: *const fn (
             self: *const IImgErrorInfo,
             pErrorId: ?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetUserParameterCount: *const fn(
+        GetUserParameterCount: *const fn (
             self: *const IImgErrorInfo,
             pcUserParams: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetUserParameter: *const fn(
+        GetUserParameter: *const fn (
             self: *const IImgErrorInfo,
             cParam: u32,
             pbstrParam: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetUserFallback: *const fn(
+        GetUserFallback: *const fn (
             self: *const IImgErrorInfo,
             pbstrFallback: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetExceptionId: *const fn(
+        GetExceptionId: *const fn (
             self: *const IImgErrorInfo,
             pExceptionId: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DetachErrorInfo: *const fn(
+        DetachErrorInfo: *const fn (
             self: *const IImgErrorInfo,
             pErrorInfo: ?*ImgErrorInfo,
         ) callconv(.winapi) HRESULT,
@@ -2688,25 +2688,25 @@ pub const IImgErrorInfo = extern union {
     vtable: *const VTable,
     IErrorInfo: IErrorInfo,
     IUnknown: IUnknown,
-    pub fn GetDeveloperDescription(self: *const IImgErrorInfo, pbstrDevDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDeveloperDescription(self: *const IImgErrorInfo, pbstrDevDescription: ?*?BSTR) HRESULT {
         return self.vtable.GetDeveloperDescription(self, pbstrDevDescription);
     }
-    pub fn GetUserErrorId(self: *const IImgErrorInfo, pErrorId: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserErrorId(self: *const IImgErrorInfo, pErrorId: ?*Guid) HRESULT {
         return self.vtable.GetUserErrorId(self, pErrorId);
     }
-    pub fn GetUserParameterCount(self: *const IImgErrorInfo, pcUserParams: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserParameterCount(self: *const IImgErrorInfo, pcUserParams: ?*u32) HRESULT {
         return self.vtable.GetUserParameterCount(self, pcUserParams);
     }
-    pub fn GetUserParameter(self: *const IImgErrorInfo, cParam: u32, pbstrParam: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserParameter(self: *const IImgErrorInfo, cParam: u32, pbstrParam: ?*?BSTR) HRESULT {
         return self.vtable.GetUserParameter(self, cParam, pbstrParam);
     }
-    pub fn GetUserFallback(self: *const IImgErrorInfo, pbstrFallback: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserFallback(self: *const IImgErrorInfo, pbstrFallback: ?*?BSTR) HRESULT {
         return self.vtable.GetUserFallback(self, pbstrFallback);
     }
-    pub fn GetExceptionId(self: *const IImgErrorInfo, pExceptionId: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetExceptionId(self: *const IImgErrorInfo, pExceptionId: ?*u32) HRESULT {
         return self.vtable.GetExceptionId(self, pExceptionId);
     }
-    pub fn DetachErrorInfo(self: *const IImgErrorInfo, pErrorInfo: ?*ImgErrorInfo) callconv(.@"inline") HRESULT {
+    pub inline fn DetachErrorInfo(self: *const IImgErrorInfo, pErrorInfo: ?*ImgErrorInfo) HRESULT {
         return self.vtable.DetachErrorInfo(self, pErrorInfo);
     }
 };
@@ -2716,21 +2716,21 @@ pub const IID_IInterFilterCommunicator = &IID_IInterFilterCommunicator_Value;
 pub const IInterFilterCommunicator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RequestReader: *const fn(
+        RequestReader: *const fn (
             self: *const IInterFilterCommunicator,
             ppIReader: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestWriter: *const fn(
+        RequestWriter: *const fn (
             self: *const IInterFilterCommunicator,
             ppIWriter: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RequestReader(self: *const IInterFilterCommunicator, ppIReader: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestReader(self: *const IInterFilterCommunicator, ppIReader: ?*?*anyopaque) HRESULT {
         return self.vtable.RequestReader(self, ppIReader);
     }
-    pub fn RequestWriter(self: *const IInterFilterCommunicator, ppIWriter: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestWriter(self: *const IInterFilterCommunicator, ppIWriter: ?*?*anyopaque) HRESULT {
         return self.vtable.RequestWriter(self, ppIWriter);
     }
 };
@@ -2768,35 +2768,35 @@ pub const IID_IPartBase = &IID_IPartBase_Value;
 pub const IPartBase = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetUri: *const fn(
+        GetUri: *const fn (
             self: *const IPartBase,
             uri: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetStream: *const fn(
+        GetStream: *const fn (
             self: *const IPartBase,
             ppStream: ?*?*IPrintReadStream,
         ) callconv(.winapi) HRESULT,
-        GetPartCompression: *const fn(
+        GetPartCompression: *const fn (
             self: *const IPartBase,
             pCompression: ?*EXpsCompressionOptions,
         ) callconv(.winapi) HRESULT,
-        SetPartCompression: *const fn(
+        SetPartCompression: *const fn (
             self: *const IPartBase,
             compression: EXpsCompressionOptions,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetUri(self: *const IPartBase, uri: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetUri(self: *const IPartBase, uri: ?*?BSTR) HRESULT {
         return self.vtable.GetUri(self, uri);
     }
-    pub fn GetStream(self: *const IPartBase, ppStream: ?*?*IPrintReadStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetStream(self: *const IPartBase, ppStream: ?*?*IPrintReadStream) HRESULT {
         return self.vtable.GetStream(self, ppStream);
     }
-    pub fn GetPartCompression(self: *const IPartBase, pCompression: ?*EXpsCompressionOptions) callconv(.@"inline") HRESULT {
+    pub inline fn GetPartCompression(self: *const IPartBase, pCompression: ?*EXpsCompressionOptions) HRESULT {
         return self.vtable.GetPartCompression(self, pCompression);
     }
-    pub fn SetPartCompression(self: *const IPartBase, compression: EXpsCompressionOptions) callconv(.@"inline") HRESULT {
+    pub inline fn SetPartCompression(self: *const IPartBase, compression: EXpsCompressionOptions) HRESULT {
         return self.vtable.SetPartCompression(self, compression);
     }
 };
@@ -2817,7 +2817,7 @@ pub const IID_IPartDiscardControl = &IID_IPartDiscardControl_Value;
 pub const IPartDiscardControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDiscardProperties: *const fn(
+        GetDiscardProperties: *const fn (
             self: *const IPartDiscardControl,
             uriSentinelPage: ?*?BSTR,
             uriPartToDiscard: ?*?BSTR,
@@ -2825,7 +2825,7 @@ pub const IPartDiscardControl = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDiscardProperties(self: *const IPartDiscardControl, uriSentinelPage: ?*?BSTR, uriPartToDiscard: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetDiscardProperties(self: *const IPartDiscardControl, uriSentinelPage: ?*?BSTR, uriPartToDiscard: ?*?BSTR) HRESULT {
         return self.vtable.GetDiscardProperties(self, uriSentinelPage, uriPartToDiscard);
     }
 };
@@ -2835,16 +2835,16 @@ pub const IID_IPartFont = &IID_IPartFont_Value;
 pub const IPartFont = extern union {
     pub const VTable = extern struct {
         base: IPartBase.VTable,
-        GetFontProperties: *const fn(
+        GetFontProperties: *const fn (
             self: *const IPartFont,
             pContentType: ?*?BSTR,
             pFontOptions: ?*EXpsFontOptions,
         ) callconv(.winapi) HRESULT,
-        SetFontContent: *const fn(
+        SetFontContent: *const fn (
             self: *const IPartFont,
             pContentType: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetFontOptions: *const fn(
+        SetFontOptions: *const fn (
             self: *const IPartFont,
             options: EXpsFontOptions,
         ) callconv(.winapi) HRESULT,
@@ -2852,13 +2852,13 @@ pub const IPartFont = extern union {
     vtable: *const VTable,
     IPartBase: IPartBase,
     IUnknown: IUnknown,
-    pub fn GetFontProperties(self: *const IPartFont, pContentType: ?*?BSTR, pFontOptions: ?*EXpsFontOptions) callconv(.@"inline") HRESULT {
+    pub inline fn GetFontProperties(self: *const IPartFont, pContentType: ?*?BSTR, pFontOptions: ?*EXpsFontOptions) HRESULT {
         return self.vtable.GetFontProperties(self, pContentType, pFontOptions);
     }
-    pub fn SetFontContent(self: *const IPartFont, pContentType: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetFontContent(self: *const IPartFont, pContentType: ?[*:0]const u16) HRESULT {
         return self.vtable.SetFontContent(self, pContentType);
     }
-    pub fn SetFontOptions(self: *const IPartFont, options: EXpsFontOptions) callconv(.@"inline") HRESULT {
+    pub inline fn SetFontOptions(self: *const IPartFont, options: EXpsFontOptions) HRESULT {
         return self.vtable.SetFontOptions(self, options);
     }
 };
@@ -2868,7 +2868,7 @@ pub const IID_IPartFont2 = &IID_IPartFont2_Value;
 pub const IPartFont2 = extern union {
     pub const VTable = extern struct {
         base: IPartFont.VTable,
-        GetFontRestriction: *const fn(
+        GetFontRestriction: *const fn (
             self: *const IPartFont2,
             pRestriction: ?*EXpsFontRestriction,
         ) callconv(.winapi) HRESULT,
@@ -2877,7 +2877,7 @@ pub const IPartFont2 = extern union {
     IPartFont: IPartFont,
     IPartBase: IPartBase,
     IUnknown: IUnknown,
-    pub fn GetFontRestriction(self: *const IPartFont2, pRestriction: ?*EXpsFontRestriction) callconv(.@"inline") HRESULT {
+    pub inline fn GetFontRestriction(self: *const IPartFont2, pRestriction: ?*EXpsFontRestriction) HRESULT {
         return self.vtable.GetFontRestriction(self, pRestriction);
     }
 };
@@ -2887,11 +2887,11 @@ pub const IID_IPartImage = &IID_IPartImage_Value;
 pub const IPartImage = extern union {
     pub const VTable = extern struct {
         base: IPartBase.VTable,
-        GetImageProperties: *const fn(
+        GetImageProperties: *const fn (
             self: *const IPartImage,
             pContentType: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetImageContent: *const fn(
+        SetImageContent: *const fn (
             self: *const IPartImage,
             pContentType: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
@@ -2899,10 +2899,10 @@ pub const IPartImage = extern union {
     vtable: *const VTable,
     IPartBase: IPartBase,
     IUnknown: IUnknown,
-    pub fn GetImageProperties(self: *const IPartImage, pContentType: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetImageProperties(self: *const IPartImage, pContentType: ?*?BSTR) HRESULT {
         return self.vtable.GetImageProperties(self, pContentType);
     }
-    pub fn SetImageContent(self: *const IPartImage, pContentType: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetImageContent(self: *const IPartImage, pContentType: ?[*:0]const u16) HRESULT {
         return self.vtable.SetImageContent(self, pContentType);
     }
 };
@@ -2934,11 +2934,11 @@ pub const IID_IPartThumbnail = &IID_IPartThumbnail_Value;
 pub const IPartThumbnail = extern union {
     pub const VTable = extern struct {
         base: IPartBase.VTable,
-        GetThumbnailProperties: *const fn(
+        GetThumbnailProperties: *const fn (
             self: *const IPartThumbnail,
             pContentType: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetThumbnailContent: *const fn(
+        SetThumbnailContent: *const fn (
             self: *const IPartThumbnail,
             pContentType: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
@@ -2946,10 +2946,10 @@ pub const IPartThumbnail = extern union {
     vtable: *const VTable,
     IPartBase: IPartBase,
     IUnknown: IUnknown,
-    pub fn GetThumbnailProperties(self: *const IPartThumbnail, pContentType: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetThumbnailProperties(self: *const IPartThumbnail, pContentType: ?*?BSTR) HRESULT {
         return self.vtable.GetThumbnailProperties(self, pContentType);
     }
-    pub fn SetThumbnailContent(self: *const IPartThumbnail, pContentType: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetThumbnailContent(self: *const IPartThumbnail, pContentType: ?[*:0]const u16) HRESULT {
         return self.vtable.SetThumbnailContent(self, pContentType);
     }
 };
@@ -2957,21 +2957,21 @@ pub const IPartThumbnail = extern union {
 pub const IPrintAsyncCookie = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        FinishAsyncCall: *const fn(
+        FinishAsyncCall: *const fn (
             self: *const IPrintAsyncCookie,
             param0: HRESULT,
         ) callconv(.winapi) HRESULT,
-        CancelAsyncCall: *const fn(
+        CancelAsyncCall: *const fn (
             self: *const IPrintAsyncCookie,
             param0: HRESULT,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn FinishAsyncCall(self: *const IPrintAsyncCookie, param0: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn FinishAsyncCall(self: *const IPrintAsyncCookie, param0: HRESULT) HRESULT {
         return self.vtable.FinishAsyncCall(self, param0);
     }
-    pub fn CancelAsyncCall(self: *const IPrintAsyncCookie, param0: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn CancelAsyncCall(self: *const IPrintAsyncCookie, param0: HRESULT) HRESULT {
         return self.vtable.CancelAsyncCall(self, param0);
     }
 };
@@ -2979,7 +2979,7 @@ pub const IPrintAsyncCookie = extern union {
 pub const IPrintAsyncNewChannelCookie = extern union {
     pub const VTable = extern struct {
         base: IPrintAsyncCookie.VTable,
-        FinishAsyncCallWithData: *const fn(
+        FinishAsyncCallWithData: *const fn (
             self: *const IPrintAsyncNewChannelCookie,
             param0: ?*?*IPrintAsyncNotifyChannel,
             param1: u32,
@@ -2988,7 +2988,7 @@ pub const IPrintAsyncNewChannelCookie = extern union {
     vtable: *const VTable,
     IPrintAsyncCookie: IPrintAsyncCookie,
     IUnknown: IUnknown,
-    pub fn FinishAsyncCallWithData(self: *const IPrintAsyncNewChannelCookie, param0: ?*?*IPrintAsyncNotifyChannel, param1: u32) callconv(.@"inline") HRESULT {
+    pub inline fn FinishAsyncCallWithData(self: *const IPrintAsyncNewChannelCookie, param0: ?*?*IPrintAsyncNotifyChannel, param1: u32) HRESULT {
         return self.vtable.FinishAsyncCallWithData(self, param0, param1);
     }
 };
@@ -2998,7 +2998,7 @@ pub const IID_IPrintAsyncNotify = &IID_IPrintAsyncNotify_Value;
 pub const IPrintAsyncNotify = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreatePrintAsyncNotifyChannel: *const fn(
+        CreatePrintAsyncNotifyChannel: *const fn (
             self: *const IPrintAsyncNotify,
             param0: u32,
             param1: ?*Guid,
@@ -3007,7 +3007,7 @@ pub const IPrintAsyncNotify = extern union {
             param4: ?*IPrintAsyncNotifyCallback,
             param5: ?*?*IPrintAsyncNotifyChannel,
         ) callconv(.winapi) HRESULT,
-        CreatePrintAsyncNotifyRegistration: *const fn(
+        CreatePrintAsyncNotifyRegistration: *const fn (
             self: *const IPrintAsyncNotify,
             param0: ?*Guid,
             param1: PrintAsyncNotifyUserFilter,
@@ -3018,10 +3018,10 @@ pub const IPrintAsyncNotify = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreatePrintAsyncNotifyChannel(self: *const IPrintAsyncNotify, param0: u32, param1: ?*Guid, param2: PrintAsyncNotifyUserFilter, param3: PrintAsyncNotifyConversationStyle, param4: ?*IPrintAsyncNotifyCallback, param5: ?*?*IPrintAsyncNotifyChannel) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePrintAsyncNotifyChannel(self: *const IPrintAsyncNotify, param0: u32, param1: ?*Guid, param2: PrintAsyncNotifyUserFilter, param3: PrintAsyncNotifyConversationStyle, param4: ?*IPrintAsyncNotifyCallback, param5: ?*?*IPrintAsyncNotifyChannel) HRESULT {
         return self.vtable.CreatePrintAsyncNotifyChannel(self, param0, param1, param2, param3, param4, param5);
     }
-    pub fn CreatePrintAsyncNotifyRegistration(self: *const IPrintAsyncNotify, param0: ?*Guid, param1: PrintAsyncNotifyUserFilter, param2: PrintAsyncNotifyConversationStyle, param3: ?*IPrintAsyncNotifyCallback, param4: ?*?*IPrintAsyncNotifyRegistration) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePrintAsyncNotifyRegistration(self: *const IPrintAsyncNotify, param0: ?*Guid, param1: PrintAsyncNotifyUserFilter, param2: PrintAsyncNotifyConversationStyle, param3: ?*IPrintAsyncNotifyCallback, param4: ?*?*IPrintAsyncNotifyRegistration) HRESULT {
         return self.vtable.CreatePrintAsyncNotifyRegistration(self, param0, param1, param2, param3, param4);
     }
 };
@@ -3032,12 +3032,12 @@ pub const IID_IPrintAsyncNotifyCallback = &IID_IPrintAsyncNotifyCallback_Value;
 pub const IPrintAsyncNotifyCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnEventNotify: *const fn(
+        OnEventNotify: *const fn (
             self: *const IPrintAsyncNotifyCallback,
             pChannel: ?*IPrintAsyncNotifyChannel,
             pData: ?*IPrintAsyncNotifyDataObject,
         ) callconv(.winapi) HRESULT,
-        ChannelClosed: *const fn(
+        ChannelClosed: *const fn (
             self: *const IPrintAsyncNotifyCallback,
             pChannel: ?*IPrintAsyncNotifyChannel,
             pData: ?*IPrintAsyncNotifyDataObject,
@@ -3045,10 +3045,10 @@ pub const IPrintAsyncNotifyCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnEventNotify(self: *const IPrintAsyncNotifyCallback, pChannel: ?*IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn OnEventNotify(self: *const IPrintAsyncNotifyCallback, pChannel: ?*IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.OnEventNotify(self, pChannel, pData);
     }
-    pub fn ChannelClosed(self: *const IPrintAsyncNotifyCallback, pChannel: ?*IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn ChannelClosed(self: *const IPrintAsyncNotifyCallback, pChannel: ?*IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.ChannelClosed(self, pChannel, pData);
     }
 };
@@ -3059,21 +3059,21 @@ pub const IID_IPrintAsyncNotifyChannel = &IID_IPrintAsyncNotifyChannel_Value;
 pub const IPrintAsyncNotifyChannel = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SendNotification: *const fn(
+        SendNotification: *const fn (
             self: *const IPrintAsyncNotifyChannel,
             pData: ?*IPrintAsyncNotifyDataObject,
         ) callconv(.winapi) HRESULT,
-        CloseChannel: *const fn(
+        CloseChannel: *const fn (
             self: *const IPrintAsyncNotifyChannel,
             pData: ?*IPrintAsyncNotifyDataObject,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SendNotification(self: *const IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn SendNotification(self: *const IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.SendNotification(self, pData);
     }
-    pub fn CloseChannel(self: *const IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn CloseChannel(self: *const IPrintAsyncNotifyChannel, pData: ?*IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.CloseChannel(self, pData);
     }
 };
@@ -3084,22 +3084,22 @@ pub const IID_IPrintAsyncNotifyDataObject = &IID_IPrintAsyncNotifyDataObject_Val
 pub const IPrintAsyncNotifyDataObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AcquireData: *const fn(
+        AcquireData: *const fn (
             self: *const IPrintAsyncNotifyDataObject,
             ppNotificationData: ?*?*u8,
             pSize: ?*u32,
             ppSchema: ?*?*Guid,
         ) callconv(.winapi) HRESULT,
-        ReleaseData: *const fn(
+        ReleaseData: *const fn (
             self: *const IPrintAsyncNotifyDataObject,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AcquireData(self: *const IPrintAsyncNotifyDataObject, ppNotificationData: ?*?*u8, pSize: ?*u32, ppSchema: ?*?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn AcquireData(self: *const IPrintAsyncNotifyDataObject, ppNotificationData: ?*?*u8, pSize: ?*u32, ppSchema: ?*?*Guid) HRESULT {
         return self.vtable.AcquireData(self, ppNotificationData, pSize, ppSchema);
     }
-    pub fn ReleaseData(self: *const IPrintAsyncNotifyDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseData(self: *const IPrintAsyncNotifyDataObject) HRESULT {
         return self.vtable.ReleaseData(self);
     }
 };
@@ -3109,19 +3109,19 @@ pub const IID_IPrintAsyncNotifyRegistration = &IID_IPrintAsyncNotifyRegistration
 pub const IPrintAsyncNotifyRegistration = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterForNotifications: *const fn(
+        RegisterForNotifications: *const fn (
             self: *const IPrintAsyncNotifyRegistration,
         ) callconv(.winapi) HRESULT,
-        UnregisterForNotifications: *const fn(
+        UnregisterForNotifications: *const fn (
             self: *const IPrintAsyncNotifyRegistration,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterForNotifications(self: *const IPrintAsyncNotifyRegistration) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterForNotifications(self: *const IPrintAsyncNotifyRegistration) HRESULT {
         return self.vtable.RegisterForNotifications(self);
     }
-    pub fn UnregisterForNotifications(self: *const IPrintAsyncNotifyRegistration) callconv(.@"inline") HRESULT {
+    pub inline fn UnregisterForNotifications(self: *const IPrintAsyncNotifyRegistration) HRESULT {
         return self.vtable.UnregisterForNotifications(self);
     }
 };
@@ -3129,28 +3129,28 @@ pub const IPrintAsyncNotifyRegistration = extern union {
 pub const IPrintAsyncNotifyServerReferral = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetServerReferral: *const fn(
+        GetServerReferral: *const fn (
             self: *const IPrintAsyncNotifyServerReferral,
             param0: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        AsyncGetServerReferral: *const fn(
+        AsyncGetServerReferral: *const fn (
             self: *const IPrintAsyncNotifyServerReferral,
             param0: ?*IAsyncGetSrvReferralCookie,
         ) callconv(.winapi) HRESULT,
-        SetServerReferral: *const fn(
+        SetServerReferral: *const fn (
             self: *const IPrintAsyncNotifyServerReferral,
             pRmtServerReferral: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetServerReferral(self: *const IPrintAsyncNotifyServerReferral, param0: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetServerReferral(self: *const IPrintAsyncNotifyServerReferral, param0: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetServerReferral(self, param0);
     }
-    pub fn AsyncGetServerReferral(self: *const IPrintAsyncNotifyServerReferral, param0: ?*IAsyncGetSrvReferralCookie) callconv(.@"inline") HRESULT {
+    pub inline fn AsyncGetServerReferral(self: *const IPrintAsyncNotifyServerReferral, param0: ?*IAsyncGetSrvReferralCookie) HRESULT {
         return self.vtable.AsyncGetServerReferral(self, param0);
     }
-    pub fn SetServerReferral(self: *const IPrintAsyncNotifyServerReferral, pRmtServerReferral: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetServerReferral(self: *const IPrintAsyncNotifyServerReferral, pRmtServerReferral: ?[*:0]const u16) HRESULT {
         return self.vtable.SetServerReferral(self, pRmtServerReferral);
     }
 };
@@ -3158,7 +3158,7 @@ pub const IPrintAsyncNotifyServerReferral = extern union {
 pub const IPrintBidiAsyncNotifyRegistration = extern union {
     pub const VTable = extern struct {
         base: IPrintAsyncNotifyRegistration.VTable,
-        AsyncGetNewChannel: *const fn(
+        AsyncGetNewChannel: *const fn (
             self: *const IPrintBidiAsyncNotifyRegistration,
             param0: ?*IPrintAsyncNewChannelCookie,
         ) callconv(.winapi) HRESULT,
@@ -3166,7 +3166,7 @@ pub const IPrintBidiAsyncNotifyRegistration = extern union {
     vtable: *const VTable,
     IPrintAsyncNotifyRegistration: IPrintAsyncNotifyRegistration,
     IUnknown: IUnknown,
-    pub fn AsyncGetNewChannel(self: *const IPrintBidiAsyncNotifyRegistration, param0: ?*IPrintAsyncNewChannelCookie) callconv(.@"inline") HRESULT {
+    pub inline fn AsyncGetNewChannel(self: *const IPrintBidiAsyncNotifyRegistration, param0: ?*IPrintAsyncNewChannelCookie) HRESULT {
         return self.vtable.AsyncGetNewChannel(self, param0);
     }
 };
@@ -3176,7 +3176,7 @@ pub const IID_IPrintClassObjectFactory = &IID_IPrintClassObjectFactory_Value;
 pub const IPrintClassObjectFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPrintClassObject: *const fn(
+        GetPrintClassObject: *const fn (
             self: *const IPrintClassObjectFactory,
             pszPrinterName: ?[*:0]const u16,
             riid: ?*const Guid,
@@ -3185,7 +3185,7 @@ pub const IPrintClassObjectFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPrintClassObject(self: *const IPrintClassObjectFactory, pszPrinterName: ?[*:0]const u16, riid: ?*const Guid, ppNewObject: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintClassObject(self: *const IPrintClassObjectFactory, pszPrinterName: ?[*:0]const u16, riid: ?*const Guid, ppNewObject: ?*?*anyopaque) HRESULT {
         return self.vtable.GetPrintClassObject(self, pszPrinterName, riid, ppNewObject);
     }
 };
@@ -3195,7 +3195,7 @@ pub const IID_IPrintCoreHelper = &IID_IPrintCoreHelper_Value;
 pub const IPrintCoreHelper = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetOption: *const fn(
+        GetOption: *const fn (
             self: *const IPrintCoreHelper,
             /// parameter "cbSize" is the size in bytes
             pDevmode: ?*const DEVMODEA,
@@ -3203,7 +3203,7 @@ pub const IPrintCoreHelper = extern union {
             pszFeatureRequested: ?[*:0]const u8,
             ppszOption: ?*?[*:0]u8,
         ) callconv(.winapi) HRESULT,
-        SetOptions: *const fn(
+        SetOptions: *const fn (
             self: *const IPrintCoreHelper,
             pDevmode: ?*DEVMODEA,
             cbSize: u32,
@@ -3213,7 +3213,7 @@ pub const IPrintCoreHelper = extern union {
             pcPairsWritten: ?*u32,
             pdwResult: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumConstrainedOptions: *const fn(
+        EnumConstrainedOptions: *const fn (
             self: *const IPrintCoreHelper,
             pDevmode: ?*const DEVMODEA,
             cbSize: u32,
@@ -3221,7 +3221,7 @@ pub const IPrintCoreHelper = extern union {
             pConstrainedOptionList: ?*?*?*?[*:0]u8,
             pdwNumOptions: ?*u32,
         ) callconv(.winapi) HRESULT,
-        WhyConstrained: *const fn(
+        WhyConstrained: *const fn (
             self: *const IPrintCoreHelper,
             /// parameter "cbSize" is the size in bytes
             pDevmode: ?*const DEVMODEA,
@@ -3231,28 +3231,28 @@ pub const IPrintCoreHelper = extern union {
             ppFOConstraints: ?*const ?*PRINT_FEATURE_OPTION,
             pdwNumOptions: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumFeatures: *const fn(
+        EnumFeatures: *const fn (
             self: *const IPrintCoreHelper,
             pFeatureList: ?*?*?*?[*:0]u8,
             pdwNumFeatures: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumOptions: *const fn(
+        EnumOptions: *const fn (
             self: *const IPrintCoreHelper,
             pszFeatureKeyword: ?[*:0]const u8,
             pOptionList: ?*?*?*?[*:0]u8,
             pdwNumOptions: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFontSubstitution: *const fn(
+        GetFontSubstitution: *const fn (
             self: *const IPrintCoreHelper,
             pszTrueTypeFontName: ?[*:0]const u16,
             ppszDevFontName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetFontSubstitution: *const fn(
+        SetFontSubstitution: *const fn (
             self: *const IPrintCoreHelper,
             pszTrueTypeFontName: ?[*:0]const u16,
             pszDevFontName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        CreateInstanceOfMSXMLObject: *const fn(
+        CreateInstanceOfMSXMLObject: *const fn (
             self: *const IPrintCoreHelper,
             rclsid: ?*const Guid,
             pUnkOuter: ?*IUnknown,
@@ -3263,31 +3263,31 @@ pub const IPrintCoreHelper = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetOption(self: *const IPrintCoreHelper, pDevmode: ?*const DEVMODEA, cbSize: u32, pszFeatureRequested: ?[*:0]const u8, ppszOption: ?*?[*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn GetOption(self: *const IPrintCoreHelper, pDevmode: ?*const DEVMODEA, cbSize: u32, pszFeatureRequested: ?[*:0]const u8, ppszOption: ?*?[*:0]u8) HRESULT {
         return self.vtable.GetOption(self, pDevmode, cbSize, pszFeatureRequested, ppszOption);
     }
-    pub fn SetOptions(self: *const IPrintCoreHelper, pDevmode: ?*DEVMODEA, cbSize: u32, bResolveConflicts: BOOL, pFOPairs: ?*const PRINT_FEATURE_OPTION, cPairs: u32, pcPairsWritten: ?*u32, pdwResult: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetOptions(self: *const IPrintCoreHelper, pDevmode: ?*DEVMODEA, cbSize: u32, bResolveConflicts: BOOL, pFOPairs: ?*const PRINT_FEATURE_OPTION, cPairs: u32, pcPairsWritten: ?*u32, pdwResult: ?*u32) HRESULT {
         return self.vtable.SetOptions(self, pDevmode, cbSize, bResolveConflicts, pFOPairs, cPairs, pcPairsWritten, pdwResult);
     }
-    pub fn EnumConstrainedOptions(self: *const IPrintCoreHelper, pDevmode: ?*const DEVMODEA, cbSize: u32, pszFeatureKeyword: ?[*:0]const u8, pConstrainedOptionList: ?*?*?*?[*:0]u8, pdwNumOptions: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EnumConstrainedOptions(self: *const IPrintCoreHelper, pDevmode: ?*const DEVMODEA, cbSize: u32, pszFeatureKeyword: ?[*:0]const u8, pConstrainedOptionList: ?*?*?*?[*:0]u8, pdwNumOptions: ?*u32) HRESULT {
         return self.vtable.EnumConstrainedOptions(self, pDevmode, cbSize, pszFeatureKeyword, pConstrainedOptionList, pdwNumOptions);
     }
-    pub fn WhyConstrained(self: *const IPrintCoreHelper, pDevmode: ?*const DEVMODEA, cbSize: u32, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, ppFOConstraints: ?*const ?*PRINT_FEATURE_OPTION, pdwNumOptions: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn WhyConstrained(self: *const IPrintCoreHelper, pDevmode: ?*const DEVMODEA, cbSize: u32, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, ppFOConstraints: ?*const ?*PRINT_FEATURE_OPTION, pdwNumOptions: ?*u32) HRESULT {
         return self.vtable.WhyConstrained(self, pDevmode, cbSize, pszFeatureKeyword, pszOptionKeyword, ppFOConstraints, pdwNumOptions);
     }
-    pub fn EnumFeatures(self: *const IPrintCoreHelper, pFeatureList: ?*?*?*?[*:0]u8, pdwNumFeatures: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EnumFeatures(self: *const IPrintCoreHelper, pFeatureList: ?*?*?*?[*:0]u8, pdwNumFeatures: ?*u32) HRESULT {
         return self.vtable.EnumFeatures(self, pFeatureList, pdwNumFeatures);
     }
-    pub fn EnumOptions(self: *const IPrintCoreHelper, pszFeatureKeyword: ?[*:0]const u8, pOptionList: ?*?*?*?[*:0]u8, pdwNumOptions: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EnumOptions(self: *const IPrintCoreHelper, pszFeatureKeyword: ?[*:0]const u8, pOptionList: ?*?*?*?[*:0]u8, pdwNumOptions: ?*u32) HRESULT {
         return self.vtable.EnumOptions(self, pszFeatureKeyword, pOptionList, pdwNumOptions);
     }
-    pub fn GetFontSubstitution(self: *const IPrintCoreHelper, pszTrueTypeFontName: ?[*:0]const u16, ppszDevFontName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetFontSubstitution(self: *const IPrintCoreHelper, pszTrueTypeFontName: ?[*:0]const u16, ppszDevFontName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetFontSubstitution(self, pszTrueTypeFontName, ppszDevFontName);
     }
-    pub fn SetFontSubstitution(self: *const IPrintCoreHelper, pszTrueTypeFontName: ?[*:0]const u16, pszDevFontName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetFontSubstitution(self: *const IPrintCoreHelper, pszTrueTypeFontName: ?[*:0]const u16, pszDevFontName: ?[*:0]const u16) HRESULT {
         return self.vtable.SetFontSubstitution(self, pszTrueTypeFontName, pszDevFontName);
     }
-    pub fn CreateInstanceOfMSXMLObject(self: *const IPrintCoreHelper, rclsid: ?*const Guid, pUnkOuter: ?*IUnknown, dwClsContext: u32, riid: ?*const Guid, ppv: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateInstanceOfMSXMLObject(self: *const IPrintCoreHelper, rclsid: ?*const Guid, pUnkOuter: ?*IUnknown, dwClsContext: u32, riid: ?*const Guid, ppv: ?*?*anyopaque) HRESULT {
         return self.vtable.CreateInstanceOfMSXMLObject(self, rclsid, pUnkOuter, dwClsContext, riid, ppv);
     }
 };
@@ -3297,14 +3297,14 @@ pub const IID_IPrintCoreHelperPS = &IID_IPrintCoreHelperPS_Value;
 pub const IPrintCoreHelperPS = extern union {
     pub const VTable = extern struct {
         base: IPrintCoreHelper.VTable,
-        GetGlobalAttribute: *const fn(
+        GetGlobalAttribute: *const fn (
             self: *const IPrintCoreHelperPS,
             pszAttribute: ?[*:0]const u8,
             pdwDataType: ?*u32,
             ppbData: ?*?*u8,
             pcbSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFeatureAttribute: *const fn(
+        GetFeatureAttribute: *const fn (
             self: *const IPrintCoreHelperPS,
             pszFeatureKeyword: ?[*:0]const u8,
             pszAttribute: ?[*:0]const u8,
@@ -3312,7 +3312,7 @@ pub const IPrintCoreHelperPS = extern union {
             ppbData: ?*?*u8,
             pcbSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetOptionAttribute: *const fn(
+        GetOptionAttribute: *const fn (
             self: *const IPrintCoreHelperPS,
             pszFeatureKeyword: ?[*:0]const u8,
             pszOptionKeyword: ?[*:0]const u8,
@@ -3325,13 +3325,13 @@ pub const IPrintCoreHelperPS = extern union {
     vtable: *const VTable,
     IPrintCoreHelper: IPrintCoreHelper,
     IUnknown: IUnknown,
-    pub fn GetGlobalAttribute(self: *const IPrintCoreHelperPS, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, ppbData: ?*?*u8, pcbSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetGlobalAttribute(self: *const IPrintCoreHelperPS, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, ppbData: ?*?*u8, pcbSize: ?*u32) HRESULT {
         return self.vtable.GetGlobalAttribute(self, pszAttribute, pdwDataType, ppbData, pcbSize);
     }
-    pub fn GetFeatureAttribute(self: *const IPrintCoreHelperPS, pszFeatureKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, ppbData: ?*?*u8, pcbSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFeatureAttribute(self: *const IPrintCoreHelperPS, pszFeatureKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, ppbData: ?*?*u8, pcbSize: ?*u32) HRESULT {
         return self.vtable.GetFeatureAttribute(self, pszFeatureKeyword, pszAttribute, pdwDataType, ppbData, pcbSize);
     }
-    pub fn GetOptionAttribute(self: *const IPrintCoreHelperPS, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, ppbData: ?*?*u8, pcbSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionAttribute(self: *const IPrintCoreHelperPS, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, ppbData: ?*?*u8, pcbSize: ?*u32) HRESULT {
         return self.vtable.GetOptionAttribute(self, pszFeatureKeyword, pszOptionKeyword, pszAttribute, pdwDataType, ppbData, pcbSize);
     }
 };
@@ -3341,14 +3341,14 @@ pub const IID_IPrintCoreHelperUni = &IID_IPrintCoreHelperUni_Value;
 pub const IPrintCoreHelperUni = extern union {
     pub const VTable = extern struct {
         base: IPrintCoreHelper.VTable,
-        CreateGDLSnapshot: *const fn(
+        CreateGDLSnapshot: *const fn (
             self: *const IPrintCoreHelperUni,
             pDevmode: ?*DEVMODEA,
             cbSize: u32,
             dwFlags: u32,
             ppSnapshotStream: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
-        CreateDefaultGDLSnapshot: *const fn(
+        CreateDefaultGDLSnapshot: *const fn (
             self: *const IPrintCoreHelperUni,
             dwFlags: u32,
             ppSnapshotStream: ?*?*IStream,
@@ -3357,10 +3357,10 @@ pub const IPrintCoreHelperUni = extern union {
     vtable: *const VTable,
     IPrintCoreHelper: IPrintCoreHelper,
     IUnknown: IUnknown,
-    pub fn CreateGDLSnapshot(self: *const IPrintCoreHelperUni, pDevmode: ?*DEVMODEA, cbSize: u32, dwFlags: u32, ppSnapshotStream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn CreateGDLSnapshot(self: *const IPrintCoreHelperUni, pDevmode: ?*DEVMODEA, cbSize: u32, dwFlags: u32, ppSnapshotStream: ?*?*IStream) HRESULT {
         return self.vtable.CreateGDLSnapshot(self, pDevmode, cbSize, dwFlags, ppSnapshotStream);
     }
-    pub fn CreateDefaultGDLSnapshot(self: *const IPrintCoreHelperUni, dwFlags: u32, ppSnapshotStream: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn CreateDefaultGDLSnapshot(self: *const IPrintCoreHelperUni, dwFlags: u32, ppSnapshotStream: ?*?*IStream) HRESULT {
         return self.vtable.CreateDefaultGDLSnapshot(self, dwFlags, ppSnapshotStream);
     }
 };
@@ -3370,7 +3370,7 @@ pub const IID_IPrintCoreHelperUni2 = &IID_IPrintCoreHelperUni2_Value;
 pub const IPrintCoreHelperUni2 = extern union {
     pub const VTable = extern struct {
         base: IPrintCoreHelperUni.VTable,
-        GetNamedCommand: *const fn(
+        GetNamedCommand: *const fn (
             self: *const IPrintCoreHelperUni2,
             /// parameter "cbSize" is the size in bytes
             pDevmode: ?*DEVMODEA,
@@ -3384,7 +3384,7 @@ pub const IPrintCoreHelperUni2 = extern union {
     IPrintCoreHelperUni: IPrintCoreHelperUni,
     IPrintCoreHelper: IPrintCoreHelper,
     IUnknown: IUnknown,
-    pub fn GetNamedCommand(self: *const IPrintCoreHelperUni2, pDevmode: ?*DEVMODEA, cbSize: u32, pszCommandName: ?[*:0]const u16, ppCommandBytes: ?*?*u8, pcbCommandSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNamedCommand(self: *const IPrintCoreHelperUni2, pDevmode: ?*DEVMODEA, cbSize: u32, pszCommandName: ?[*:0]const u16, ppCommandBytes: ?*?*u8, pcbCommandSize: ?*u32) HRESULT {
         return self.vtable.GetNamedCommand(self, pDevmode, cbSize, pszCommandName, ppCommandBytes, pcbCommandSize);
     }
 };
@@ -3394,7 +3394,7 @@ pub const IID_IPrintCoreUI2 = &IID_IPrintCoreUI2_Value;
 pub const IPrintCoreUI2 = extern union {
     pub const VTable = extern struct {
         base: IPrintOemDriverUI.VTable,
-        GetOptions: *const fn(
+        GetOptions: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3406,7 +3406,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetOptions: *const fn(
+        SetOptions: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3415,7 +3415,7 @@ pub const IPrintCoreUI2 = extern union {
             cbIn: u32,
             pdwResult: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumConstrainedOptions: *const fn(
+        EnumConstrainedOptions: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3425,7 +3425,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        WhyConstrained: *const fn(
+        WhyConstrained: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3436,7 +3436,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetGlobalAttribute: *const fn(
+        GetGlobalAttribute: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3447,7 +3447,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFeatureAttribute: *const fn(
+        GetFeatureAttribute: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3459,7 +3459,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetOptionAttribute: *const fn(
+        GetOptionAttribute: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3472,7 +3472,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumFeatures: *const fn(
+        EnumFeatures: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3481,7 +3481,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        EnumOptions: *const fn(
+        EnumOptions: *const fn (
             self: *const IPrintCoreUI2,
             poemuiobj: ?*OEMUIOBJ,
             dwFlags: u32,
@@ -3491,7 +3491,7 @@ pub const IPrintCoreUI2 = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        QuerySimulationSupport: *const fn(
+        QuerySimulationSupport: *const fn (
             self: *const IPrintCoreUI2,
             hPrinter: ?HANDLE,
             dwLevel: u32,
@@ -3504,34 +3504,34 @@ pub const IPrintCoreUI2 = extern union {
     vtable: *const VTable,
     IPrintOemDriverUI: IPrintOemDriverUI,
     IUnknown: IUnknown,
-    pub fn GetOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pmszFeaturesRequested: ?*i8, cbIn: u32, pmszFeatureOptionBuf: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pmszFeaturesRequested: ?*i8, cbIn: u32, pmszFeatureOptionBuf: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.GetOptions(self, poemuiobj, dwFlags, pmszFeaturesRequested, cbIn, pmszFeatureOptionBuf, cbSize, pcbNeeded);
     }
-    pub fn SetOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pmszFeatureOptionBuf: ?*i8, cbIn: u32, pdwResult: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pmszFeatureOptionBuf: ?*i8, cbIn: u32, pdwResult: ?*u32) HRESULT {
         return self.vtable.SetOptions(self, poemuiobj, dwFlags, pmszFeatureOptionBuf, cbIn, pdwResult);
     }
-    pub fn EnumConstrainedOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pmszConstrainedOptionList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EnumConstrainedOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pmszConstrainedOptionList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.EnumConstrainedOptions(self, poemuiobj, dwFlags, pszFeatureKeyword, pmszConstrainedOptionList, cbSize, pcbNeeded);
     }
-    pub fn WhyConstrained(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, pmszReasonList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn WhyConstrained(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, pmszReasonList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.WhyConstrained(self, poemuiobj, dwFlags, pszFeatureKeyword, pszOptionKeyword, pmszReasonList, cbSize, pcbNeeded);
     }
-    pub fn GetGlobalAttribute(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, pbData: ?*u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetGlobalAttribute(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, pbData: ?*u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.GetGlobalAttribute(self, poemuiobj, dwFlags, pszAttribute, pdwDataType, pbData, cbSize, pcbNeeded);
     }
-    pub fn GetFeatureAttribute(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, pbData: ?*u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFeatureAttribute(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, pbData: ?*u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.GetFeatureAttribute(self, poemuiobj, dwFlags, pszFeatureKeyword, pszAttribute, pdwDataType, pbData, cbSize, pcbNeeded);
     }
-    pub fn GetOptionAttribute(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, pbData: ?*u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptionAttribute(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pszOptionKeyword: ?[*:0]const u8, pszAttribute: ?[*:0]const u8, pdwDataType: ?*u32, pbData: ?*u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.GetOptionAttribute(self, poemuiobj, dwFlags, pszFeatureKeyword, pszOptionKeyword, pszAttribute, pdwDataType, pbData, cbSize, pcbNeeded);
     }
-    pub fn EnumFeatures(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pmszFeatureList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EnumFeatures(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pmszFeatureList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.EnumFeatures(self, poemuiobj, dwFlags, pmszFeatureList, cbSize, pcbNeeded);
     }
-    pub fn EnumOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pmszOptionList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EnumOptions(self: *const IPrintCoreUI2, poemuiobj: ?*OEMUIOBJ, dwFlags: u32, pszFeatureKeyword: ?[*:0]const u8, pmszOptionList: ?[*]u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.EnumOptions(self, poemuiobj, dwFlags, pszFeatureKeyword, pmszOptionList, cbSize, pcbNeeded);
     }
-    pub fn QuerySimulationSupport(self: *const IPrintCoreUI2, hPrinter: ?HANDLE, dwLevel: u32, pCaps: ?*u8, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn QuerySimulationSupport(self: *const IPrintCoreUI2, hPrinter: ?HANDLE, dwLevel: u32, pCaps: ?*u8, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.QuerySimulationSupport(self, hPrinter, dwLevel, pCaps, cbSize, pcbNeeded);
     }
 };
@@ -3541,7 +3541,7 @@ pub const IID_IPrinterBidiSetRequestCallback = &IID_IPrinterBidiSetRequestCallba
 pub const IPrinterBidiSetRequestCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Completed: *const fn(
+        Completed: *const fn (
             self: *const IPrinterBidiSetRequestCallback,
             bstrResponse: ?BSTR,
             hrStatus: HRESULT,
@@ -3549,7 +3549,7 @@ pub const IPrinterBidiSetRequestCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Completed(self: *const IPrinterBidiSetRequestCallback, bstrResponse: ?BSTR, hrStatus: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn Completed(self: *const IPrinterBidiSetRequestCallback, bstrResponse: ?BSTR, hrStatus: HRESULT) HRESULT {
         return self.vtable.Completed(self, bstrResponse, hrStatus);
     }
 };
@@ -3559,13 +3559,13 @@ pub const IID_IPrinterExtensionAsyncOperation = &IID_IPrinterExtensionAsyncOpera
 pub const IPrinterExtensionAsyncOperation = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const IPrinterExtensionAsyncOperation,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Cancel(self: *const IPrinterExtensionAsyncOperation) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const IPrinterExtensionAsyncOperation) HRESULT {
         return self.vtable.Cancel(self);
     }
 };
@@ -3576,22 +3576,22 @@ pub const IPrinterExtensionContext = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PrinterQueue: *const fn(
+        get_PrinterQueue: *const fn (
             self: *const IPrinterExtensionContext,
             ppQueue: ?*?*IPrinterQueue,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PrintSchemaTicket: *const fn(
+        get_PrintSchemaTicket: *const fn (
             self: *const IPrinterExtensionContext,
             ppTicket: ?*?*IPrintSchemaTicket,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DriverProperties: *const fn(
+        get_DriverProperties: *const fn (
             self: *const IPrinterExtensionContext,
             ppPropertyBag: ?*?*IPrinterPropertyBag,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserProperties: *const fn(
+        get_UserProperties: *const fn (
             self: *const IPrinterExtensionContext,
             ppPropertyBag: ?*?*IPrinterPropertyBag,
         ) callconv(.winapi) HRESULT,
@@ -3599,16 +3599,16 @@ pub const IPrinterExtensionContext = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_PrinterQueue(self: *const IPrinterExtensionContext, ppQueue: ?*?*IPrinterQueue) callconv(.@"inline") HRESULT {
+    pub inline fn get_PrinterQueue(self: *const IPrinterExtensionContext, ppQueue: ?*?*IPrinterQueue) HRESULT {
         return self.vtable.get_PrinterQueue(self, ppQueue);
     }
-    pub fn get_PrintSchemaTicket(self: *const IPrinterExtensionContext, ppTicket: ?*?*IPrintSchemaTicket) callconv(.@"inline") HRESULT {
+    pub inline fn get_PrintSchemaTicket(self: *const IPrinterExtensionContext, ppTicket: ?*?*IPrintSchemaTicket) HRESULT {
         return self.vtable.get_PrintSchemaTicket(self, ppTicket);
     }
-    pub fn get_DriverProperties(self: *const IPrinterExtensionContext, ppPropertyBag: ?*?*IPrinterPropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn get_DriverProperties(self: *const IPrinterExtensionContext, ppPropertyBag: ?*?*IPrinterPropertyBag) HRESULT {
         return self.vtable.get_DriverProperties(self, ppPropertyBag);
     }
-    pub fn get_UserProperties(self: *const IPrinterExtensionContext, ppPropertyBag: ?*?*IPrinterPropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserProperties(self: *const IPrinterExtensionContext, ppPropertyBag: ?*?*IPrinterPropertyBag) HRESULT {
         return self.vtable.get_UserProperties(self, ppPropertyBag);
     }
 };
@@ -3619,17 +3619,17 @@ pub const IPrinterExtensionContextCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IPrinterExtensionContextCollection,
             pulCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPrinterExtensionContextCollection,
             ulIndex: u32,
             ppContext: ?*?*IPrinterExtensionContext,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IPrinterExtensionContextCollection,
             ppUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -3637,13 +3637,13 @@ pub const IPrinterExtensionContextCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const IPrinterExtensionContextCollection, pulCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IPrinterExtensionContextCollection, pulCount: ?*u32) HRESULT {
         return self.vtable.get_Count(self, pulCount);
     }
-    pub fn GetAt(self: *const IPrinterExtensionContextCollection, ulIndex: u32, ppContext: ?*?*IPrinterExtensionContext) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPrinterExtensionContextCollection, ulIndex: u32, ppContext: ?*?*IPrinterExtensionContext) HRESULT {
         return self.vtable.GetAt(self, ulIndex, ppContext);
     }
-    pub fn get__NewEnum(self: *const IPrinterExtensionContextCollection, ppUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IPrinterExtensionContextCollection, ppUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppUnk);
     }
 };
@@ -3653,11 +3653,11 @@ pub const IID_IPrinterExtensionEvent = &IID_IPrinterExtensionEvent_Value;
 pub const IPrinterExtensionEvent = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        OnDriverEvent: *const fn(
+        OnDriverEvent: *const fn (
             self: *const IPrinterExtensionEvent,
             pEventArgs: ?*IPrinterExtensionEventArgs,
         ) callconv(.winapi) HRESULT,
-        OnPrinterQueuesEnumerated: *const fn(
+        OnPrinterQueuesEnumerated: *const fn (
             self: *const IPrinterExtensionEvent,
             pContextCollection: ?*IPrinterExtensionContextCollection,
         ) callconv(.winapi) HRESULT,
@@ -3665,10 +3665,10 @@ pub const IPrinterExtensionEvent = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn OnDriverEvent(self: *const IPrinterExtensionEvent, pEventArgs: ?*IPrinterExtensionEventArgs) callconv(.@"inline") HRESULT {
+    pub inline fn OnDriverEvent(self: *const IPrinterExtensionEvent, pEventArgs: ?*IPrinterExtensionEventArgs) HRESULT {
         return self.vtable.OnDriverEvent(self, pEventArgs);
     }
-    pub fn OnPrinterQueuesEnumerated(self: *const IPrinterExtensionEvent, pContextCollection: ?*IPrinterExtensionContextCollection) callconv(.@"inline") HRESULT {
+    pub inline fn OnPrinterQueuesEnumerated(self: *const IPrinterExtensionEvent, pContextCollection: ?*IPrinterExtensionContextCollection) HRESULT {
         return self.vtable.OnPrinterQueuesEnumerated(self, pContextCollection);
     }
 };
@@ -3679,37 +3679,37 @@ pub const IPrinterExtensionEventArgs = extern union {
     pub const VTable = extern struct {
         base: IPrinterExtensionContext.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BidiNotification: *const fn(
+        get_BidiNotification: *const fn (
             self: *const IPrinterExtensionEventArgs,
             pbstrBidiNotification: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ReasonId: *const fn(
+        get_ReasonId: *const fn (
             self: *const IPrinterExtensionEventArgs,
             pReasonId: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Request: *const fn(
+        get_Request: *const fn (
             self: *const IPrinterExtensionEventArgs,
             ppRequest: ?*?*IPrinterExtensionRequest,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SourceApplication: *const fn(
+        get_SourceApplication: *const fn (
             self: *const IPrinterExtensionEventArgs,
             pbstrApplication: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DetailedReasonId: *const fn(
+        get_DetailedReasonId: *const fn (
             self: *const IPrinterExtensionEventArgs,
             pDetailedReasonId: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_WindowModal: *const fn(
+        get_WindowModal: *const fn (
             self: *const IPrinterExtensionEventArgs,
             pbModal: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_WindowParent: *const fn(
+        get_WindowParent: *const fn (
             self: *const IPrinterExtensionEventArgs,
             phwndParent: ?*?HANDLE,
         ) callconv(.winapi) HRESULT,
@@ -3718,25 +3718,25 @@ pub const IPrinterExtensionEventArgs = extern union {
     IPrinterExtensionContext: IPrinterExtensionContext,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_BidiNotification(self: *const IPrinterExtensionEventArgs, pbstrBidiNotification: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BidiNotification(self: *const IPrinterExtensionEventArgs, pbstrBidiNotification: ?*?BSTR) HRESULT {
         return self.vtable.get_BidiNotification(self, pbstrBidiNotification);
     }
-    pub fn get_ReasonId(self: *const IPrinterExtensionEventArgs, pReasonId: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ReasonId(self: *const IPrinterExtensionEventArgs, pReasonId: ?*Guid) HRESULT {
         return self.vtable.get_ReasonId(self, pReasonId);
     }
-    pub fn get_Request(self: *const IPrinterExtensionEventArgs, ppRequest: ?*?*IPrinterExtensionRequest) callconv(.@"inline") HRESULT {
+    pub inline fn get_Request(self: *const IPrinterExtensionEventArgs, ppRequest: ?*?*IPrinterExtensionRequest) HRESULT {
         return self.vtable.get_Request(self, ppRequest);
     }
-    pub fn get_SourceApplication(self: *const IPrinterExtensionEventArgs, pbstrApplication: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_SourceApplication(self: *const IPrinterExtensionEventArgs, pbstrApplication: ?*?BSTR) HRESULT {
         return self.vtable.get_SourceApplication(self, pbstrApplication);
     }
-    pub fn get_DetailedReasonId(self: *const IPrinterExtensionEventArgs, pDetailedReasonId: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_DetailedReasonId(self: *const IPrinterExtensionEventArgs, pDetailedReasonId: ?*Guid) HRESULT {
         return self.vtable.get_DetailedReasonId(self, pDetailedReasonId);
     }
-    pub fn get_WindowModal(self: *const IPrinterExtensionEventArgs, pbModal: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_WindowModal(self: *const IPrinterExtensionEventArgs, pbModal: ?*BOOL) HRESULT {
         return self.vtable.get_WindowModal(self, pbModal);
     }
-    pub fn get_WindowParent(self: *const IPrinterExtensionEventArgs, phwndParent: ?*?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn get_WindowParent(self: *const IPrinterExtensionEventArgs, phwndParent: ?*?HANDLE) HRESULT {
         return self.vtable.get_WindowParent(self, phwndParent);
     }
 };
@@ -3746,20 +3746,20 @@ pub const IID_IPrinterExtensionManager = &IID_IPrinterExtensionManager_Value;
 pub const IPrinterExtensionManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EnableEvents: *const fn(
+        EnableEvents: *const fn (
             self: *const IPrinterExtensionManager,
             printerDriverId: Guid,
         ) callconv(.winapi) HRESULT,
-        DisableEvents: *const fn(
+        DisableEvents: *const fn (
             self: *const IPrinterExtensionManager,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EnableEvents(self: *const IPrinterExtensionManager, printerDriverId: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn EnableEvents(self: *const IPrinterExtensionManager, printerDriverId: Guid) HRESULT {
         return self.vtable.EnableEvents(self, printerDriverId);
     }
-    pub fn DisableEvents(self: *const IPrinterExtensionManager) callconv(.@"inline") HRESULT {
+    pub inline fn DisableEvents(self: *const IPrinterExtensionManager) HRESULT {
         return self.vtable.DisableEvents(self);
     }
 };
@@ -3769,22 +3769,22 @@ pub const IID_IPrinterExtensionRequest = &IID_IPrinterExtensionRequest_Value;
 pub const IPrinterExtensionRequest = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const IPrinterExtensionRequest,
             hrStatus: HRESULT,
             bstrLogMessage: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Complete: *const fn(
+        Complete: *const fn (
             self: *const IPrinterExtensionRequest,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Cancel(self: *const IPrinterExtensionRequest, hrStatus: HRESULT, bstrLogMessage: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const IPrinterExtensionRequest, hrStatus: HRESULT, bstrLogMessage: ?BSTR) HRESULT {
         return self.vtable.Cancel(self, hrStatus, bstrLogMessage);
     }
-    pub fn Complete(self: *const IPrinterExtensionRequest) callconv(.@"inline") HRESULT {
+    pub inline fn Complete(self: *const IPrinterExtensionRequest) HRESULT {
         return self.vtable.Complete(self);
     }
 };
@@ -3794,54 +3794,54 @@ pub const IID_IPrinterPropertyBag = &IID_IPrinterPropertyBag_Value;
 pub const IPrinterPropertyBag = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        GetBool: *const fn(
+        GetBool: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             pbValue: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        SetBool: *const fn(
+        SetBool: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             bValue: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetInt32: *const fn(
+        GetInt32: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             pnValue: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetInt32: *const fn(
+        SetInt32: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             nValue: i32,
         ) callconv(.winapi) HRESULT,
-        GetString: *const fn(
+        GetString: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             pbstrValue: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetString: *const fn(
+        SetString: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             bstrValue: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetBytes: *const fn(
+        GetBytes: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             pcbValue: ?*u32,
             ppValue: [*]?*u8,
         ) callconv(.winapi) HRESULT,
-        SetBytes: *const fn(
+        SetBytes: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             cbValue: u32,
             pValue: [*:0]u8,
         ) callconv(.winapi) HRESULT,
-        GetReadStream: *const fn(
+        GetReadStream: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             ppValue: ?*?*IStream,
         ) callconv(.winapi) HRESULT,
-        GetWriteStream: *const fn(
+        GetWriteStream: *const fn (
             self: *const IPrinterPropertyBag,
             bstrName: ?BSTR,
             ppValue: ?*?*IStream,
@@ -3850,34 +3850,34 @@ pub const IPrinterPropertyBag = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetBool(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pbValue: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetBool(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pbValue: ?*BOOL) HRESULT {
         return self.vtable.GetBool(self, bstrName, pbValue);
     }
-    pub fn SetBool(self: *const IPrinterPropertyBag, bstrName: ?BSTR, bValue: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetBool(self: *const IPrinterPropertyBag, bstrName: ?BSTR, bValue: BOOL) HRESULT {
         return self.vtable.SetBool(self, bstrName, bValue);
     }
-    pub fn GetInt32(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pnValue: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInt32(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pnValue: ?*i32) HRESULT {
         return self.vtable.GetInt32(self, bstrName, pnValue);
     }
-    pub fn SetInt32(self: *const IPrinterPropertyBag, bstrName: ?BSTR, nValue: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetInt32(self: *const IPrinterPropertyBag, bstrName: ?BSTR, nValue: i32) HRESULT {
         return self.vtable.SetInt32(self, bstrName, nValue);
     }
-    pub fn GetString(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pbstrValue: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetString(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pbstrValue: ?*?BSTR) HRESULT {
         return self.vtable.GetString(self, bstrName, pbstrValue);
     }
-    pub fn SetString(self: *const IPrinterPropertyBag, bstrName: ?BSTR, bstrValue: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetString(self: *const IPrinterPropertyBag, bstrName: ?BSTR, bstrValue: ?BSTR) HRESULT {
         return self.vtable.SetString(self, bstrName, bstrValue);
     }
-    pub fn GetBytes(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pcbValue: ?*u32, ppValue: [*]?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn GetBytes(self: *const IPrinterPropertyBag, bstrName: ?BSTR, pcbValue: ?*u32, ppValue: [*]?*u8) HRESULT {
         return self.vtable.GetBytes(self, bstrName, pcbValue, ppValue);
     }
-    pub fn SetBytes(self: *const IPrinterPropertyBag, bstrName: ?BSTR, cbValue: u32, pValue: [*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn SetBytes(self: *const IPrinterPropertyBag, bstrName: ?BSTR, cbValue: u32, pValue: [*:0]u8) HRESULT {
         return self.vtable.SetBytes(self, bstrName, cbValue, pValue);
     }
-    pub fn GetReadStream(self: *const IPrinterPropertyBag, bstrName: ?BSTR, ppValue: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetReadStream(self: *const IPrinterPropertyBag, bstrName: ?BSTR, ppValue: ?*?*IStream) HRESULT {
         return self.vtable.GetReadStream(self, bstrName, ppValue);
     }
-    pub fn GetWriteStream(self: *const IPrinterPropertyBag, bstrName: ?BSTR, ppValue: ?*?*IStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetWriteStream(self: *const IPrinterPropertyBag, bstrName: ?BSTR, ppValue: ?*?*IStream) HRESULT {
         return self.vtable.GetWriteStream(self, bstrName, ppValue);
     }
 };
@@ -3888,20 +3888,20 @@ pub const IPrinterQueue = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Handle: *const fn(
+        get_Handle: *const fn (
             self: *const IPrinterQueue,
             phPrinter: ?*?HANDLE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IPrinterQueue,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SendBidiQuery: *const fn(
+        SendBidiQuery: *const fn (
             self: *const IPrinterQueue,
             bstrBidiQuery: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetProperties: *const fn(
+        GetProperties: *const fn (
             self: *const IPrinterQueue,
             ppPropertyBag: ?*?*IPrinterPropertyBag,
         ) callconv(.winapi) HRESULT,
@@ -3909,16 +3909,16 @@ pub const IPrinterQueue = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Handle(self: *const IPrinterQueue, phPrinter: ?*?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Handle(self: *const IPrinterQueue, phPrinter: ?*?HANDLE) HRESULT {
         return self.vtable.get_Handle(self, phPrinter);
     }
-    pub fn get_Name(self: *const IPrinterQueue, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IPrinterQueue, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn SendBidiQuery(self: *const IPrinterQueue, bstrBidiQuery: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SendBidiQuery(self: *const IPrinterQueue, bstrBidiQuery: ?BSTR) HRESULT {
         return self.vtable.SendBidiQuery(self, bstrBidiQuery);
     }
-    pub fn GetProperties(self: *const IPrinterQueue, ppPropertyBag: ?*?*IPrinterPropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperties(self: *const IPrinterQueue, ppPropertyBag: ?*?*IPrinterPropertyBag) HRESULT {
         return self.vtable.GetProperties(self, ppPropertyBag);
     }
 };
@@ -3928,13 +3928,13 @@ pub const IID_IPrinterQueue2 = &IID_IPrinterQueue2_Value;
 pub const IPrinterQueue2 = extern union {
     pub const VTable = extern struct {
         base: IPrinterQueue.VTable,
-        SendBidiSetRequestAsync: *const fn(
+        SendBidiSetRequestAsync: *const fn (
             self: *const IPrinterQueue2,
             bstrBidiRequest: ?BSTR,
             pCallback: ?*IPrinterBidiSetRequestCallback,
             ppAsyncOperation: ?*?*IPrinterExtensionAsyncOperation,
         ) callconv(.winapi) HRESULT,
-        GetPrinterQueueView: *const fn(
+        GetPrinterQueueView: *const fn (
             self: *const IPrinterQueue2,
             ulViewOffset: u32,
             ulViewSize: u32,
@@ -3945,10 +3945,10 @@ pub const IPrinterQueue2 = extern union {
     IPrinterQueue: IPrinterQueue,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn SendBidiSetRequestAsync(self: *const IPrinterQueue2, bstrBidiRequest: ?BSTR, pCallback: ?*IPrinterBidiSetRequestCallback, ppAsyncOperation: ?*?*IPrinterExtensionAsyncOperation) callconv(.@"inline") HRESULT {
+    pub inline fn SendBidiSetRequestAsync(self: *const IPrinterQueue2, bstrBidiRequest: ?BSTR, pCallback: ?*IPrinterBidiSetRequestCallback, ppAsyncOperation: ?*?*IPrinterExtensionAsyncOperation) HRESULT {
         return self.vtable.SendBidiSetRequestAsync(self, bstrBidiRequest, pCallback, ppAsyncOperation);
     }
-    pub fn GetPrinterQueueView(self: *const IPrinterQueue2, ulViewOffset: u32, ulViewSize: u32, ppJobView: ?*?*IPrinterQueueView) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrinterQueueView(self: *const IPrinterQueue2, ulViewOffset: u32, ulViewSize: u32, ppJobView: ?*?*IPrinterQueueView) HRESULT {
         return self.vtable.GetPrinterQueueView(self, ulViewOffset, ulViewSize, ppJobView);
     }
 };
@@ -3958,7 +3958,7 @@ pub const IID_IPrinterQueueEvent = &IID_IPrinterQueueEvent_Value;
 pub const IPrinterQueueEvent = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        OnBidiResponseReceived: *const fn(
+        OnBidiResponseReceived: *const fn (
             self: *const IPrinterQueueEvent,
             bstrResponse: ?BSTR,
             hrStatus: HRESULT,
@@ -3967,7 +3967,7 @@ pub const IPrinterQueueEvent = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn OnBidiResponseReceived(self: *const IPrinterQueueEvent, bstrResponse: ?BSTR, hrStatus: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn OnBidiResponseReceived(self: *const IPrinterQueueEvent, bstrResponse: ?BSTR, hrStatus: HRESULT) HRESULT {
         return self.vtable.OnBidiResponseReceived(self, bstrResponse, hrStatus);
     }
 };
@@ -3977,7 +3977,7 @@ pub const IID_IPrinterQueueView = &IID_IPrinterQueueView_Value;
 pub const IPrinterQueueView = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        SetViewRange: *const fn(
+        SetViewRange: *const fn (
             self: *const IPrinterQueueView,
             ulViewOffset: u32,
             ulViewSize: u32,
@@ -3986,7 +3986,7 @@ pub const IPrinterQueueView = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn SetViewRange(self: *const IPrinterQueueView, ulViewOffset: u32, ulViewSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetViewRange(self: *const IPrinterQueueView, ulViewOffset: u32, ulViewSize: u32) HRESULT {
         return self.vtable.SetViewRange(self, ulViewOffset, ulViewSize);
     }
 };
@@ -3996,7 +3996,7 @@ pub const IID_IPrinterQueueViewEvent = &IID_IPrinterQueueViewEvent_Value;
 pub const IPrinterQueueViewEvent = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        OnChanged: *const fn(
+        OnChanged: *const fn (
             self: *const IPrinterQueueViewEvent,
             pCollection: ?*IPrintJobCollection,
             ulViewOffset: u32,
@@ -4007,7 +4007,7 @@ pub const IPrinterQueueViewEvent = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn OnChanged(self: *const IPrinterQueueViewEvent, pCollection: ?*IPrintJobCollection, ulViewOffset: u32, ulViewSize: u32, ulCountJobsInPrintQueue: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnChanged(self: *const IPrinterQueueViewEvent, pCollection: ?*IPrintJobCollection, ulViewOffset: u32, ulViewSize: u32, ulCountJobsInPrintQueue: u32) HRESULT {
         return self.vtable.OnChanged(self, pCollection, ulViewOffset, ulViewSize, ulCountJobsInPrintQueue);
     }
 };
@@ -4017,52 +4017,52 @@ pub const IID_IPrinterScriptablePropertyBag = &IID_IPrinterScriptablePropertyBag
 pub const IPrinterScriptablePropertyBag = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        GetBool: *const fn(
+        GetBool: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             pbValue: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        SetBool: *const fn(
+        SetBool: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             bValue: BOOL,
         ) callconv(.winapi) HRESULT,
-        GetInt32: *const fn(
+        GetInt32: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             pnValue: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetInt32: *const fn(
+        SetInt32: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             nValue: i32,
         ) callconv(.winapi) HRESULT,
-        GetString: *const fn(
+        GetString: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             pbstrValue: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetString: *const fn(
+        SetString: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             bstrValue: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetBytes: *const fn(
+        GetBytes: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             ppArray: ?*?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        SetBytes: *const fn(
+        SetBytes: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             pArray: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        GetReadStream: *const fn(
+        GetReadStream: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             ppStream: ?*?*IPrinterScriptableStream,
         ) callconv(.winapi) HRESULT,
-        GetWriteStream: *const fn(
+        GetWriteStream: *const fn (
             self: *const IPrinterScriptablePropertyBag,
             bstrName: ?BSTR,
             ppStream: ?*?*IPrinterScriptableStream,
@@ -4071,34 +4071,34 @@ pub const IPrinterScriptablePropertyBag = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetBool(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pbValue: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetBool(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pbValue: ?*BOOL) HRESULT {
         return self.vtable.GetBool(self, bstrName, pbValue);
     }
-    pub fn SetBool(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, bValue: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetBool(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, bValue: BOOL) HRESULT {
         return self.vtable.SetBool(self, bstrName, bValue);
     }
-    pub fn GetInt32(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pnValue: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInt32(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pnValue: ?*i32) HRESULT {
         return self.vtable.GetInt32(self, bstrName, pnValue);
     }
-    pub fn SetInt32(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, nValue: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetInt32(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, nValue: i32) HRESULT {
         return self.vtable.SetInt32(self, bstrName, nValue);
     }
-    pub fn GetString(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pbstrValue: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetString(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pbstrValue: ?*?BSTR) HRESULT {
         return self.vtable.GetString(self, bstrName, pbstrValue);
     }
-    pub fn SetString(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, bstrValue: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetString(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, bstrValue: ?BSTR) HRESULT {
         return self.vtable.SetString(self, bstrName, bstrValue);
     }
-    pub fn GetBytes(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, ppArray: ?*?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn GetBytes(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, ppArray: ?*?*IDispatch) HRESULT {
         return self.vtable.GetBytes(self, bstrName, ppArray);
     }
-    pub fn SetBytes(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pArray: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn SetBytes(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, pArray: ?*IDispatch) HRESULT {
         return self.vtable.SetBytes(self, bstrName, pArray);
     }
-    pub fn GetReadStream(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, ppStream: ?*?*IPrinterScriptableStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetReadStream(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, ppStream: ?*?*IPrinterScriptableStream) HRESULT {
         return self.vtable.GetReadStream(self, bstrName, ppStream);
     }
-    pub fn GetWriteStream(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, ppStream: ?*?*IPrinterScriptableStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetWriteStream(self: *const IPrinterScriptablePropertyBag, bstrName: ?BSTR, ppStream: ?*?*IPrinterScriptableStream) HRESULT {
         return self.vtable.GetWriteStream(self, bstrName, ppStream);
     }
 };
@@ -4108,7 +4108,7 @@ pub const IID_IPrinterScriptablePropertyBag2 = &IID_IPrinterScriptablePropertyBa
 pub const IPrinterScriptablePropertyBag2 = extern union {
     pub const VTable = extern struct {
         base: IPrinterScriptablePropertyBag.VTable,
-        GetReadStreamAsXML: *const fn(
+        GetReadStreamAsXML: *const fn (
             self: *const IPrinterScriptablePropertyBag2,
             bstrName: ?BSTR,
             ppXmlNode: ?*?*IUnknown,
@@ -4118,7 +4118,7 @@ pub const IPrinterScriptablePropertyBag2 = extern union {
     IPrinterScriptablePropertyBag: IPrinterScriptablePropertyBag,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetReadStreamAsXML(self: *const IPrinterScriptablePropertyBag2, bstrName: ?BSTR, ppXmlNode: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetReadStreamAsXML(self: *const IPrinterScriptablePropertyBag2, bstrName: ?BSTR, ppXmlNode: ?*?*IUnknown) HRESULT {
         return self.vtable.GetReadStreamAsXML(self, bstrName, ppXmlNode);
     }
 };
@@ -4128,12 +4128,12 @@ pub const IID_IPrinterScriptableSequentialStream = &IID_IPrinterScriptableSequen
 pub const IPrinterScriptableSequentialStream = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Read: *const fn(
+        Read: *const fn (
             self: *const IPrinterScriptableSequentialStream,
             cbRead: i32,
             ppArray: ?*?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Write: *const fn(
+        Write: *const fn (
             self: *const IPrinterScriptableSequentialStream,
             pArray: ?*IDispatch,
             pcbWritten: ?*i32,
@@ -4142,10 +4142,10 @@ pub const IPrinterScriptableSequentialStream = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Read(self: *const IPrinterScriptableSequentialStream, cbRead: i32, ppArray: ?*?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn Read(self: *const IPrinterScriptableSequentialStream, cbRead: i32, ppArray: ?*?*IDispatch) HRESULT {
         return self.vtable.Read(self, cbRead, ppArray);
     }
-    pub fn Write(self: *const IPrinterScriptableSequentialStream, pArray: ?*IDispatch, pcbWritten: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Write(self: *const IPrinterScriptableSequentialStream, pArray: ?*IDispatch, pcbWritten: ?*i32) HRESULT {
         return self.vtable.Write(self, pArray, pcbWritten);
     }
 };
@@ -4155,16 +4155,16 @@ pub const IID_IPrinterScriptableStream = &IID_IPrinterScriptableStream_Value;
 pub const IPrinterScriptableStream = extern union {
     pub const VTable = extern struct {
         base: IPrinterScriptableSequentialStream.VTable,
-        Commit: *const fn(
+        Commit: *const fn (
             self: *const IPrinterScriptableStream,
         ) callconv(.winapi) HRESULT,
-        Seek: *const fn(
+        Seek: *const fn (
             self: *const IPrinterScriptableStream,
             lOffset: i32,
             streamSeek: STREAM_SEEK,
             plPosition: ?*i32,
         ) callconv(.winapi) HRESULT,
-        SetSize: *const fn(
+        SetSize: *const fn (
             self: *const IPrinterScriptableStream,
             lSize: i32,
         ) callconv(.winapi) HRESULT,
@@ -4173,13 +4173,13 @@ pub const IPrinterScriptableStream = extern union {
     IPrinterScriptableSequentialStream: IPrinterScriptableSequentialStream,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Commit(self: *const IPrinterScriptableStream) callconv(.@"inline") HRESULT {
+    pub inline fn Commit(self: *const IPrinterScriptableStream) HRESULT {
         return self.vtable.Commit(self);
     }
-    pub fn Seek(self: *const IPrinterScriptableStream, lOffset: i32, streamSeek: STREAM_SEEK, plPosition: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Seek(self: *const IPrinterScriptableStream, lOffset: i32, streamSeek: STREAM_SEEK, plPosition: ?*i32) HRESULT {
         return self.vtable.Seek(self, lOffset, streamSeek, plPosition);
     }
-    pub fn SetSize(self: *const IPrinterScriptableStream, lSize: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetSize(self: *const IPrinterScriptableStream, lSize: i32) HRESULT {
         return self.vtable.SetSize(self, lSize);
     }
 };
@@ -4190,17 +4190,17 @@ pub const IPrinterScriptContext = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DriverProperties: *const fn(
+        get_DriverProperties: *const fn (
             self: *const IPrinterScriptContext,
             ppPropertyBag: ?*?*IPrinterScriptablePropertyBag,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_QueueProperties: *const fn(
+        get_QueueProperties: *const fn (
             self: *const IPrinterScriptContext,
             ppPropertyBag: ?*?*IPrinterScriptablePropertyBag,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserProperties: *const fn(
+        get_UserProperties: *const fn (
             self: *const IPrinterScriptContext,
             ppPropertyBag: ?*?*IPrinterScriptablePropertyBag,
         ) callconv(.winapi) HRESULT,
@@ -4208,13 +4208,13 @@ pub const IPrinterScriptContext = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_DriverProperties(self: *const IPrinterScriptContext, ppPropertyBag: ?*?*IPrinterScriptablePropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn get_DriverProperties(self: *const IPrinterScriptContext, ppPropertyBag: ?*?*IPrinterScriptablePropertyBag) HRESULT {
         return self.vtable.get_DriverProperties(self, ppPropertyBag);
     }
-    pub fn get_QueueProperties(self: *const IPrinterScriptContext, ppPropertyBag: ?*?*IPrinterScriptablePropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn get_QueueProperties(self: *const IPrinterScriptContext, ppPropertyBag: ?*?*IPrinterScriptablePropertyBag) HRESULT {
         return self.vtable.get_QueueProperties(self, ppPropertyBag);
     }
-    pub fn get_UserProperties(self: *const IPrinterScriptContext, ppPropertyBag: ?*?*IPrinterScriptablePropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserProperties(self: *const IPrinterScriptContext, ppPropertyBag: ?*?*IPrinterScriptablePropertyBag) HRESULT {
         return self.vtable.get_UserProperties(self, ppPropertyBag);
     }
 };
@@ -4225,60 +4225,60 @@ pub const IPrintJob = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IPrintJob,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Id: *const fn(
+        get_Id: *const fn (
             self: *const IPrintJob,
             pulID: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PrintedPages: *const fn(
+        get_PrintedPages: *const fn (
             self: *const IPrintJob,
             pulPages: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TotalPages: *const fn(
+        get_TotalPages: *const fn (
             self: *const IPrintJob,
             pulPages: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Status: *const fn(
+        get_Status: *const fn (
             self: *const IPrintJob,
             pStatus: ?*PrintJobStatus,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SubmissionTime: *const fn(
+        get_SubmissionTime: *const fn (
             self: *const IPrintJob,
             pSubmissionTime: ?*f64,
         ) callconv(.winapi) HRESULT,
-        RequestCancel: *const fn(
+        RequestCancel: *const fn (
             self: *const IPrintJob,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IPrintJob, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IPrintJob, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn get_Id(self: *const IPrintJob, pulID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Id(self: *const IPrintJob, pulID: ?*u32) HRESULT {
         return self.vtable.get_Id(self, pulID);
     }
-    pub fn get_PrintedPages(self: *const IPrintJob, pulPages: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_PrintedPages(self: *const IPrintJob, pulPages: ?*u32) HRESULT {
         return self.vtable.get_PrintedPages(self, pulPages);
     }
-    pub fn get_TotalPages(self: *const IPrintJob, pulPages: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_TotalPages(self: *const IPrintJob, pulPages: ?*u32) HRESULT {
         return self.vtable.get_TotalPages(self, pulPages);
     }
-    pub fn get_Status(self: *const IPrintJob, pStatus: ?*PrintJobStatus) callconv(.@"inline") HRESULT {
+    pub inline fn get_Status(self: *const IPrintJob, pStatus: ?*PrintJobStatus) HRESULT {
         return self.vtable.get_Status(self, pStatus);
     }
-    pub fn get_SubmissionTime(self: *const IPrintJob, pSubmissionTime: ?*f64) callconv(.@"inline") HRESULT {
+    pub inline fn get_SubmissionTime(self: *const IPrintJob, pSubmissionTime: ?*f64) HRESULT {
         return self.vtable.get_SubmissionTime(self, pSubmissionTime);
     }
-    pub fn RequestCancel(self: *const IPrintJob) callconv(.@"inline") HRESULT {
+    pub inline fn RequestCancel(self: *const IPrintJob) HRESULT {
         return self.vtable.RequestCancel(self);
     }
 };
@@ -4289,17 +4289,17 @@ pub const IPrintJobCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IPrintJobCollection,
             pulCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPrintJobCollection,
             ulIndex: u32,
             ppJob: ?*?*IPrintJob,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IPrintJobCollection,
             ppUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -4307,13 +4307,13 @@ pub const IPrintJobCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const IPrintJobCollection, pulCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IPrintJobCollection, pulCount: ?*u32) HRESULT {
         return self.vtable.get_Count(self, pulCount);
     }
-    pub fn GetAt(self: *const IPrintJobCollection, ulIndex: u32, ppJob: ?*?*IPrintJob) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPrintJobCollection, ulIndex: u32, ppJob: ?*?*IPrintJob) HRESULT {
         return self.vtable.GetAt(self, ulIndex, ppJob);
     }
-    pub fn get__NewEnum(self: *const IPrintJobCollection, ppUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IPrintJobCollection, ppUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppUnk);
     }
 };
@@ -4323,7 +4323,7 @@ pub const IID_IPrintOemCommon = &IID_IPrintOemCommon_Value;
 pub const IPrintOemCommon = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetInfo: *const fn(
+        GetInfo: *const fn (
             self: *const IPrintOemCommon,
             dwMode: u32,
             /// parameter "cbSize" is the size in bytes
@@ -4331,7 +4331,7 @@ pub const IPrintOemCommon = extern union {
             cbSize: u32,
             pcbNeeded: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DevMode: *const fn(
+        DevMode: *const fn (
             self: *const IPrintOemCommon,
             dwMode: u32,
             pOemDMParam: ?*OEMDMPARAM,
@@ -4339,10 +4339,10 @@ pub const IPrintOemCommon = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetInfo(self: *const IPrintOemCommon, dwMode: u32, pBuffer: ?*anyopaque, cbSize: u32, pcbNeeded: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInfo(self: *const IPrintOemCommon, dwMode: u32, pBuffer: ?*anyopaque, cbSize: u32, pcbNeeded: ?*u32) HRESULT {
         return self.vtable.GetInfo(self, dwMode, pBuffer, cbSize, pcbNeeded);
     }
-    pub fn DevMode(self: *const IPrintOemCommon, dwMode: u32, pOemDMParam: ?*OEMDMPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn DevMode(self: *const IPrintOemCommon, dwMode: u32, pOemDMParam: ?*OEMDMPARAM) HRESULT {
         return self.vtable.DevMode(self, dwMode, pOemDMParam);
     }
 };
@@ -4352,7 +4352,7 @@ pub const IID_IPrintOemDriverUI = &IID_IPrintOemDriverUI_Value;
 pub const IPrintOemDriverUI = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        DrvGetDriverSetting: *const fn(
+        DrvGetDriverSetting: *const fn (
             self: *const IPrintOemDriverUI,
             pci: ?*anyopaque,
             Feature: ?[*:0]const u8,
@@ -4361,13 +4361,13 @@ pub const IPrintOemDriverUI = extern union {
             pcbNeeded: ?*u32,
             pdwOptionsReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        DrvUpgradeRegistrySetting: *const fn(
+        DrvUpgradeRegistrySetting: *const fn (
             self: *const IPrintOemDriverUI,
             hPrinter: ?HANDLE,
             pFeature: ?[*:0]const u8,
             pOption: ?[*:0]const u8,
         ) callconv(.winapi) HRESULT,
-        DrvUpdateUISetting: *const fn(
+        DrvUpdateUISetting: *const fn (
             self: *const IPrintOemDriverUI,
             pci: ?*anyopaque,
             pOptItem: ?*anyopaque,
@@ -4377,13 +4377,13 @@ pub const IPrintOemDriverUI = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn DrvGetDriverSetting(self: *const IPrintOemDriverUI, pci: ?*anyopaque, Feature: ?[*:0]const u8, pOutput: ?*anyopaque, cbSize: u32, pcbNeeded: ?*u32, pdwOptionsReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn DrvGetDriverSetting(self: *const IPrintOemDriverUI, pci: ?*anyopaque, Feature: ?[*:0]const u8, pOutput: ?*anyopaque, cbSize: u32, pcbNeeded: ?*u32, pdwOptionsReturned: ?*u32) HRESULT {
         return self.vtable.DrvGetDriverSetting(self, pci, Feature, pOutput, cbSize, pcbNeeded, pdwOptionsReturned);
     }
-    pub fn DrvUpgradeRegistrySetting(self: *const IPrintOemDriverUI, hPrinter: ?HANDLE, pFeature: ?[*:0]const u8, pOption: ?[*:0]const u8) callconv(.@"inline") HRESULT {
+    pub inline fn DrvUpgradeRegistrySetting(self: *const IPrintOemDriverUI, hPrinter: ?HANDLE, pFeature: ?[*:0]const u8, pOption: ?[*:0]const u8) HRESULT {
         return self.vtable.DrvUpgradeRegistrySetting(self, hPrinter, pFeature, pOption);
     }
-    pub fn DrvUpdateUISetting(self: *const IPrintOemDriverUI, pci: ?*anyopaque, pOptItem: ?*anyopaque, dwPreviousSelection: u32, dwMode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn DrvUpdateUISetting(self: *const IPrintOemDriverUI, pci: ?*anyopaque, pOptItem: ?*anyopaque, dwPreviousSelection: u32, dwMode: u32) HRESULT {
         return self.vtable.DrvUpdateUISetting(self, pci, pOptItem, dwPreviousSelection, dwMode);
     }
 };
@@ -4393,33 +4393,33 @@ pub const IID_IPrintOemUI = &IID_IPrintOemUI_Value;
 pub const IPrintOemUI = extern union {
     pub const VTable = extern struct {
         base: IPrintOemCommon.VTable,
-        PublishDriverInterface: *const fn(
+        PublishDriverInterface: *const fn (
             self: *const IPrintOemUI,
             pIUnknown: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        CommonUIProp: *const fn(
+        CommonUIProp: *const fn (
             self: *const IPrintOemUI,
             dwMode: u32,
             pOemCUIPParam: ?*OEMCUIPPARAM,
         ) callconv(.winapi) HRESULT,
-        DocumentPropertySheets: *const fn(
+        DocumentPropertySheets: *const fn (
             self: *const IPrintOemUI,
             pPSUIInfo: ?*PROPSHEETUI_INFO,
             lParam: LPARAM,
         ) callconv(.winapi) HRESULT,
-        DevicePropertySheets: *const fn(
+        DevicePropertySheets: *const fn (
             self: *const IPrintOemUI,
             pPSUIInfo: ?*PROPSHEETUI_INFO,
             lParam: LPARAM,
         ) callconv(.winapi) HRESULT,
-        DevQueryPrintEx: *const fn(
+        DevQueryPrintEx: *const fn (
             self: *const IPrintOemUI,
             poemuiobj: ?*OEMUIOBJ,
             pDQPInfo: ?*DEVQUERYPRINT_INFO,
             pPublicDM: ?*DEVMODEA,
             pOEMDM: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        DeviceCapabilitiesA: *const fn(
+        DeviceCapabilitiesA: *const fn (
             self: *const IPrintOemUI,
             poemuiobj: ?*OEMUIOBJ,
             hPrinter: ?HANDLE,
@@ -4431,26 +4431,26 @@ pub const IPrintOemUI = extern union {
             dwOld: u32,
             dwResult: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UpgradePrinter: *const fn(
+        UpgradePrinter: *const fn (
             self: *const IPrintOemUI,
             dwLevel: u32,
             pDriverUpgradeInfo: ?*u8,
         ) callconv(.winapi) HRESULT,
-        PrinterEvent: *const fn(
+        PrinterEvent: *const fn (
             self: *const IPrintOemUI,
             pPrinterName: ?[*:0]u16,
             iDriverEvent: i32,
             dwFlags: u32,
             lParam: LPARAM,
         ) callconv(.winapi) HRESULT,
-        DriverEvent: *const fn(
+        DriverEvent: *const fn (
             self: *const IPrintOemUI,
             dwDriverEvent: u32,
             dwLevel: u32,
             pDriverInfo: ?*u8,
             lParam: LPARAM,
         ) callconv(.winapi) HRESULT,
-        QueryColorProfile: *const fn(
+        QueryColorProfile: *const fn (
             self: *const IPrintOemUI,
             hPrinter: ?HANDLE,
             poemuiobj: ?*OEMUIOBJ,
@@ -4461,14 +4461,14 @@ pub const IPrintOemUI = extern union {
             pcbProfileData: ?*u32,
             pflProfileData: ?*u32,
         ) callconv(.winapi) HRESULT,
-        FontInstallerDlgProc: *const fn(
+        FontInstallerDlgProc: *const fn (
             self: *const IPrintOemUI,
             hWnd: ?HWND,
             usMsg: u32,
             wParam: WPARAM,
             lParam: LPARAM,
         ) callconv(.winapi) HRESULT,
-        UpdateExternalFonts: *const fn(
+        UpdateExternalFonts: *const fn (
             self: *const IPrintOemUI,
             hPrinter: ?HANDLE,
             hHeap: ?HANDLE,
@@ -4478,40 +4478,40 @@ pub const IPrintOemUI = extern union {
     vtable: *const VTable,
     IPrintOemCommon: IPrintOemCommon,
     IUnknown: IUnknown,
-    pub fn PublishDriverInterface(self: *const IPrintOemUI, pIUnknown: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn PublishDriverInterface(self: *const IPrintOemUI, pIUnknown: ?*IUnknown) HRESULT {
         return self.vtable.PublishDriverInterface(self, pIUnknown);
     }
-    pub fn CommonUIProp(self: *const IPrintOemUI, dwMode: u32, pOemCUIPParam: ?*OEMCUIPPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn CommonUIProp(self: *const IPrintOemUI, dwMode: u32, pOemCUIPParam: ?*OEMCUIPPARAM) HRESULT {
         return self.vtable.CommonUIProp(self, dwMode, pOemCUIPParam);
     }
-    pub fn DocumentPropertySheets(self: *const IPrintOemUI, pPSUIInfo: ?*PROPSHEETUI_INFO, lParam: LPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn DocumentPropertySheets(self: *const IPrintOemUI, pPSUIInfo: ?*PROPSHEETUI_INFO, lParam: LPARAM) HRESULT {
         return self.vtable.DocumentPropertySheets(self, pPSUIInfo, lParam);
     }
-    pub fn DevicePropertySheets(self: *const IPrintOemUI, pPSUIInfo: ?*PROPSHEETUI_INFO, lParam: LPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn DevicePropertySheets(self: *const IPrintOemUI, pPSUIInfo: ?*PROPSHEETUI_INFO, lParam: LPARAM) HRESULT {
         return self.vtable.DevicePropertySheets(self, pPSUIInfo, lParam);
     }
-    pub fn DevQueryPrintEx(self: *const IPrintOemUI, poemuiobj: ?*OEMUIOBJ, pDQPInfo: ?*DEVQUERYPRINT_INFO, pPublicDM: ?*DEVMODEA, pOEMDM: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn DevQueryPrintEx(self: *const IPrintOemUI, poemuiobj: ?*OEMUIOBJ, pDQPInfo: ?*DEVQUERYPRINT_INFO, pPublicDM: ?*DEVMODEA, pOEMDM: ?*anyopaque) HRESULT {
         return self.vtable.DevQueryPrintEx(self, poemuiobj, pDQPInfo, pPublicDM, pOEMDM);
     }
-    pub fn DeviceCapabilitiesA(self: *const IPrintOemUI, poemuiobj: ?*OEMUIOBJ, hPrinter: ?HANDLE, pDeviceName: ?[*:0]u16, wCapability: u16, pOutput: ?*anyopaque, pPublicDM: ?*DEVMODEA, pOEMDM: ?*anyopaque, dwOld: u32, dwResult: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn DeviceCapabilitiesA(self: *const IPrintOemUI, poemuiobj: ?*OEMUIOBJ, hPrinter: ?HANDLE, pDeviceName: ?[*:0]u16, wCapability: u16, pOutput: ?*anyopaque, pPublicDM: ?*DEVMODEA, pOEMDM: ?*anyopaque, dwOld: u32, dwResult: ?*u32) HRESULT {
         return self.vtable.DeviceCapabilitiesA(self, poemuiobj, hPrinter, pDeviceName, wCapability, pOutput, pPublicDM, pOEMDM, dwOld, dwResult);
     }
-    pub fn UpgradePrinter(self: *const IPrintOemUI, dwLevel: u32, pDriverUpgradeInfo: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn UpgradePrinter(self: *const IPrintOemUI, dwLevel: u32, pDriverUpgradeInfo: ?*u8) HRESULT {
         return self.vtable.UpgradePrinter(self, dwLevel, pDriverUpgradeInfo);
     }
-    pub fn PrinterEvent(self: *const IPrintOemUI, pPrinterName: ?[*:0]u16, iDriverEvent: i32, dwFlags: u32, lParam: LPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn PrinterEvent(self: *const IPrintOemUI, pPrinterName: ?[*:0]u16, iDriverEvent: i32, dwFlags: u32, lParam: LPARAM) HRESULT {
         return self.vtable.PrinterEvent(self, pPrinterName, iDriverEvent, dwFlags, lParam);
     }
-    pub fn DriverEvent(self: *const IPrintOemUI, dwDriverEvent: u32, dwLevel: u32, pDriverInfo: ?*u8, lParam: LPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn DriverEvent(self: *const IPrintOemUI, dwDriverEvent: u32, dwLevel: u32, pDriverInfo: ?*u8, lParam: LPARAM) HRESULT {
         return self.vtable.DriverEvent(self, dwDriverEvent, dwLevel, pDriverInfo, lParam);
     }
-    pub fn QueryColorProfile(self: *const IPrintOemUI, hPrinter: ?HANDLE, poemuiobj: ?*OEMUIOBJ, pPublicDM: ?*DEVMODEA, pOEMDM: ?*anyopaque, ulQueryMode: u32, pvProfileData: [*]u8, pcbProfileData: ?*u32, pflProfileData: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn QueryColorProfile(self: *const IPrintOemUI, hPrinter: ?HANDLE, poemuiobj: ?*OEMUIOBJ, pPublicDM: ?*DEVMODEA, pOEMDM: ?*anyopaque, ulQueryMode: u32, pvProfileData: [*]u8, pcbProfileData: ?*u32, pflProfileData: ?*u32) HRESULT {
         return self.vtable.QueryColorProfile(self, hPrinter, poemuiobj, pPublicDM, pOEMDM, ulQueryMode, pvProfileData, pcbProfileData, pflProfileData);
     }
-    pub fn FontInstallerDlgProc(self: *const IPrintOemUI, hWnd: ?HWND, usMsg: u32, wParam: WPARAM, lParam: LPARAM) callconv(.@"inline") HRESULT {
+    pub inline fn FontInstallerDlgProc(self: *const IPrintOemUI, hWnd: ?HWND, usMsg: u32, wParam: WPARAM, lParam: LPARAM) HRESULT {
         return self.vtable.FontInstallerDlgProc(self, hWnd, usMsg, wParam, lParam);
     }
-    pub fn UpdateExternalFonts(self: *const IPrintOemUI, hPrinter: ?HANDLE, hHeap: ?HANDLE, pwstrCartridges: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateExternalFonts(self: *const IPrintOemUI, hPrinter: ?HANDLE, hHeap: ?HANDLE, pwstrCartridges: ?[*:0]u16) HRESULT {
         return self.vtable.UpdateExternalFonts(self, hPrinter, hHeap, pwstrCartridges);
     }
 };
@@ -4521,18 +4521,18 @@ pub const IID_IPrintOemUI2 = &IID_IPrintOemUI2_Value;
 pub const IPrintOemUI2 = extern union {
     pub const VTable = extern struct {
         base: IPrintOemUI.VTable,
-        QueryJobAttributes: *const fn(
+        QueryJobAttributes: *const fn (
             self: *const IPrintOemUI2,
             hPrinter: ?HANDLE,
             pDevmode: ?*DEVMODEA,
             dwLevel: u32,
             lpAttributeInfo: ?*u8,
         ) callconv(.winapi) HRESULT,
-        HideStandardUI: *const fn(
+        HideStandardUI: *const fn (
             self: *const IPrintOemUI2,
             dwMode: u32,
         ) callconv(.winapi) HRESULT,
-        DocumentEvent: *const fn(
+        DocumentEvent: *const fn (
             self: *const IPrintOemUI2,
             hPrinter: ?HANDLE,
             hdc: ?HDC,
@@ -4548,13 +4548,13 @@ pub const IPrintOemUI2 = extern union {
     IPrintOemUI: IPrintOemUI,
     IPrintOemCommon: IPrintOemCommon,
     IUnknown: IUnknown,
-    pub fn QueryJobAttributes(self: *const IPrintOemUI2, hPrinter: ?HANDLE, pDevmode: ?*DEVMODEA, dwLevel: u32, lpAttributeInfo: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn QueryJobAttributes(self: *const IPrintOemUI2, hPrinter: ?HANDLE, pDevmode: ?*DEVMODEA, dwLevel: u32, lpAttributeInfo: ?*u8) HRESULT {
         return self.vtable.QueryJobAttributes(self, hPrinter, pDevmode, dwLevel, lpAttributeInfo);
     }
-    pub fn HideStandardUI(self: *const IPrintOemUI2, dwMode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn HideStandardUI(self: *const IPrintOemUI2, dwMode: u32) HRESULT {
         return self.vtable.HideStandardUI(self, dwMode);
     }
-    pub fn DocumentEvent(self: *const IPrintOemUI2, hPrinter: ?HANDLE, hdc: ?HDC, iEsc: i32, cbIn: u32, pvIn: ?*anyopaque, cbOut: u32, pvOut: ?*anyopaque, piResult: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn DocumentEvent(self: *const IPrintOemUI2, hPrinter: ?HANDLE, hdc: ?HDC, iEsc: i32, cbIn: u32, pvIn: ?*anyopaque, cbOut: u32, pvOut: ?*anyopaque, piResult: ?*i32) HRESULT {
         return self.vtable.DocumentEvent(self, hPrinter, hdc, iEsc, cbIn, pvIn, cbOut, pvOut, piResult);
     }
 };
@@ -4564,7 +4564,7 @@ pub const IID_IPrintOemUIMXDC = &IID_IPrintOemUIMXDC_Value;
 pub const IPrintOemUIMXDC = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AdjustImageableArea: *const fn(
+        AdjustImageableArea: *const fn (
             self: *const IPrintOemUIMXDC,
             hPrinter: ?HANDLE,
             cbDevMode: u32,
@@ -4573,7 +4573,7 @@ pub const IPrintOemUIMXDC = extern union {
             pOEMDM: ?*const anyopaque,
             prclImageableArea: ?*RECTL,
         ) callconv(.winapi) HRESULT,
-        AdjustImageCompression: *const fn(
+        AdjustImageCompression: *const fn (
             self: *const IPrintOemUIMXDC,
             hPrinter: ?HANDLE,
             cbDevMode: u32,
@@ -4582,7 +4582,7 @@ pub const IPrintOemUIMXDC = extern union {
             pOEMDM: ?*const anyopaque,
             pCompressionMode: ?*i32,
         ) callconv(.winapi) HRESULT,
-        AdjustDPI: *const fn(
+        AdjustDPI: *const fn (
             self: *const IPrintOemUIMXDC,
             hPrinter: ?HANDLE,
             cbDevMode: u32,
@@ -4594,13 +4594,13 @@ pub const IPrintOemUIMXDC = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AdjustImageableArea(self: *const IPrintOemUIMXDC, hPrinter: ?HANDLE, cbDevMode: u32, pDevMode: ?*const DEVMODEA, cbOEMDM: u32, pOEMDM: ?*const anyopaque, prclImageableArea: ?*RECTL) callconv(.@"inline") HRESULT {
+    pub inline fn AdjustImageableArea(self: *const IPrintOemUIMXDC, hPrinter: ?HANDLE, cbDevMode: u32, pDevMode: ?*const DEVMODEA, cbOEMDM: u32, pOEMDM: ?*const anyopaque, prclImageableArea: ?*RECTL) HRESULT {
         return self.vtable.AdjustImageableArea(self, hPrinter, cbDevMode, pDevMode, cbOEMDM, pOEMDM, prclImageableArea);
     }
-    pub fn AdjustImageCompression(self: *const IPrintOemUIMXDC, hPrinter: ?HANDLE, cbDevMode: u32, pDevMode: ?*const DEVMODEA, cbOEMDM: u32, pOEMDM: ?*const anyopaque, pCompressionMode: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AdjustImageCompression(self: *const IPrintOemUIMXDC, hPrinter: ?HANDLE, cbDevMode: u32, pDevMode: ?*const DEVMODEA, cbOEMDM: u32, pOEMDM: ?*const anyopaque, pCompressionMode: ?*i32) HRESULT {
         return self.vtable.AdjustImageCompression(self, hPrinter, cbDevMode, pDevMode, cbOEMDM, pOEMDM, pCompressionMode);
     }
-    pub fn AdjustDPI(self: *const IPrintOemUIMXDC, hPrinter: ?HANDLE, cbDevMode: u32, pDevMode: ?*const DEVMODEA, cbOEMDM: u32, pOEMDM: ?*const anyopaque, pDPI: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AdjustDPI(self: *const IPrintOemUIMXDC, hPrinter: ?HANDLE, cbDevMode: u32, pDevMode: ?*const DEVMODEA, cbOEMDM: u32, pOEMDM: ?*const anyopaque, pDPI: ?*i32) HRESULT {
         return self.vtable.AdjustDPI(self, hPrinter, cbDevMode, pDevMode, cbOEMDM, pOEMDM, pDPI);
     }
 };
@@ -4610,28 +4610,28 @@ pub const IID_IPrintPipelineFilter = &IID_IPrintPipelineFilter_Value;
 pub const IPrintPipelineFilter = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        InitializeFilter: *const fn(
+        InitializeFilter: *const fn (
             self: *const IPrintPipelineFilter,
             pINegotiation: ?*IInterFilterCommunicator,
             pIPropertyBag: ?*IPrintPipelinePropertyBag,
             pIPipelineControl: ?*IPrintPipelineManagerControl,
         ) callconv(.winapi) HRESULT,
-        ShutdownOperation: *const fn(
+        ShutdownOperation: *const fn (
             self: *const IPrintPipelineFilter,
         ) callconv(.winapi) HRESULT,
-        StartOperation: *const fn(
+        StartOperation: *const fn (
             self: *const IPrintPipelineFilter,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn InitializeFilter(self: *const IPrintPipelineFilter, pINegotiation: ?*IInterFilterCommunicator, pIPropertyBag: ?*IPrintPipelinePropertyBag, pIPipelineControl: ?*IPrintPipelineManagerControl) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeFilter(self: *const IPrintPipelineFilter, pINegotiation: ?*IInterFilterCommunicator, pIPropertyBag: ?*IPrintPipelinePropertyBag, pIPipelineControl: ?*IPrintPipelineManagerControl) HRESULT {
         return self.vtable.InitializeFilter(self, pINegotiation, pIPropertyBag, pIPipelineControl);
     }
-    pub fn ShutdownOperation(self: *const IPrintPipelineFilter) callconv(.@"inline") HRESULT {
+    pub inline fn ShutdownOperation(self: *const IPrintPipelineFilter) HRESULT {
         return self.vtable.ShutdownOperation(self);
     }
-    pub fn StartOperation(self: *const IPrintPipelineFilter) callconv(.@"inline") HRESULT {
+    pub inline fn StartOperation(self: *const IPrintPipelineFilter) HRESULT {
         return self.vtable.StartOperation(self);
     }
 };
@@ -4641,21 +4641,21 @@ pub const IID_IPrintPipelineManagerControl = &IID_IPrintPipelineManagerControl_V
 pub const IPrintPipelineManagerControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RequestShutdown: *const fn(
+        RequestShutdown: *const fn (
             self: *const IPrintPipelineManagerControl,
             hrReason: HRESULT,
             pReason: ?*IImgErrorInfo,
         ) callconv(.winapi) HRESULT,
-        FilterFinished: *const fn(
+        FilterFinished: *const fn (
             self: *const IPrintPipelineManagerControl,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RequestShutdown(self: *const IPrintPipelineManagerControl, hrReason: HRESULT, pReason: ?*IImgErrorInfo) callconv(.@"inline") HRESULT {
+    pub inline fn RequestShutdown(self: *const IPrintPipelineManagerControl, hrReason: HRESULT, pReason: ?*IImgErrorInfo) HRESULT {
         return self.vtable.RequestShutdown(self, hrReason, pReason);
     }
-    pub fn FilterFinished(self: *const IPrintPipelineManagerControl) callconv(.@"inline") HRESULT {
+    pub inline fn FilterFinished(self: *const IPrintPipelineManagerControl) HRESULT {
         return self.vtable.FilterFinished(self);
     }
 };
@@ -4665,14 +4665,14 @@ pub const IID_IPrintPipelineProgressReport = &IID_IPrintPipelineProgressReport_V
 pub const IPrintPipelineProgressReport = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ReportProgress: *const fn(
+        ReportProgress: *const fn (
             self: *const IPrintPipelineProgressReport,
             update: EXpsJobConsumption,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ReportProgress(self: *const IPrintPipelineProgressReport, update: EXpsJobConsumption) callconv(.@"inline") HRESULT {
+    pub inline fn ReportProgress(self: *const IPrintPipelineProgressReport, update: EXpsJobConsumption) HRESULT {
         return self.vtable.ReportProgress(self, update);
     }
 };
@@ -4682,30 +4682,30 @@ pub const IID_IPrintPipelinePropertyBag = &IID_IPrintPipelinePropertyBag_Value;
 pub const IPrintPipelinePropertyBag = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddProperty: *const fn(
+        AddProperty: *const fn (
             self: *const IPrintPipelinePropertyBag,
             pszName: ?[*:0]const u16,
             pVar: ?*const VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IPrintPipelinePropertyBag,
             pszName: ?[*:0]const u16,
             pVar: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteProperty: *const fn(
+        DeleteProperty: *const fn (
             self: *const IPrintPipelinePropertyBag,
             pszName: ?[*:0]const u16,
         ) callconv(.winapi) BOOL,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddProperty(self: *const IPrintPipelinePropertyBag, pszName: ?[*:0]const u16, pVar: ?*const VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn AddProperty(self: *const IPrintPipelinePropertyBag, pszName: ?[*:0]const u16, pVar: ?*const VARIANT) HRESULT {
         return self.vtable.AddProperty(self, pszName, pVar);
     }
-    pub fn GetProperty(self: *const IPrintPipelinePropertyBag, pszName: ?[*:0]const u16, pVar: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IPrintPipelinePropertyBag, pszName: ?[*:0]const u16, pVar: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, pszName, pVar);
     }
-    pub fn DeleteProperty(self: *const IPrintPipelinePropertyBag, pszName: ?[*:0]const u16) callconv(.@"inline") BOOL {
+    pub inline fn DeleteProperty(self: *const IPrintPipelinePropertyBag, pszName: ?[*:0]const u16) BOOL {
         return self.vtable.DeleteProperty(self, pszName);
     }
 };
@@ -4715,31 +4715,31 @@ pub const IID_IPrintPreviewDxgiPackageTarget = &IID_IPrintPreviewDxgiPackageTarg
 pub const IPrintPreviewDxgiPackageTarget = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetJobPageCount: *const fn(
+        SetJobPageCount: *const fn (
             self: *const IPrintPreviewDxgiPackageTarget,
             countType: PageCountType,
             count: u32,
         ) callconv(.winapi) HRESULT,
-        DrawPage: *const fn(
+        DrawPage: *const fn (
             self: *const IPrintPreviewDxgiPackageTarget,
             jobPageNumber: u32,
             pageImage: ?*IDXGISurface,
             dpiX: f32,
             dpiY: f32,
         ) callconv(.winapi) HRESULT,
-        InvalidatePreview: *const fn(
+        InvalidatePreview: *const fn (
             self: *const IPrintPreviewDxgiPackageTarget,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetJobPageCount(self: *const IPrintPreviewDxgiPackageTarget, countType: PageCountType, count: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetJobPageCount(self: *const IPrintPreviewDxgiPackageTarget, countType: PageCountType, count: u32) HRESULT {
         return self.vtable.SetJobPageCount(self, countType, count);
     }
-    pub fn DrawPage(self: *const IPrintPreviewDxgiPackageTarget, jobPageNumber: u32, pageImage: ?*IDXGISurface, dpiX: f32, dpiY: f32) callconv(.@"inline") HRESULT {
+    pub inline fn DrawPage(self: *const IPrintPreviewDxgiPackageTarget, jobPageNumber: u32, pageImage: ?*IDXGISurface, dpiX: f32, dpiY: f32) HRESULT {
         return self.vtable.DrawPage(self, jobPageNumber, pageImage, dpiX, dpiY);
     }
-    pub fn InvalidatePreview(self: *const IPrintPreviewDxgiPackageTarget) callconv(.@"inline") HRESULT {
+    pub inline fn InvalidatePreview(self: *const IPrintPreviewDxgiPackageTarget) HRESULT {
         return self.vtable.InvalidatePreview(self);
     }
 };
@@ -4749,13 +4749,13 @@ pub const IID_IPrintReadStream = &IID_IPrintReadStream_Value;
 pub const IPrintReadStream = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Seek: *const fn(
+        Seek: *const fn (
             self: *const IPrintReadStream,
             dlibMove: i64,
             dwOrigin: u32,
             plibNewPosition: ?*u64,
         ) callconv(.winapi) HRESULT,
-        ReadBytes: *const fn(
+        ReadBytes: *const fn (
             self: *const IPrintReadStream,
             /// parameter "cbRequested" is the size in bytes
             pvBuffer: ?*anyopaque,
@@ -4766,10 +4766,10 @@ pub const IPrintReadStream = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Seek(self: *const IPrintReadStream, dlibMove: i64, dwOrigin: u32, plibNewPosition: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn Seek(self: *const IPrintReadStream, dlibMove: i64, dwOrigin: u32, plibNewPosition: ?*u64) HRESULT {
         return self.vtable.Seek(self, dlibMove, dwOrigin, plibNewPosition);
     }
-    pub fn ReadBytes(self: *const IPrintReadStream, pvBuffer: ?*anyopaque, cbRequested: u32, pcbRead: ?*u32, pbEndOfFile: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn ReadBytes(self: *const IPrintReadStream, pvBuffer: ?*anyopaque, cbRequested: u32, pcbRead: ?*u32, pbEndOfFile: ?*BOOL) HRESULT {
         return self.vtable.ReadBytes(self, pvBuffer, cbRequested, pcbRead, pbEndOfFile);
     }
 };
@@ -4779,14 +4779,14 @@ pub const IID_IPrintReadStreamFactory = &IID_IPrintReadStreamFactory_Value;
 pub const IPrintReadStreamFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetStream: *const fn(
+        GetStream: *const fn (
             self: *const IPrintReadStreamFactory,
             ppStream: ?*?*IPrintReadStream,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetStream(self: *const IPrintReadStreamFactory, ppStream: ?*?*IPrintReadStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetStream(self: *const IPrintReadStreamFactory, ppStream: ?*?*IPrintReadStream) HRESULT {
         return self.vtable.GetStream(self, ppStream);
     }
 };
@@ -4796,20 +4796,20 @@ pub const IID_IPrintSchemaAsyncOperation = &IID_IPrintSchemaAsyncOperation_Value
 pub const IPrintSchemaAsyncOperation = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Start: *const fn(
+        Start: *const fn (
             self: *const IPrintSchemaAsyncOperation,
         ) callconv(.winapi) HRESULT,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const IPrintSchemaAsyncOperation,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Start(self: *const IPrintSchemaAsyncOperation) callconv(.@"inline") HRESULT {
+    pub inline fn Start(self: *const IPrintSchemaAsyncOperation) HRESULT {
         return self.vtable.Start(self);
     }
-    pub fn Cancel(self: *const IPrintSchemaAsyncOperation) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const IPrintSchemaAsyncOperation) HRESULT {
         return self.vtable.Cancel(self);
     }
 };
@@ -4819,7 +4819,7 @@ pub const IID_IPrintSchemaAsyncOperationEvent = &IID_IPrintSchemaAsyncOperationE
 pub const IPrintSchemaAsyncOperationEvent = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Completed: *const fn(
+        Completed: *const fn (
             self: *const IPrintSchemaAsyncOperationEvent,
             pTicket: ?*IPrintSchemaTicket,
             hrOperation: HRESULT,
@@ -4828,7 +4828,7 @@ pub const IPrintSchemaAsyncOperationEvent = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Completed(self: *const IPrintSchemaAsyncOperationEvent, pTicket: ?*IPrintSchemaTicket, hrOperation: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn Completed(self: *const IPrintSchemaAsyncOperationEvent, pTicket: ?*IPrintSchemaTicket, hrOperation: HRESULT) HRESULT {
         return self.vtable.Completed(self, pTicket, hrOperation);
     }
 };
@@ -4838,38 +4838,38 @@ pub const IID_IPrintSchemaCapabilities = &IID_IPrintSchemaCapabilities_Value;
 pub const IPrintSchemaCapabilities = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaElement.VTable,
-        GetFeatureByKeyName: *const fn(
+        GetFeatureByKeyName: *const fn (
             self: *const IPrintSchemaCapabilities,
             bstrKeyName: ?BSTR,
             ppFeature: ?*?*IPrintSchemaFeature,
         ) callconv(.winapi) HRESULT,
-        GetFeature: *const fn(
+        GetFeature: *const fn (
             self: *const IPrintSchemaCapabilities,
             bstrName: ?BSTR,
             bstrNamespaceUri: ?BSTR,
             ppFeature: ?*?*IPrintSchemaFeature,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PageImageableSize: *const fn(
+        get_PageImageableSize: *const fn (
             self: *const IPrintSchemaCapabilities,
             ppPageImageableSize: ?*?*IPrintSchemaPageImageableSize,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_JobCopiesAllDocumentsMinValue: *const fn(
+        get_JobCopiesAllDocumentsMinValue: *const fn (
             self: *const IPrintSchemaCapabilities,
             pulJobCopiesAllDocumentsMinValue: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_JobCopiesAllDocumentsMaxValue: *const fn(
+        get_JobCopiesAllDocumentsMaxValue: *const fn (
             self: *const IPrintSchemaCapabilities,
             pulJobCopiesAllDocumentsMaxValue: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetSelectedOptionInPrintTicket: *const fn(
+        GetSelectedOptionInPrintTicket: *const fn (
             self: *const IPrintSchemaCapabilities,
             pFeature: ?*IPrintSchemaFeature,
             ppOption: ?*?*IPrintSchemaOption,
         ) callconv(.winapi) HRESULT,
-        GetOptions: *const fn(
+        GetOptions: *const fn (
             self: *const IPrintSchemaCapabilities,
             pFeature: ?*IPrintSchemaFeature,
             ppOptionCollection: ?*?*IPrintSchemaOptionCollection,
@@ -4879,25 +4879,25 @@ pub const IPrintSchemaCapabilities = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetFeatureByKeyName(self: *const IPrintSchemaCapabilities, bstrKeyName: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) callconv(.@"inline") HRESULT {
+    pub inline fn GetFeatureByKeyName(self: *const IPrintSchemaCapabilities, bstrKeyName: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) HRESULT {
         return self.vtable.GetFeatureByKeyName(self, bstrKeyName, ppFeature);
     }
-    pub fn GetFeature(self: *const IPrintSchemaCapabilities, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) callconv(.@"inline") HRESULT {
+    pub inline fn GetFeature(self: *const IPrintSchemaCapabilities, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) HRESULT {
         return self.vtable.GetFeature(self, bstrName, bstrNamespaceUri, ppFeature);
     }
-    pub fn get_PageImageableSize(self: *const IPrintSchemaCapabilities, ppPageImageableSize: ?*?*IPrintSchemaPageImageableSize) callconv(.@"inline") HRESULT {
+    pub inline fn get_PageImageableSize(self: *const IPrintSchemaCapabilities, ppPageImageableSize: ?*?*IPrintSchemaPageImageableSize) HRESULT {
         return self.vtable.get_PageImageableSize(self, ppPageImageableSize);
     }
-    pub fn get_JobCopiesAllDocumentsMinValue(self: *const IPrintSchemaCapabilities, pulJobCopiesAllDocumentsMinValue: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_JobCopiesAllDocumentsMinValue(self: *const IPrintSchemaCapabilities, pulJobCopiesAllDocumentsMinValue: ?*u32) HRESULT {
         return self.vtable.get_JobCopiesAllDocumentsMinValue(self, pulJobCopiesAllDocumentsMinValue);
     }
-    pub fn get_JobCopiesAllDocumentsMaxValue(self: *const IPrintSchemaCapabilities, pulJobCopiesAllDocumentsMaxValue: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_JobCopiesAllDocumentsMaxValue(self: *const IPrintSchemaCapabilities, pulJobCopiesAllDocumentsMaxValue: ?*u32) HRESULT {
         return self.vtable.get_JobCopiesAllDocumentsMaxValue(self, pulJobCopiesAllDocumentsMaxValue);
     }
-    pub fn GetSelectedOptionInPrintTicket(self: *const IPrintSchemaCapabilities, pFeature: ?*IPrintSchemaFeature, ppOption: ?*?*IPrintSchemaOption) callconv(.@"inline") HRESULT {
+    pub inline fn GetSelectedOptionInPrintTicket(self: *const IPrintSchemaCapabilities, pFeature: ?*IPrintSchemaFeature, ppOption: ?*?*IPrintSchemaOption) HRESULT {
         return self.vtable.GetSelectedOptionInPrintTicket(self, pFeature, ppOption);
     }
-    pub fn GetOptions(self: *const IPrintSchemaCapabilities, pFeature: ?*IPrintSchemaFeature, ppOptionCollection: ?*?*IPrintSchemaOptionCollection) callconv(.@"inline") HRESULT {
+    pub inline fn GetOptions(self: *const IPrintSchemaCapabilities, pFeature: ?*IPrintSchemaFeature, ppOptionCollection: ?*?*IPrintSchemaOptionCollection) HRESULT {
         return self.vtable.GetOptions(self, pFeature, ppOptionCollection);
     }
 };
@@ -4907,7 +4907,7 @@ pub const IID_IPrintSchemaCapabilities2 = &IID_IPrintSchemaCapabilities2_Value;
 pub const IPrintSchemaCapabilities2 = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaCapabilities.VTable,
-        GetParameterDefinition: *const fn(
+        GetParameterDefinition: *const fn (
             self: *const IPrintSchemaCapabilities2,
             bstrName: ?BSTR,
             bstrNamespaceUri: ?BSTR,
@@ -4919,7 +4919,7 @@ pub const IPrintSchemaCapabilities2 = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetParameterDefinition(self: *const IPrintSchemaCapabilities2, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppParameterDefinition: ?*?*IPrintSchemaParameterDefinition) callconv(.@"inline") HRESULT {
+    pub inline fn GetParameterDefinition(self: *const IPrintSchemaCapabilities2, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppParameterDefinition: ?*?*IPrintSchemaParameterDefinition) HRESULT {
         return self.vtable.GetParameterDefinition(self, bstrName, bstrNamespaceUri, ppParameterDefinition);
     }
 };
@@ -4930,7 +4930,7 @@ pub const IPrintSchemaDisplayableElement = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaElement.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisplayName: *const fn(
+        get_DisplayName: *const fn (
             self: *const IPrintSchemaDisplayableElement,
             pbstrDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -4939,7 +4939,7 @@ pub const IPrintSchemaDisplayableElement = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_DisplayName(self: *const IPrintSchemaDisplayableElement, pbstrDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisplayName(self: *const IPrintSchemaDisplayableElement, pbstrDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.get_DisplayName(self, pbstrDisplayName);
     }
 };
@@ -4950,17 +4950,17 @@ pub const IPrintSchemaElement = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_XmlNode: *const fn(
+        get_XmlNode: *const fn (
             self: *const IPrintSchemaElement,
             ppXmlNode: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IPrintSchemaElement,
             pbstrName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NamespaceUri: *const fn(
+        get_NamespaceUri: *const fn (
             self: *const IPrintSchemaElement,
             pbstrNamespaceUri: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -4968,13 +4968,13 @@ pub const IPrintSchemaElement = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_XmlNode(self: *const IPrintSchemaElement, ppXmlNode: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_XmlNode(self: *const IPrintSchemaElement, ppXmlNode: ?*?*IUnknown) HRESULT {
         return self.vtable.get_XmlNode(self, ppXmlNode);
     }
-    pub fn get_Name(self: *const IPrintSchemaElement, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IPrintSchemaElement, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pbstrName);
     }
-    pub fn get_NamespaceUri(self: *const IPrintSchemaElement, pbstrNamespaceUri: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_NamespaceUri(self: *const IPrintSchemaElement, pbstrNamespaceUri: ?*?BSTR) HRESULT {
         return self.vtable.get_NamespaceUri(self, pbstrNamespaceUri);
     }
 };
@@ -4985,28 +4985,28 @@ pub const IPrintSchemaFeature = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaDisplayableElement.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SelectedOption: *const fn(
+        get_SelectedOption: *const fn (
             self: *const IPrintSchemaFeature,
             ppOption: ?*?*IPrintSchemaOption,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_SelectedOption: *const fn(
+        put_SelectedOption: *const fn (
             self: *const IPrintSchemaFeature,
             pOption: ?*IPrintSchemaOption,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SelectionType: *const fn(
+        get_SelectionType: *const fn (
             self: *const IPrintSchemaFeature,
             pSelectionType: ?*PrintSchemaSelectionType,
         ) callconv(.winapi) HRESULT,
-        GetOption: *const fn(
+        GetOption: *const fn (
             self: *const IPrintSchemaFeature,
             bstrName: ?BSTR,
             bstrNamespaceUri: ?BSTR,
             ppOption: ?*?*IPrintSchemaOption,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisplayUI: *const fn(
+        get_DisplayUI: *const fn (
             self: *const IPrintSchemaFeature,
             pbShow: ?*BOOL,
         ) callconv(.winapi) HRESULT,
@@ -5016,19 +5016,19 @@ pub const IPrintSchemaFeature = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_SelectedOption(self: *const IPrintSchemaFeature, ppOption: ?*?*IPrintSchemaOption) callconv(.@"inline") HRESULT {
+    pub inline fn get_SelectedOption(self: *const IPrintSchemaFeature, ppOption: ?*?*IPrintSchemaOption) HRESULT {
         return self.vtable.get_SelectedOption(self, ppOption);
     }
-    pub fn put_SelectedOption(self: *const IPrintSchemaFeature, pOption: ?*IPrintSchemaOption) callconv(.@"inline") HRESULT {
+    pub inline fn put_SelectedOption(self: *const IPrintSchemaFeature, pOption: ?*IPrintSchemaOption) HRESULT {
         return self.vtable.put_SelectedOption(self, pOption);
     }
-    pub fn get_SelectionType(self: *const IPrintSchemaFeature, pSelectionType: ?*PrintSchemaSelectionType) callconv(.@"inline") HRESULT {
+    pub inline fn get_SelectionType(self: *const IPrintSchemaFeature, pSelectionType: ?*PrintSchemaSelectionType) HRESULT {
         return self.vtable.get_SelectionType(self, pSelectionType);
     }
-    pub fn GetOption(self: *const IPrintSchemaFeature, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppOption: ?*?*IPrintSchemaOption) callconv(.@"inline") HRESULT {
+    pub inline fn GetOption(self: *const IPrintSchemaFeature, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppOption: ?*?*IPrintSchemaOption) HRESULT {
         return self.vtable.GetOption(self, bstrName, bstrNamespaceUri, ppOption);
     }
-    pub fn get_DisplayUI(self: *const IPrintSchemaFeature, pbShow: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisplayUI(self: *const IPrintSchemaFeature, pbShow: ?*BOOL) HRESULT {
         return self.vtable.get_DisplayUI(self, pbShow);
     }
 };
@@ -5039,7 +5039,7 @@ pub const IPrintSchemaNUpOption = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaOption.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PagesPerSheet: *const fn(
+        get_PagesPerSheet: *const fn (
             self: *const IPrintSchemaNUpOption,
             pulPagesPerSheet: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -5050,7 +5050,7 @@ pub const IPrintSchemaNUpOption = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_PagesPerSheet(self: *const IPrintSchemaNUpOption, pulPagesPerSheet: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_PagesPerSheet(self: *const IPrintSchemaNUpOption, pulPagesPerSheet: ?*u32) HRESULT {
         return self.vtable.get_PagesPerSheet(self, pulPagesPerSheet);
     }
 };
@@ -5061,16 +5061,16 @@ pub const IPrintSchemaOption = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaDisplayableElement.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Selected: *const fn(
+        get_Selected: *const fn (
             self: *const IPrintSchemaOption,
             pbIsSelected: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Constrained: *const fn(
+        get_Constrained: *const fn (
             self: *const IPrintSchemaOption,
             pSetting: ?*PrintSchemaConstrainedSetting,
         ) callconv(.winapi) HRESULT,
-        GetPropertyValue: *const fn(
+        GetPropertyValue: *const fn (
             self: *const IPrintSchemaOption,
             bstrName: ?BSTR,
             bstrNamespaceUri: ?BSTR,
@@ -5082,13 +5082,13 @@ pub const IPrintSchemaOption = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Selected(self: *const IPrintSchemaOption, pbIsSelected: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Selected(self: *const IPrintSchemaOption, pbIsSelected: ?*BOOL) HRESULT {
         return self.vtable.get_Selected(self, pbIsSelected);
     }
-    pub fn get_Constrained(self: *const IPrintSchemaOption, pSetting: ?*PrintSchemaConstrainedSetting) callconv(.@"inline") HRESULT {
+    pub inline fn get_Constrained(self: *const IPrintSchemaOption, pSetting: ?*PrintSchemaConstrainedSetting) HRESULT {
         return self.vtable.get_Constrained(self, pSetting);
     }
-    pub fn GetPropertyValue(self: *const IPrintSchemaOption, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppXmlValueNode: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyValue(self: *const IPrintSchemaOption, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppXmlValueNode: ?*?*IUnknown) HRESULT {
         return self.vtable.GetPropertyValue(self, bstrName, bstrNamespaceUri, ppXmlValueNode);
     }
 };
@@ -5099,17 +5099,17 @@ pub const IPrintSchemaOptionCollection = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IPrintSchemaOptionCollection,
             pulCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPrintSchemaOptionCollection,
             ulIndex: u32,
             ppOption: ?*?*IPrintSchemaOption,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IPrintSchemaOptionCollection,
             ppUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -5117,13 +5117,13 @@ pub const IPrintSchemaOptionCollection = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Count(self: *const IPrintSchemaOptionCollection, pulCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IPrintSchemaOptionCollection, pulCount: ?*u32) HRESULT {
         return self.vtable.get_Count(self, pulCount);
     }
-    pub fn GetAt(self: *const IPrintSchemaOptionCollection, ulIndex: u32, ppOption: ?*?*IPrintSchemaOption) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPrintSchemaOptionCollection, ulIndex: u32, ppOption: ?*?*IPrintSchemaOption) HRESULT {
         return self.vtable.GetAt(self, ulIndex, ppOption);
     }
-    pub fn get__NewEnum(self: *const IPrintSchemaOptionCollection, ppUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IPrintSchemaOptionCollection, ppUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, ppUnk);
     }
 };
@@ -5134,32 +5134,32 @@ pub const IPrintSchemaPageImageableSize = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaElement.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ImageableSizeWidthInMicrons: *const fn(
+        get_ImageableSizeWidthInMicrons: *const fn (
             self: *const IPrintSchemaPageImageableSize,
             pulImageableSizeWidth: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ImageableSizeHeightInMicrons: *const fn(
+        get_ImageableSizeHeightInMicrons: *const fn (
             self: *const IPrintSchemaPageImageableSize,
             pulImageableSizeHeight: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OriginWidthInMicrons: *const fn(
+        get_OriginWidthInMicrons: *const fn (
             self: *const IPrintSchemaPageImageableSize,
             pulOriginWidth: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OriginHeightInMicrons: *const fn(
+        get_OriginHeightInMicrons: *const fn (
             self: *const IPrintSchemaPageImageableSize,
             pulOriginHeight: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExtentWidthInMicrons: *const fn(
+        get_ExtentWidthInMicrons: *const fn (
             self: *const IPrintSchemaPageImageableSize,
             pulExtentWidth: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExtentHeightInMicrons: *const fn(
+        get_ExtentHeightInMicrons: *const fn (
             self: *const IPrintSchemaPageImageableSize,
             pulExtentHeight: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -5168,22 +5168,22 @@ pub const IPrintSchemaPageImageableSize = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ImageableSizeWidthInMicrons(self: *const IPrintSchemaPageImageableSize, pulImageableSizeWidth: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ImageableSizeWidthInMicrons(self: *const IPrintSchemaPageImageableSize, pulImageableSizeWidth: ?*u32) HRESULT {
         return self.vtable.get_ImageableSizeWidthInMicrons(self, pulImageableSizeWidth);
     }
-    pub fn get_ImageableSizeHeightInMicrons(self: *const IPrintSchemaPageImageableSize, pulImageableSizeHeight: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ImageableSizeHeightInMicrons(self: *const IPrintSchemaPageImageableSize, pulImageableSizeHeight: ?*u32) HRESULT {
         return self.vtable.get_ImageableSizeHeightInMicrons(self, pulImageableSizeHeight);
     }
-    pub fn get_OriginWidthInMicrons(self: *const IPrintSchemaPageImageableSize, pulOriginWidth: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_OriginWidthInMicrons(self: *const IPrintSchemaPageImageableSize, pulOriginWidth: ?*u32) HRESULT {
         return self.vtable.get_OriginWidthInMicrons(self, pulOriginWidth);
     }
-    pub fn get_OriginHeightInMicrons(self: *const IPrintSchemaPageImageableSize, pulOriginHeight: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_OriginHeightInMicrons(self: *const IPrintSchemaPageImageableSize, pulOriginHeight: ?*u32) HRESULT {
         return self.vtable.get_OriginHeightInMicrons(self, pulOriginHeight);
     }
-    pub fn get_ExtentWidthInMicrons(self: *const IPrintSchemaPageImageableSize, pulExtentWidth: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExtentWidthInMicrons(self: *const IPrintSchemaPageImageableSize, pulExtentWidth: ?*u32) HRESULT {
         return self.vtable.get_ExtentWidthInMicrons(self, pulExtentWidth);
     }
-    pub fn get_ExtentHeightInMicrons(self: *const IPrintSchemaPageImageableSize, pulExtentHeight: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExtentHeightInMicrons(self: *const IPrintSchemaPageImageableSize, pulExtentHeight: ?*u32) HRESULT {
         return self.vtable.get_ExtentHeightInMicrons(self, pulExtentHeight);
     }
 };
@@ -5194,12 +5194,12 @@ pub const IPrintSchemaPageMediaSizeOption = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaOption.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_WidthInMicrons: *const fn(
+        get_WidthInMicrons: *const fn (
             self: *const IPrintSchemaPageMediaSizeOption,
             pulWidth: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_HeightInMicrons: *const fn(
+        get_HeightInMicrons: *const fn (
             self: *const IPrintSchemaPageMediaSizeOption,
             pulHeight: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -5210,10 +5210,10 @@ pub const IPrintSchemaPageMediaSizeOption = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_WidthInMicrons(self: *const IPrintSchemaPageMediaSizeOption, pulWidth: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_WidthInMicrons(self: *const IPrintSchemaPageMediaSizeOption, pulWidth: ?*u32) HRESULT {
         return self.vtable.get_WidthInMicrons(self, pulWidth);
     }
-    pub fn get_HeightInMicrons(self: *const IPrintSchemaPageMediaSizeOption, pulHeight: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_HeightInMicrons(self: *const IPrintSchemaPageMediaSizeOption, pulHeight: ?*u32) HRESULT {
         return self.vtable.get_HeightInMicrons(self, pulHeight);
     }
 };
@@ -5224,27 +5224,27 @@ pub const IPrintSchemaParameterDefinition = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaDisplayableElement.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserInputRequired: *const fn(
+        get_UserInputRequired: *const fn (
             self: *const IPrintSchemaParameterDefinition,
             pbIsRequired: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UnitType: *const fn(
+        get_UnitType: *const fn (
             self: *const IPrintSchemaParameterDefinition,
             pbstrUnitType: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DataType: *const fn(
+        get_DataType: *const fn (
             self: *const IPrintSchemaParameterDefinition,
             pDataType: ?*PrintSchemaParameterDataType,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RangeMin: *const fn(
+        get_RangeMin: *const fn (
             self: *const IPrintSchemaParameterDefinition,
             pRangeMin: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RangeMax: *const fn(
+        get_RangeMax: *const fn (
             self: *const IPrintSchemaParameterDefinition,
             pRangeMax: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -5254,19 +5254,19 @@ pub const IPrintSchemaParameterDefinition = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_UserInputRequired(self: *const IPrintSchemaParameterDefinition, pbIsRequired: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserInputRequired(self: *const IPrintSchemaParameterDefinition, pbIsRequired: ?*BOOL) HRESULT {
         return self.vtable.get_UserInputRequired(self, pbIsRequired);
     }
-    pub fn get_UnitType(self: *const IPrintSchemaParameterDefinition, pbstrUnitType: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UnitType(self: *const IPrintSchemaParameterDefinition, pbstrUnitType: ?*?BSTR) HRESULT {
         return self.vtable.get_UnitType(self, pbstrUnitType);
     }
-    pub fn get_DataType(self: *const IPrintSchemaParameterDefinition, pDataType: ?*PrintSchemaParameterDataType) callconv(.@"inline") HRESULT {
+    pub inline fn get_DataType(self: *const IPrintSchemaParameterDefinition, pDataType: ?*PrintSchemaParameterDataType) HRESULT {
         return self.vtable.get_DataType(self, pDataType);
     }
-    pub fn get_RangeMin(self: *const IPrintSchemaParameterDefinition, pRangeMin: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_RangeMin(self: *const IPrintSchemaParameterDefinition, pRangeMin: ?*i32) HRESULT {
         return self.vtable.get_RangeMin(self, pRangeMin);
     }
-    pub fn get_RangeMax(self: *const IPrintSchemaParameterDefinition, pRangeMax: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_RangeMax(self: *const IPrintSchemaParameterDefinition, pRangeMax: ?*i32) HRESULT {
         return self.vtable.get_RangeMax(self, pRangeMax);
     }
 };
@@ -5277,12 +5277,12 @@ pub const IPrintSchemaParameterInitializer = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaElement.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Value: *const fn(
+        get_Value: *const fn (
             self: *const IPrintSchemaParameterInitializer,
             pVar: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Value: *const fn(
+        put_Value: *const fn (
             self: *const IPrintSchemaParameterInitializer,
             pVar: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
@@ -5291,10 +5291,10 @@ pub const IPrintSchemaParameterInitializer = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Value(self: *const IPrintSchemaParameterInitializer, pVar: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Value(self: *const IPrintSchemaParameterInitializer, pVar: ?*VARIANT) HRESULT {
         return self.vtable.get_Value(self, pVar);
     }
-    pub fn put_Value(self: *const IPrintSchemaParameterInitializer, pVar: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_Value(self: *const IPrintSchemaParameterInitializer, pVar: ?*VARIANT) HRESULT {
         return self.vtable.put_Value(self, pVar);
     }
 };
@@ -5304,40 +5304,40 @@ pub const IID_IPrintSchemaTicket = &IID_IPrintSchemaTicket_Value;
 pub const IPrintSchemaTicket = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaElement.VTable,
-        GetFeatureByKeyName: *const fn(
+        GetFeatureByKeyName: *const fn (
             self: *const IPrintSchemaTicket,
             bstrKeyName: ?BSTR,
             ppFeature: ?*?*IPrintSchemaFeature,
         ) callconv(.winapi) HRESULT,
-        GetFeature: *const fn(
+        GetFeature: *const fn (
             self: *const IPrintSchemaTicket,
             bstrName: ?BSTR,
             bstrNamespaceUri: ?BSTR,
             ppFeature: ?*?*IPrintSchemaFeature,
         ) callconv(.winapi) HRESULT,
-        ValidateAsync: *const fn(
+        ValidateAsync: *const fn (
             self: *const IPrintSchemaTicket,
             ppAsyncOperation: ?*?*IPrintSchemaAsyncOperation,
         ) callconv(.winapi) HRESULT,
-        CommitAsync: *const fn(
+        CommitAsync: *const fn (
             self: *const IPrintSchemaTicket,
             pPrintTicketCommit: ?*IPrintSchemaTicket,
             ppAsyncOperation: ?*?*IPrintSchemaAsyncOperation,
         ) callconv(.winapi) HRESULT,
-        NotifyXmlChanged: *const fn(
+        NotifyXmlChanged: *const fn (
             self: *const IPrintSchemaTicket,
         ) callconv(.winapi) HRESULT,
-        GetCapabilities: *const fn(
+        GetCapabilities: *const fn (
             self: *const IPrintSchemaTicket,
             ppCapabilities: ?*?*IPrintSchemaCapabilities,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_JobCopiesAllDocuments: *const fn(
+        get_JobCopiesAllDocuments: *const fn (
             self: *const IPrintSchemaTicket,
             pulJobCopiesAllDocuments: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_JobCopiesAllDocuments: *const fn(
+        put_JobCopiesAllDocuments: *const fn (
             self: *const IPrintSchemaTicket,
             ulJobCopiesAllDocuments: u32,
         ) callconv(.winapi) HRESULT,
@@ -5346,28 +5346,28 @@ pub const IPrintSchemaTicket = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetFeatureByKeyName(self: *const IPrintSchemaTicket, bstrKeyName: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) callconv(.@"inline") HRESULT {
+    pub inline fn GetFeatureByKeyName(self: *const IPrintSchemaTicket, bstrKeyName: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) HRESULT {
         return self.vtable.GetFeatureByKeyName(self, bstrKeyName, ppFeature);
     }
-    pub fn GetFeature(self: *const IPrintSchemaTicket, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) callconv(.@"inline") HRESULT {
+    pub inline fn GetFeature(self: *const IPrintSchemaTicket, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppFeature: ?*?*IPrintSchemaFeature) HRESULT {
         return self.vtable.GetFeature(self, bstrName, bstrNamespaceUri, ppFeature);
     }
-    pub fn ValidateAsync(self: *const IPrintSchemaTicket, ppAsyncOperation: ?*?*IPrintSchemaAsyncOperation) callconv(.@"inline") HRESULT {
+    pub inline fn ValidateAsync(self: *const IPrintSchemaTicket, ppAsyncOperation: ?*?*IPrintSchemaAsyncOperation) HRESULT {
         return self.vtable.ValidateAsync(self, ppAsyncOperation);
     }
-    pub fn CommitAsync(self: *const IPrintSchemaTicket, pPrintTicketCommit: ?*IPrintSchemaTicket, ppAsyncOperation: ?*?*IPrintSchemaAsyncOperation) callconv(.@"inline") HRESULT {
+    pub inline fn CommitAsync(self: *const IPrintSchemaTicket, pPrintTicketCommit: ?*IPrintSchemaTicket, ppAsyncOperation: ?*?*IPrintSchemaAsyncOperation) HRESULT {
         return self.vtable.CommitAsync(self, pPrintTicketCommit, ppAsyncOperation);
     }
-    pub fn NotifyXmlChanged(self: *const IPrintSchemaTicket) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyXmlChanged(self: *const IPrintSchemaTicket) HRESULT {
         return self.vtable.NotifyXmlChanged(self);
     }
-    pub fn GetCapabilities(self: *const IPrintSchemaTicket, ppCapabilities: ?*?*IPrintSchemaCapabilities) callconv(.@"inline") HRESULT {
+    pub inline fn GetCapabilities(self: *const IPrintSchemaTicket, ppCapabilities: ?*?*IPrintSchemaCapabilities) HRESULT {
         return self.vtable.GetCapabilities(self, ppCapabilities);
     }
-    pub fn get_JobCopiesAllDocuments(self: *const IPrintSchemaTicket, pulJobCopiesAllDocuments: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_JobCopiesAllDocuments(self: *const IPrintSchemaTicket, pulJobCopiesAllDocuments: ?*u32) HRESULT {
         return self.vtable.get_JobCopiesAllDocuments(self, pulJobCopiesAllDocuments);
     }
-    pub fn put_JobCopiesAllDocuments(self: *const IPrintSchemaTicket, ulJobCopiesAllDocuments: u32) callconv(.@"inline") HRESULT {
+    pub inline fn put_JobCopiesAllDocuments(self: *const IPrintSchemaTicket, ulJobCopiesAllDocuments: u32) HRESULT {
         return self.vtable.put_JobCopiesAllDocuments(self, ulJobCopiesAllDocuments);
     }
 };
@@ -5377,7 +5377,7 @@ pub const IID_IPrintSchemaTicket2 = &IID_IPrintSchemaTicket2_Value;
 pub const IPrintSchemaTicket2 = extern union {
     pub const VTable = extern struct {
         base: IPrintSchemaTicket.VTable,
-        GetParameterInitializer: *const fn(
+        GetParameterInitializer: *const fn (
             self: *const IPrintSchemaTicket2,
             bstrName: ?BSTR,
             bstrNamespaceUri: ?BSTR,
@@ -5389,7 +5389,7 @@ pub const IPrintSchemaTicket2 = extern union {
     IPrintSchemaElement: IPrintSchemaElement,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn GetParameterInitializer(self: *const IPrintSchemaTicket2, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppParameterInitializer: ?*?*IPrintSchemaParameterInitializer) callconv(.@"inline") HRESULT {
+    pub inline fn GetParameterInitializer(self: *const IPrintSchemaTicket2, bstrName: ?BSTR, bstrNamespaceUri: ?BSTR, ppParameterInitializer: ?*?*IPrintSchemaParameterInitializer) HRESULT {
         return self.vtable.GetParameterInitializer(self, bstrName, bstrNamespaceUri, ppParameterInitializer);
     }
 };
@@ -5399,13 +5399,13 @@ pub const IID_IPrintTicketProvider = &IID_IPrintTicketProvider_Value;
 pub const IPrintTicketProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSupportedVersions: *const fn(
+        GetSupportedVersions: *const fn (
             self: *const IPrintTicketProvider,
             hPrinter: ?HANDLE,
             ppVersions: ?*?*i32,
             cVersions: ?*i32,
         ) callconv(.winapi) HRESULT,
-        BindPrinter: *const fn(
+        BindPrinter: *const fn (
             self: *const IPrintTicketProvider,
             hPrinter: ?HANDLE,
             version: i32,
@@ -5414,11 +5414,11 @@ pub const IPrintTicketProvider = extern union {
             cNamespaces: ?*i32,
             ppNamespaces: ?*?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        QueryDeviceNamespace: *const fn(
+        QueryDeviceNamespace: *const fn (
             self: *const IPrintTicketProvider,
             pDefaultNamespace: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        ConvertPrintTicketToDevMode: *const fn(
+        ConvertPrintTicketToDevMode: *const fn (
             self: *const IPrintTicketProvider,
             pPrintTicket: ?*IXMLDOMDocument2,
             cbDevmodeIn: u32,
@@ -5426,43 +5426,43 @@ pub const IPrintTicketProvider = extern union {
             pcbDevmodeOut: ?*u32,
             ppDevmodeOut: ?*?*DEVMODEA,
         ) callconv(.winapi) HRESULT,
-        ConvertDevModeToPrintTicket: *const fn(
+        ConvertDevModeToPrintTicket: *const fn (
             self: *const IPrintTicketProvider,
             cbDevmode: u32,
             pDevmode: ?*DEVMODEA,
             pPrintTicket: ?*IXMLDOMDocument2,
         ) callconv(.winapi) HRESULT,
-        GetPrintCapabilities: *const fn(
+        GetPrintCapabilities: *const fn (
             self: *const IPrintTicketProvider,
             pPrintTicket: ?*IXMLDOMDocument2,
             ppCapabilities: ?*?*IXMLDOMDocument2,
         ) callconv(.winapi) HRESULT,
-        ValidatePrintTicket: *const fn(
+        ValidatePrintTicket: *const fn (
             self: *const IPrintTicketProvider,
             pBaseTicket: ?*IXMLDOMDocument2,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSupportedVersions(self: *const IPrintTicketProvider, hPrinter: ?HANDLE, ppVersions: ?*?*i32, cVersions: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSupportedVersions(self: *const IPrintTicketProvider, hPrinter: ?HANDLE, ppVersions: ?*?*i32, cVersions: ?*i32) HRESULT {
         return self.vtable.GetSupportedVersions(self, hPrinter, ppVersions, cVersions);
     }
-    pub fn BindPrinter(self: *const IPrintTicketProvider, hPrinter: ?HANDLE, version: i32, pOptions: ?*SHIMOPTS, pDevModeFlags: ?*u32, cNamespaces: ?*i32, ppNamespaces: ?*?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn BindPrinter(self: *const IPrintTicketProvider, hPrinter: ?HANDLE, version: i32, pOptions: ?*SHIMOPTS, pDevModeFlags: ?*u32, cNamespaces: ?*i32, ppNamespaces: ?*?*?BSTR) HRESULT {
         return self.vtable.BindPrinter(self, hPrinter, version, pOptions, pDevModeFlags, cNamespaces, ppNamespaces);
     }
-    pub fn QueryDeviceNamespace(self: *const IPrintTicketProvider, pDefaultNamespace: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn QueryDeviceNamespace(self: *const IPrintTicketProvider, pDefaultNamespace: ?*?BSTR) HRESULT {
         return self.vtable.QueryDeviceNamespace(self, pDefaultNamespace);
     }
-    pub fn ConvertPrintTicketToDevMode(self: *const IPrintTicketProvider, pPrintTicket: ?*IXMLDOMDocument2, cbDevmodeIn: u32, pDevmodeIn: ?*DEVMODEA, pcbDevmodeOut: ?*u32, ppDevmodeOut: ?*?*DEVMODEA) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertPrintTicketToDevMode(self: *const IPrintTicketProvider, pPrintTicket: ?*IXMLDOMDocument2, cbDevmodeIn: u32, pDevmodeIn: ?*DEVMODEA, pcbDevmodeOut: ?*u32, ppDevmodeOut: ?*?*DEVMODEA) HRESULT {
         return self.vtable.ConvertPrintTicketToDevMode(self, pPrintTicket, cbDevmodeIn, pDevmodeIn, pcbDevmodeOut, ppDevmodeOut);
     }
-    pub fn ConvertDevModeToPrintTicket(self: *const IPrintTicketProvider, cbDevmode: u32, pDevmode: ?*DEVMODEA, pPrintTicket: ?*IXMLDOMDocument2) callconv(.@"inline") HRESULT {
+    pub inline fn ConvertDevModeToPrintTicket(self: *const IPrintTicketProvider, cbDevmode: u32, pDevmode: ?*DEVMODEA, pPrintTicket: ?*IXMLDOMDocument2) HRESULT {
         return self.vtable.ConvertDevModeToPrintTicket(self, cbDevmode, pDevmode, pPrintTicket);
     }
-    pub fn GetPrintCapabilities(self: *const IPrintTicketProvider, pPrintTicket: ?*IXMLDOMDocument2, ppCapabilities: ?*?*IXMLDOMDocument2) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintCapabilities(self: *const IPrintTicketProvider, pPrintTicket: ?*IXMLDOMDocument2, ppCapabilities: ?*?*IXMLDOMDocument2) HRESULT {
         return self.vtable.GetPrintCapabilities(self, pPrintTicket, ppCapabilities);
     }
-    pub fn ValidatePrintTicket(self: *const IPrintTicketProvider, pBaseTicket: ?*IXMLDOMDocument2) callconv(.@"inline") HRESULT {
+    pub inline fn ValidatePrintTicket(self: *const IPrintTicketProvider, pBaseTicket: ?*IXMLDOMDocument2) HRESULT {
         return self.vtable.ValidatePrintTicket(self, pBaseTicket);
     }
 };
@@ -5472,12 +5472,12 @@ pub const IID_IPrintTicketProvider2 = &IID_IPrintTicketProvider2_Value;
 pub const IPrintTicketProvider2 = extern union {
     pub const VTable = extern struct {
         base: IPrintTicketProvider.VTable,
-        GetPrintDeviceCapabilities: *const fn(
+        GetPrintDeviceCapabilities: *const fn (
             self: *const IPrintTicketProvider2,
             pPrintTicket: ?*IXMLDOMDocument2,
             ppDeviceCapabilities: ?*?*IXMLDOMDocument2,
         ) callconv(.winapi) HRESULT,
-        GetPrintDeviceResources: *const fn(
+        GetPrintDeviceResources: *const fn (
             self: *const IPrintTicketProvider2,
             pszLocaleName: ?[*:0]const u16,
             pPrintTicket: ?*IXMLDOMDocument2,
@@ -5487,10 +5487,10 @@ pub const IPrintTicketProvider2 = extern union {
     vtable: *const VTable,
     IPrintTicketProvider: IPrintTicketProvider,
     IUnknown: IUnknown,
-    pub fn GetPrintDeviceCapabilities(self: *const IPrintTicketProvider2, pPrintTicket: ?*IXMLDOMDocument2, ppDeviceCapabilities: ?*?*IXMLDOMDocument2) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintDeviceCapabilities(self: *const IPrintTicketProvider2, pPrintTicket: ?*IXMLDOMDocument2, ppDeviceCapabilities: ?*?*IXMLDOMDocument2) HRESULT {
         return self.vtable.GetPrintDeviceCapabilities(self, pPrintTicket, ppDeviceCapabilities);
     }
-    pub fn GetPrintDeviceResources(self: *const IPrintTicketProvider2, pszLocaleName: ?[*:0]const u16, pPrintTicket: ?*IXMLDOMDocument2, ppDeviceResources: ?*?*IXMLDOMDocument2) callconv(.@"inline") HRESULT {
+    pub inline fn GetPrintDeviceResources(self: *const IPrintTicketProvider2, pszLocaleName: ?[*:0]const u16, pPrintTicket: ?*IXMLDOMDocument2, ppDeviceResources: ?*?*IXMLDOMDocument2) HRESULT {
         return self.vtable.GetPrintDeviceResources(self, pszLocaleName, pPrintTicket, ppDeviceResources);
     }
 };
@@ -5498,7 +5498,7 @@ pub const IPrintTicketProvider2 = extern union {
 pub const IPrintUnidiAsyncNotifyRegistration = extern union {
     pub const VTable = extern struct {
         base: IPrintAsyncNotifyRegistration.VTable,
-        AsyncGetNotification: *const fn(
+        AsyncGetNotification: *const fn (
             self: *const IPrintUnidiAsyncNotifyRegistration,
             param0: ?*IAsyncGetSendNotificationCookie,
         ) callconv(.winapi) HRESULT,
@@ -5506,7 +5506,7 @@ pub const IPrintUnidiAsyncNotifyRegistration = extern union {
     vtable: *const VTable,
     IPrintAsyncNotifyRegistration: IPrintAsyncNotifyRegistration,
     IUnknown: IUnknown,
-    pub fn AsyncGetNotification(self: *const IPrintUnidiAsyncNotifyRegistration, param0: ?*IAsyncGetSendNotificationCookie) callconv(.@"inline") HRESULT {
+    pub inline fn AsyncGetNotification(self: *const IPrintUnidiAsyncNotifyRegistration, param0: ?*IAsyncGetSendNotificationCookie) HRESULT {
         return self.vtable.AsyncGetNotification(self, param0);
     }
 };
@@ -5516,23 +5516,23 @@ pub const IID_IPrintWriteStream = &IID_IPrintWriteStream_Value;
 pub const IPrintWriteStream = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        WriteBytes: *const fn(
+        WriteBytes: *const fn (
             self: *const IPrintWriteStream,
             /// parameter "cbBuffer" is the size in bytes
             pvBuffer: ?*const anyopaque,
             cbBuffer: u32,
             pcbWritten: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IPrintWriteStream,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn WriteBytes(self: *const IPrintWriteStream, pvBuffer: ?*const anyopaque, cbBuffer: u32, pcbWritten: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn WriteBytes(self: *const IPrintWriteStream, pvBuffer: ?*const anyopaque, cbBuffer: u32, pcbWritten: ?*u32) HRESULT {
         return self.vtable.WriteBytes(self, pvBuffer, cbBuffer, pcbWritten);
     }
-    pub fn Close(self: *const IPrintWriteStream) callconv(.@"inline") void {
+    pub inline fn Close(self: *const IPrintWriteStream) void {
         return self.vtable.Close(self);
     }
 };
@@ -5542,13 +5542,13 @@ pub const IID_IPrintWriteStreamFlush = &IID_IPrintWriteStreamFlush_Value;
 pub const IPrintWriteStreamFlush = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        FlushData: *const fn(
+        FlushData: *const fn (
             self: *const IPrintWriteStreamFlush,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn FlushData(self: *const IPrintWriteStreamFlush) callconv(.@"inline") HRESULT {
+    pub inline fn FlushData(self: *const IPrintWriteStreamFlush) HRESULT {
         return self.vtable.FlushData(self);
     }
 };
@@ -5558,21 +5558,21 @@ pub const IID_IXpsDocument = &IID_IXpsDocument_Value;
 pub const IXpsDocument = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetThumbnail: *const fn(
+        GetThumbnail: *const fn (
             self: *const IXpsDocument,
             ppThumbnail: ?*?*IPartThumbnail,
         ) callconv(.winapi) HRESULT,
-        SetThumbnail: *const fn(
+        SetThumbnail: *const fn (
             self: *const IXpsDocument,
             pThumbnail: ?*IPartThumbnail,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetThumbnail(self: *const IXpsDocument, ppThumbnail: ?*?*IPartThumbnail) callconv(.@"inline") HRESULT {
+    pub inline fn GetThumbnail(self: *const IXpsDocument, ppThumbnail: ?*?*IPartThumbnail) HRESULT {
         return self.vtable.GetThumbnail(self, ppThumbnail);
     }
-    pub fn SetThumbnail(self: *const IXpsDocument, pThumbnail: ?*IPartThumbnail) callconv(.@"inline") HRESULT {
+    pub inline fn SetThumbnail(self: *const IXpsDocument, pThumbnail: ?*IPartThumbnail) HRESULT {
         return self.vtable.SetThumbnail(self, pThumbnail);
     }
 };
@@ -5582,30 +5582,30 @@ pub const IID_IXpsDocumentConsumer = &IID_IXpsDocumentConsumer_Value;
 pub const IXpsDocumentConsumer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SendXpsUnknown: *const fn(
+        SendXpsUnknown: *const fn (
             self: *const IXpsDocumentConsumer,
             pUnknown: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        SendXpsDocument: *const fn(
+        SendXpsDocument: *const fn (
             self: *const IXpsDocumentConsumer,
             pIXpsDocument: ?*IXpsDocument,
         ) callconv(.winapi) HRESULT,
-        SendFixedDocumentSequence: *const fn(
+        SendFixedDocumentSequence: *const fn (
             self: *const IXpsDocumentConsumer,
             pIFixedDocumentSequence: ?*IFixedDocumentSequence,
         ) callconv(.winapi) HRESULT,
-        SendFixedDocument: *const fn(
+        SendFixedDocument: *const fn (
             self: *const IXpsDocumentConsumer,
             pIFixedDocument: ?*IFixedDocument,
         ) callconv(.winapi) HRESULT,
-        SendFixedPage: *const fn(
+        SendFixedPage: *const fn (
             self: *const IXpsDocumentConsumer,
             pIFixedPage: ?*IFixedPage,
         ) callconv(.winapi) HRESULT,
-        CloseSender: *const fn(
+        CloseSender: *const fn (
             self: *const IXpsDocumentConsumer,
         ) callconv(.winapi) HRESULT,
-        GetNewEmptyPart: *const fn(
+        GetNewEmptyPart: *const fn (
             self: *const IXpsDocumentConsumer,
             uri: ?[*:0]const u16,
             riid: ?*const Guid,
@@ -5615,25 +5615,25 @@ pub const IXpsDocumentConsumer = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SendXpsUnknown(self: *const IXpsDocumentConsumer, pUnknown: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SendXpsUnknown(self: *const IXpsDocumentConsumer, pUnknown: ?*IUnknown) HRESULT {
         return self.vtable.SendXpsUnknown(self, pUnknown);
     }
-    pub fn SendXpsDocument(self: *const IXpsDocumentConsumer, pIXpsDocument: ?*IXpsDocument) callconv(.@"inline") HRESULT {
+    pub inline fn SendXpsDocument(self: *const IXpsDocumentConsumer, pIXpsDocument: ?*IXpsDocument) HRESULT {
         return self.vtable.SendXpsDocument(self, pIXpsDocument);
     }
-    pub fn SendFixedDocumentSequence(self: *const IXpsDocumentConsumer, pIFixedDocumentSequence: ?*IFixedDocumentSequence) callconv(.@"inline") HRESULT {
+    pub inline fn SendFixedDocumentSequence(self: *const IXpsDocumentConsumer, pIFixedDocumentSequence: ?*IFixedDocumentSequence) HRESULT {
         return self.vtable.SendFixedDocumentSequence(self, pIFixedDocumentSequence);
     }
-    pub fn SendFixedDocument(self: *const IXpsDocumentConsumer, pIFixedDocument: ?*IFixedDocument) callconv(.@"inline") HRESULT {
+    pub inline fn SendFixedDocument(self: *const IXpsDocumentConsumer, pIFixedDocument: ?*IFixedDocument) HRESULT {
         return self.vtable.SendFixedDocument(self, pIFixedDocument);
     }
-    pub fn SendFixedPage(self: *const IXpsDocumentConsumer, pIFixedPage: ?*IFixedPage) callconv(.@"inline") HRESULT {
+    pub inline fn SendFixedPage(self: *const IXpsDocumentConsumer, pIFixedPage: ?*IFixedPage) HRESULT {
         return self.vtable.SendFixedPage(self, pIFixedPage);
     }
-    pub fn CloseSender(self: *const IXpsDocumentConsumer) callconv(.@"inline") HRESULT {
+    pub inline fn CloseSender(self: *const IXpsDocumentConsumer) HRESULT {
         return self.vtable.CloseSender(self);
     }
-    pub fn GetNewEmptyPart(self: *const IXpsDocumentConsumer, uri: ?[*:0]const u16, riid: ?*const Guid, ppNewObject: ?*?*anyopaque, ppWriteStream: ?*?*IPrintWriteStream) callconv(.@"inline") HRESULT {
+    pub inline fn GetNewEmptyPart(self: *const IXpsDocumentConsumer, uri: ?[*:0]const u16, riid: ?*const Guid, ppNewObject: ?*?*anyopaque, ppWriteStream: ?*?*IPrintWriteStream) HRESULT {
         return self.vtable.GetNewEmptyPart(self, uri, riid, ppNewObject, ppWriteStream);
     }
 };
@@ -5643,14 +5643,14 @@ pub const IID_IXpsDocumentProvider = &IID_IXpsDocumentProvider_Value;
 pub const IXpsDocumentProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetXpsPart: *const fn(
+        GetXpsPart: *const fn (
             self: *const IXpsDocumentProvider,
             ppIXpsPart: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetXpsPart(self: *const IXpsDocumentProvider, ppIXpsPart: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetXpsPart(self: *const IXpsDocumentProvider, ppIXpsPart: ?*?*IUnknown) HRESULT {
         return self.vtable.GetXpsPart(self, ppIXpsPart);
     }
 };
@@ -5660,33 +5660,33 @@ pub const IID_IXpsPartIterator = &IID_IXpsPartIterator_Value;
 pub const IXpsPartIterator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IXpsPartIterator,
         ) callconv(.winapi) void,
-        Current: *const fn(
+        Current: *const fn (
             self: *const IXpsPartIterator,
             pUri: ?*?BSTR,
             ppXpsPart: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        IsDone: *const fn(
+        IsDone: *const fn (
             self: *const IXpsPartIterator,
         ) callconv(.winapi) BOOL,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IXpsPartIterator,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Reset(self: *const IXpsPartIterator) callconv(.@"inline") void {
+    pub inline fn Reset(self: *const IXpsPartIterator) void {
         return self.vtable.Reset(self);
     }
-    pub fn Current(self: *const IXpsPartIterator, pUri: ?*?BSTR, ppXpsPart: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Current(self: *const IXpsPartIterator, pUri: ?*?BSTR, ppXpsPart: ?*?*IUnknown) HRESULT {
         return self.vtable.Current(self, pUri, ppXpsPart);
     }
-    pub fn IsDone(self: *const IXpsPartIterator) callconv(.@"inline") BOOL {
+    pub inline fn IsDone(self: *const IXpsPartIterator) BOOL {
         return self.vtable.IsDone(self);
     }
-    pub fn Next(self: *const IXpsPartIterator) callconv(.@"inline") void {
+    pub inline fn Next(self: *const IXpsPartIterator) void {
         return self.vtable.Next(self);
     }
 };
@@ -5696,7 +5696,7 @@ pub const IID_IXpsRasterizationFactory = &IID_IXpsRasterizationFactory_Value;
 pub const IXpsRasterizationFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateRasterizer: *const fn(
+        CreateRasterizer: *const fn (
             self: *const IXpsRasterizationFactory,
             xpsPage: ?*IXpsOMPage,
             DPI: f32,
@@ -5707,7 +5707,7 @@ pub const IXpsRasterizationFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateRasterizer(self: *const IXpsRasterizationFactory, xpsPage: ?*IXpsOMPage, DPI: f32, nonTextRenderingMode: XPSRAS_RENDERING_MODE, textRenderingMode: XPSRAS_RENDERING_MODE, ppIXPSRasterizer: ?*?*IXpsRasterizer) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRasterizer(self: *const IXpsRasterizationFactory, xpsPage: ?*IXpsOMPage, DPI: f32, nonTextRenderingMode: XPSRAS_RENDERING_MODE, textRenderingMode: XPSRAS_RENDERING_MODE, ppIXPSRasterizer: ?*?*IXpsRasterizer) HRESULT {
         return self.vtable.CreateRasterizer(self, xpsPage, DPI, nonTextRenderingMode, textRenderingMode, ppIXPSRasterizer);
     }
 };
@@ -5717,7 +5717,7 @@ pub const IID_IXpsRasterizationFactory1 = &IID_IXpsRasterizationFactory1_Value;
 pub const IXpsRasterizationFactory1 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateRasterizer: *const fn(
+        CreateRasterizer: *const fn (
             self: *const IXpsRasterizationFactory1,
             xpsPage: ?*IXpsOMPage,
             DPI: f32,
@@ -5729,7 +5729,7 @@ pub const IXpsRasterizationFactory1 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateRasterizer(self: *const IXpsRasterizationFactory1, xpsPage: ?*IXpsOMPage, DPI: f32, nonTextRenderingMode: XPSRAS_RENDERING_MODE, textRenderingMode: XPSRAS_RENDERING_MODE, pixelFormat: XPSRAS_PIXEL_FORMAT, ppIXPSRasterizer: ?*?*IXpsRasterizer) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRasterizer(self: *const IXpsRasterizationFactory1, xpsPage: ?*IXpsOMPage, DPI: f32, nonTextRenderingMode: XPSRAS_RENDERING_MODE, textRenderingMode: XPSRAS_RENDERING_MODE, pixelFormat: XPSRAS_PIXEL_FORMAT, ppIXPSRasterizer: ?*?*IXpsRasterizer) HRESULT {
         return self.vtable.CreateRasterizer(self, xpsPage, DPI, nonTextRenderingMode, textRenderingMode, pixelFormat, ppIXPSRasterizer);
     }
 };
@@ -5739,7 +5739,7 @@ pub const IID_IXpsRasterizationFactory2 = &IID_IXpsRasterizationFactory2_Value;
 pub const IXpsRasterizationFactory2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateRasterizer: *const fn(
+        CreateRasterizer: *const fn (
             self: *const IXpsRasterizationFactory2,
             xpsPage: ?*IXpsOMPage,
             DPIX: f32,
@@ -5753,7 +5753,7 @@ pub const IXpsRasterizationFactory2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateRasterizer(self: *const IXpsRasterizationFactory2, xpsPage: ?*IXpsOMPage, DPIX: f32, DPIY: f32, nonTextRenderingMode: XPSRAS_RENDERING_MODE, textRenderingMode: XPSRAS_RENDERING_MODE, pixelFormat: XPSRAS_PIXEL_FORMAT, backgroundColor: XPSRAS_BACKGROUND_COLOR, ppIXpsRasterizer: ?*?*IXpsRasterizer) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRasterizer(self: *const IXpsRasterizationFactory2, xpsPage: ?*IXpsOMPage, DPIX: f32, DPIY: f32, nonTextRenderingMode: XPSRAS_RENDERING_MODE, textRenderingMode: XPSRAS_RENDERING_MODE, pixelFormat: XPSRAS_PIXEL_FORMAT, backgroundColor: XPSRAS_BACKGROUND_COLOR, ppIXpsRasterizer: ?*?*IXpsRasterizer) HRESULT {
         return self.vtable.CreateRasterizer(self, xpsPage, DPIX, DPIY, nonTextRenderingMode, textRenderingMode, pixelFormat, backgroundColor, ppIXpsRasterizer);
     }
 };
@@ -5763,7 +5763,7 @@ pub const IID_IXpsRasterizer = &IID_IXpsRasterizer_Value;
 pub const IXpsRasterizer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RasterizeRect: *const fn(
+        RasterizeRect: *const fn (
             self: *const IXpsRasterizer,
             x: i32,
             y: i32,
@@ -5772,17 +5772,17 @@ pub const IXpsRasterizer = extern union {
             notificationCallback: ?*IXpsRasterizerNotificationCallback,
             bitmap: ?*?*IWICBitmap,
         ) callconv(.winapi) HRESULT,
-        SetMinimalLineWidth: *const fn(
+        SetMinimalLineWidth: *const fn (
             self: *const IXpsRasterizer,
             width: i32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RasterizeRect(self: *const IXpsRasterizer, x: i32, y: i32, width: i32, height: i32, notificationCallback: ?*IXpsRasterizerNotificationCallback, bitmap: ?*?*IWICBitmap) callconv(.@"inline") HRESULT {
+    pub inline fn RasterizeRect(self: *const IXpsRasterizer, x: i32, y: i32, width: i32, height: i32, notificationCallback: ?*IXpsRasterizerNotificationCallback, bitmap: ?*?*IWICBitmap) HRESULT {
         return self.vtable.RasterizeRect(self, x, y, width, height, notificationCallback, bitmap);
     }
-    pub fn SetMinimalLineWidth(self: *const IXpsRasterizer, width: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetMinimalLineWidth(self: *const IXpsRasterizer, width: i32) HRESULT {
         return self.vtable.SetMinimalLineWidth(self, width);
     }
 };
@@ -5792,13 +5792,13 @@ pub const IID_IXpsRasterizerNotificationCallback = &IID_IXpsRasterizerNotificati
 pub const IXpsRasterizerNotificationCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Continue: *const fn(
+        Continue: *const fn (
             self: *const IXpsRasterizerNotificationCallback,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Continue(self: *const IXpsRasterizerNotificationCallback) callconv(.@"inline") HRESULT {
+    pub inline fn Continue(self: *const IXpsRasterizerNotificationCallback) HRESULT {
         return self.vtable.Continue(self);
     }
 };
@@ -6190,7 +6190,7 @@ pub const OEM_DMEXTRAHEADER = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const OEMCUIPCALLBACK = *const fn() callconv(.winapi) void;
+pub const OEMCUIPCALLBACK = *const fn () callconv(.winapi) void;
 
 pub const OEMCUIPPARAM = extern struct {
     cbSize: u32,
@@ -6325,7 +6325,7 @@ pub const PageCountType = enum(i32) {
 pub const FinalPageCount = PageCountType.FinalPageCount;
 pub const IntermediatePageCount = PageCountType.IntermediatePageCount;
 
-pub const PFN_DrvGetDriverSetting = *const fn(
+pub const PFN_DrvGetDriverSetting = *const fn (
     pdriverobj: ?*anyopaque,
     Feature: ?[*:0]const u8,
     /// parameter "cbSize" is the size in bytes
@@ -6335,27 +6335,27 @@ pub const PFN_DrvGetDriverSetting = *const fn(
     pdwOptionsReturned: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvUpdateUISetting = *const fn(
+pub const PFN_DrvUpdateUISetting = *const fn (
     pdriverobj: ?*anyopaque,
     pOptItem: ?*anyopaque,
     dwPreviousSelection: u32,
     dwMode: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFN_DrvUpgradeRegistrySetting = *const fn(
+pub const PFN_DrvUpgradeRegistrySetting = *const fn (
     hPrinter: ?HANDLE,
     pFeature: ?[*:0]const u8,
     pOption: ?[*:0]const u8,
 ) callconv(.winapi) BOOL;
 
-pub const PFNCOMPROPSHEET = *const fn(
+pub const PFNCOMPROPSHEET = *const fn (
     hComPropSheet: ?HANDLE,
     Function: u32,
     lParam1: LPARAM,
     lParam2: LPARAM,
 ) callconv(.winapi) isize;
 
-pub const PFNPROPSHEETUI = *const fn(
+pub const PFNPROPSHEETUI = *const fn (
     pPSUIInfo: ?*PROPSHEETUI_INFO,
     lParam: LPARAM,
 ) callconv(.winapi) i32;
@@ -6524,7 +6524,7 @@ pub const PrintAsyncNotifyUserFilter = enum(i32) {
 pub const kPerUser = PrintAsyncNotifyUserFilter.PerUser;
 pub const kAllUsers = PrintAsyncNotifyUserFilter.AllUsers;
 
-pub const PRINTER_ACCESS_RIGHTS = packed struct(u32) {
+pub const PRINTER_ACCESS_RIGHTS = bitpack struct(u32) {
     SERVER_ACCESS_ADMINISTER: u1 = 0,
     SERVER_ACCESS_ENUMERATE: u1 = 0,
     PRINTER_ACCESS_ADMINISTER: u1 = 0,
@@ -7227,7 +7227,7 @@ pub const PUBLISHERINFO = extern struct {
     wMaxbitmapPPEM: u16,
 };
 
-pub const ROUTER_NOTIFY_CALLBACK = *const fn(
+pub const ROUTER_NOTIFY_CALLBACK = *const fn (
     dwCommand: u32,
     pContext: ?*anyopaque,
     dwColor: u32,
@@ -7276,8 +7276,6 @@ pub const SPLCLIENT_INFO_1 = extern struct {
 pub const SPLCLIENT_INFO_2_W2K = extern struct {
     hSplPrinter: usize,
 };
-
-
 
 pub const SPLCLIENT_INFO_3_VISTA = extern struct {
     cbSize: u32,
@@ -7429,7 +7427,7 @@ pub const XPSRAS_RENDERING_MODE = enum(i32) {
 pub const XPSRAS_RENDERING_MODE_ANTIALIASED = XPSRAS_RENDERING_MODE.NTIALIASED;
 pub const XPSRAS_RENDERING_MODE_ALIASED = XPSRAS_RENDERING_MODE.LIASED;
 
-pub const SPLCLIENT_INFO_2_WINXP = switch(@import("../zig.zig").arch) {
+pub const SPLCLIENT_INFO_2_WINXP = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         hSplPrinter: u64,
     },
@@ -7441,58 +7439,43 @@ pub const SPLCLIENT_INFO_2_WINXP = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (37)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BSTR = *u16;
-const DEVMODEA = @import("../graphics/gdi.zig").DEVMODEA;
-const DEVMODEW = @import("../graphics/gdi.zig").DEVMODEW;
-const DLGPROC = @import("../ui/windows_and_messaging.zig").DLGPROC;
-const FARPROC = @import("../foundation.zig").FARPROC;
-const FD_KERNINGPAIR = @import("../devices/display.zig").FD_KERNINGPAIR;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HDC = @import("../graphics/gdi.zig").HDC;
-const HICON = @import("../ui/windows_and_messaging.zig").HICON;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HKEY = @import("../system/registry.zig").HKEY;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const ICreateErrorInfo = @import("../system/ole.zig").ICreateErrorInfo;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IDXGISurface = @import("../graphics/dxgi.zig").IDXGISurface;
-const IEnumUnknown = @import("../system/com.zig").IEnumUnknown;
-const IErrorInfo = @import("../system/com.zig").IErrorInfo;
-const IStream = @import("../system/com.zig").IStream;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const IWICBitmap = @import("../graphics/imaging.zig").IWICBitmap;
-const IXMLDOMDocument2 = @import("../data/xml/ms_xml.zig").IXMLDOMDocument2;
-const IXpsOMPage = @import("../storage/xps.zig").IXpsOMPage;
+
 const LPARAM = isize;
 const LRESULT = isize;
-const PANOSE = @import("../graphics/gdi.zig").PANOSE;
-const POINTL = @import("../foundation.zig").POINTL;
-const PSECURITY_DESCRIPTOR = @import("../security.zig").PSECURITY_DESCRIPTOR;
-const RECTL = @import("../foundation.zig").RECTL;
-const SIZE = @import("../foundation.zig").SIZE;
-const STREAM_SEEK = @import("../system/com.zig").STREAM_SEEK;
-const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
-const VARIANT = @import("../system/com.zig").VARIANT;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "_CPSUICALLBACK")) { _ = _CPSUICALLBACK; }
-    if (@hasDecl(@This(), "EMFPLAYPROC")) { _ = EMFPLAYPROC; }
-    if (@hasDecl(@This(), "PFN_DrvGetDriverSetting")) { _ = PFN_DrvGetDriverSetting; }
-    if (@hasDecl(@This(), "PFN_DrvUpdateUISetting")) { _ = PFN_DrvUpdateUISetting; }
-    if (@hasDecl(@This(), "PFN_DrvUpgradeRegistrySetting")) { _ = PFN_DrvUpgradeRegistrySetting; }
-    if (@hasDecl(@This(), "PFNCOMPROPSHEET")) { _ = PFNCOMPROPSHEET; }
-    if (@hasDecl(@This(), "PFNPROPSHEETUI")) { _ = PFNPROPSHEETUI; }
-    if (@hasDecl(@This(), "ROUTER_NOTIFY_CALLBACK")) { _ = ROUTER_NOTIFY_CALLBACK; }
+    if (@hasDecl(@This(), "_CPSUICALLBACK")) {
+        _ = _CPSUICALLBACK;
+    }
+    if (@hasDecl(@This(), "EMFPLAYPROC")) {
+        _ = EMFPLAYPROC;
+    }
+    if (@hasDecl(@This(), "PFN_DrvGetDriverSetting")) {
+        _ = PFN_DrvGetDriverSetting;
+    }
+    if (@hasDecl(@This(), "PFN_DrvUpdateUISetting")) {
+        _ = PFN_DrvUpdateUISetting;
+    }
+    if (@hasDecl(@This(), "PFN_DrvUpgradeRegistrySetting")) {
+        _ = PFN_DrvUpgradeRegistrySetting;
+    }
+    if (@hasDecl(@This(), "PFNCOMPROPSHEET")) {
+        _ = PFNCOMPROPSHEET;
+    }
+    if (@hasDecl(@This(), "PFNPROPSHEETUI")) {
+        _ = PFNPROPSHEETUI;
+    }
+    if (@hasDecl(@This(), "ROUTER_NOTIFY_CALLBACK")) {
+        _ = ROUTER_NOTIFY_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -7505,4 +7488,37 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (1)
 //--------------------------------------------------------------------------------
+
+const IXMLDOMDocument2 = @import("../data/xml/ms_xml.zig").IXMLDOMDocument2;
+const FD_KERNINGPAIR = @import("../devices/display.zig").FD_KERNINGPAIR;
+const FARPROC = @import("../foundation.zig").FARPROC;
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const HWND = @import("../foundation.zig").HWND;
+const POINTL = @import("../foundation.zig").POINTL;
+const RECTL = @import("../foundation.zig").RECTL;
+const SIZE = @import("../foundation.zig").SIZE;
+const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
+const IDXGISurface = @import("../graphics/dxgi.zig").IDXGISurface;
+const DEVMODEA = @import("../graphics/gdi.zig").DEVMODEA;
+const DEVMODEW = @import("../graphics/gdi.zig").DEVMODEW;
+const HDC = @import("../graphics/gdi.zig").HDC;
+const PANOSE = @import("../graphics/gdi.zig").PANOSE;
+const IWICBitmap = @import("../graphics/imaging.zig").IWICBitmap;
+const PSECURITY_DESCRIPTOR = @import("../security.zig").PSECURITY_DESCRIPTOR;
+const IXpsOMPage = @import("../storage/xps.zig").IXpsOMPage;
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IEnumUnknown = @import("../system/com.zig").IEnumUnknown;
+const IErrorInfo = @import("../system/com.zig").IErrorInfo;
+const IStream = @import("../system/com.zig").IStream;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const STREAM_SEEK = @import("../system/com.zig").STREAM_SEEK;
+const VARIANT = @import("../system/com.zig").VARIANT;
+const ICreateErrorInfo = @import("../system/ole.zig").ICreateErrorInfo;
+const HKEY = @import("../system/registry.zig").HKEY;
+const DLGPROC = @import("../ui/windows_and_messaging.zig").DLGPROC;
+const HICON = @import("../ui/windows_and_messaging.zig").HICON;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const print_ticket = @import("printing/print_ticket.zig");

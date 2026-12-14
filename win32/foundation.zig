@@ -2,6 +2,12 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (6514)
 //--------------------------------------------------------------------------------
+pub const HANDLE = @import("std").os.windows.HANDLE;
+pub const HINSTANCE = @import("std").os.windows.HINSTANCE;
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const HRESULT = @import("zig.zig").HRESULT;
+
 pub const _WIN32_IE_MAXVER = @as(u32, 2560);
 pub const _WIN32_MAXVER = @as(u32, 2560);
 pub const _WIN32_WINDOWS_MAXVER = @as(u32, 2560);
@@ -6524,11 +6530,6 @@ pub const APP_LOCAL_DEVICE_ID = extern struct {
     value: [32]u8,
 };
 
-
-
-
-
-
 pub const DECIMAL = extern struct {
     wReserved: u16,
     Anonymous1: extern union {
@@ -6548,7 +6549,7 @@ pub const DECIMAL = extern struct {
     },
 };
 
-pub const DUPLICATE_HANDLE_OPTIONS = packed struct(u32) {
+pub const DUPLICATE_HANDLE_OPTIONS = bitpack struct(u32) {
     CLOSE_SOURCE: u1 = 0,
     SAME_ACCESS: u1 = 0,
     _2: u1 = 0,
@@ -6585,8 +6586,7 @@ pub const DUPLICATE_HANDLE_OPTIONS = packed struct(u32) {
 pub const DUPLICATE_CLOSE_SOURCE = DUPLICATE_HANDLE_OPTIONS{ .CLOSE_SOURCE = 1 };
 pub const DUPLICATE_SAME_ACCESS = DUPLICATE_HANDLE_OPTIONS{ .SAME_ACCESS = 1 };
 
-pub const FARPROC = *const fn(
-) callconv(.winapi) isize;
+pub const FARPROC = *const fn () callconv(.winapi) isize;
 
 pub const FILETIME = extern struct {
     dwLowDateTime: u32,
@@ -6600,9 +6600,8 @@ pub const FLOAT128 = extern struct {
 
 // TODO: this type has a FreeFunc 'CloseHandle', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HANDLE = @import("std").os.windows.HANDLE;
 
-pub const HANDLE_FLAGS = packed struct(u32) {
+pub const HANDLE_FLAGS = bitpack struct(u32) {
     INHERIT: u1 = 0,
     PROTECT_FROM_CLOSE: u1 = 0,
     _2: u1 = 0,
@@ -6643,15 +6642,13 @@ pub const HANDLE_PTR = usize;
 
 // TODO: this type has a FreeFunc 'FreeLibrary', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HINSTANCE = @import("std").os.windows.HINSTANCE;
 
 pub const HLSURF__ = extern struct {
     unused: i32,
 };
 
-
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HRSRC = *opaque{};
+pub const HRSRC = *opaque {};
 
 pub const HSPRITE__ = extern struct {
     unused: i32,
@@ -6665,7 +6662,7 @@ pub const HUMPD__ = extern struct {
     unused: i32,
 };
 
-pub const HWND = *opaque{};
+pub const HWND = *opaque {};
 
 pub const LARGE_INTEGER = extern union {
     Anonymous: extern struct {
@@ -6679,16 +6676,12 @@ pub const LARGE_INTEGER = extern union {
     QuadPart: i64,
 };
 
-
-
 pub const LUID = extern struct {
     LowPart: u32,
     HighPart: i32,
 };
 
-pub const NEARPROC = *const fn(
-) callconv(.winapi) isize;
-
+pub const NEARPROC = *const fn () callconv(.winapi) isize;
 
 pub const NTSTATUS_FACILITY_CODE = enum(u32) {
     DEBUGGER = 1,
@@ -6803,7 +6796,7 @@ pub const FACILITY_PLATFORM_MANIFEST = NTSTATUS_FACILITY_CODE.PLATFORM_MANIFEST;
 pub const FACILITY_APP_EXEC = NTSTATUS_FACILITY_CODE.APP_EXEC;
 pub const FACILITY_MAXIMUM_VALUE = NTSTATUS_FACILITY_CODE.MAXIMUM_VALUE;
 
-pub const PAPCFUNC = *const fn(
+pub const PAPCFUNC = *const fn (
     Parameter: usize,
 ) callconv(.winapi) void;
 
@@ -6822,12 +6815,9 @@ pub const POINTS = extern struct {
     y: i16,
 };
 
-pub const PROC = *const fn(
-) callconv(.winapi) isize;
+pub const PROC = *const fn () callconv(.winapi) isize;
 
-pub const PSID = *opaque{};
-
-
+pub const PSID = *opaque {};
 
 pub const RECT = extern struct {
     left: i32,
@@ -6878,7 +6868,6 @@ pub const UNICODE_STRING = extern struct {
     MaximumLength: u16,
     Buffer: ?[*]u16,
 };
-
 
 pub const WIN32_ERROR = enum(u32) {
     NO_ERROR = 0,
@@ -10078,7 +10067,7 @@ pub const WIN32_ERROR = enum(u32) {
     ERROR_VHD_CHANGE_TRACKING_DISABLED = 3225026602,
     ERROR_VHD_MISSING_CHANGE_TRACKING_INFORMATION = 3225026608,
     ERROR_QUERY_STORAGE_ERROR = 2151284737,
-_,
+    _,
     pub const WAIT_OBJECT_0 = .NO_ERROR;
     pub const WAIT_ABANDONED_0 = .WAIT_ABANDONED;
     pub const ERROR_SUCCESS = .NO_ERROR;
@@ -13306,10 +13295,10 @@ _,
         options: @import("std").fmt.FormatOptions,
         writer: anytype,
     ) !void {
-        try @import("zig.zig").fmtError(@intFromEnum(self)).format(fmt, options, writer);
+        try @import("zig.zig").fmtError(@backingInt(self)).format(fmt, options, writer);
     }
     fn formatNew(self: WIN32_ERROR, writer: *@import("std").Io.Writer) error{WriteFailed}!void {
-        try @import("zig.zig").fmtError(@intFromEnum(self)).format(writer);
+        try @import("zig.zig").fmtError(@backingInt(self)).format(writer);
     }
 };
 pub const NO_ERROR = WIN32_ERROR.NO_ERROR;
@@ -16521,26 +16510,29 @@ pub const ERROR_VHD_CHANGE_TRACKING_DISABLED = WIN32_ERROR.ERROR_VHD_CHANGE_TRAC
 pub const ERROR_VHD_MISSING_CHANGE_TRACKING_INFORMATION = WIN32_ERROR.ERROR_VHD_MISSING_CHANGE_TRACKING_INFORMATION;
 pub const ERROR_QUERY_STORAGE_ERROR = WIN32_ERROR.ERROR_QUERY_STORAGE_ERROR;
 
-
-
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HRESULT = @import("zig.zig").HRESULT;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "FARPROC")) { _ = FARPROC; }
-    if (@hasDecl(@This(), "NEARPROC")) { _ = NEARPROC; }
-    if (@hasDecl(@This(), "PAPCFUNC")) { _ = PAPCFUNC; }
-    if (@hasDecl(@This(), "PROC")) { _ = PROC; }
+    if (@hasDecl(@This(), "FARPROC")) {
+        _ = FARPROC;
+    }
+    if (@hasDecl(@This(), "NEARPROC")) {
+        _ = NEARPROC;
+    }
+    if (@hasDecl(@This(), "PAPCFUNC")) {
+        _ = PAPCFUNC;
+    }
+    if (@hasDecl(@This(), "PROC")) {
+        _ = PROC;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

@@ -2,6 +2,13 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (1)
 //--------------------------------------------------------------------------------
+const IStream = @import("../../system/com.zig").IStream;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const PROPVARIANT = @import("../../system/com/structured_storage.zig").PROPVARIANT;
+const CONDITION_OPERATION = @import("../../system/search/common.zig").CONDITION_OPERATION;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const PKEY_PIDSTR_MAX = @as(u32, 10);
 
 //--------------------------------------------------------------------------------
@@ -16,7 +23,7 @@ pub const FPSPS_DEFAULT = _PERSIST_SPROPSTORE_FLAGS.DEFAULT;
 pub const FPSPS_READONLY = _PERSIST_SPROPSTORE_FLAGS.READONLY;
 pub const FPSPS_TREAT_NEW_VALUES_AS_DIRTY = _PERSIST_SPROPSTORE_FLAGS.TREAT_NEW_VALUES_AS_DIRTY;
 
-pub const DRAWPROGRESSFLAGS = packed struct(u32) {
+pub const DRAWPROGRESSFLAGS = bitpack struct(u32) {
     MARQUEE: u1 = 0,
     MARQUEE_COMPLETE: u1 = 0,
     ERROR: u1 = 0,
@@ -50,14 +57,14 @@ pub const DRAWPROGRESSFLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const DPF_NONE = DRAWPROGRESSFLAGS{ };
+pub const DPF_NONE = DRAWPROGRESSFLAGS{};
 pub const DPF_MARQUEE = DRAWPROGRESSFLAGS{ .MARQUEE = 1 };
 pub const DPF_MARQUEE_COMPLETE = DRAWPROGRESSFLAGS{ .MARQUEE_COMPLETE = 1 };
 pub const DPF_ERROR = DRAWPROGRESSFLAGS{ .ERROR = 1 };
 pub const DPF_WARNING = DRAWPROGRESSFLAGS{ .WARNING = 1 };
 pub const DPF_STOPPED = DRAWPROGRESSFLAGS{ .STOPPED = 1 };
 
-pub const GETPROPERTYSTOREFLAGS = packed struct(u32) {
+pub const GETPROPERTYSTOREFLAGS = bitpack struct(u32) {
     HANDLERPROPERTIESONLY: u1 = 0,
     READWRITE: u1 = 0,
     TEMPORARY: u1 = 0,
@@ -91,7 +98,7 @@ pub const GETPROPERTYSTOREFLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const GPS_DEFAULT = GETPROPERTYSTOREFLAGS{ };
+pub const GPS_DEFAULT = GETPROPERTYSTOREFLAGS{};
 pub const GPS_HANDLERPROPERTIESONLY = GETPROPERTYSTOREFLAGS{ .HANDLERPROPERTIESONLY = 1 };
 pub const GPS_READWRITE = GETPROPERTYSTOREFLAGS{ .READWRITE = 1 };
 pub const GPS_TEMPORARY = GETPROPERTYSTOREFLAGS{ .TEMPORARY = 1 };
@@ -127,7 +134,7 @@ pub const IID_ICreateObject = &IID_ICreateObject_Value;
 pub const ICreateObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateObject: *const fn(
+        CreateObject: *const fn (
             self: *const ICreateObject,
             clsid: ?*const Guid,
             pUnkOuter: ?*IUnknown,
@@ -137,7 +144,7 @@ pub const ICreateObject = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateObject(self: *const ICreateObject, clsid: ?*const Guid, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateObject(self: *const ICreateObject, clsid: ?*const Guid, pUnkOuter: ?*IUnknown, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.CreateObject(self, clsid, pUnkOuter, riid, ppv);
     }
 };
@@ -148,7 +155,7 @@ pub const IID_IDelayedPropertyStoreFactory = &IID_IDelayedPropertyStoreFactory_V
 pub const IDelayedPropertyStoreFactory = extern union {
     pub const VTable = extern struct {
         base: IPropertyStoreFactory.VTable,
-        GetDelayedPropertyStore: *const fn(
+        GetDelayedPropertyStore: *const fn (
             self: *const IDelayedPropertyStoreFactory,
             flags: GETPROPERTYSTOREFLAGS,
             dwStoreId: u32,
@@ -159,7 +166,7 @@ pub const IDelayedPropertyStoreFactory = extern union {
     vtable: *const VTable,
     IPropertyStoreFactory: IPropertyStoreFactory,
     IUnknown: IUnknown,
-    pub fn GetDelayedPropertyStore(self: *const IDelayedPropertyStoreFactory, flags: GETPROPERTYSTOREFLAGS, dwStoreId: u32, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetDelayedPropertyStore(self: *const IDelayedPropertyStoreFactory, flags: GETPROPERTYSTOREFLAGS, dwStoreId: u32, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetDelayedPropertyStore(self, flags, dwStoreId, riid, ppv);
     }
 };
@@ -170,7 +177,7 @@ pub const IID_IInitializeWithFile = &IID_IInitializeWithFile_Value;
 pub const IInitializeWithFile = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IInitializeWithFile,
             pszFilePath: ?[*:0]const u16,
             grfMode: u32,
@@ -178,7 +185,7 @@ pub const IInitializeWithFile = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IInitializeWithFile, pszFilePath: ?[*:0]const u16, grfMode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IInitializeWithFile, pszFilePath: ?[*:0]const u16, grfMode: u32) HRESULT {
         return self.vtable.Initialize(self, pszFilePath, grfMode);
     }
 };
@@ -189,7 +196,7 @@ pub const IID_IInitializeWithStream = &IID_IInitializeWithStream_Value;
 pub const IInitializeWithStream = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IInitializeWithStream,
             pstream: ?*IStream,
             grfMode: u32,
@@ -197,7 +204,7 @@ pub const IInitializeWithStream = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IInitializeWithStream, pstream: ?*IStream, grfMode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IInitializeWithStream, pstream: ?*IStream, grfMode: u32) HRESULT {
         return self.vtable.Initialize(self, pstream, grfMode);
     }
 };
@@ -208,21 +215,21 @@ pub const IID_INamedPropertyStore = &IID_INamedPropertyStore_Value;
 pub const INamedPropertyStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetNamedValue: *const fn(
+        GetNamedValue: *const fn (
             self: *const INamedPropertyStore,
             pszName: ?[*:0]const u16,
             ppropvar: ?*PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        SetNamedValue: *const fn(
+        SetNamedValue: *const fn (
             self: *const INamedPropertyStore,
             pszName: ?[*:0]const u16,
             propvar: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        GetNameCount: *const fn(
+        GetNameCount: *const fn (
             self: *const INamedPropertyStore,
             pdwCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetNameAt: *const fn(
+        GetNameAt: *const fn (
             self: *const INamedPropertyStore,
             iProp: u32,
             pbstrName: ?*?BSTR,
@@ -230,16 +237,16 @@ pub const INamedPropertyStore = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetNamedValue(self: *const INamedPropertyStore, pszName: ?[*:0]const u16, ppropvar: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetNamedValue(self: *const INamedPropertyStore, pszName: ?[*:0]const u16, ppropvar: ?*PROPVARIANT) HRESULT {
         return self.vtable.GetNamedValue(self, pszName, ppropvar);
     }
-    pub fn SetNamedValue(self: *const INamedPropertyStore, pszName: ?[*:0]const u16, propvar: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetNamedValue(self: *const INamedPropertyStore, pszName: ?[*:0]const u16, propvar: ?*const PROPVARIANT) HRESULT {
         return self.vtable.SetNamedValue(self, pszName, propvar);
     }
-    pub fn GetNameCount(self: *const INamedPropertyStore, pdwCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNameCount(self: *const INamedPropertyStore, pdwCount: ?*u32) HRESULT {
         return self.vtable.GetNameCount(self, pdwCount);
     }
-    pub fn GetNameAt(self: *const INamedPropertyStore, iProp: u32, pbstrName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetNameAt(self: *const INamedPropertyStore, iProp: u32, pbstrName: ?*?BSTR) HRESULT {
         return self.vtable.GetNameAt(self, iProp, pbstrName);
     }
 };
@@ -256,21 +263,21 @@ pub const IID_IObjectWithPropertyKey = &IID_IObjectWithPropertyKey_Value;
 pub const IObjectWithPropertyKey = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetPropertyKey: *const fn(
+        SetPropertyKey: *const fn (
             self: *const IObjectWithPropertyKey,
             key: ?*const PROPERTYKEY,
         ) callconv(.winapi) HRESULT,
-        GetPropertyKey: *const fn(
+        GetPropertyKey: *const fn (
             self: *const IObjectWithPropertyKey,
             pkey: ?*PROPERTYKEY,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetPropertyKey(self: *const IObjectWithPropertyKey, key: ?*const PROPERTYKEY) callconv(.@"inline") HRESULT {
+    pub inline fn SetPropertyKey(self: *const IObjectWithPropertyKey, key: ?*const PROPERTYKEY) HRESULT {
         return self.vtable.SetPropertyKey(self, key);
     }
-    pub fn GetPropertyKey(self: *const IObjectWithPropertyKey, pkey: ?*PROPERTYKEY) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyKey(self: *const IObjectWithPropertyKey, pkey: ?*PROPERTYKEY) HRESULT {
         return self.vtable.GetPropertyKey(self, pkey);
     }
 };
@@ -281,17 +288,17 @@ pub const IID_IPersistSerializedPropStorage = &IID_IPersistSerializedPropStorage
 pub const IPersistSerializedPropStorage = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetFlags: *const fn(
+        SetFlags: *const fn (
             self: *const IPersistSerializedPropStorage,
             flags: i32,
         ) callconv(.winapi) HRESULT,
-        SetPropertyStorage: *const fn(
+        SetPropertyStorage: *const fn (
             self: *const IPersistSerializedPropStorage,
             /// parameter "cb" is the size in bytes
             psps: ?*SERIALIZEDPROPSTORAGE,
             cb: u32,
         ) callconv(.winapi) HRESULT,
-        GetPropertyStorage: *const fn(
+        GetPropertyStorage: *const fn (
             self: *const IPersistSerializedPropStorage,
             ppsps: ?*?*SERIALIZEDPROPSTORAGE,
             pcb: ?*u32,
@@ -299,13 +306,13 @@ pub const IPersistSerializedPropStorage = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetFlags(self: *const IPersistSerializedPropStorage, flags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetFlags(self: *const IPersistSerializedPropStorage, flags: i32) HRESULT {
         return self.vtable.SetFlags(self, flags);
     }
-    pub fn SetPropertyStorage(self: *const IPersistSerializedPropStorage, psps: ?*SERIALIZEDPROPSTORAGE, cb: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetPropertyStorage(self: *const IPersistSerializedPropStorage, psps: ?*SERIALIZEDPROPSTORAGE, cb: u32) HRESULT {
         return self.vtable.SetPropertyStorage(self, psps, cb);
     }
-    pub fn GetPropertyStorage(self: *const IPersistSerializedPropStorage, ppsps: ?*?*SERIALIZEDPROPSTORAGE, pcb: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyStorage(self: *const IPersistSerializedPropStorage, ppsps: ?*?*SERIALIZEDPROPSTORAGE, pcb: ?*u32) HRESULT {
         return self.vtable.GetPropertyStorage(self, ppsps, pcb);
     }
 };
@@ -316,11 +323,11 @@ pub const IID_IPersistSerializedPropStorage2 = &IID_IPersistSerializedPropStorag
 pub const IPersistSerializedPropStorage2 = extern union {
     pub const VTable = extern struct {
         base: IPersistSerializedPropStorage.VTable,
-        GetPropertyStorageSize: *const fn(
+        GetPropertyStorageSize: *const fn (
             self: *const IPersistSerializedPropStorage2,
             pcb: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetPropertyStorageBuffer: *const fn(
+        GetPropertyStorageBuffer: *const fn (
             self: *const IPersistSerializedPropStorage2,
             /// parameter "cb" is the size in bytes
             psps: ?*SERIALIZEDPROPSTORAGE,
@@ -331,10 +338,10 @@ pub const IPersistSerializedPropStorage2 = extern union {
     vtable: *const VTable,
     IPersistSerializedPropStorage: IPersistSerializedPropStorage,
     IUnknown: IUnknown,
-    pub fn GetPropertyStorageSize(self: *const IPersistSerializedPropStorage2, pcb: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyStorageSize(self: *const IPersistSerializedPropStorage2, pcb: ?*u32) HRESULT {
         return self.vtable.GetPropertyStorageSize(self, pcb);
     }
-    pub fn GetPropertyStorageBuffer(self: *const IPersistSerializedPropStorage2, psps: ?*SERIALIZEDPROPSTORAGE, cb: u32, pcbWritten: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyStorageBuffer(self: *const IPersistSerializedPropStorage2, psps: ?*SERIALIZEDPROPSTORAGE, cb: u32, pcbWritten: ?*u32) HRESULT {
         return self.vtable.GetPropertyStorageBuffer(self, psps, cb, pcbWritten);
     }
 };
@@ -345,7 +352,7 @@ pub const IID_IPropertyChange = &IID_IPropertyChange_Value;
 pub const IPropertyChange = extern union {
     pub const VTable = extern struct {
         base: IObjectWithPropertyKey.VTable,
-        ApplyToPropVariant: *const fn(
+        ApplyToPropVariant: *const fn (
             self: *const IPropertyChange,
             propvarIn: ?*const PROPVARIANT,
             ppropvarOut: ?*PROPVARIANT,
@@ -354,7 +361,7 @@ pub const IPropertyChange = extern union {
     vtable: *const VTable,
     IObjectWithPropertyKey: IObjectWithPropertyKey,
     IUnknown: IUnknown,
-    pub fn ApplyToPropVariant(self: *const IPropertyChange, propvarIn: ?*const PROPVARIANT, ppropvarOut: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn ApplyToPropVariant(self: *const IPropertyChange, propvarIn: ?*const PROPVARIANT, ppropvarOut: ?*PROPVARIANT) HRESULT {
         return self.vtable.ApplyToPropVariant(self, propvarIn, ppropvarOut);
     }
 };
@@ -365,59 +372,59 @@ pub const IID_IPropertyChangeArray = &IID_IPropertyChangeArray_Value;
 pub const IPropertyChangeArray = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCount: *const fn(
+        GetCount: *const fn (
             self: *const IPropertyChangeArray,
             pcOperations: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPropertyChangeArray,
             iIndex: u32,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        InsertAt: *const fn(
+        InsertAt: *const fn (
             self: *const IPropertyChangeArray,
             iIndex: u32,
             ppropChange: ?*IPropertyChange,
         ) callconv(.winapi) HRESULT,
-        Append: *const fn(
+        Append: *const fn (
             self: *const IPropertyChangeArray,
             ppropChange: ?*IPropertyChange,
         ) callconv(.winapi) HRESULT,
-        AppendOrReplace: *const fn(
+        AppendOrReplace: *const fn (
             self: *const IPropertyChangeArray,
             ppropChange: ?*IPropertyChange,
         ) callconv(.winapi) HRESULT,
-        RemoveAt: *const fn(
+        RemoveAt: *const fn (
             self: *const IPropertyChangeArray,
             iIndex: u32,
         ) callconv(.winapi) HRESULT,
-        IsKeyInArray: *const fn(
+        IsKeyInArray: *const fn (
             self: *const IPropertyChangeArray,
             key: ?*const PROPERTYKEY,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCount(self: *const IPropertyChangeArray, pcOperations: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCount(self: *const IPropertyChangeArray, pcOperations: ?*u32) HRESULT {
         return self.vtable.GetCount(self, pcOperations);
     }
-    pub fn GetAt(self: *const IPropertyChangeArray, iIndex: u32, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPropertyChangeArray, iIndex: u32, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetAt(self, iIndex, riid, ppv);
     }
-    pub fn InsertAt(self: *const IPropertyChangeArray, iIndex: u32, ppropChange: ?*IPropertyChange) callconv(.@"inline") HRESULT {
+    pub inline fn InsertAt(self: *const IPropertyChangeArray, iIndex: u32, ppropChange: ?*IPropertyChange) HRESULT {
         return self.vtable.InsertAt(self, iIndex, ppropChange);
     }
-    pub fn Append(self: *const IPropertyChangeArray, ppropChange: ?*IPropertyChange) callconv(.@"inline") HRESULT {
+    pub inline fn Append(self: *const IPropertyChangeArray, ppropChange: ?*IPropertyChange) HRESULT {
         return self.vtable.Append(self, ppropChange);
     }
-    pub fn AppendOrReplace(self: *const IPropertyChangeArray, ppropChange: ?*IPropertyChange) callconv(.@"inline") HRESULT {
+    pub inline fn AppendOrReplace(self: *const IPropertyChangeArray, ppropChange: ?*IPropertyChange) HRESULT {
         return self.vtable.AppendOrReplace(self, ppropChange);
     }
-    pub fn RemoveAt(self: *const IPropertyChangeArray, iIndex: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAt(self: *const IPropertyChangeArray, iIndex: u32) HRESULT {
         return self.vtable.RemoveAt(self, iIndex);
     }
-    pub fn IsKeyInArray(self: *const IPropertyChangeArray, key: ?*const PROPERTYKEY) callconv(.@"inline") HRESULT {
+    pub inline fn IsKeyInArray(self: *const IPropertyChangeArray, key: ?*const PROPERTYKEY) HRESULT {
         return self.vtable.IsKeyInArray(self, key);
     }
 };
@@ -428,163 +435,163 @@ pub const IID_IPropertyDescription = &IID_IPropertyDescription_Value;
 pub const IPropertyDescription = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPropertyKey: *const fn(
+        GetPropertyKey: *const fn (
             self: *const IPropertyDescription,
             pkey: ?*PROPERTYKEY,
         ) callconv(.winapi) HRESULT,
-        GetCanonicalName: *const fn(
+        GetCanonicalName: *const fn (
             self: *const IPropertyDescription,
             ppszName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetPropertyType: *const fn(
+        GetPropertyType: *const fn (
             self: *const IPropertyDescription,
             pvartype: ?*u16,
         ) callconv(.winapi) HRESULT,
-        GetDisplayName: *const fn(
+        GetDisplayName: *const fn (
             self: *const IPropertyDescription,
             ppszName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetEditInvitation: *const fn(
+        GetEditInvitation: *const fn (
             self: *const IPropertyDescription,
             ppszInvite: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetTypeFlags: *const fn(
+        GetTypeFlags: *const fn (
             self: *const IPropertyDescription,
             mask: PROPDESC_TYPE_FLAGS,
             ppdtFlags: ?*PROPDESC_TYPE_FLAGS,
         ) callconv(.winapi) HRESULT,
-        GetViewFlags: *const fn(
+        GetViewFlags: *const fn (
             self: *const IPropertyDescription,
             ppdvFlags: ?*PROPDESC_VIEW_FLAGS,
         ) callconv(.winapi) HRESULT,
-        GetDefaultColumnWidth: *const fn(
+        GetDefaultColumnWidth: *const fn (
             self: *const IPropertyDescription,
             pcxChars: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetDisplayType: *const fn(
+        GetDisplayType: *const fn (
             self: *const IPropertyDescription,
             pdisplaytype: ?*PROPDESC_DISPLAYTYPE,
         ) callconv(.winapi) HRESULT,
-        GetColumnState: *const fn(
+        GetColumnState: *const fn (
             self: *const IPropertyDescription,
             pcsFlags: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetGroupingRange: *const fn(
+        GetGroupingRange: *const fn (
             self: *const IPropertyDescription,
             pgr: ?*PROPDESC_GROUPING_RANGE,
         ) callconv(.winapi) HRESULT,
-        GetRelativeDescriptionType: *const fn(
+        GetRelativeDescriptionType: *const fn (
             self: *const IPropertyDescription,
             prdt: ?*PROPDESC_RELATIVEDESCRIPTION_TYPE,
         ) callconv(.winapi) HRESULT,
-        GetRelativeDescription: *const fn(
+        GetRelativeDescription: *const fn (
             self: *const IPropertyDescription,
             propvar1: ?*const PROPVARIANT,
             propvar2: ?*const PROPVARIANT,
             ppszDesc1: ?*?[*:0]u16,
             ppszDesc2: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetSortDescription: *const fn(
+        GetSortDescription: *const fn (
             self: *const IPropertyDescription,
             psd: ?*PROPDESC_SORTDESCRIPTION,
         ) callconv(.winapi) HRESULT,
-        GetSortDescriptionLabel: *const fn(
+        GetSortDescriptionLabel: *const fn (
             self: *const IPropertyDescription,
             fDescending: BOOL,
             ppszDescription: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetAggregationType: *const fn(
+        GetAggregationType: *const fn (
             self: *const IPropertyDescription,
             paggtype: ?*PROPDESC_AGGREGATION_TYPE,
         ) callconv(.winapi) HRESULT,
-        GetConditionType: *const fn(
+        GetConditionType: *const fn (
             self: *const IPropertyDescription,
             pcontype: ?*PROPDESC_CONDITION_TYPE,
             popDefault: ?*CONDITION_OPERATION,
         ) callconv(.winapi) HRESULT,
-        GetEnumTypeList: *const fn(
+        GetEnumTypeList: *const fn (
             self: *const IPropertyDescription,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        CoerceToCanonicalValue: *const fn(
+        CoerceToCanonicalValue: *const fn (
             self: *const IPropertyDescription,
             ppropvar: ?*PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        FormatForDisplay: *const fn(
+        FormatForDisplay: *const fn (
             self: *const IPropertyDescription,
             propvar: ?*const PROPVARIANT,
             pdfFlags: PROPDESC_FORMAT_FLAGS,
             ppszDisplay: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        IsValueCanonical: *const fn(
+        IsValueCanonical: *const fn (
             self: *const IPropertyDescription,
             propvar: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPropertyKey(self: *const IPropertyDescription, pkey: ?*PROPERTYKEY) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyKey(self: *const IPropertyDescription, pkey: ?*PROPERTYKEY) HRESULT {
         return self.vtable.GetPropertyKey(self, pkey);
     }
-    pub fn GetCanonicalName(self: *const IPropertyDescription, ppszName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetCanonicalName(self: *const IPropertyDescription, ppszName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetCanonicalName(self, ppszName);
     }
-    pub fn GetPropertyType(self: *const IPropertyDescription, pvartype: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyType(self: *const IPropertyDescription, pvartype: ?*u16) HRESULT {
         return self.vtable.GetPropertyType(self, pvartype);
     }
-    pub fn GetDisplayName(self: *const IPropertyDescription, ppszName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayName(self: *const IPropertyDescription, ppszName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDisplayName(self, ppszName);
     }
-    pub fn GetEditInvitation(self: *const IPropertyDescription, ppszInvite: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetEditInvitation(self: *const IPropertyDescription, ppszInvite: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetEditInvitation(self, ppszInvite);
     }
-    pub fn GetTypeFlags(self: *const IPropertyDescription, mask: PROPDESC_TYPE_FLAGS, ppdtFlags: ?*PROPDESC_TYPE_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetTypeFlags(self: *const IPropertyDescription, mask: PROPDESC_TYPE_FLAGS, ppdtFlags: ?*PROPDESC_TYPE_FLAGS) HRESULT {
         return self.vtable.GetTypeFlags(self, mask, ppdtFlags);
     }
-    pub fn GetViewFlags(self: *const IPropertyDescription, ppdvFlags: ?*PROPDESC_VIEW_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetViewFlags(self: *const IPropertyDescription, ppdvFlags: ?*PROPDESC_VIEW_FLAGS) HRESULT {
         return self.vtable.GetViewFlags(self, ppdvFlags);
     }
-    pub fn GetDefaultColumnWidth(self: *const IPropertyDescription, pcxChars: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultColumnWidth(self: *const IPropertyDescription, pcxChars: ?*u32) HRESULT {
         return self.vtable.GetDefaultColumnWidth(self, pcxChars);
     }
-    pub fn GetDisplayType(self: *const IPropertyDescription, pdisplaytype: ?*PROPDESC_DISPLAYTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayType(self: *const IPropertyDescription, pdisplaytype: ?*PROPDESC_DISPLAYTYPE) HRESULT {
         return self.vtable.GetDisplayType(self, pdisplaytype);
     }
-    pub fn GetColumnState(self: *const IPropertyDescription, pcsFlags: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetColumnState(self: *const IPropertyDescription, pcsFlags: ?*u32) HRESULT {
         return self.vtable.GetColumnState(self, pcsFlags);
     }
-    pub fn GetGroupingRange(self: *const IPropertyDescription, pgr: ?*PROPDESC_GROUPING_RANGE) callconv(.@"inline") HRESULT {
+    pub inline fn GetGroupingRange(self: *const IPropertyDescription, pgr: ?*PROPDESC_GROUPING_RANGE) HRESULT {
         return self.vtable.GetGroupingRange(self, pgr);
     }
-    pub fn GetRelativeDescriptionType(self: *const IPropertyDescription, prdt: ?*PROPDESC_RELATIVEDESCRIPTION_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelativeDescriptionType(self: *const IPropertyDescription, prdt: ?*PROPDESC_RELATIVEDESCRIPTION_TYPE) HRESULT {
         return self.vtable.GetRelativeDescriptionType(self, prdt);
     }
-    pub fn GetRelativeDescription(self: *const IPropertyDescription, propvar1: ?*const PROPVARIANT, propvar2: ?*const PROPVARIANT, ppszDesc1: ?*?[*:0]u16, ppszDesc2: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelativeDescription(self: *const IPropertyDescription, propvar1: ?*const PROPVARIANT, propvar2: ?*const PROPVARIANT, ppszDesc1: ?*?[*:0]u16, ppszDesc2: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetRelativeDescription(self, propvar1, propvar2, ppszDesc1, ppszDesc2);
     }
-    pub fn GetSortDescription(self: *const IPropertyDescription, psd: ?*PROPDESC_SORTDESCRIPTION) callconv(.@"inline") HRESULT {
+    pub inline fn GetSortDescription(self: *const IPropertyDescription, psd: ?*PROPDESC_SORTDESCRIPTION) HRESULT {
         return self.vtable.GetSortDescription(self, psd);
     }
-    pub fn GetSortDescriptionLabel(self: *const IPropertyDescription, fDescending: BOOL, ppszDescription: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetSortDescriptionLabel(self: *const IPropertyDescription, fDescending: BOOL, ppszDescription: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetSortDescriptionLabel(self, fDescending, ppszDescription);
     }
-    pub fn GetAggregationType(self: *const IPropertyDescription, paggtype: ?*PROPDESC_AGGREGATION_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetAggregationType(self: *const IPropertyDescription, paggtype: ?*PROPDESC_AGGREGATION_TYPE) HRESULT {
         return self.vtable.GetAggregationType(self, paggtype);
     }
-    pub fn GetConditionType(self: *const IPropertyDescription, pcontype: ?*PROPDESC_CONDITION_TYPE, popDefault: ?*CONDITION_OPERATION) callconv(.@"inline") HRESULT {
+    pub inline fn GetConditionType(self: *const IPropertyDescription, pcontype: ?*PROPDESC_CONDITION_TYPE, popDefault: ?*CONDITION_OPERATION) HRESULT {
         return self.vtable.GetConditionType(self, pcontype, popDefault);
     }
-    pub fn GetEnumTypeList(self: *const IPropertyDescription, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumTypeList(self: *const IPropertyDescription, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetEnumTypeList(self, riid, ppv);
     }
-    pub fn CoerceToCanonicalValue(self: *const IPropertyDescription, ppropvar: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn CoerceToCanonicalValue(self: *const IPropertyDescription, ppropvar: ?*PROPVARIANT) HRESULT {
         return self.vtable.CoerceToCanonicalValue(self, ppropvar);
     }
-    pub fn FormatForDisplay(self: *const IPropertyDescription, propvar: ?*const PROPVARIANT, pdfFlags: PROPDESC_FORMAT_FLAGS, ppszDisplay: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn FormatForDisplay(self: *const IPropertyDescription, propvar: ?*const PROPVARIANT, pdfFlags: PROPDESC_FORMAT_FLAGS, ppszDisplay: ?*?[*:0]u16) HRESULT {
         return self.vtable.FormatForDisplay(self, propvar, pdfFlags, ppszDisplay);
     }
-    pub fn IsValueCanonical(self: *const IPropertyDescription, propvar: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn IsValueCanonical(self: *const IPropertyDescription, propvar: ?*const PROPVARIANT) HRESULT {
         return self.vtable.IsValueCanonical(self, propvar);
     }
 };
@@ -595,7 +602,7 @@ pub const IID_IPropertyDescription2 = &IID_IPropertyDescription2_Value;
 pub const IPropertyDescription2 = extern union {
     pub const VTable = extern struct {
         base: IPropertyDescription.VTable,
-        GetImageReferenceForValue: *const fn(
+        GetImageReferenceForValue: *const fn (
             self: *const IPropertyDescription2,
             propvar: ?*const PROPVARIANT,
             ppszImageRes: ?*?[*:0]u16,
@@ -604,7 +611,7 @@ pub const IPropertyDescription2 = extern union {
     vtable: *const VTable,
     IPropertyDescription: IPropertyDescription,
     IUnknown: IUnknown,
-    pub fn GetImageReferenceForValue(self: *const IPropertyDescription2, propvar: ?*const PROPVARIANT, ppszImageRes: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetImageReferenceForValue(self: *const IPropertyDescription2, propvar: ?*const PROPVARIANT, ppszImageRes: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetImageReferenceForValue(self, propvar, ppszImageRes);
     }
 };
@@ -615,12 +622,12 @@ pub const IID_IPropertyDescriptionAliasInfo = &IID_IPropertyDescriptionAliasInfo
 pub const IPropertyDescriptionAliasInfo = extern union {
     pub const VTable = extern struct {
         base: IPropertyDescription.VTable,
-        GetSortByAlias: *const fn(
+        GetSortByAlias: *const fn (
             self: *const IPropertyDescriptionAliasInfo,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetAdditionalSortByAliases: *const fn(
+        GetAdditionalSortByAliases: *const fn (
             self: *const IPropertyDescriptionAliasInfo,
             riid: ?*const Guid,
             ppv: **anyopaque,
@@ -629,10 +636,10 @@ pub const IPropertyDescriptionAliasInfo = extern union {
     vtable: *const VTable,
     IPropertyDescription: IPropertyDescription,
     IUnknown: IUnknown,
-    pub fn GetSortByAlias(self: *const IPropertyDescriptionAliasInfo, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetSortByAlias(self: *const IPropertyDescriptionAliasInfo, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetSortByAlias(self, riid, ppv);
     }
-    pub fn GetAdditionalSortByAliases(self: *const IPropertyDescriptionAliasInfo, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAdditionalSortByAliases(self: *const IPropertyDescriptionAliasInfo, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetAdditionalSortByAliases(self, riid, ppv);
     }
 };
@@ -643,11 +650,11 @@ pub const IID_IPropertyDescriptionList = &IID_IPropertyDescriptionList_Value;
 pub const IPropertyDescriptionList = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCount: *const fn(
+        GetCount: *const fn (
             self: *const IPropertyDescriptionList,
             pcElem: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPropertyDescriptionList,
             iElem: u32,
             riid: ?*const Guid,
@@ -656,10 +663,10 @@ pub const IPropertyDescriptionList = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCount(self: *const IPropertyDescriptionList, pcElem: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCount(self: *const IPropertyDescriptionList, pcElem: ?*u32) HRESULT {
         return self.vtable.GetCount(self, pcElem);
     }
-    pub fn GetAt(self: *const IPropertyDescriptionList, iElem: u32, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPropertyDescriptionList, iElem: u32, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetAt(self, iElem, riid, ppv);
     }
 };
@@ -670,7 +677,7 @@ pub const IID_IPropertyDescriptionRelatedPropertyInfo = &IID_IPropertyDescriptio
 pub const IPropertyDescriptionRelatedPropertyInfo = extern union {
     pub const VTable = extern struct {
         base: IPropertyDescription.VTable,
-        GetRelatedProperty: *const fn(
+        GetRelatedProperty: *const fn (
             self: *const IPropertyDescriptionRelatedPropertyInfo,
             pszRelationshipName: ?[*:0]const u16,
             riid: ?*const Guid,
@@ -680,7 +687,7 @@ pub const IPropertyDescriptionRelatedPropertyInfo = extern union {
     vtable: *const VTable,
     IPropertyDescription: IPropertyDescription,
     IUnknown: IUnknown,
-    pub fn GetRelatedProperty(self: *const IPropertyDescriptionRelatedPropertyInfo, pszRelationshipName: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetRelatedProperty(self: *const IPropertyDescriptionRelatedPropertyInfo, pszRelationshipName: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetRelatedProperty(self, pszRelationshipName, riid, ppv);
     }
 };
@@ -691,19 +698,19 @@ pub const IID_IPropertyDescriptionSearchInfo = &IID_IPropertyDescriptionSearchIn
 pub const IPropertyDescriptionSearchInfo = extern union {
     pub const VTable = extern struct {
         base: IPropertyDescription.VTable,
-        GetSearchInfoFlags: *const fn(
+        GetSearchInfoFlags: *const fn (
             self: *const IPropertyDescriptionSearchInfo,
             ppdsiFlags: ?*PROPDESC_SEARCHINFO_FLAGS,
         ) callconv(.winapi) HRESULT,
-        GetColumnIndexType: *const fn(
+        GetColumnIndexType: *const fn (
             self: *const IPropertyDescriptionSearchInfo,
             ppdciType: ?*PROPDESC_COLUMNINDEX_TYPE,
         ) callconv(.winapi) HRESULT,
-        GetProjectionString: *const fn(
+        GetProjectionString: *const fn (
             self: *const IPropertyDescriptionSearchInfo,
             ppszProjection: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetMaxSize: *const fn(
+        GetMaxSize: *const fn (
             self: *const IPropertyDescriptionSearchInfo,
             pcbMaxSize: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -711,16 +718,16 @@ pub const IPropertyDescriptionSearchInfo = extern union {
     vtable: *const VTable,
     IPropertyDescription: IPropertyDescription,
     IUnknown: IUnknown,
-    pub fn GetSearchInfoFlags(self: *const IPropertyDescriptionSearchInfo, ppdsiFlags: ?*PROPDESC_SEARCHINFO_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetSearchInfoFlags(self: *const IPropertyDescriptionSearchInfo, ppdsiFlags: ?*PROPDESC_SEARCHINFO_FLAGS) HRESULT {
         return self.vtable.GetSearchInfoFlags(self, ppdsiFlags);
     }
-    pub fn GetColumnIndexType(self: *const IPropertyDescriptionSearchInfo, ppdciType: ?*PROPDESC_COLUMNINDEX_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetColumnIndexType(self: *const IPropertyDescriptionSearchInfo, ppdciType: ?*PROPDESC_COLUMNINDEX_TYPE) HRESULT {
         return self.vtable.GetColumnIndexType(self, ppdciType);
     }
-    pub fn GetProjectionString(self: *const IPropertyDescriptionSearchInfo, ppszProjection: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetProjectionString(self: *const IPropertyDescriptionSearchInfo, ppszProjection: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetProjectionString(self, ppszProjection);
     }
-    pub fn GetMaxSize(self: *const IPropertyDescriptionSearchInfo, pcbMaxSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetMaxSize(self: *const IPropertyDescriptionSearchInfo, pcbMaxSize: ?*u32) HRESULT {
         return self.vtable.GetMaxSize(self, pcbMaxSize);
     }
 };
@@ -731,42 +738,42 @@ pub const IID_IPropertyEnumType = &IID_IPropertyEnumType_Value;
 pub const IPropertyEnumType = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetEnumType: *const fn(
+        GetEnumType: *const fn (
             self: *const IPropertyEnumType,
             penumtype: ?*PROPENUMTYPE,
         ) callconv(.winapi) HRESULT,
-        GetValue: *const fn(
+        GetValue: *const fn (
             self: *const IPropertyEnumType,
             ppropvar: ?*PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        GetRangeMinValue: *const fn(
+        GetRangeMinValue: *const fn (
             self: *const IPropertyEnumType,
             ppropvarMin: ?*PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        GetRangeSetValue: *const fn(
+        GetRangeSetValue: *const fn (
             self: *const IPropertyEnumType,
             ppropvarSet: ?*PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        GetDisplayText: *const fn(
+        GetDisplayText: *const fn (
             self: *const IPropertyEnumType,
             ppszDisplay: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetEnumType(self: *const IPropertyEnumType, penumtype: ?*PROPENUMTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn GetEnumType(self: *const IPropertyEnumType, penumtype: ?*PROPENUMTYPE) HRESULT {
         return self.vtable.GetEnumType(self, penumtype);
     }
-    pub fn GetValue(self: *const IPropertyEnumType, ppropvar: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetValue(self: *const IPropertyEnumType, ppropvar: ?*PROPVARIANT) HRESULT {
         return self.vtable.GetValue(self, ppropvar);
     }
-    pub fn GetRangeMinValue(self: *const IPropertyEnumType, ppropvarMin: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetRangeMinValue(self: *const IPropertyEnumType, ppropvarMin: ?*PROPVARIANT) HRESULT {
         return self.vtable.GetRangeMinValue(self, ppropvarMin);
     }
-    pub fn GetRangeSetValue(self: *const IPropertyEnumType, ppropvarSet: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetRangeSetValue(self: *const IPropertyEnumType, ppropvarSet: ?*PROPVARIANT) HRESULT {
         return self.vtable.GetRangeSetValue(self, ppropvarSet);
     }
-    pub fn GetDisplayText(self: *const IPropertyEnumType, ppszDisplay: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayText(self: *const IPropertyEnumType, ppszDisplay: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetDisplayText(self, ppszDisplay);
     }
 };
@@ -777,7 +784,7 @@ pub const IID_IPropertyEnumType2 = &IID_IPropertyEnumType2_Value;
 pub const IPropertyEnumType2 = extern union {
     pub const VTable = extern struct {
         base: IPropertyEnumType.VTable,
-        GetImageReference: *const fn(
+        GetImageReference: *const fn (
             self: *const IPropertyEnumType2,
             ppszImageRes: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
@@ -785,7 +792,7 @@ pub const IPropertyEnumType2 = extern union {
     vtable: *const VTable,
     IPropertyEnumType: IPropertyEnumType,
     IUnknown: IUnknown,
-    pub fn GetImageReference(self: *const IPropertyEnumType2, ppszImageRes: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetImageReference(self: *const IPropertyEnumType2, ppszImageRes: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetImageReference(self, ppszImageRes);
     }
 };
@@ -796,23 +803,23 @@ pub const IID_IPropertyEnumTypeList = &IID_IPropertyEnumTypeList_Value;
 pub const IPropertyEnumTypeList = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCount: *const fn(
+        GetCount: *const fn (
             self: *const IPropertyEnumTypeList,
             pctypes: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPropertyEnumTypeList,
             itype: u32,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetConditionAt: *const fn(
+        GetConditionAt: *const fn (
             self: *const IPropertyEnumTypeList,
             nIndex: u32,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        FindMatchingIndex: *const fn(
+        FindMatchingIndex: *const fn (
             self: *const IPropertyEnumTypeList,
             propvarCmp: ?*const PROPVARIANT,
             pnIndex: ?*u32,
@@ -820,16 +827,16 @@ pub const IPropertyEnumTypeList = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCount(self: *const IPropertyEnumTypeList, pctypes: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCount(self: *const IPropertyEnumTypeList, pctypes: ?*u32) HRESULT {
         return self.vtable.GetCount(self, pctypes);
     }
-    pub fn GetAt(self: *const IPropertyEnumTypeList, itype: u32, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPropertyEnumTypeList, itype: u32, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetAt(self, itype, riid, ppv);
     }
-    pub fn GetConditionAt(self: *const IPropertyEnumTypeList, nIndex: u32, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetConditionAt(self: *const IPropertyEnumTypeList, nIndex: u32, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetConditionAt(self, nIndex, riid, ppv);
     }
-    pub fn FindMatchingIndex(self: *const IPropertyEnumTypeList, propvarCmp: ?*const PROPVARIANT, pnIndex: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn FindMatchingIndex(self: *const IPropertyEnumTypeList, propvarCmp: ?*const PROPVARIANT, pnIndex: ?*u32) HRESULT {
         return self.vtable.FindMatchingIndex(self, propvarCmp, pnIndex);
     }
 };
@@ -839,44 +846,44 @@ pub const IID_IPropertyStore = &IID_IPropertyStore_Value;
 pub const IPropertyStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCount: *const fn(
+        GetCount: *const fn (
             self: *const IPropertyStore,
             cProps: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAt: *const fn(
+        GetAt: *const fn (
             self: *const IPropertyStore,
             iProp: u32,
             pkey: ?*PROPERTYKEY,
         ) callconv(.winapi) HRESULT,
-        GetValue: *const fn(
+        GetValue: *const fn (
             self: *const IPropertyStore,
             key: ?*const PROPERTYKEY,
             pv: ?*PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        SetValue: *const fn(
+        SetValue: *const fn (
             self: *const IPropertyStore,
             key: ?*const PROPERTYKEY,
             propvar: ?*const PROPVARIANT,
         ) callconv(.winapi) HRESULT,
-        Commit: *const fn(
+        Commit: *const fn (
             self: *const IPropertyStore,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCount(self: *const IPropertyStore, cProps: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCount(self: *const IPropertyStore, cProps: ?*u32) HRESULT {
         return self.vtable.GetCount(self, cProps);
     }
-    pub fn GetAt(self: *const IPropertyStore, iProp: u32, pkey: ?*PROPERTYKEY) callconv(.@"inline") HRESULT {
+    pub inline fn GetAt(self: *const IPropertyStore, iProp: u32, pkey: ?*PROPERTYKEY) HRESULT {
         return self.vtable.GetAt(self, iProp, pkey);
     }
-    pub fn GetValue(self: *const IPropertyStore, key: ?*const PROPERTYKEY, pv: ?*PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetValue(self: *const IPropertyStore, key: ?*const PROPERTYKEY, pv: ?*PROPVARIANT) HRESULT {
         return self.vtable.GetValue(self, key, pv);
     }
-    pub fn SetValue(self: *const IPropertyStore, key: ?*const PROPERTYKEY, propvar: ?*const PROPVARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetValue(self: *const IPropertyStore, key: ?*const PROPERTYKEY, propvar: ?*const PROPVARIANT) HRESULT {
         return self.vtable.SetValue(self, key, propvar);
     }
-    pub fn Commit(self: *const IPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn Commit(self: *const IPropertyStore) HRESULT {
         return self.vtable.Commit(self);
     }
 };
@@ -887,23 +894,23 @@ pub const IID_IPropertyStoreCache = &IID_IPropertyStoreCache_Value;
 pub const IPropertyStoreCache = extern union {
     pub const VTable = extern struct {
         base: IPropertyStore.VTable,
-        GetState: *const fn(
+        GetState: *const fn (
             self: *const IPropertyStoreCache,
             key: ?*const PROPERTYKEY,
             pstate: ?*PSC_STATE,
         ) callconv(.winapi) HRESULT,
-        GetValueAndState: *const fn(
+        GetValueAndState: *const fn (
             self: *const IPropertyStoreCache,
             key: ?*const PROPERTYKEY,
             ppropvar: ?*PROPVARIANT,
             pstate: ?*PSC_STATE,
         ) callconv(.winapi) HRESULT,
-        SetState: *const fn(
+        SetState: *const fn (
             self: *const IPropertyStoreCache,
             key: ?*const PROPERTYKEY,
             state: PSC_STATE,
         ) callconv(.winapi) HRESULT,
-        SetValueAndState: *const fn(
+        SetValueAndState: *const fn (
             self: *const IPropertyStoreCache,
             key: ?*const PROPERTYKEY,
             ppropvar: ?*const PROPVARIANT,
@@ -913,16 +920,16 @@ pub const IPropertyStoreCache = extern union {
     vtable: *const VTable,
     IPropertyStore: IPropertyStore,
     IUnknown: IUnknown,
-    pub fn GetState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, pstate: ?*PSC_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn GetState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, pstate: ?*PSC_STATE) HRESULT {
         return self.vtable.GetState(self, key, pstate);
     }
-    pub fn GetValueAndState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, ppropvar: ?*PROPVARIANT, pstate: ?*PSC_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn GetValueAndState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, ppropvar: ?*PROPVARIANT, pstate: ?*PSC_STATE) HRESULT {
         return self.vtable.GetValueAndState(self, key, ppropvar, pstate);
     }
-    pub fn SetState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, state: PSC_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn SetState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, state: PSC_STATE) HRESULT {
         return self.vtable.SetState(self, key, state);
     }
-    pub fn SetValueAndState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, ppropvar: ?*const PROPVARIANT, state: PSC_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn SetValueAndState(self: *const IPropertyStoreCache, key: ?*const PROPERTYKEY, ppropvar: ?*const PROPVARIANT, state: PSC_STATE) HRESULT {
         return self.vtable.SetValueAndState(self, key, ppropvar, state);
     }
 };
@@ -933,14 +940,14 @@ pub const IID_IPropertyStoreCapabilities = &IID_IPropertyStoreCapabilities_Value
 pub const IPropertyStoreCapabilities = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        IsPropertyWritable: *const fn(
+        IsPropertyWritable: *const fn (
             self: *const IPropertyStoreCapabilities,
             key: ?*const PROPERTYKEY,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn IsPropertyWritable(self: *const IPropertyStoreCapabilities, key: ?*const PROPERTYKEY) callconv(.@"inline") HRESULT {
+    pub inline fn IsPropertyWritable(self: *const IPropertyStoreCapabilities, key: ?*const PROPERTYKEY) HRESULT {
         return self.vtable.IsPropertyWritable(self, key);
     }
 };
@@ -951,14 +958,14 @@ pub const IID_IPropertyStoreFactory = &IID_IPropertyStoreFactory_Value;
 pub const IPropertyStoreFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPropertyStore: *const fn(
+        GetPropertyStore: *const fn (
             self: *const IPropertyStoreFactory,
             flags: GETPROPERTYSTOREFLAGS,
             pUnkFactory: ?*IUnknown,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetPropertyStoreForKeys: *const fn(
+        GetPropertyStoreForKeys: *const fn (
             self: *const IPropertyStoreFactory,
             rgKeys: ?*const PROPERTYKEY,
             cKeys: u32,
@@ -969,10 +976,10 @@ pub const IPropertyStoreFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPropertyStore(self: *const IPropertyStoreFactory, flags: GETPROPERTYSTOREFLAGS, pUnkFactory: ?*IUnknown, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyStore(self: *const IPropertyStoreFactory, flags: GETPROPERTYSTOREFLAGS, pUnkFactory: ?*IUnknown, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetPropertyStore(self, flags, pUnkFactory, riid, ppv);
     }
-    pub fn GetPropertyStoreForKeys(self: *const IPropertyStoreFactory, rgKeys: ?*const PROPERTYKEY, cKeys: u32, flags: GETPROPERTYSTOREFLAGS, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyStoreForKeys(self: *const IPropertyStoreFactory, rgKeys: ?*const PROPERTYKEY, cKeys: u32, flags: GETPROPERTYSTOREFLAGS, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetPropertyStoreForKeys(self, rgKeys, cKeys, flags, riid, ppv);
     }
 };
@@ -983,31 +990,31 @@ pub const IID_IPropertySystem = &IID_IPropertySystem_Value;
 pub const IPropertySystem = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetPropertyDescription: *const fn(
+        GetPropertyDescription: *const fn (
             self: *const IPropertySystem,
             propkey: ?*const PROPERTYKEY,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetPropertyDescriptionByName: *const fn(
+        GetPropertyDescriptionByName: *const fn (
             self: *const IPropertySystem,
             pszCanonicalName: ?[*:0]const u16,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetPropertyDescriptionListFromString: *const fn(
+        GetPropertyDescriptionListFromString: *const fn (
             self: *const IPropertySystem,
             pszPropList: ?[*:0]const u16,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        EnumeratePropertyDescriptions: *const fn(
+        EnumeratePropertyDescriptions: *const fn (
             self: *const IPropertySystem,
             filterOn: PROPDESC_ENUMFILTER,
             riid: ?*const Guid,
             ppv: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        FormatForDisplay: *const fn(
+        FormatForDisplay: *const fn (
             self: *const IPropertySystem,
             key: ?*const PROPERTYKEY,
             propvar: ?*const PROPVARIANT,
@@ -1015,52 +1022,52 @@ pub const IPropertySystem = extern union {
             pszText: [*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        FormatForDisplayAlloc: *const fn(
+        FormatForDisplayAlloc: *const fn (
             self: *const IPropertySystem,
             key: ?*const PROPERTYKEY,
             propvar: ?*const PROPVARIANT,
             pdff: PROPDESC_FORMAT_FLAGS,
             ppszDisplay: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        RegisterPropertySchema: *const fn(
+        RegisterPropertySchema: *const fn (
             self: *const IPropertySystem,
             pszPath: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        UnregisterPropertySchema: *const fn(
+        UnregisterPropertySchema: *const fn (
             self: *const IPropertySystem,
             pszPath: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        RefreshPropertySchema: *const fn(
+        RefreshPropertySchema: *const fn (
             self: *const IPropertySystem,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetPropertyDescription(self: *const IPropertySystem, propkey: ?*const PROPERTYKEY, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyDescription(self: *const IPropertySystem, propkey: ?*const PROPERTYKEY, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetPropertyDescription(self, propkey, riid, ppv);
     }
-    pub fn GetPropertyDescriptionByName(self: *const IPropertySystem, pszCanonicalName: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyDescriptionByName(self: *const IPropertySystem, pszCanonicalName: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetPropertyDescriptionByName(self, pszCanonicalName, riid, ppv);
     }
-    pub fn GetPropertyDescriptionListFromString(self: *const IPropertySystem, pszPropList: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyDescriptionListFromString(self: *const IPropertySystem, pszPropList: ?[*:0]const u16, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetPropertyDescriptionListFromString(self, pszPropList, riid, ppv);
     }
-    pub fn EnumeratePropertyDescriptions(self: *const IPropertySystem, filterOn: PROPDESC_ENUMFILTER, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn EnumeratePropertyDescriptions(self: *const IPropertySystem, filterOn: PROPDESC_ENUMFILTER, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.EnumeratePropertyDescriptions(self, filterOn, riid, ppv);
     }
-    pub fn FormatForDisplay(self: *const IPropertySystem, key: ?*const PROPERTYKEY, propvar: ?*const PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, pszText: [*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn FormatForDisplay(self: *const IPropertySystem, key: ?*const PROPERTYKEY, propvar: ?*const PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, pszText: [*:0]u16, cchText: u32) HRESULT {
         return self.vtable.FormatForDisplay(self, key, propvar, pdff, pszText, cchText);
     }
-    pub fn FormatForDisplayAlloc(self: *const IPropertySystem, key: ?*const PROPERTYKEY, propvar: ?*const PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, ppszDisplay: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn FormatForDisplayAlloc(self: *const IPropertySystem, key: ?*const PROPERTYKEY, propvar: ?*const PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, ppszDisplay: ?*?[*:0]u16) HRESULT {
         return self.vtable.FormatForDisplayAlloc(self, key, propvar, pdff, ppszDisplay);
     }
-    pub fn RegisterPropertySchema(self: *const IPropertySystem, pszPath: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterPropertySchema(self: *const IPropertySystem, pszPath: ?[*:0]const u16) HRESULT {
         return self.vtable.RegisterPropertySchema(self, pszPath);
     }
-    pub fn UnregisterPropertySchema(self: *const IPropertySystem, pszPath: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn UnregisterPropertySchema(self: *const IPropertySystem, pszPath: ?[*:0]const u16) HRESULT {
         return self.vtable.UnregisterPropertySchema(self, pszPath);
     }
-    pub fn RefreshPropertySchema(self: *const IPropertySystem) callconv(.@"inline") HRESULT {
+    pub inline fn RefreshPropertySchema(self: *const IPropertySystem) HRESULT {
         return self.vtable.RefreshPropertySchema(self);
     }
 };
@@ -1070,13 +1077,13 @@ pub const IID_IPropertySystemChangeNotify = &IID_IPropertySystemChangeNotify_Val
 pub const IPropertySystemChangeNotify = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SchemaRefreshed: *const fn(
+        SchemaRefreshed: *const fn (
             self: *const IPropertySystemChangeNotify,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SchemaRefreshed(self: *const IPropertySystemChangeNotify) callconv(.@"inline") HRESULT {
+    pub inline fn SchemaRefreshed(self: *const IPropertySystemChangeNotify) HRESULT {
         return self.vtable.SchemaRefreshed(self);
     }
 };
@@ -1087,21 +1094,21 @@ pub const IID_IPropertyUI = &IID_IPropertyUI_Value;
 pub const IPropertyUI = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ParsePropertyName: *const fn(
+        ParsePropertyName: *const fn (
             self: *const IPropertyUI,
             pszName: ?[*:0]const u16,
             pfmtid: ?*Guid,
             ppid: ?*u32,
             pchEaten: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetCannonicalName: *const fn(
+        GetCannonicalName: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
             pwszText: [*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetDisplayName: *const fn(
+        GetDisplayName: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
@@ -1109,26 +1116,26 @@ pub const IPropertyUI = extern union {
             pwszText: [*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetPropertyDescription: *const fn(
+        GetPropertyDescription: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
             pwszText: [*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetDefaultWidth: *const fn(
+        GetDefaultWidth: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
             pcxChars: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetFlags: *const fn(
+        GetFlags: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
             pflags: ?*PROPERTYUI_FLAGS,
         ) callconv(.winapi) HRESULT,
-        FormatForDisplay: *const fn(
+        FormatForDisplay: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
@@ -1137,7 +1144,7 @@ pub const IPropertyUI = extern union {
             pwszText: [*:0]u16,
             cchText: u32,
         ) callconv(.winapi) HRESULT,
-        GetHelpInfo: *const fn(
+        GetHelpInfo: *const fn (
             self: *const IPropertyUI,
             fmtid: ?*const Guid,
             pid: u32,
@@ -1148,28 +1155,28 @@ pub const IPropertyUI = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ParsePropertyName(self: *const IPropertyUI, pszName: ?[*:0]const u16, pfmtid: ?*Guid, ppid: ?*u32, pchEaten: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ParsePropertyName(self: *const IPropertyUI, pszName: ?[*:0]const u16, pfmtid: ?*Guid, ppid: ?*u32, pchEaten: ?*u32) HRESULT {
         return self.vtable.ParsePropertyName(self, pszName, pfmtid, ppid, pchEaten);
     }
-    pub fn GetCannonicalName(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pwszText: [*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCannonicalName(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pwszText: [*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetCannonicalName(self, fmtid, pid, pwszText, cchText);
     }
-    pub fn GetDisplayName(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, flags: PROPERTYUI_NAME_FLAGS, pwszText: [*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayName(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, flags: PROPERTYUI_NAME_FLAGS, pwszText: [*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetDisplayName(self, fmtid, pid, flags, pwszText, cchText);
     }
-    pub fn GetPropertyDescription(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pwszText: [*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyDescription(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pwszText: [*:0]u16, cchText: u32) HRESULT {
         return self.vtable.GetPropertyDescription(self, fmtid, pid, pwszText, cchText);
     }
-    pub fn GetDefaultWidth(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pcxChars: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDefaultWidth(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pcxChars: ?*u32) HRESULT {
         return self.vtable.GetDefaultWidth(self, fmtid, pid, pcxChars);
     }
-    pub fn GetFlags(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pflags: ?*PROPERTYUI_FLAGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetFlags(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pflags: ?*PROPERTYUI_FLAGS) HRESULT {
         return self.vtable.GetFlags(self, fmtid, pid, pflags);
     }
-    pub fn FormatForDisplay(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, ppropvar: ?*const PROPVARIANT, puiff: PROPERTYUI_FORMAT_FLAGS, pwszText: [*:0]u16, cchText: u32) callconv(.@"inline") HRESULT {
+    pub inline fn FormatForDisplay(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, ppropvar: ?*const PROPVARIANT, puiff: PROPERTYUI_FORMAT_FLAGS, pwszText: [*:0]u16, cchText: u32) HRESULT {
         return self.vtable.FormatForDisplay(self, fmtid, pid, ppropvar, puiff, pwszText, cchText);
     }
-    pub fn GetHelpInfo(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pwszHelpFile: [*:0]u16, cch: u32, puHelpID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetHelpInfo(self: *const IPropertyUI, fmtid: ?*const Guid, pid: u32, pwszHelpFile: [*:0]u16, cch: u32, puHelpID: ?*u32) HRESULT {
         return self.vtable.GetHelpInfo(self, fmtid, pid, pwszHelpFile, cch, puHelpID);
     }
 };
@@ -1187,7 +1194,7 @@ pub const PDOPS_CANCELLED = PDOPSTATUS.CANCELLED;
 pub const PDOPS_STOPPED = PDOPSTATUS.STOPPED;
 pub const PDOPS_ERRORS = PDOPSTATUS.ERRORS;
 
-pub const PKA_FLAGS = packed struct(u32) {
+pub const PKA_FLAGS = bitpack struct(u32) {
     APPEND: u1 = 0,
     DELETE: u1 = 0,
     _2: u1 = 0,
@@ -1221,11 +1228,11 @@ pub const PKA_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PKA_SET = PKA_FLAGS{ };
+pub const PKA_SET = PKA_FLAGS{};
 pub const PKA_APPEND = PKA_FLAGS{ .APPEND = 1 };
 pub const PKA_DELETE = PKA_FLAGS{ .DELETE = 1 };
 
-pub const PLACEHOLDER_STATES = packed struct(u32) {
+pub const PLACEHOLDER_STATES = bitpack struct(u32) {
     MARKED_FOR_OFFLINE_AVAILABILITY: u1 = 0,
     FULL_PRIMARY_STREAM_AVAILABLE: u1 = 0,
     CREATE_FILE_ACCESSIBLE: u1 = 0,
@@ -1259,7 +1266,7 @@ pub const PLACEHOLDER_STATES = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PS_NONE = PLACEHOLDER_STATES{ };
+pub const PS_NONE = PLACEHOLDER_STATES{};
 pub const PS_MARKED_FOR_OFFLINE_AVAILABILITY = PLACEHOLDER_STATES{ .MARKED_FOR_OFFLINE_AVAILABILITY = 1 };
 pub const PS_FULL_PRIMARY_STREAM_AVAILABLE = PLACEHOLDER_STATES{ .FULL_PRIMARY_STREAM_AVAILABLE = 1 };
 pub const PS_CREATE_FILE_ACCESSIBLE = PLACEHOLDER_STATES{ .CREATE_FILE_ACCESSIBLE = 1 };
@@ -1355,7 +1362,7 @@ pub const PDEF_QUERYABLE = PROPDESC_ENUMFILTER.QUERYABLE;
 pub const PDEF_INFULLTEXTQUERY = PROPDESC_ENUMFILTER.INFULLTEXTQUERY;
 pub const PDEF_COLUMN = PROPDESC_ENUMFILTER.COLUMN;
 
-pub const PROPDESC_FORMAT_FLAGS = packed struct(u32) {
+pub const PROPDESC_FORMAT_FLAGS = bitpack struct(u32) {
     PREFIXNAME: u1 = 0,
     FILENAME: u1 = 0,
     ALWAYSKB: u1 = 0,
@@ -1389,7 +1396,7 @@ pub const PROPDESC_FORMAT_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PDFF_DEFAULT = PROPDESC_FORMAT_FLAGS{ };
+pub const PDFF_DEFAULT = PROPDESC_FORMAT_FLAGS{};
 pub const PDFF_PREFIXNAME = PROPDESC_FORMAT_FLAGS{ .PREFIXNAME = 1 };
 pub const PDFF_FILENAME = PROPDESC_FORMAT_FLAGS{ .FILENAME = 1 };
 pub const PDFF_ALWAYSKB = PROPDESC_FORMAT_FLAGS{ .ALWAYSKB = 1 };
@@ -1447,7 +1454,7 @@ pub const PDRDT_RATE = PROPDESC_RELATIVEDESCRIPTION_TYPE.RATE;
 pub const PDRDT_RATING = PROPDESC_RELATIVEDESCRIPTION_TYPE.RATING;
 pub const PDRDT_PRIORITY = PROPDESC_RELATIVEDESCRIPTION_TYPE.PRIORITY;
 
-pub const PROPDESC_SEARCHINFO_FLAGS = packed struct(u32) {
+pub const PROPDESC_SEARCHINFO_FLAGS = bitpack struct(u32) {
     ININVERTEDINDEX: u1 = 0,
     ISCOLUMN: u1 = 0,
     ISCOLUMNSPARSE: u1 = 0,
@@ -1481,7 +1488,7 @@ pub const PROPDESC_SEARCHINFO_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PDSIF_DEFAULT = PROPDESC_SEARCHINFO_FLAGS{ };
+pub const PDSIF_DEFAULT = PROPDESC_SEARCHINFO_FLAGS{};
 pub const PDSIF_ININVERTEDINDEX = PROPDESC_SEARCHINFO_FLAGS{ .ININVERTEDINDEX = 1 };
 pub const PDSIF_ISCOLUMN = PROPDESC_SEARCHINFO_FLAGS{ .ISCOLUMN = 1 };
 pub const PDSIF_ISCOLUMNSPARSE = PROPDESC_SEARCHINFO_FLAGS{ .ISCOLUMNSPARSE = 1 };
@@ -1501,7 +1508,7 @@ pub const PDSD_LOWEST_HIGHEST = PROPDESC_SORTDESCRIPTION.LOWEST_HIGHEST;
 pub const PDSD_SMALLEST_BIGGEST = PROPDESC_SORTDESCRIPTION.SMALLEST_BIGGEST;
 pub const PDSD_OLDEST_NEWEST = PROPDESC_SORTDESCRIPTION.OLDEST_NEWEST;
 
-pub const PROPDESC_TYPE_FLAGS = packed struct(u32) {
+pub const PROPDESC_TYPE_FLAGS = bitpack struct(u32) {
     MULTIPLEVALUES: u1 = 0,
     ISINNATE: u1 = 0,
     ISGROUP: u1 = 0,
@@ -1535,7 +1542,7 @@ pub const PROPDESC_TYPE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     ISSYSTEMPROPERTY: u1 = 0,
 };
-pub const PDTF_DEFAULT = PROPDESC_TYPE_FLAGS{ };
+pub const PDTF_DEFAULT = PROPDESC_TYPE_FLAGS{};
 pub const PDTF_MULTIPLEVALUES = PROPDESC_TYPE_FLAGS{ .MULTIPLEVALUES = 1 };
 pub const PDTF_ISINNATE = PROPDESC_TYPE_FLAGS{ .ISINNATE = 1 };
 pub const PDTF_ISGROUP = PROPDESC_TYPE_FLAGS{ .ISGROUP = 1 };
@@ -1567,7 +1574,7 @@ pub const PDTF_MASK_ALL = PROPDESC_TYPE_FLAGS{
     .ISSYSTEMPROPERTY = 1,
 };
 
-pub const PROPDESC_VIEW_FLAGS = packed struct(u32) {
+pub const PROPDESC_VIEW_FLAGS = bitpack struct(u32) {
     CENTERALIGN: u1 = 0,
     RIGHTALIGN: u1 = 0,
     BEGINNEWGROUP: u1 = 0,
@@ -1601,7 +1608,7 @@ pub const PROPDESC_VIEW_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PDVF_DEFAULT = PROPDESC_VIEW_FLAGS{ };
+pub const PDVF_DEFAULT = PROPDESC_VIEW_FLAGS{};
 pub const PDVF_CENTERALIGN = PROPDESC_VIEW_FLAGS{ .CENTERALIGN = 1 };
 pub const PDVF_RIGHTALIGN = PROPDESC_VIEW_FLAGS{ .RIGHTALIGN = 1 };
 pub const PDVF_BEGINNEWGROUP = PROPDESC_VIEW_FLAGS{ .BEGINNEWGROUP = 1 };
@@ -1648,7 +1655,7 @@ pub const PROPERTYKEY = extern struct {
 const CLSID_PropertySystem_Value = Guid.initString("b8967f85-58ae-4f46-9fb2-5d7904798f4b");
 pub const CLSID_PropertySystem = &CLSID_PropertySystem_Value;
 
-pub const PROPERTYUI_FLAGS = packed struct(u32) {
+pub const PROPERTYUI_FLAGS = bitpack struct(u32) {
     RIGHTALIGN: u1 = 0,
     NOLABELININFOTIP: u1 = 0,
     _2: u1 = 0,
@@ -1682,11 +1689,11 @@ pub const PROPERTYUI_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PUIF_DEFAULT = PROPERTYUI_FLAGS{ };
+pub const PUIF_DEFAULT = PROPERTYUI_FLAGS{};
 pub const PUIF_RIGHTALIGN = PROPERTYUI_FLAGS{ .RIGHTALIGN = 1 };
 pub const PUIF_NOLABELININFOTIP = PROPERTYUI_FLAGS{ .NOLABELININFOTIP = 1 };
 
-pub const PROPERTYUI_FORMAT_FLAGS = packed struct(u32) {
+pub const PROPERTYUI_FORMAT_FLAGS = bitpack struct(u32) {
     RIGHTTOLEFT: u1 = 0,
     SHORTFORMAT: u1 = 0,
     NOTIME: u1 = 0,
@@ -1720,13 +1727,13 @@ pub const PROPERTYUI_FORMAT_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PUIFFDF_DEFAULT = PROPERTYUI_FORMAT_FLAGS{ };
+pub const PUIFFDF_DEFAULT = PROPERTYUI_FORMAT_FLAGS{};
 pub const PUIFFDF_RIGHTTOLEFT = PROPERTYUI_FORMAT_FLAGS{ .RIGHTTOLEFT = 1 };
 pub const PUIFFDF_SHORTFORMAT = PROPERTYUI_FORMAT_FLAGS{ .SHORTFORMAT = 1 };
 pub const PUIFFDF_NOTIME = PROPERTYUI_FORMAT_FLAGS{ .NOTIME = 1 };
 pub const PUIFFDF_FRIENDLYDATE = PROPERTYUI_FORMAT_FLAGS{ .FRIENDLYDATE = 1 };
 
-pub const PROPERTYUI_NAME_FLAGS = packed struct(u32) {
+pub const PROPERTYUI_NAME_FLAGS = bitpack struct(u32) {
     MNEMONIC: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1760,7 +1767,7 @@ pub const PROPERTYUI_NAME_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PUIFNF_DEFAULT = PROPERTYUI_NAME_FLAGS{ };
+pub const PUIFNF_DEFAULT = PROPERTYUI_NAME_FLAGS{};
 pub const PUIFNF_MNEMONIC = PROPERTYUI_NAME_FLAGS{ .MNEMONIC = 1 };
 
 pub const PROPPRG = extern struct {
@@ -1778,7 +1785,7 @@ pub const PROPPRG = extern struct {
     achPIFFile: [260]u8 align(1),
 };
 
-pub const PROPVAR_CHANGE_FLAGS = packed struct(u32) {
+pub const PROPVAR_CHANGE_FLAGS = bitpack struct(u32) {
     NOVALUEPROP: u1 = 0,
     ALPHABOOL: u1 = 0,
     NOUSEROVERRIDE: u1 = 0,
@@ -1812,14 +1819,14 @@ pub const PROPVAR_CHANGE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PVCHF_DEFAULT = PROPVAR_CHANGE_FLAGS{ };
+pub const PVCHF_DEFAULT = PROPVAR_CHANGE_FLAGS{};
 pub const PVCHF_NOVALUEPROP = PROPVAR_CHANGE_FLAGS{ .NOVALUEPROP = 1 };
 pub const PVCHF_ALPHABOOL = PROPVAR_CHANGE_FLAGS{ .ALPHABOOL = 1 };
 pub const PVCHF_NOUSEROVERRIDE = PROPVAR_CHANGE_FLAGS{ .NOUSEROVERRIDE = 1 };
 pub const PVCHF_LOCALBOOL = PROPVAR_CHANGE_FLAGS{ .LOCALBOOL = 1 };
 pub const PVCHF_NOHEXSTRING = PROPVAR_CHANGE_FLAGS{ .NOHEXSTRING = 1 };
 
-pub const PROPVAR_COMPARE_FLAGS = packed struct(u32) {
+pub const PROPVAR_COMPARE_FLAGS = bitpack struct(u32) {
     TREATEMPTYASGREATERTHAN: u1 = 0,
     USESTRCMP: u1 = 0,
     USESTRCMPC: u1 = 0,
@@ -1853,7 +1860,7 @@ pub const PROPVAR_COMPARE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PVCF_DEFAULT = PROPVAR_COMPARE_FLAGS{ };
+pub const PVCF_DEFAULT = PROPVAR_COMPARE_FLAGS{};
 pub const PVCF_TREATEMPTYASGREATERTHAN = PROPVAR_COMPARE_FLAGS{ .TREATEMPTYASGREATERTHAN = 1 };
 pub const PVCF_USESTRCMP = PROPVAR_COMPARE_FLAGS{ .USESTRCMP = 1 };
 pub const PVCF_USESTRCMPC = PROPVAR_COMPARE_FLAGS{ .USESTRCMPC = 1 };
@@ -1889,7 +1896,7 @@ pub const PSC_NOTINSOURCE = PSC_STATE.NOTINSOURCE;
 pub const PSC_DIRTY = PSC_STATE.DIRTY;
 pub const PSC_READONLY = PSC_STATE.READONLY;
 
-pub const PSTIME_FLAGS = packed struct(u32) {
+pub const PSTIME_FLAGS = bitpack struct(u32) {
     LOCAL: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1923,14 +1930,14 @@ pub const PSTIME_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const PSTF_UTC = PSTIME_FLAGS{ };
+pub const PSTF_UTC = PSTIME_FLAGS{};
 pub const PSTF_LOCAL = PSTIME_FLAGS{ .LOCAL = 1 };
 
 pub const SERIALIZEDPROPSTORAGE = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const SYNC_ENGINE_STATE_FLAGS = packed struct(u32) {
+pub const SYNC_ENGINE_STATE_FLAGS = bitpack struct(u32) {
     SERVICE_QUOTA_NEARING_LIMIT: u1 = 0,
     SERVICE_QUOTA_EXCEEDED_LIMIT: u1 = 0,
     AUTHENTICATION_ERROR: u1 = 0,
@@ -1964,7 +1971,7 @@ pub const SYNC_ENGINE_STATE_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const SESF_NONE = SYNC_ENGINE_STATE_FLAGS{ };
+pub const SESF_NONE = SYNC_ENGINE_STATE_FLAGS{};
 pub const SESF_SERVICE_QUOTA_NEARING_LIMIT = SYNC_ENGINE_STATE_FLAGS{ .SERVICE_QUOTA_NEARING_LIMIT = 1 };
 pub const SESF_SERVICE_QUOTA_EXCEEDED_LIMIT = SYNC_ENGINE_STATE_FLAGS{ .SERVICE_QUOTA_EXCEEDED_LIMIT = 1 };
 pub const SESF_AUTHENTICATION_ERROR = SYNC_ENGINE_STATE_FLAGS{ .AUTHENTICATION_ERROR = 1 };
@@ -1986,7 +1993,7 @@ pub const SESF_ALL_FLAGS = SYNC_ENGINE_STATE_FLAGS{
     .PAUSED_DUE_TO_USER_REQUEST = 1,
 };
 
-pub const SYNC_TRANSFER_STATUS = packed struct(u32) {
+pub const SYNC_TRANSFER_STATUS = bitpack struct(u32) {
     NEEDSUPLOAD: u1 = 0,
     NEEDSDOWNLOAD: u1 = 0,
     TRANSFERRING: u1 = 0,
@@ -2020,7 +2027,7 @@ pub const SYNC_TRANSFER_STATUS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const STS_NONE = SYNC_TRANSFER_STATUS{ };
+pub const STS_NONE = SYNC_TRANSFER_STATUS{};
 pub const STS_NEEDSUPLOAD = SYNC_TRANSFER_STATUS{ .NEEDSUPLOAD = 1 };
 pub const STS_NEEDSDOWNLOAD = SYNC_TRANSFER_STATUS{ .NEEDSDOWNLOAD = 1 };
 pub const STS_TRANSFERRING = SYNC_TRANSFER_STATUS{ .TRANSFERRING = 1 };
@@ -2033,23 +2040,15 @@ pub const STS_EXCLUDED = SYNC_TRANSFER_STATUS{ .EXCLUDED = 1 };
 pub const STS_INCOMPLETE = SYNC_TRANSFER_STATUS{ .INCOMPLETE = 1 };
 pub const STS_PLACEHOLDER_IFEMPTY = SYNC_TRANSFER_STATUS{ .PLACEHOLDER_IFEMPTY = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (8)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
 const BSTR = *u16;
-const CONDITION_OPERATION = @import("../../system/search/common.zig").CONDITION_OPERATION;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const IStream = @import("../../system/com.zig").IStream;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const PROPVARIANT = @import("../../system/com/structured_storage.zig").PROPVARIANT;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

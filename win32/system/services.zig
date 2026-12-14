@@ -2,6 +2,9 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (131)
 //--------------------------------------------------------------------------------
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const Guid = @import("../zig.zig").Guid;
+
 pub const CUSTOM_SYSTEM_STATE_CHANGE_EVENT_GUID = Guid.initString("2d7a2816-0c5e-45fc-9ce7-570e5ecde9c9");
 pub const DOMAIN_JOIN_GUID = Guid.initString("1ce20aba-9851-4421-9430-1ddeb766e809");
 pub const DOMAIN_LEAVE_GUID = Guid.initString("ddaf516e-58c2-4866-9574-c3b615d42ea1");
@@ -174,7 +177,7 @@ pub const ENUM_SERVICE_STATUSW = extern struct {
     ServiceStatus: SERVICE_STATUS,
 };
 
-pub const ENUM_SERVICE_TYPE = packed struct(u32) {
+pub const ENUM_SERVICE_TYPE = bitpack struct(u32) {
     KERNEL_DRIVER: u1 = 0,
     FILE_SYSTEM_DRIVER: u1 = 0,
     ADAPTER: u1 = 0,
@@ -232,43 +235,43 @@ pub const SERVICE_USER_SHARE_PROCESS = ENUM_SERVICE_TYPE{
     ._6 = 1,
 };
 
-pub const HANDLER_FUNCTION = *const fn(
+pub const HANDLER_FUNCTION = *const fn (
     dwControl: u32,
 ) callconv(.winapi) void;
 
-pub const HANDLER_FUNCTION_EX = *const fn(
+pub const HANDLER_FUNCTION_EX = *const fn (
     dwControl: u32,
     dwEventType: u32,
     lpEventData: ?*anyopaque,
     lpContext: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const LPHANDLER_FUNCTION = *const fn(
+pub const LPHANDLER_FUNCTION = *const fn (
     dwControl: u32,
 ) callconv(.winapi) void;
 
-pub const LPHANDLER_FUNCTION_EX = *const fn(
+pub const LPHANDLER_FUNCTION_EX = *const fn (
     dwControl: u32,
     dwEventType: u32,
     lpEventData: ?*anyopaque,
     lpContext: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const LPSERVICE_MAIN_FUNCTIONA = *const fn(
+pub const LPSERVICE_MAIN_FUNCTIONA = *const fn (
     dwNumServicesArgs: u32,
     lpServiceArgVectors: ?*?[*:0]u8,
 ) callconv(.winapi) void;
 
-pub const LPSERVICE_MAIN_FUNCTIONW = *const fn(
+pub const LPSERVICE_MAIN_FUNCTIONW = *const fn (
     dwNumServicesArgs: u32,
     lpServiceArgVectors: ?*?[*:0]u16,
 ) callconv(.winapi) void;
 
-pub const PFN_SC_NOTIFY_CALLBACK = *const fn(
+pub const PFN_SC_NOTIFY_CALLBACK = *const fn (
     pParameter: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PSC_NOTIFICATION_CALLBACK = *const fn(
+pub const PSC_NOTIFICATION_CALLBACK = *const fn (
     dwNotify: u32,
     pCallbackContext: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -445,17 +448,17 @@ pub const SERVICE_LAUNCH_PROTECTED_INFO = extern struct {
     dwLaunchProtected: u32,
 };
 
-pub const SERVICE_MAIN_FUNCTIONA = *const fn(
+pub const SERVICE_MAIN_FUNCTIONA = *const fn (
     dwNumServicesArgs: u32,
     lpServiceArgVectors: ?*?*i8,
 ) callconv(.winapi) void;
 
-pub const SERVICE_MAIN_FUNCTIONW = *const fn(
+pub const SERVICE_MAIN_FUNCTIONW = *const fn (
     dwNumServicesArgs: u32,
     lpServiceArgVectors: ?*?[*:0]u16,
 ) callconv(.winapi) void;
 
-pub const SERVICE_NOTIFY = packed struct(u32) {
+pub const SERVICE_NOTIFY = bitpack struct(u32) {
     STOPPED: u1 = 0,
     START_PENDING: u1 = 0,
     STOP_PENDING: u1 = 0,
@@ -710,31 +713,47 @@ pub const SERVICE_TRIGGER_TYPE_GROUP_POLICY = SERVICE_TRIGGER_TYPE.GROUP_POLICY;
 pub const SERVICE_TRIGGER_TYPE_IP_ADDRESS_AVAILABILITY = SERVICE_TRIGGER_TYPE.IP_ADDRESS_AVAILABILITY;
 pub const SERVICE_TRIGGER_TYPE_NETWORK_ENDPOINT = SERVICE_TRIGGER_TYPE.NETWORK_ENDPOINT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "HANDLER_FUNCTION")) { _ = HANDLER_FUNCTION; }
-    if (@hasDecl(@This(), "HANDLER_FUNCTION_EX")) { _ = HANDLER_FUNCTION_EX; }
-    if (@hasDecl(@This(), "LPHANDLER_FUNCTION")) { _ = LPHANDLER_FUNCTION; }
-    if (@hasDecl(@This(), "LPHANDLER_FUNCTION_EX")) { _ = LPHANDLER_FUNCTION_EX; }
-    if (@hasDecl(@This(), "LPSERVICE_MAIN_FUNCTIONA")) { _ = LPSERVICE_MAIN_FUNCTIONA; }
-    if (@hasDecl(@This(), "LPSERVICE_MAIN_FUNCTIONW")) { _ = LPSERVICE_MAIN_FUNCTIONW; }
-    if (@hasDecl(@This(), "PFN_SC_NOTIFY_CALLBACK")) { _ = PFN_SC_NOTIFY_CALLBACK; }
-    if (@hasDecl(@This(), "PSC_NOTIFICATION_CALLBACK")) { _ = PSC_NOTIFICATION_CALLBACK; }
-    if (@hasDecl(@This(), "SERVICE_MAIN_FUNCTIONA")) { _ = SERVICE_MAIN_FUNCTIONA; }
-    if (@hasDecl(@This(), "SERVICE_MAIN_FUNCTIONW")) { _ = SERVICE_MAIN_FUNCTIONW; }
+    if (@hasDecl(@This(), "HANDLER_FUNCTION")) {
+        _ = HANDLER_FUNCTION;
+    }
+    if (@hasDecl(@This(), "HANDLER_FUNCTION_EX")) {
+        _ = HANDLER_FUNCTION_EX;
+    }
+    if (@hasDecl(@This(), "LPHANDLER_FUNCTION")) {
+        _ = LPHANDLER_FUNCTION;
+    }
+    if (@hasDecl(@This(), "LPHANDLER_FUNCTION_EX")) {
+        _ = LPHANDLER_FUNCTION_EX;
+    }
+    if (@hasDecl(@This(), "LPSERVICE_MAIN_FUNCTIONA")) {
+        _ = LPSERVICE_MAIN_FUNCTIONA;
+    }
+    if (@hasDecl(@This(), "LPSERVICE_MAIN_FUNCTIONW")) {
+        _ = LPSERVICE_MAIN_FUNCTIONW;
+    }
+    if (@hasDecl(@This(), "PFN_SC_NOTIFY_CALLBACK")) {
+        _ = PFN_SC_NOTIFY_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PSC_NOTIFICATION_CALLBACK")) {
+        _ = PSC_NOTIFICATION_CALLBACK;
+    }
+    if (@hasDecl(@This(), "SERVICE_MAIN_FUNCTIONA")) {
+        _ = SERVICE_MAIN_FUNCTIONA;
+    }
+    if (@hasDecl(@This(), "SERVICE_MAIN_FUNCTIONW")) {
+        _ = SERVICE_MAIN_FUNCTIONW;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

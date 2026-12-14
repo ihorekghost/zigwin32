@@ -2,6 +2,8 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (113)
 //--------------------------------------------------------------------------------
+const PROCESSOR_ARCHITECTURE = @import("../system/diagnostics/debug.zig").PROCESSOR_ARCHITECTURE;
+
 pub const _WIN32_IE_IE100 = @as(u32, 2560);
 pub const _WIN32_IE_IE110 = @as(u32, 2560);
 pub const _WIN32_IE_IE20 = @as(u32, 512);
@@ -722,12 +724,12 @@ pub const OSVERSIONINFOW = extern struct {
     szCSDVersion: [128]u16,
 };
 
-pub const PGET_SYSTEM_WOW64_DIRECTORY_A = *const fn(
+pub const PGET_SYSTEM_WOW64_DIRECTORY_A = *const fn (
     lpBuffer: ?[*:0]u8,
     uSize: u32,
 ) callconv(.winapi) u32;
 
-pub const PGET_SYSTEM_WOW64_DIRECTORY_W = *const fn(
+pub const PGET_SYSTEM_WOW64_DIRECTORY_W = *const fn (
     lpBuffer: ?[*:0]u16,
     uSize: u32,
 ) callconv(.winapi) u32;
@@ -884,7 +886,7 @@ pub const USER_CET_ENVIRONMENT_SGX2_ENCLAVE = USER_CET_ENVIRONMENT.SGX2_ENCLAVE;
 pub const USER_CET_ENVIRONMENT_VBS_ENCLAVE = USER_CET_ENVIRONMENT.VBS_ENCLAVE;
 pub const USER_CET_ENVIRONMENT_VBS_BASIC_ENCLAVE = USER_CET_ENVIRONMENT.VBS_BASIC_ENCLAVE;
 
-pub const VER_FLAGS = packed struct(u32) {
+pub const VER_FLAGS = bitpack struct(u32) {
     MINORVERSION: u1 = 0,
     MAJORVERSION: u1 = 0,
     BUILDNUMBER: u1 = 0,
@@ -927,21 +929,21 @@ pub const VER_SERVICEPACKMAJOR = VER_FLAGS{ .SERVICEPACKMAJOR = 1 };
 pub const VER_SUITENAME = VER_FLAGS{ .SUITENAME = 1 };
 pub const VER_PRODUCT_TYPE = VER_FLAGS{ .PRODUCT_TYPE = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
 const BOOLEAN = u8;
-const PROCESSOR_ARCHITECTURE = @import("../system/diagnostics/debug.zig").PROCESSOR_ARCHITECTURE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PGET_SYSTEM_WOW64_DIRECTORY_A")) { _ = PGET_SYSTEM_WOW64_DIRECTORY_A; }
-    if (@hasDecl(@This(), "PGET_SYSTEM_WOW64_DIRECTORY_W")) { _ = PGET_SYSTEM_WOW64_DIRECTORY_W; }
+    if (@hasDecl(@This(), "PGET_SYSTEM_WOW64_DIRECTORY_A")) {
+        _ = PGET_SYSTEM_WOW64_DIRECTORY_A;
+    }
+    if (@hasDecl(@This(), "PGET_SYSTEM_WOW64_DIRECTORY_W")) {
+        _ = PGET_SYSTEM_WOW64_DIRECTORY_W;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

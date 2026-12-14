@@ -2,6 +2,15 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (1026)
 //--------------------------------------------------------------------------------
+const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const SID = @import("../security.zig").SID;
+const FILE_ID_128 = @import("../storage/file_system.zig").FILE_ID_128;
+const STORAGE_BUS_TYPE = @import("../storage/file_system.zig").STORAGE_BUS_TYPE;
+const VIRTUAL_STORAGE_TYPE = @import("../storage/vhd.zig").VIRTUAL_STORAGE_TYPE;
+const Guid = @import("../zig.zig").Guid;
+
 pub const ASSERT_ALTERNATE = @as(u32, 9);
 pub const ASSERT_PRIMARY = @as(u32, 8);
 pub const ATAPI_ID_CMD = @as(u32, 161);
@@ -67,14 +76,14 @@ pub const DEVICEDUMP_CAP_PRIVATE_SECTION = @as(u32, 1);
 pub const DEVICEDUMP_CAP_RESTRICTED_SECTION = @as(u32, 2);
 pub const DEVICEDUMP_MAX_IDSTRING = @as(u32, 32);
 pub const DEVICEDUMP_STRUCTURE_VERSION_V1 = @as(u32, 1);
-pub const DEVPKEY_Storage_Disk_Number = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 5 };
-pub const DEVPKEY_Storage_Gpt_Name = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 9 };
-pub const DEVPKEY_Storage_Gpt_Type = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 8 };
-pub const DEVPKEY_Storage_Mbr_Type = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 7 };
-pub const DEVPKEY_Storage_Partition_Number = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 6 };
-pub const DEVPKEY_Storage_Portable = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 2 };
-pub const DEVPKEY_Storage_Removable_Media = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 3 };
-pub const DEVPKEY_Storage_System_Critical = DEVPROPKEY { .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 4 };
+pub const DEVPKEY_Storage_Disk_Number = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 5 };
+pub const DEVPKEY_Storage_Gpt_Name = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 9 };
+pub const DEVPKEY_Storage_Gpt_Type = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 8 };
+pub const DEVPKEY_Storage_Mbr_Type = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 7 };
+pub const DEVPKEY_Storage_Partition_Number = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 6 };
+pub const DEVPKEY_Storage_Portable = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 2 };
+pub const DEVPKEY_Storage_Removable_Media = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 3 };
+pub const DEVPKEY_Storage_System_Critical = DEVPROPKEY{ .fmtid = Guid.initString("4d1ebee8-0803-4774-9842-b77db50265e9"), .pid = 4 };
 pub const DISABLE_SMART = @as(u32, 217);
 pub const DISK_ATTRIBUTE_OFFLINE = @as(u64, 1);
 pub const DISK_ATTRIBUTE_READ_ONLY = @as(u64, 2);
@@ -1143,7 +1152,7 @@ pub const CHANGER_ELEMENT_STATUS_EX = extern struct {
     SerialNumber: [32]u8,
 };
 
-pub const CHANGER_ELEMENT_STATUS_FLAGS = packed struct(u32) {
+pub const CHANGER_ELEMENT_STATUS_FLAGS = bitpack struct(u32) {
     FULL: u1 = 0,
     IMPEXP: u1 = 0,
     EXCEPT: u1 = 0,
@@ -1201,7 +1210,7 @@ pub const CHANGER_EXCHANGE_MEDIUM = extern struct {
     Flip2: BOOLEAN,
 };
 
-pub const CHANGER_FEATURES = packed struct(u32) {
+pub const CHANGER_FEATURES = bitpack struct(u32) {
     BAR_CODE_SCANNER_INSTALLED: u1 = 0,
     INIT_ELEM_STAT_WITH_RANGE: u1 = 0,
     CLOSE_IEPORT: u1 = 0,
@@ -2137,7 +2146,6 @@ pub const DUPLICATE_EXTENTS_DATA = extern struct {
     ByteCount: LARGE_INTEGER,
 };
 
-
 pub const DUPLICATE_EXTENTS_DATA_EX = extern struct {
     Size: usize,
     FileHandle: ?HANDLE,
@@ -2146,7 +2154,6 @@ pub const DUPLICATE_EXTENTS_DATA_EX = extern struct {
     ByteCount: LARGE_INTEGER,
     Flags: u32,
 };
-
 
 pub const DUPLICATE_EXTENTS_STATE = enum(i32) {
     Inactive = 0,
@@ -2426,7 +2433,7 @@ pub const FileStorageTierClassCapacity = FILE_STORAGE_TIER_CLASS.Capacity;
 pub const FileStorageTierClassPerformance = FILE_STORAGE_TIER_CLASS.Performance;
 pub const FileStorageTierClassMax = FILE_STORAGE_TIER_CLASS.Max;
 
-pub const FILE_STORAGE_TIER_FLAGS = packed struct(u32) {
+pub const FILE_STORAGE_TIER_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2771,7 +2778,7 @@ pub const GET_CHANGER_PARAMETERS = extern struct {
     Reserved2: [2]u32,
 };
 
-pub const GET_CHANGER_PARAMETERS_FEATURES1 = packed struct(u32) {
+pub const GET_CHANGER_PARAMETERS_FEATURES1 = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -2897,7 +2904,7 @@ pub const GP_LOG_PAGE_DESCRIPTOR = extern struct {
     LogSectors: u16 align(1),
 };
 
-pub const GPT_ATTRIBUTES = packed struct(u64) {
+pub const GPT_ATTRIBUTES = bitpack struct(u64) {
     ATTRIBUTE_PLATFORM_REQUIRED: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -3020,7 +3027,6 @@ pub const MARK_HANDLE_INFO = extern struct {
     HandleInfo: u32,
 };
 
-
 pub const MEDIA_TYPE = enum(i32) {
     Unknown = 0,
     F5_1Pt2_512 = 1,
@@ -3096,7 +3102,6 @@ pub const MOVE_FILE_DATA = extern struct {
     StartingLcn: LARGE_INTEGER,
     ClusterCount: u32,
 };
-
 
 pub const MOVE_FILE_RECORD_DATA = extern struct {
     FileHandle: ?HANDLE,
@@ -3420,7 +3425,7 @@ pub const PHYSICAL_ELEMENT_STATUS_REQUEST = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PIO_IRP_EXT_PROCESS_TRACKED_OFFSET_CALLBACK = *const fn() callconv(.winapi) void;
+pub const PIO_IRP_EXT_PROCESS_TRACKED_OFFSET_CALLBACK = *const fn () callconv(.winapi) void;
 
 pub const PLEX_READ_DATA_REQUEST = extern struct {
     ByteOffset: LARGE_INTEGER,
@@ -6057,7 +6062,7 @@ pub const TXFS_READ_BACKUP_INFORMATION_OUT = extern struct {
     },
 };
 
-pub const TXFS_RMF_LAGS = packed struct(u32) {
+pub const TXFS_RMF_LAGS = bitpack struct(u32) {
     LOGGING_MODE: u1 = 0,
     RENAME_RM: u1 = 0,
     LOG_CONTAINER_COUNT_MAX: u1 = 0,
@@ -6145,7 +6150,7 @@ pub const TXFS_WRITE_BACKUP_INFORMATION = extern struct {
     Buffer: [1]u8,
 };
 
-pub const USN_DELETE_FLAGS = packed struct(u32) {
+pub const USN_DELETE_FLAGS = bitpack struct(u32) {
     DELETE: u1 = 0,
     NOTIFY: u1 = 0,
     _2: u1 = 0,
@@ -6455,7 +6460,7 @@ pub const WRITE_USN_REASON_INPUT = extern struct {
     UsnReasonToWrite: u32,
 };
 
-pub const DUPLICATE_EXTENTS_DATA32 = switch(@import("../zig.zig").arch) {
+pub const DUPLICATE_EXTENTS_DATA32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         FileHandle: u32,
         SourceFileOffset: LARGE_INTEGER,
@@ -6464,7 +6469,7 @@ pub const DUPLICATE_EXTENTS_DATA32 = switch(@import("../zig.zig").arch) {
     },
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const DUPLICATE_EXTENTS_DATA_EX32 = switch(@import("../zig.zig").arch) {
+pub const DUPLICATE_EXTENTS_DATA_EX32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Size: u32,
         FileHandle: u32,
@@ -6475,7 +6480,7 @@ pub const DUPLICATE_EXTENTS_DATA_EX32 = switch(@import("../zig.zig").arch) {
     },
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const MARK_HANDLE_INFO32 = switch(@import("../zig.zig").arch) {
+pub const MARK_HANDLE_INFO32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         Anonymous: extern union {
             UsnSourceInfo: u32,
@@ -6486,7 +6491,7 @@ pub const MARK_HANDLE_INFO32 = switch(@import("../zig.zig").arch) {
     },
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const MOVE_FILE_DATA32 = switch(@import("../zig.zig").arch) {
+pub const MOVE_FILE_DATA32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         FileHandle: u32,
         StartingVcn: LARGE_INTEGER,
@@ -6499,20 +6504,11 @@ pub const MOVE_FILE_DATA32 = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (9)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOLEAN = u8;
-const DEVPROPKEY = @import("../devices/properties.zig").DEVPROPKEY;
-const FILE_ID_128 = @import("../storage/file_system.zig").FILE_ID_128;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const SID = @import("../security.zig").SID;
-const STORAGE_BUS_TYPE = @import("../storage/file_system.zig").STORAGE_BUS_TYPE;
-const VIRTUAL_STORAGE_TYPE = @import("../storage/vhd.zig").VIRTUAL_STORAGE_TYPE;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

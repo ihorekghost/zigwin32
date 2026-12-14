@@ -2,6 +2,16 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (720)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const HWND = @import("../foundation.zig").HWND;
+const LUID = @import("../foundation.zig").LUID;
+const IN6_ADDR = @import("../networking/win_sock.zig").IN6_ADDR;
+const IN_ADDR = @import("../networking/win_sock.zig").IN_ADDR;
+const CRYPT_INTEGER_BLOB = @import("../security/cryptography.zig").CRYPT_INTEGER_BLOB;
+const Guid = @import("../zig.zig").Guid;
+
 pub const ALLOW_NO_AUTH = @as(u32, 1);
 pub const ATADDRESSLEN = @as(u32, 32);
 pub const DO_NOT_ALLOW_NO_AUTH = @as(u32, 0);
@@ -741,7 +751,7 @@ pub const GRE_CONFIG_PARAMS0 = extern struct {
 };
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HRASCONN = *opaque{};
+pub const HRASCONN = *opaque {};
 
 pub const IKEV2_CONFIG_PARAMS = extern struct {
     dwNumPorts: u32,
@@ -1241,23 +1251,23 @@ pub const MPRAPI_TUNNEL_CONFIG_PARAMS1 = extern struct {
     GREConfigParams: GRE_CONFIG_PARAMS0,
 };
 
-pub const ORASADFUNC = *const fn(
+pub const ORASADFUNC = *const fn (
     param0: ?HWND,
     param1: ?[*:0]u8,
     param2: u32,
     param3: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFNRASFREEBUFFER = *const fn(
+pub const PFNRASFREEBUFFER = *const fn (
     pBufer: ?*u8,
 ) callconv(.winapi) u32;
 
-pub const PFNRASGETBUFFER = *const fn(
+pub const PFNRASGETBUFFER = *const fn (
     ppBuffer: ?*?*u8,
     pdwSize: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PFNRASRECEIVEBUFFER = *const fn(
+pub const PFNRASRECEIVEBUFFER = *const fn (
     hPort: ?HANDLE,
     pBuffer: ?*u8,
     pdwSize: ?*u32,
@@ -1265,25 +1275,25 @@ pub const PFNRASRECEIVEBUFFER = *const fn(
     hEvent: ?HANDLE,
 ) callconv(.winapi) u32;
 
-pub const PFNRASRETRIEVEBUFFER = *const fn(
+pub const PFNRASRETRIEVEBUFFER = *const fn (
     hPort: ?HANDLE,
     pBuffer: ?*u8,
     pdwSize: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PFNRASSENDBUFFER = *const fn(
+pub const PFNRASSENDBUFFER = *const fn (
     hPort: ?HANDLE,
     pBuffer: ?*u8,
     dwSize: u32,
 ) callconv(.winapi) u32;
 
-pub const PFNRASSETCOMMSETTINGS = *const fn(
+pub const PFNRASSETCOMMSETTINGS = *const fn (
     hPort: ?HANDLE,
     pRasCommSettings: ?*RASCOMMSETTINGS,
     pvReserved: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PMGM_CREATION_ALERT_CALLBACK = *const fn(
+pub const PMGM_CREATION_ALERT_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwSourceMask: u32,
     dwGroupAddr: u32,
@@ -1294,17 +1304,17 @@ pub const PMGM_CREATION_ALERT_CALLBACK = *const fn(
     pmieOutIfList: ?*MGM_IF_ENTRY,
 ) callconv(.winapi) u32;
 
-pub const PMGM_DISABLE_IGMP_CALLBACK = *const fn(
+pub const PMGM_DISABLE_IGMP_CALLBACK = *const fn (
     dwIfIndex: u32,
     dwIfNextHopAddr: u32,
 ) callconv(.winapi) u32;
 
-pub const PMGM_ENABLE_IGMP_CALLBACK = *const fn(
+pub const PMGM_ENABLE_IGMP_CALLBACK = *const fn (
     dwIfIndex: u32,
     dwIfNextHopAddr: u32,
 ) callconv(.winapi) u32;
 
-pub const PMGM_JOIN_ALERT_CALLBACK = *const fn(
+pub const PMGM_JOIN_ALERT_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwSourceMask: u32,
     dwGroupAddr: u32,
@@ -1312,7 +1322,7 @@ pub const PMGM_JOIN_ALERT_CALLBACK = *const fn(
     bMemberUpdate: BOOL,
 ) callconv(.winapi) u32;
 
-pub const PMGM_LOCAL_JOIN_CALLBACK = *const fn(
+pub const PMGM_LOCAL_JOIN_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwSourceMask: u32,
     dwGroupAddr: u32,
@@ -1321,7 +1331,7 @@ pub const PMGM_LOCAL_JOIN_CALLBACK = *const fn(
     dwIfNextHopAddr: u32,
 ) callconv(.winapi) u32;
 
-pub const PMGM_LOCAL_LEAVE_CALLBACK = *const fn(
+pub const PMGM_LOCAL_LEAVE_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwSourceMask: u32,
     dwGroupAddr: u32,
@@ -1330,7 +1340,7 @@ pub const PMGM_LOCAL_LEAVE_CALLBACK = *const fn(
     dwIfNextHopAddr: u32,
 ) callconv(.winapi) u32;
 
-pub const PMGM_PRUNE_ALERT_CALLBACK = *const fn(
+pub const PMGM_PRUNE_ALERT_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwSourceMask: u32,
     dwGroupAddr: u32,
@@ -1341,7 +1351,7 @@ pub const PMGM_PRUNE_ALERT_CALLBACK = *const fn(
     pdwTimeout: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const PMGM_RPF_CALLBACK = *const fn(
+pub const PMGM_RPF_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwSourceMask: u32,
     dwGroupAddr: u32,
@@ -1354,7 +1364,7 @@ pub const PMGM_RPF_CALLBACK = *const fn(
     pbRoute: ?*u8,
 ) callconv(.winapi) u32;
 
-pub const PMGM_WRONG_IF_CALLBACK = *const fn(
+pub const PMGM_WRONG_IF_CALLBACK = *const fn (
     dwSourceAddr: u32,
     dwGroupAddr: u32,
     dwIfIndex: u32,
@@ -1363,107 +1373,106 @@ pub const PMGM_WRONG_IF_CALLBACK = *const fn(
     pbPacketHdr: ?*u8,
 ) callconv(.winapi) u32;
 
-pub const PMPRADMINACCEPTNEWCONNECTION = *const fn(
+pub const PMPRADMINACCEPTNEWCONNECTION = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTNEWCONNECTION2 = *const fn(
+pub const PMPRADMINACCEPTNEWCONNECTION2 = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
     param2: ?*RAS_CONNECTION_2,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTNEWCONNECTION3 = *const fn(
+pub const PMPRADMINACCEPTNEWCONNECTION3 = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
     param2: ?*RAS_CONNECTION_2,
     param3: ?*RAS_CONNECTION_3,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTNEWCONNECTIONEX = *const fn(
+pub const PMPRADMINACCEPTNEWCONNECTIONEX = *const fn (
     param0: ?*RAS_CONNECTION_EX,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTNEWLINK = *const fn(
+pub const PMPRADMINACCEPTNEWLINK = *const fn (
     param0: ?*RAS_PORT_0,
     param1: ?*RAS_PORT_1,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTREAUTHENTICATION = *const fn(
+pub const PMPRADMINACCEPTREAUTHENTICATION = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
     param2: ?*RAS_CONNECTION_2,
     param3: ?*RAS_CONNECTION_3,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTREAUTHENTICATIONEX = *const fn(
+pub const PMPRADMINACCEPTREAUTHENTICATIONEX = *const fn (
     param0: ?*RAS_CONNECTION_EX,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX = *const fn(
+pub const PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX = *const fn (
     param0: ?*RAS_CONNECTION_EX,
 ) callconv(.winapi) BOOL;
 
-pub const PMPRADMINCONNECTIONHANGUPNOTIFICATION = *const fn(
+pub const PMPRADMINCONNECTIONHANGUPNOTIFICATION = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINCONNECTIONHANGUPNOTIFICATION2 = *const fn(
+pub const PMPRADMINCONNECTIONHANGUPNOTIFICATION2 = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
     param2: ?*RAS_CONNECTION_2,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINCONNECTIONHANGUPNOTIFICATION3 = *const fn(
+pub const PMPRADMINCONNECTIONHANGUPNOTIFICATION3 = *const fn (
     param0: ?*RAS_CONNECTION_0,
     param1: ?*RAS_CONNECTION_1,
     param2: ?*RAS_CONNECTION_2,
     param3: RAS_CONNECTION_3,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX = *const fn(
+pub const PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX = *const fn (
     param0: ?*RAS_CONNECTION_EX,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINGETIPADDRESSFORUSER = *const fn(
+pub const PMPRADMINGETIPADDRESSFORUSER = *const fn (
     param0: ?[*:0]u16,
     param1: ?[*:0]u16,
     param2: ?*u32,
     param3: ?*BOOL,
 ) callconv(.winapi) u32;
 
-pub const PMPRADMINGETIPV6ADDRESSFORUSER = *const fn(
+pub const PMPRADMINGETIPV6ADDRESSFORUSER = *const fn (
     param0: ?[*:0]u16,
     param1: ?[*:0]u16,
     param2: ?*IN6_ADDR,
     param3: ?*BOOL,
 ) callconv(.winapi) u32;
 
-pub const PMPRADMINLINKHANGUPNOTIFICATION = *const fn(
+pub const PMPRADMINLINKHANGUPNOTIFICATION = *const fn (
     param0: ?*RAS_PORT_0,
     param1: ?*RAS_PORT_1,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX = *const fn(
+pub const PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX = *const fn (
     param0: ?*AUTH_VALIDATION_EX,
 ) callconv(.winapi) u32;
 
-pub const PMPRADMINRELEASEIPADRESS = *const fn(
+pub const PMPRADMINRELEASEIPADRESS = *const fn (
     param0: ?[*:0]u16,
     param1: ?[*:0]u16,
     param2: ?*u32,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINRELEASEIPV6ADDRESSFORUSER = *const fn(
+pub const PMPRADMINRELEASEIPV6ADDRESSFORUSER = *const fn (
     param0: ?[*:0]u16,
     param1: ?[*:0]u16,
     param2: ?*IN6_ADDR,
 ) callconv(.winapi) void;
 
-pub const PMPRADMINTERMINATEDLL = *const fn(
-) callconv(.winapi) u32;
+pub const PMPRADMINTERMINATEDLL = *const fn () callconv(.winapi) u32;
 
 pub const PPP_ATCP_INFO = extern struct {
     dwError: u32,
@@ -1933,14 +1942,14 @@ pub const RAS_USER_1 = extern struct {
     bfPrivilege2: u8,
 };
 
-pub const RASADFUNCA = *const fn(
+pub const RASADFUNCA = *const fn (
     param0: ?[*:0]u8,
     param1: ?[*:0]u8,
     param2: ?*RASADPARAMS,
     param3: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const RASADFUNCW = *const fn(
+pub const RASADFUNCW = *const fn (
     param0: ?[*:0]u16,
     param1: ?[*:0]u16,
     param2: ?*RASADPARAMS,
@@ -2156,13 +2165,13 @@ pub const RASCTRYINFO = extern struct {
     dwCountryNameOffset: u32,
 };
 
-pub const RasCustomDeleteEntryNotifyFn = *const fn(
+pub const RasCustomDeleteEntryNotifyFn = *const fn (
     lpszPhonebook: ?[*:0]const u16,
     lpszEntry: ?[*:0]const u16,
     dwFlags: u32,
 ) callconv(.winapi) u32;
 
-pub const RasCustomDialDlgFn = *const fn(
+pub const RasCustomDialDlgFn = *const fn (
     hInstDll: ?HINSTANCE,
     dwFlags: u32,
     lpszPhonebook: ?[*:0]u16,
@@ -2172,7 +2181,7 @@ pub const RasCustomDialDlgFn = *const fn(
     pvInfo: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const RasCustomDialFn = *const fn(
+pub const RasCustomDialFn = *const fn (
     hInstDll: ?HINSTANCE,
     lpRasDialExtensions: ?*RASDIALEXTENSIONS,
     lpszPhonebook: ?[*:0]const u16,
@@ -2183,7 +2192,7 @@ pub const RasCustomDialFn = *const fn(
     dwFlags: u32,
 ) callconv(.winapi) u32;
 
-pub const RasCustomEntryDlgFn = *const fn(
+pub const RasCustomEntryDlgFn = *const fn (
     hInstDll: ?HINSTANCE,
     lpszPhonebook: ?[*:0]u16,
     lpszEntry: ?[*:0]u16,
@@ -2191,11 +2200,11 @@ pub const RasCustomEntryDlgFn = *const fn(
     dwFlags: u32,
 ) callconv(.winapi) BOOL;
 
-pub const RasCustomHangUpFn = *const fn(
+pub const RasCustomHangUpFn = *const fn (
     hRasConn: ?HRASCONN,
 ) callconv(.winapi) u32;
 
-pub const RasCustomScriptExecuteFn = *const fn(
+pub const RasCustomScriptExecuteFn = *const fn (
     hPort: ?HANDLE,
     lpszPhonebook: ?[*:0]const u16,
     lpszEntryName: ?[*:0]const u16,
@@ -2254,13 +2263,13 @@ pub const RASDIALEXTENSIONS = extern struct {
     RasDevSpecificInfo: RASDEVSPECIFICINFO align(4),
 };
 
-pub const RASDIALFUNC = *const fn(
+pub const RASDIALFUNC = *const fn (
     param0: u32,
     param1: RASCONNSTATE,
     param2: u32,
 ) callconv(.winapi) void;
 
-pub const RASDIALFUNC1 = *const fn(
+pub const RASDIALFUNC1 = *const fn (
     param0: ?HRASCONN,
     param1: u32,
     param2: RASCONNSTATE,
@@ -2268,7 +2277,7 @@ pub const RASDIALFUNC1 = *const fn(
     param4: u32,
 ) callconv(.winapi) void;
 
-pub const RASDIALFUNC2 = *const fn(
+pub const RASDIALFUNC2 = *const fn (
     param0: usize,
     param1: u32,
     param2: ?HRASCONN,
@@ -2514,7 +2523,7 @@ pub const RASIKEV2_PROJECTION_INFO = extern struct {
     ipv6ServerAddresses: ?*IN6_ADDR align(4),
 };
 
-pub const RASIKEV_PROJECTION_INFO_FLAGS = packed struct(u32) {
+pub const RASIKEV_PROJECTION_INFO_FLAGS = bitpack struct(u32) {
     MOBIKESUPPORTED: u1 = 0,
     BEHIND_NAT: u1 = 0,
     SERVERBEHIND_NAT: u1 = 0,
@@ -2596,14 +2605,14 @@ pub const RASPBDLGA = extern struct {
     reserved2: usize align(4),
 };
 
-pub const RASPBDLGFUNCA = *const fn(
+pub const RASPBDLGFUNCA = *const fn (
     param0: usize,
     param1: u32,
     param2: ?[*:0]u8,
     param3: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const RASPBDLGFUNCW = *const fn(
+pub const RASPBDLGFUNCW = *const fn (
     param0: usize,
     param1: u32,
     param2: ?[*:0]u16,
@@ -2789,8 +2798,7 @@ pub const RASPROJECTION_INFO_TYPE = enum(i32) {
 pub const PROJECTION_INFO_TYPE_PPP = RASPROJECTION_INFO_TYPE.PPP;
 pub const PROJECTION_INFO_TYPE_IKEv2 = RASPROJECTION_INFO_TYPE.IKEv2;
 
-pub const RASSECURITYPROC = *const fn(
-) callconv(.winapi) u32;
+pub const RASSECURITYPROC = *const fn () callconv(.winapi) u32;
 
 pub const RASSUBENTRYA = extern struct {
     dwSize: u32,
@@ -2922,7 +2930,7 @@ pub const RTM_DEST_INFO = extern struct {
     },
 };
 
-pub const RTM_ENTITY_EXPORT_METHOD = *const fn(
+pub const RTM_ENTITY_EXPORT_METHOD = *const fn (
     CallerHandle: isize,
     CalleeHandle: isize,
     Input: ?*RTM_ENTITY_METHOD_INPUT,
@@ -2963,7 +2971,7 @@ pub const RTM_ENTITY_METHOD_OUTPUT = extern struct {
     OutputData: [1]u8,
 };
 
-pub const RTM_EVENT_CALLBACK = *const fn(
+pub const RTM_EVENT_CALLBACK = *const fn (
     RtmRegHandle: isize,
     EventType: RTM_EVENT_TYPE,
     Context1: ?*anyopaque,
@@ -3072,78 +3080,169 @@ pub const VPN_TS_IP_ADDRESS = extern struct {
     },
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (10)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const CRYPT_INTEGER_BLOB = @import("../security/cryptography.zig").CRYPT_INTEGER_BLOB;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HWND = @import("../foundation.zig").HWND;
-const IN6_ADDR = @import("../networking/win_sock.zig").IN6_ADDR;
-const IN_ADDR = @import("../networking/win_sock.zig").IN_ADDR;
-const LUID = @import("../foundation.zig").LUID;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "ORASADFUNC")) { _ = ORASADFUNC; }
-    if (@hasDecl(@This(), "PFNRASFREEBUFFER")) { _ = PFNRASFREEBUFFER; }
-    if (@hasDecl(@This(), "PFNRASGETBUFFER")) { _ = PFNRASGETBUFFER; }
-    if (@hasDecl(@This(), "PFNRASRECEIVEBUFFER")) { _ = PFNRASRECEIVEBUFFER; }
-    if (@hasDecl(@This(), "PFNRASRETRIEVEBUFFER")) { _ = PFNRASRETRIEVEBUFFER; }
-    if (@hasDecl(@This(), "PFNRASSENDBUFFER")) { _ = PFNRASSENDBUFFER; }
-    if (@hasDecl(@This(), "PFNRASSETCOMMSETTINGS")) { _ = PFNRASSETCOMMSETTINGS; }
-    if (@hasDecl(@This(), "PMGM_CREATION_ALERT_CALLBACK")) { _ = PMGM_CREATION_ALERT_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_DISABLE_IGMP_CALLBACK")) { _ = PMGM_DISABLE_IGMP_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_ENABLE_IGMP_CALLBACK")) { _ = PMGM_ENABLE_IGMP_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_JOIN_ALERT_CALLBACK")) { _ = PMGM_JOIN_ALERT_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_LOCAL_JOIN_CALLBACK")) { _ = PMGM_LOCAL_JOIN_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_LOCAL_LEAVE_CALLBACK")) { _ = PMGM_LOCAL_LEAVE_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_PRUNE_ALERT_CALLBACK")) { _ = PMGM_PRUNE_ALERT_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_RPF_CALLBACK")) { _ = PMGM_RPF_CALLBACK; }
-    if (@hasDecl(@This(), "PMGM_WRONG_IF_CALLBACK")) { _ = PMGM_WRONG_IF_CALLBACK; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTION")) { _ = PMPRADMINACCEPTNEWCONNECTION; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTION2")) { _ = PMPRADMINACCEPTNEWCONNECTION2; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTION3")) { _ = PMPRADMINACCEPTNEWCONNECTION3; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTIONEX")) { _ = PMPRADMINACCEPTNEWCONNECTIONEX; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWLINK")) { _ = PMPRADMINACCEPTNEWLINK; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTREAUTHENTICATION")) { _ = PMPRADMINACCEPTREAUTHENTICATION; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTREAUTHENTICATIONEX")) { _ = PMPRADMINACCEPTREAUTHENTICATIONEX; }
-    if (@hasDecl(@This(), "PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX")) { _ = PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX; }
-    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATION")) { _ = PMPRADMINCONNECTIONHANGUPNOTIFICATION; }
-    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATION2")) { _ = PMPRADMINCONNECTIONHANGUPNOTIFICATION2; }
-    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATION3")) { _ = PMPRADMINCONNECTIONHANGUPNOTIFICATION3; }
-    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX")) { _ = PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX; }
-    if (@hasDecl(@This(), "PMPRADMINGETIPADDRESSFORUSER")) { _ = PMPRADMINGETIPADDRESSFORUSER; }
-    if (@hasDecl(@This(), "PMPRADMINGETIPV6ADDRESSFORUSER")) { _ = PMPRADMINGETIPV6ADDRESSFORUSER; }
-    if (@hasDecl(@This(), "PMPRADMINLINKHANGUPNOTIFICATION")) { _ = PMPRADMINLINKHANGUPNOTIFICATION; }
-    if (@hasDecl(@This(), "PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX")) { _ = PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX; }
-    if (@hasDecl(@This(), "PMPRADMINRELEASEIPADRESS")) { _ = PMPRADMINRELEASEIPADRESS; }
-    if (@hasDecl(@This(), "PMPRADMINRELEASEIPV6ADDRESSFORUSER")) { _ = PMPRADMINRELEASEIPV6ADDRESSFORUSER; }
-    if (@hasDecl(@This(), "PMPRADMINTERMINATEDLL")) { _ = PMPRADMINTERMINATEDLL; }
-    if (@hasDecl(@This(), "RASADFUNCA")) { _ = RASADFUNCA; }
-    if (@hasDecl(@This(), "RASADFUNCW")) { _ = RASADFUNCW; }
-    if (@hasDecl(@This(), "RasCustomDeleteEntryNotifyFn")) { _ = RasCustomDeleteEntryNotifyFn; }
-    if (@hasDecl(@This(), "RasCustomDialDlgFn")) { _ = RasCustomDialDlgFn; }
-    if (@hasDecl(@This(), "RasCustomDialFn")) { _ = RasCustomDialFn; }
-    if (@hasDecl(@This(), "RasCustomEntryDlgFn")) { _ = RasCustomEntryDlgFn; }
-    if (@hasDecl(@This(), "RasCustomHangUpFn")) { _ = RasCustomHangUpFn; }
-    if (@hasDecl(@This(), "RasCustomScriptExecuteFn")) { _ = RasCustomScriptExecuteFn; }
-    if (@hasDecl(@This(), "RASDIALFUNC")) { _ = RASDIALFUNC; }
-    if (@hasDecl(@This(), "RASDIALFUNC1")) { _ = RASDIALFUNC1; }
-    if (@hasDecl(@This(), "RASDIALFUNC2")) { _ = RASDIALFUNC2; }
-    if (@hasDecl(@This(), "RASPBDLGFUNCA")) { _ = RASPBDLGFUNCA; }
-    if (@hasDecl(@This(), "RASPBDLGFUNCW")) { _ = RASPBDLGFUNCW; }
-    if (@hasDecl(@This(), "RASSECURITYPROC")) { _ = RASSECURITYPROC; }
-    if (@hasDecl(@This(), "RTM_ENTITY_EXPORT_METHOD")) { _ = RTM_ENTITY_EXPORT_METHOD; }
-    if (@hasDecl(@This(), "RTM_EVENT_CALLBACK")) { _ = RTM_EVENT_CALLBACK; }
+    if (@hasDecl(@This(), "ORASADFUNC")) {
+        _ = ORASADFUNC;
+    }
+    if (@hasDecl(@This(), "PFNRASFREEBUFFER")) {
+        _ = PFNRASFREEBUFFER;
+    }
+    if (@hasDecl(@This(), "PFNRASGETBUFFER")) {
+        _ = PFNRASGETBUFFER;
+    }
+    if (@hasDecl(@This(), "PFNRASRECEIVEBUFFER")) {
+        _ = PFNRASRECEIVEBUFFER;
+    }
+    if (@hasDecl(@This(), "PFNRASRETRIEVEBUFFER")) {
+        _ = PFNRASRETRIEVEBUFFER;
+    }
+    if (@hasDecl(@This(), "PFNRASSENDBUFFER")) {
+        _ = PFNRASSENDBUFFER;
+    }
+    if (@hasDecl(@This(), "PFNRASSETCOMMSETTINGS")) {
+        _ = PFNRASSETCOMMSETTINGS;
+    }
+    if (@hasDecl(@This(), "PMGM_CREATION_ALERT_CALLBACK")) {
+        _ = PMGM_CREATION_ALERT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_DISABLE_IGMP_CALLBACK")) {
+        _ = PMGM_DISABLE_IGMP_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_ENABLE_IGMP_CALLBACK")) {
+        _ = PMGM_ENABLE_IGMP_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_JOIN_ALERT_CALLBACK")) {
+        _ = PMGM_JOIN_ALERT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_LOCAL_JOIN_CALLBACK")) {
+        _ = PMGM_LOCAL_JOIN_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_LOCAL_LEAVE_CALLBACK")) {
+        _ = PMGM_LOCAL_LEAVE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_PRUNE_ALERT_CALLBACK")) {
+        _ = PMGM_PRUNE_ALERT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_RPF_CALLBACK")) {
+        _ = PMGM_RPF_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMGM_WRONG_IF_CALLBACK")) {
+        _ = PMGM_WRONG_IF_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTION")) {
+        _ = PMPRADMINACCEPTNEWCONNECTION;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTION2")) {
+        _ = PMPRADMINACCEPTNEWCONNECTION2;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTION3")) {
+        _ = PMPRADMINACCEPTNEWCONNECTION3;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWCONNECTIONEX")) {
+        _ = PMPRADMINACCEPTNEWCONNECTIONEX;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTNEWLINK")) {
+        _ = PMPRADMINACCEPTNEWLINK;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTREAUTHENTICATION")) {
+        _ = PMPRADMINACCEPTREAUTHENTICATION;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTREAUTHENTICATIONEX")) {
+        _ = PMPRADMINACCEPTREAUTHENTICATIONEX;
+    }
+    if (@hasDecl(@This(), "PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX")) {
+        _ = PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX;
+    }
+    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATION")) {
+        _ = PMPRADMINCONNECTIONHANGUPNOTIFICATION;
+    }
+    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATION2")) {
+        _ = PMPRADMINCONNECTIONHANGUPNOTIFICATION2;
+    }
+    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATION3")) {
+        _ = PMPRADMINCONNECTIONHANGUPNOTIFICATION3;
+    }
+    if (@hasDecl(@This(), "PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX")) {
+        _ = PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX;
+    }
+    if (@hasDecl(@This(), "PMPRADMINGETIPADDRESSFORUSER")) {
+        _ = PMPRADMINGETIPADDRESSFORUSER;
+    }
+    if (@hasDecl(@This(), "PMPRADMINGETIPV6ADDRESSFORUSER")) {
+        _ = PMPRADMINGETIPV6ADDRESSFORUSER;
+    }
+    if (@hasDecl(@This(), "PMPRADMINLINKHANGUPNOTIFICATION")) {
+        _ = PMPRADMINLINKHANGUPNOTIFICATION;
+    }
+    if (@hasDecl(@This(), "PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX")) {
+        _ = PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX;
+    }
+    if (@hasDecl(@This(), "PMPRADMINRELEASEIPADRESS")) {
+        _ = PMPRADMINRELEASEIPADRESS;
+    }
+    if (@hasDecl(@This(), "PMPRADMINRELEASEIPV6ADDRESSFORUSER")) {
+        _ = PMPRADMINRELEASEIPV6ADDRESSFORUSER;
+    }
+    if (@hasDecl(@This(), "PMPRADMINTERMINATEDLL")) {
+        _ = PMPRADMINTERMINATEDLL;
+    }
+    if (@hasDecl(@This(), "RASADFUNCA")) {
+        _ = RASADFUNCA;
+    }
+    if (@hasDecl(@This(), "RASADFUNCW")) {
+        _ = RASADFUNCW;
+    }
+    if (@hasDecl(@This(), "RasCustomDeleteEntryNotifyFn")) {
+        _ = RasCustomDeleteEntryNotifyFn;
+    }
+    if (@hasDecl(@This(), "RasCustomDialDlgFn")) {
+        _ = RasCustomDialDlgFn;
+    }
+    if (@hasDecl(@This(), "RasCustomDialFn")) {
+        _ = RasCustomDialFn;
+    }
+    if (@hasDecl(@This(), "RasCustomEntryDlgFn")) {
+        _ = RasCustomEntryDlgFn;
+    }
+    if (@hasDecl(@This(), "RasCustomHangUpFn")) {
+        _ = RasCustomHangUpFn;
+    }
+    if (@hasDecl(@This(), "RasCustomScriptExecuteFn")) {
+        _ = RasCustomScriptExecuteFn;
+    }
+    if (@hasDecl(@This(), "RASDIALFUNC")) {
+        _ = RASDIALFUNC;
+    }
+    if (@hasDecl(@This(), "RASDIALFUNC1")) {
+        _ = RASDIALFUNC1;
+    }
+    if (@hasDecl(@This(), "RASDIALFUNC2")) {
+        _ = RASDIALFUNC2;
+    }
+    if (@hasDecl(@This(), "RASPBDLGFUNCA")) {
+        _ = RASPBDLGFUNCA;
+    }
+    if (@hasDecl(@This(), "RASPBDLGFUNCW")) {
+        _ = RASPBDLGFUNCW;
+    }
+    if (@hasDecl(@This(), "RASSECURITYPROC")) {
+        _ = RASSECURITYPROC;
+    }
+    if (@hasDecl(@This(), "RTM_ENTITY_EXPORT_METHOD")) {
+        _ = RTM_ENTITY_EXPORT_METHOD;
+    }
+    if (@hasDecl(@This(), "RTM_EVENT_CALLBACK")) {
+        _ = RTM_EVENT_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

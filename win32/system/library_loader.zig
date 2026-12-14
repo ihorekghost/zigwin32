@@ -2,6 +2,8 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (14)
 //--------------------------------------------------------------------------------
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+
 pub const CURRENT_IMPORT_REDIRECTION_VERSION = @as(u32, 1);
 pub const FIND_RESOURCE_DIRECTORY_LANGUAGES = @as(u32, 1024);
 pub const FIND_RESOURCE_DIRECTORY_NAMES = @as(u32, 512);
@@ -20,7 +22,7 @@ pub const SUPPORT_LANG_NUMBER = @as(u32, 32);
 //--------------------------------------------------------------------------------
 // Section: Types (12)
 //--------------------------------------------------------------------------------
-pub const ENUMRESLANGPROCA = *const fn(
+pub const ENUMRESLANGPROCA = *const fn (
     hModule: ?HINSTANCE,
     lpType: ?[*:0]const u8,
     lpName: ?[*:0]const u8,
@@ -28,7 +30,7 @@ pub const ENUMRESLANGPROCA = *const fn(
     lParam: isize,
 ) callconv(.winapi) BOOL;
 
-pub const ENUMRESLANGPROCW = *const fn(
+pub const ENUMRESLANGPROCW = *const fn (
     hModule: ?HINSTANCE,
     lpType: ?[*:0]align(1) const u16,
     lpName: ?[*:0]const u16,
@@ -36,27 +38,27 @@ pub const ENUMRESLANGPROCW = *const fn(
     lParam: isize,
 ) callconv(.winapi) BOOL;
 
-pub const ENUMRESNAMEPROCA = *const fn(
+pub const ENUMRESNAMEPROCA = *const fn (
     hModule: ?HINSTANCE,
     lpType: ?[*:0]const u8,
     lpName: ?[*:0]u8,
     lParam: isize,
 ) callconv(.winapi) BOOL;
 
-pub const ENUMRESNAMEPROCW = *const fn(
+pub const ENUMRESNAMEPROCW = *const fn (
     hModule: ?HINSTANCE,
     lpType: ?[*:0]align(1) const u16,
     lpName: ?[*:0]u16,
     lParam: isize,
 ) callconv(.winapi) BOOL;
 
-pub const ENUMRESTYPEPROCA = *const fn(
+pub const ENUMRESTYPEPROCA = *const fn (
     hModule: ?HINSTANCE,
     lpType: ?[*:0]u8,
     lParam: isize,
 ) callconv(.winapi) BOOL;
 
-pub const ENUMRESTYPEPROCW = *const fn(
+pub const ENUMRESTYPEPROCW = *const fn (
     hModule: ?HINSTANCE,
     lpType: ?[*:0]u16,
     lParam: isize,
@@ -68,7 +70,7 @@ pub const ENUMUILANG = extern struct {
     pEnumUIBuffer: ?*u16,
 };
 
-pub const LOAD_LIBRARY_FLAGS = packed struct(u32) {
+pub const LOAD_LIBRARY_FLAGS = bitpack struct(u32) {
     DONT_RESOLVE_DLL_REFERENCES: u1 = 0,
     LOAD_LIBRARY_AS_DATAFILE: u1 = 0,
     _2: u1 = 0,
@@ -117,13 +119,13 @@ pub const LOAD_LIBRARY_SEARCH_DEFAULT_DIRS = LOAD_LIBRARY_FLAGS{ .LOAD_LIBRARY_S
 pub const LOAD_LIBRARY_SAFE_CURRENT_DIRS = LOAD_LIBRARY_FLAGS{ .LOAD_LIBRARY_SAFE_CURRENT_DIRS = 1 };
 pub const LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER = LOAD_LIBRARY_FLAGS{ .LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER = 1 };
 
-pub const PGET_MODULE_HANDLE_EXA = *const fn(
+pub const PGET_MODULE_HANDLE_EXA = *const fn (
     dwFlags: u32,
     lpModuleName: ?[*:0]const u8,
     phModule: ?*?HINSTANCE,
 ) callconv(.winapi) BOOL;
 
-pub const PGET_MODULE_HANDLE_EXW = *const fn(
+pub const PGET_MODULE_HANDLE_EXW = *const fn (
     dwFlags: u32,
     lpModuleName: ?[*:0]const u16,
     phModule: ?*?HINSTANCE,
@@ -141,27 +143,39 @@ pub const REDIRECTION_FUNCTION_DESCRIPTOR = extern struct {
     RedirectionTarget: ?*anyopaque,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "ENUMRESLANGPROCA")) { _ = ENUMRESLANGPROCA; }
-    if (@hasDecl(@This(), "ENUMRESLANGPROCW")) { _ = ENUMRESLANGPROCW; }
-    if (@hasDecl(@This(), "ENUMRESNAMEPROCA")) { _ = ENUMRESNAMEPROCA; }
-    if (@hasDecl(@This(), "ENUMRESNAMEPROCW")) { _ = ENUMRESNAMEPROCW; }
-    if (@hasDecl(@This(), "ENUMRESTYPEPROCA")) { _ = ENUMRESTYPEPROCA; }
-    if (@hasDecl(@This(), "ENUMRESTYPEPROCW")) { _ = ENUMRESTYPEPROCW; }
-    if (@hasDecl(@This(), "PGET_MODULE_HANDLE_EXA")) { _ = PGET_MODULE_HANDLE_EXA; }
-    if (@hasDecl(@This(), "PGET_MODULE_HANDLE_EXW")) { _ = PGET_MODULE_HANDLE_EXW; }
+    if (@hasDecl(@This(), "ENUMRESLANGPROCA")) {
+        _ = ENUMRESLANGPROCA;
+    }
+    if (@hasDecl(@This(), "ENUMRESLANGPROCW")) {
+        _ = ENUMRESLANGPROCW;
+    }
+    if (@hasDecl(@This(), "ENUMRESNAMEPROCA")) {
+        _ = ENUMRESNAMEPROCA;
+    }
+    if (@hasDecl(@This(), "ENUMRESNAMEPROCW")) {
+        _ = ENUMRESNAMEPROCW;
+    }
+    if (@hasDecl(@This(), "ENUMRESTYPEPROCA")) {
+        _ = ENUMRESTYPEPROCA;
+    }
+    if (@hasDecl(@This(), "ENUMRESTYPEPROCW")) {
+        _ = ENUMRESTYPEPROCW;
+    }
+    if (@hasDecl(@This(), "PGET_MODULE_HANDLE_EXA")) {
+        _ = PGET_MODULE_HANDLE_EXA;
+    }
+    if (@hasDecl(@This(), "PGET_MODULE_HANDLE_EXW")) {
+        _ = PGET_MODULE_HANDLE_EXW;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

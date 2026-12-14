@@ -6,7 +6,15 @@
 //--------------------------------------------------------------------------------
 // Section: Types (8)
 //--------------------------------------------------------------------------------
-pub const ENTERPRISE_DATA_POLICIES = packed struct(u32) {
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const HSTRING = @import("../system/win_rt.zig").HSTRING;
+const IInspectable = @import("../system/win_rt.zig").IInspectable;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
+pub const ENTERPRISE_DATA_POLICIES = bitpack struct(u32) {
     ALLOWED: u1 = 0,
     ENLIGHTENED: u1 = 0,
     EXEMPT: u1 = 0,
@@ -40,7 +48,7 @@ pub const ENTERPRISE_DATA_POLICIES = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const ENTERPRISE_POLICY_NONE = ENTERPRISE_DATA_POLICIES{ };
+pub const ENTERPRISE_POLICY_NONE = ENTERPRISE_DATA_POLICIES{};
 pub const ENTERPRISE_POLICY_ALLOWED = ENTERPRISE_DATA_POLICIES{ .ALLOWED = 1 };
 pub const ENTERPRISE_POLICY_ENLIGHTENED = ENTERPRISE_DATA_POLICIES{ .ENLIGHTENED = 1 };
 pub const ENTERPRISE_POLICY_EXEMPT = ENTERPRISE_DATA_POLICIES{ .EXEMPT = 1 };
@@ -59,7 +67,7 @@ pub const IID_IProtectionPolicyManagerInterop = &IID_IProtectionPolicyManagerInt
 pub const IProtectionPolicyManagerInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        RequestAccessForWindowAsync: *const fn(
+        RequestAccessForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -67,7 +75,7 @@ pub const IProtectionPolicyManagerInterop = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IProtectionPolicyManagerInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
@@ -77,10 +85,10 @@ pub const IProtectionPolicyManagerInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn RequestAccessForWindowAsync(self: *const IProtectionPolicyManagerInterop, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessForWindowAsync(self: *const IProtectionPolicyManagerInterop, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessForWindowAsync(self, appWindow, sourceIdentity, targetIdentity, riid, asyncOperation);
     }
-    pub fn GetForWindow(self: *const IProtectionPolicyManagerInterop, appWindow: ?HWND, riid: ?*const Guid, result: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IProtectionPolicyManagerInterop, appWindow: ?HWND, riid: ?*const Guid, result: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, appWindow, riid, result);
     }
 };
@@ -90,7 +98,7 @@ pub const IID_IProtectionPolicyManagerInterop2 = &IID_IProtectionPolicyManagerIn
 pub const IProtectionPolicyManagerInterop2 = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        RequestAccessForAppWithWindowAsync: *const fn(
+        RequestAccessForAppWithWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop2,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -98,7 +106,7 @@ pub const IProtectionPolicyManagerInterop2 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessWithAuditingInfoForWindowAsync: *const fn(
+        RequestAccessWithAuditingInfoForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop2,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -107,7 +115,7 @@ pub const IProtectionPolicyManagerInterop2 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessWithMessageForWindowAsync: *const fn(
+        RequestAccessWithMessageForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop2,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -117,7 +125,7 @@ pub const IProtectionPolicyManagerInterop2 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessForAppWithAuditingInfoForWindowAsync: *const fn(
+        RequestAccessForAppWithAuditingInfoForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop2,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -126,7 +134,7 @@ pub const IProtectionPolicyManagerInterop2 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessForAppWithMessageForWindowAsync: *const fn(
+        RequestAccessForAppWithMessageForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop2,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -140,19 +148,19 @@ pub const IProtectionPolicyManagerInterop2 = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn RequestAccessForAppWithWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessForAppWithWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessForAppWithWindowAsync(self, appWindow, sourceIdentity, appPackageFamilyName, riid, asyncOperation);
     }
-    pub fn RequestAccessWithAuditingInfoForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessWithAuditingInfoForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessWithAuditingInfoForWindowAsync(self, appWindow, sourceIdentity, targetIdentity, auditInfoUnk, riid, asyncOperation);
     }
-    pub fn RequestAccessWithMessageForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessWithMessageForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessWithMessageForWindowAsync(self, appWindow, sourceIdentity, targetIdentity, auditInfoUnk, messageFromApp, riid, asyncOperation);
     }
-    pub fn RequestAccessForAppWithAuditingInfoForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessForAppWithAuditingInfoForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessForAppWithAuditingInfoForWindowAsync(self, appWindow, sourceIdentity, appPackageFamilyName, auditInfoUnk, riid, asyncOperation);
     }
-    pub fn RequestAccessForAppWithMessageForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessForAppWithMessageForWindowAsync(self: *const IProtectionPolicyManagerInterop2, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessForAppWithMessageForWindowAsync(self, appWindow, sourceIdentity, appPackageFamilyName, auditInfoUnk, messageFromApp, riid, asyncOperation);
     }
 };
@@ -162,7 +170,7 @@ pub const IID_IProtectionPolicyManagerInterop3 = &IID_IProtectionPolicyManagerIn
 pub const IProtectionPolicyManagerInterop3 = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        RequestAccessWithBehaviorForWindowAsync: *const fn(
+        RequestAccessWithBehaviorForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop3,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -173,7 +181,7 @@ pub const IProtectionPolicyManagerInterop3 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessForAppWithBehaviorForWindowAsync: *const fn(
+        RequestAccessForAppWithBehaviorForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop3,
             appWindow: ?HWND,
             sourceIdentity: ?HSTRING,
@@ -184,7 +192,7 @@ pub const IProtectionPolicyManagerInterop3 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessToFilesForAppForWindowAsync: *const fn(
+        RequestAccessToFilesForAppForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop3,
             appWindow: ?HWND,
             sourceItemListUnk: ?*IUnknown,
@@ -193,7 +201,7 @@ pub const IProtectionPolicyManagerInterop3 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync: *const fn(
+        RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop3,
             appWindow: ?HWND,
             sourceItemListUnk: ?*IUnknown,
@@ -204,7 +212,7 @@ pub const IProtectionPolicyManagerInterop3 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessToFilesForProcessForWindowAsync: *const fn(
+        RequestAccessToFilesForProcessForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop3,
             appWindow: ?HWND,
             sourceItemListUnk: ?*IUnknown,
@@ -213,7 +221,7 @@ pub const IProtectionPolicyManagerInterop3 = extern union {
             riid: ?*const Guid,
             asyncOperation: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync: *const fn(
+        RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync: *const fn (
             self: *const IProtectionPolicyManagerInterop3,
             appWindow: ?HWND,
             sourceItemListUnk: ?*IUnknown,
@@ -228,22 +236,22 @@ pub const IProtectionPolicyManagerInterop3 = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn RequestAccessWithBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessWithBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceIdentity: ?HSTRING, targetIdentity: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessWithBehaviorForWindowAsync(self, appWindow, sourceIdentity, targetIdentity, auditInfoUnk, messageFromApp, behavior, riid, asyncOperation);
     }
-    pub fn RequestAccessForAppWithBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessForAppWithBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceIdentity: ?HSTRING, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessForAppWithBehaviorForWindowAsync(self, appWindow, sourceIdentity, appPackageFamilyName, auditInfoUnk, messageFromApp, behavior, riid, asyncOperation);
     }
-    pub fn RequestAccessToFilesForAppForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessToFilesForAppForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessToFilesForAppForWindowAsync(self, appWindow, sourceItemListUnk, appPackageFamilyName, auditInfoUnk, riid, asyncOperation);
     }
-    pub fn RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, appPackageFamilyName: ?HSTRING, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync(self, appWindow, sourceItemListUnk, appPackageFamilyName, auditInfoUnk, messageFromApp, behavior, riid, asyncOperation);
     }
-    pub fn RequestAccessToFilesForProcessForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, processId: u32, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessToFilesForProcessForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, processId: u32, auditInfoUnk: ?*IUnknown, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessToFilesForProcessForWindowAsync(self, appWindow, sourceItemListUnk, processId, auditInfoUnk, riid, asyncOperation);
     }
-    pub fn RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, processId: u32, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync(self: *const IProtectionPolicyManagerInterop3, appWindow: ?HWND, sourceItemListUnk: ?*IUnknown, processId: u32, auditInfoUnk: ?*IUnknown, messageFromApp: ?HSTRING, behavior: u32, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync(self, appWindow, sourceItemListUnk, processId, auditInfoUnk, messageFromApp, behavior, riid, asyncOperation);
     }
 };
@@ -262,22 +270,12 @@ pub const SRPHOSTING_VERSION = enum(i32) {
 };
 pub const SRPHOSTING_VERSION1 = SRPHOSTING_VERSION.@"1";
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (7)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HSTRING = @import("../system/win_rt.zig").HSTRING;
-const HWND = @import("../foundation.zig").HWND;
-const IInspectable = @import("../system/win_rt.zig").IInspectable;
-const IUnknown = @import("../system/com.zig").IUnknown;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

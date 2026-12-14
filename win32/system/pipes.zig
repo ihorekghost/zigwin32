@@ -10,7 +10,7 @@ pub const PIPE_UNLIMITED_INSTANCES = @as(u32, 255);
 //--------------------------------------------------------------------------------
 // Section: Types (1)
 //--------------------------------------------------------------------------------
-pub const NAMED_PIPE_MODE = packed struct(u32) {
+pub const NAMED_PIPE_MODE = bitpack struct(u32) {
     NOWAIT: u1 = 0,
     READMODE_MESSAGE: u1 = 0,
     TYPE_MESSAGE: u1 = 0,
@@ -45,26 +45,23 @@ pub const NAMED_PIPE_MODE = packed struct(u32) {
     _31: u1 = 0,
     // SERVER_END (bit index 0) conflicts with NOWAIT
 };
-pub const PIPE_WAIT = NAMED_PIPE_MODE{ };
+pub const PIPE_WAIT = NAMED_PIPE_MODE{};
 pub const PIPE_NOWAIT = NAMED_PIPE_MODE{ .NOWAIT = 1 };
-pub const PIPE_READMODE_BYTE = NAMED_PIPE_MODE{ };
+pub const PIPE_READMODE_BYTE = NAMED_PIPE_MODE{};
 pub const PIPE_READMODE_MESSAGE = NAMED_PIPE_MODE{ .READMODE_MESSAGE = 1 };
-pub const PIPE_CLIENT_END = NAMED_PIPE_MODE{ };
+pub const PIPE_CLIENT_END = NAMED_PIPE_MODE{};
 pub const PIPE_SERVER_END = NAMED_PIPE_MODE{ .NOWAIT = 1 };
-pub const PIPE_TYPE_BYTE = NAMED_PIPE_MODE{ };
+pub const PIPE_TYPE_BYTE = NAMED_PIPE_MODE{};
 pub const PIPE_TYPE_MESSAGE = NAMED_PIPE_MODE{ .TYPE_MESSAGE = 1 };
-pub const PIPE_ACCEPT_REMOTE_CLIENTS = NAMED_PIPE_MODE{ };
+pub const PIPE_ACCEPT_REMOTE_CLIENTS = NAMED_PIPE_MODE{};
 pub const PIPE_REJECT_REMOTE_CLIENTS = NAMED_PIPE_MODE{ .REJECT_REMOTE_CLIENTS = 1 };
-
 
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

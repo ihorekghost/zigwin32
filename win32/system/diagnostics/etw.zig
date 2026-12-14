@@ -2,6 +2,13 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (482)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../../foundation.zig").HANDLE;
+const LARGE_INTEGER = @import("../../foundation.zig").LARGE_INTEGER;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const TIME_ZONE_INFORMATION = @import("../../system/time.zig").TIME_ZONE_INFORMATION;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const ALPCGuid = Guid.initString("45d8cccd-539f-4b72-a8b7-5c683142609a");
 pub const CLSID_TraceRelogger = Guid.initString("7b40792d-05ff-44c4-9058-f440c71f17d4");
 pub const DefaultTraceSecurityGuid = Guid.initString("0811c1af-7a07-4a06-82ed-869455cdf713");
@@ -1082,7 +1089,7 @@ pub const EVENT_TRACE_CONTROL_QUERY = EVENT_TRACE_CONTROL.QUERY;
 pub const EVENT_TRACE_CONTROL_STOP = EVENT_TRACE_CONTROL.STOP;
 pub const EVENT_TRACE_CONTROL_UPDATE = EVENT_TRACE_CONTROL.UPDATE;
 
-pub const EVENT_TRACE_FLAG = packed struct(u32) {
+pub const EVENT_TRACE_FLAG = bitpack struct(u32) {
     PROCESS: u1 = 0,
     THREAD: u1 = 0,
     IMAGE_LOAD: u1 = 0,
@@ -1308,93 +1315,93 @@ pub const IID_ITraceEvent = &IID_ITraceEvent_Value;
 pub const ITraceEvent = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const ITraceEvent,
             NewEvent: ?*?*ITraceEvent,
         ) callconv(.winapi) HRESULT,
-        GetUserContext: *const fn(
+        GetUserContext: *const fn (
             self: *const ITraceEvent,
             UserContext: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetEventRecord: *const fn(
+        GetEventRecord: *const fn (
             self: *const ITraceEvent,
             EventRecord: ?*?*EVENT_RECORD,
         ) callconv(.winapi) HRESULT,
-        SetPayload: *const fn(
+        SetPayload: *const fn (
             self: *const ITraceEvent,
             Payload: [*:0]u8,
             PayloadSize: u32,
         ) callconv(.winapi) HRESULT,
-        SetEventDescriptor: *const fn(
+        SetEventDescriptor: *const fn (
             self: *const ITraceEvent,
             EventDescriptor: ?*const EVENT_DESCRIPTOR,
         ) callconv(.winapi) HRESULT,
-        SetProcessId: *const fn(
+        SetProcessId: *const fn (
             self: *const ITraceEvent,
             ProcessId: u32,
         ) callconv(.winapi) HRESULT,
-        SetProcessorIndex: *const fn(
+        SetProcessorIndex: *const fn (
             self: *const ITraceEvent,
             ProcessorIndex: u32,
         ) callconv(.winapi) HRESULT,
-        SetThreadId: *const fn(
+        SetThreadId: *const fn (
             self: *const ITraceEvent,
             ThreadId: u32,
         ) callconv(.winapi) HRESULT,
-        SetThreadTimes: *const fn(
+        SetThreadTimes: *const fn (
             self: *const ITraceEvent,
             KernelTime: u32,
             UserTime: u32,
         ) callconv(.winapi) HRESULT,
-        SetActivityId: *const fn(
+        SetActivityId: *const fn (
             self: *const ITraceEvent,
             ActivityId: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        SetTimeStamp: *const fn(
+        SetTimeStamp: *const fn (
             self: *const ITraceEvent,
             TimeStamp: ?*LARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
-        SetProviderId: *const fn(
+        SetProviderId: *const fn (
             self: *const ITraceEvent,
             ProviderId: ?*const Guid,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Clone(self: *const ITraceEvent, NewEvent: ?*?*ITraceEvent) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const ITraceEvent, NewEvent: ?*?*ITraceEvent) HRESULT {
         return self.vtable.Clone(self, NewEvent);
     }
-    pub fn GetUserContext(self: *const ITraceEvent, UserContext: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserContext(self: *const ITraceEvent, UserContext: ?*?*anyopaque) HRESULT {
         return self.vtable.GetUserContext(self, UserContext);
     }
-    pub fn GetEventRecord(self: *const ITraceEvent, EventRecord: ?*?*EVENT_RECORD) callconv(.@"inline") HRESULT {
+    pub inline fn GetEventRecord(self: *const ITraceEvent, EventRecord: ?*?*EVENT_RECORD) HRESULT {
         return self.vtable.GetEventRecord(self, EventRecord);
     }
-    pub fn SetPayload(self: *const ITraceEvent, Payload: [*:0]u8, PayloadSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetPayload(self: *const ITraceEvent, Payload: [*:0]u8, PayloadSize: u32) HRESULT {
         return self.vtable.SetPayload(self, Payload, PayloadSize);
     }
-    pub fn SetEventDescriptor(self: *const ITraceEvent, EventDescriptor: ?*const EVENT_DESCRIPTOR) callconv(.@"inline") HRESULT {
+    pub inline fn SetEventDescriptor(self: *const ITraceEvent, EventDescriptor: ?*const EVENT_DESCRIPTOR) HRESULT {
         return self.vtable.SetEventDescriptor(self, EventDescriptor);
     }
-    pub fn SetProcessId(self: *const ITraceEvent, ProcessId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetProcessId(self: *const ITraceEvent, ProcessId: u32) HRESULT {
         return self.vtable.SetProcessId(self, ProcessId);
     }
-    pub fn SetProcessorIndex(self: *const ITraceEvent, ProcessorIndex: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetProcessorIndex(self: *const ITraceEvent, ProcessorIndex: u32) HRESULT {
         return self.vtable.SetProcessorIndex(self, ProcessorIndex);
     }
-    pub fn SetThreadId(self: *const ITraceEvent, ThreadId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetThreadId(self: *const ITraceEvent, ThreadId: u32) HRESULT {
         return self.vtable.SetThreadId(self, ThreadId);
     }
-    pub fn SetThreadTimes(self: *const ITraceEvent, KernelTime: u32, UserTime: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetThreadTimes(self: *const ITraceEvent, KernelTime: u32, UserTime: u32) HRESULT {
         return self.vtable.SetThreadTimes(self, KernelTime, UserTime);
     }
-    pub fn SetActivityId(self: *const ITraceEvent, ActivityId: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetActivityId(self: *const ITraceEvent, ActivityId: ?*const Guid) HRESULT {
         return self.vtable.SetActivityId(self, ActivityId);
     }
-    pub fn SetTimeStamp(self: *const ITraceEvent, TimeStamp: ?*LARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn SetTimeStamp(self: *const ITraceEvent, TimeStamp: ?*LARGE_INTEGER) HRESULT {
         return self.vtable.SetTimeStamp(self, TimeStamp);
     }
-    pub fn SetProviderId(self: *const ITraceEvent, ProviderId: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetProviderId(self: *const ITraceEvent, ProviderId: ?*const Guid) HRESULT {
         return self.vtable.SetProviderId(self, ProviderId);
     }
 };
@@ -1405,16 +1412,16 @@ pub const IID_ITraceEventCallback = &IID_ITraceEventCallback_Value;
 pub const ITraceEventCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnBeginProcessTrace: *const fn(
+        OnBeginProcessTrace: *const fn (
             self: *const ITraceEventCallback,
             HeaderEvent: ?*ITraceEvent,
             Relogger: ?*ITraceRelogger,
         ) callconv(.winapi) HRESULT,
-        OnFinalizeProcessTrace: *const fn(
+        OnFinalizeProcessTrace: *const fn (
             self: *const ITraceEventCallback,
             Relogger: ?*ITraceRelogger,
         ) callconv(.winapi) HRESULT,
-        OnEvent: *const fn(
+        OnEvent: *const fn (
             self: *const ITraceEventCallback,
             Event: ?*ITraceEvent,
             Relogger: ?*ITraceRelogger,
@@ -1422,13 +1429,13 @@ pub const ITraceEventCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnBeginProcessTrace(self: *const ITraceEventCallback, HeaderEvent: ?*ITraceEvent, Relogger: ?*ITraceRelogger) callconv(.@"inline") HRESULT {
+    pub inline fn OnBeginProcessTrace(self: *const ITraceEventCallback, HeaderEvent: ?*ITraceEvent, Relogger: ?*ITraceRelogger) HRESULT {
         return self.vtable.OnBeginProcessTrace(self, HeaderEvent, Relogger);
     }
-    pub fn OnFinalizeProcessTrace(self: *const ITraceEventCallback, Relogger: ?*ITraceRelogger) callconv(.@"inline") HRESULT {
+    pub inline fn OnFinalizeProcessTrace(self: *const ITraceEventCallback, Relogger: ?*ITraceRelogger) HRESULT {
         return self.vtable.OnFinalizeProcessTrace(self, Relogger);
     }
-    pub fn OnEvent(self: *const ITraceEventCallback, Event: ?*ITraceEvent, Relogger: ?*ITraceRelogger) callconv(.@"inline") HRESULT {
+    pub inline fn OnEvent(self: *const ITraceEventCallback, Event: ?*ITraceEvent, Relogger: ?*ITraceRelogger) HRESULT {
         return self.vtable.OnEvent(self, Event, Relogger);
     }
 };
@@ -1439,74 +1446,74 @@ pub const IID_ITraceRelogger = &IID_ITraceRelogger_Value;
 pub const ITraceRelogger = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddLogfileTraceStream: *const fn(
+        AddLogfileTraceStream: *const fn (
             self: *const ITraceRelogger,
             LogfileName: ?BSTR,
             UserContext: ?*anyopaque,
             TraceHandle: ?*RELOGSTREAM_HANDLE,
         ) callconv(.winapi) HRESULT,
-        AddRealtimeTraceStream: *const fn(
+        AddRealtimeTraceStream: *const fn (
             self: *const ITraceRelogger,
             LoggerName: ?BSTR,
             UserContext: ?*anyopaque,
             TraceHandle: ?*RELOGSTREAM_HANDLE,
         ) callconv(.winapi) HRESULT,
-        RegisterCallback: *const fn(
+        RegisterCallback: *const fn (
             self: *const ITraceRelogger,
             Callback: ?*ITraceEventCallback,
         ) callconv(.winapi) HRESULT,
-        Inject: *const fn(
+        Inject: *const fn (
             self: *const ITraceRelogger,
             Event: ?*ITraceEvent,
         ) callconv(.winapi) HRESULT,
-        CreateEventInstance: *const fn(
+        CreateEventInstance: *const fn (
             self: *const ITraceRelogger,
             TraceHandle: RELOGSTREAM_HANDLE,
             Flags: u32,
             Event: ?*?*ITraceEvent,
         ) callconv(.winapi) HRESULT,
-        ProcessTrace: *const fn(
+        ProcessTrace: *const fn (
             self: *const ITraceRelogger,
         ) callconv(.winapi) HRESULT,
-        SetOutputFilename: *const fn(
+        SetOutputFilename: *const fn (
             self: *const ITraceRelogger,
             LogfileName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetCompressionMode: *const fn(
+        SetCompressionMode: *const fn (
             self: *const ITraceRelogger,
             CompressionMode: BOOLEAN,
         ) callconv(.winapi) HRESULT,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const ITraceRelogger,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddLogfileTraceStream(self: *const ITraceRelogger, LogfileName: ?BSTR, UserContext: ?*anyopaque, TraceHandle: ?*RELOGSTREAM_HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn AddLogfileTraceStream(self: *const ITraceRelogger, LogfileName: ?BSTR, UserContext: ?*anyopaque, TraceHandle: ?*RELOGSTREAM_HANDLE) HRESULT {
         return self.vtable.AddLogfileTraceStream(self, LogfileName, UserContext, TraceHandle);
     }
-    pub fn AddRealtimeTraceStream(self: *const ITraceRelogger, LoggerName: ?BSTR, UserContext: ?*anyopaque, TraceHandle: ?*RELOGSTREAM_HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn AddRealtimeTraceStream(self: *const ITraceRelogger, LoggerName: ?BSTR, UserContext: ?*anyopaque, TraceHandle: ?*RELOGSTREAM_HANDLE) HRESULT {
         return self.vtable.AddRealtimeTraceStream(self, LoggerName, UserContext, TraceHandle);
     }
-    pub fn RegisterCallback(self: *const ITraceRelogger, Callback: ?*ITraceEventCallback) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterCallback(self: *const ITraceRelogger, Callback: ?*ITraceEventCallback) HRESULT {
         return self.vtable.RegisterCallback(self, Callback);
     }
-    pub fn Inject(self: *const ITraceRelogger, Event: ?*ITraceEvent) callconv(.@"inline") HRESULT {
+    pub inline fn Inject(self: *const ITraceRelogger, Event: ?*ITraceEvent) HRESULT {
         return self.vtable.Inject(self, Event);
     }
-    pub fn CreateEventInstance(self: *const ITraceRelogger, TraceHandle: RELOGSTREAM_HANDLE, Flags: u32, Event: ?*?*ITraceEvent) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEventInstance(self: *const ITraceRelogger, TraceHandle: RELOGSTREAM_HANDLE, Flags: u32, Event: ?*?*ITraceEvent) HRESULT {
         return self.vtable.CreateEventInstance(self, TraceHandle, Flags, Event);
     }
-    pub fn ProcessTrace(self: *const ITraceRelogger) callconv(.@"inline") HRESULT {
+    pub inline fn ProcessTrace(self: *const ITraceRelogger) HRESULT {
         return self.vtable.ProcessTrace(self);
     }
-    pub fn SetOutputFilename(self: *const ITraceRelogger, LogfileName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetOutputFilename(self: *const ITraceRelogger, LogfileName: ?BSTR) HRESULT {
         return self.vtable.SetOutputFilename(self, LogfileName);
     }
-    pub fn SetCompressionMode(self: *const ITraceRelogger, CompressionMode: BOOLEAN) callconv(.@"inline") HRESULT {
+    pub inline fn SetCompressionMode(self: *const ITraceRelogger, CompressionMode: BOOLEAN) HRESULT {
         return self.vtable.SetCompressionMode(self, CompressionMode);
     }
-    pub fn Cancel(self: *const ITraceRelogger) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const ITraceRelogger) HRESULT {
         return self.vtable.Cancel(self);
     }
 };
@@ -1583,7 +1590,7 @@ pub const PAYLOADFIELD_IS = PAYLOAD_OPERATOR.IS;
 pub const PAYLOADFIELD_ISNOT = PAYLOAD_OPERATOR.ISNOT;
 pub const PAYLOADFIELD_INVALID = PAYLOAD_OPERATOR.INVALID;
 
-pub const PENABLECALLBACK = *const fn(
+pub const PENABLECALLBACK = *const fn (
     SourceId: ?*const Guid,
     IsEnabled: ENABLECALLBACK_ENABLED_STATE,
     Level: u8,
@@ -1593,19 +1600,19 @@ pub const PENABLECALLBACK = *const fn(
     CallbackContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const PEVENT_CALLBACK = *const fn(
+pub const PEVENT_CALLBACK = *const fn (
     pEvent: ?*EVENT_TRACE,
 ) callconv(.winapi) void;
 
-pub const PEVENT_RECORD_CALLBACK = *const fn(
+pub const PEVENT_RECORD_CALLBACK = *const fn (
     EventRecord: ?*EVENT_RECORD,
 ) callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PEVENT_TRACE_BUFFER_CALLBACKA = *const fn() callconv(.winapi) void;
+pub const PEVENT_TRACE_BUFFER_CALLBACKA = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PEVENT_TRACE_BUFFER_CALLBACKW = *const fn() callconv(.winapi) void;
+pub const PEVENT_TRACE_BUFFER_CALLBACKW = *const fn () callconv(.winapi) void;
 
 // TODO: this type has a FreeFunc 'CloseTrace', what can Zig do with this information?
 pub const PROCESSTRACE_HANDLE = u64;
@@ -1889,7 +1896,7 @@ pub const TRACE_LOGFILE_HEADER64 = extern struct {
     BuffersLost: u32,
 };
 
-pub const TRACE_MESSAGE_FLAGS = packed struct(u32) {
+pub const TRACE_MESSAGE_FLAGS = bitpack struct(u32) {
     SEQUENCE: u1 = 0,
     GUID: u1 = 0,
     COMPONENTID: u1 = 0,
@@ -2023,7 +2030,7 @@ pub const TRACE_VERSION_INFO = extern struct {
     Reserved: u32,
 };
 
-pub const WMIDPREQUEST = *const fn(
+pub const WMIDPREQUEST = *const fn (
     RequestCode: WMIDPREQUESTCODE,
     RequestContext: ?*anyopaque,
     BufferSize: ?*u32,
@@ -2155,29 +2162,29 @@ pub const WNODE_TOO_SMALL = extern struct {
     SizeNeeded: u32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (8)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOLEAN = u8;
 const BSTR = *u16;
-const HANDLE = @import("../../foundation.zig").HANDLE;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../../foundation.zig").LARGE_INTEGER;
-const TIME_ZONE_INFORMATION = @import("../../system/time.zig").TIME_ZONE_INFORMATION;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PENABLECALLBACK")) { _ = PENABLECALLBACK; }
-    if (@hasDecl(@This(), "PEVENT_CALLBACK")) { _ = PEVENT_CALLBACK; }
-    if (@hasDecl(@This(), "PEVENT_RECORD_CALLBACK")) { _ = PEVENT_RECORD_CALLBACK; }
-    if (@hasDecl(@This(), "WMIDPREQUEST")) { _ = WMIDPREQUEST; }
+    if (@hasDecl(@This(), "PENABLECALLBACK")) {
+        _ = PENABLECALLBACK;
+    }
+    if (@hasDecl(@This(), "PEVENT_CALLBACK")) {
+        _ = PEVENT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PEVENT_RECORD_CALLBACK")) {
+        _ = PEVENT_RECORD_CALLBACK;
+    }
+    if (@hasDecl(@This(), "WMIDPREQUEST")) {
+        _ = WMIDPREQUEST;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

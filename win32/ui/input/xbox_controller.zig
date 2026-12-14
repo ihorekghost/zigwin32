@@ -55,7 +55,7 @@ pub const XINPUT_CAPABILITIES = extern struct {
     Vibration: XINPUT_VIBRATION,
 };
 
-pub const XINPUT_CAPABILITIES_FLAGS = packed struct(u16) {
+pub const XINPUT_CAPABILITIES_FLAGS = bitpack struct(u16) {
     FFB_SUPPORTED: u1 = 0,
     WIRELESS: u1 = 0,
     VOICE_SUPPORTED: u1 = 0,
@@ -109,7 +109,7 @@ pub const XINPUT_DEVTYPE = enum(u8) {
 };
 pub const XINPUT_DEVTYPE_GAMEPAD = XINPUT_DEVTYPE.D;
 
-pub const XINPUT_FLAG = packed struct(u32) {
+pub const XINPUT_FLAG = bitpack struct(u32) {
     GAMEPAD: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -143,7 +143,7 @@ pub const XINPUT_FLAG = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const XINPUT_FLAG_ALL = XINPUT_FLAG{ };
+pub const XINPUT_FLAG_ALL = XINPUT_FLAG{};
 pub const XINPUT_FLAG_GAMEPAD = XINPUT_FLAG{ .GAMEPAD = 1 };
 
 pub const XINPUT_GAMEPAD = extern struct {
@@ -156,7 +156,7 @@ pub const XINPUT_GAMEPAD = extern struct {
     sThumbRY: i16,
 };
 
-pub const XINPUT_GAMEPAD_BUTTON_FLAGS = packed struct(u16) {
+pub const XINPUT_GAMEPAD_BUTTON_FLAGS = bitpack struct(u16) {
     DPAD_UP: u1 = 0,
     DPAD_DOWN: u1 = 0,
     DPAD_LEFT: u1 = 0,
@@ -222,7 +222,7 @@ pub const XINPUT_KEYSTROKE = extern struct {
     HidCode: u8,
 };
 
-pub const XINPUT_KEYSTROKE_FLAGS = packed struct(u16) {
+pub const XINPUT_KEYSTROKE_FLAGS = bitpack struct(u16) {
     KEYDOWN: u1 = 0,
     KEYUP: u1 = 0,
     REPEAT: u1 = 0,
@@ -321,15 +321,12 @@ pub const VK_PAD_RTHUMB_UPRIGHT = XINPUT_VIRTUAL_KEY.RTHUMB_UPRIGHT;
 pub const VK_PAD_RTHUMB_DOWNRIGHT = XINPUT_VIRTUAL_KEY.RTHUMB_DOWNRIGHT;
 pub const VK_PAD_RTHUMB_DOWNLEFT = XINPUT_VIRTUAL_KEY.RTHUMB_DOWNLEFT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

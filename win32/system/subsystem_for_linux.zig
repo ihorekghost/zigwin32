@@ -6,7 +6,7 @@
 //--------------------------------------------------------------------------------
 // Section: Types (1)
 //--------------------------------------------------------------------------------
-pub const WSL_DISTRIBUTION_FLAGS = packed struct(u32) {
+pub const WSL_DISTRIBUTION_FLAGS = bitpack struct(u32) {
     ENABLE_INTEROP: u1 = 0,
     APPEND_NT_PATH: u1 = 0,
     ENABLE_DRIVE_MOUNTING: u1 = 0,
@@ -40,20 +40,17 @@ pub const WSL_DISTRIBUTION_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const WSL_DISTRIBUTION_FLAGS_NONE = WSL_DISTRIBUTION_FLAGS{ };
+pub const WSL_DISTRIBUTION_FLAGS_NONE = WSL_DISTRIBUTION_FLAGS{};
 pub const WSL_DISTRIBUTION_FLAGS_ENABLE_INTEROP = WSL_DISTRIBUTION_FLAGS{ .ENABLE_INTEROP = 1 };
 pub const WSL_DISTRIBUTION_FLAGS_APPEND_NT_PATH = WSL_DISTRIBUTION_FLAGS{ .APPEND_NT_PATH = 1 };
 pub const WSL_DISTRIBUTION_FLAGS_ENABLE_DRIVE_MOUNTING = WSL_DISTRIBUTION_FLAGS{ .ENABLE_DRIVE_MOUNTING = 1 };
-
 
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

@@ -2,6 +2,25 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (28)
 //--------------------------------------------------------------------------------
+const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
+const HWND = @import("../../foundation.zig").HWND;
+const PSID = @import("../../foundation.zig").PSID;
+const ACE_FLAGS = @import("../../security.zig").ACE_FLAGS;
+const ACL = @import("../../security.zig").ACL;
+const OBJECT_SECURITY_INFORMATION = @import("../../security.zig").OBJECT_SECURITY_INFORMATION;
+const OBJECT_TYPE_LIST = @import("../../security.zig").OBJECT_TYPE_LIST;
+const PSECURITY_DESCRIPTOR = @import("../../security.zig").PSECURITY_DESCRIPTOR;
+const TOKEN_GROUPS = @import("../../security.zig").TOKEN_GROUPS;
+const AUTHZ_SECURITY_ATTRIBUTE_OPERATION = @import("../../security/authorization.zig").AUTHZ_SECURITY_ATTRIBUTE_OPERATION;
+const AUTHZ_SECURITY_ATTRIBUTES_INFORMATION = @import("../../security/authorization.zig").AUTHZ_SECURITY_ATTRIBUTES_INFORMATION;
+const AUTHZ_SID_OPERATION = @import("../../security/authorization.zig").AUTHZ_SID_OPERATION;
+const INHERITED_FROMA = @import("../../security/authorization.zig").INHERITED_FROMA;
+const IDataObject = @import("../../system/com.zig").IDataObject;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const PSPCB_MESSAGE = @import("../../ui/controls.zig").PSPCB_MESSAGE;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const CFSTR_ACLUI_SID_INFO_LIST = "CFSTR_ACLUI_SID_INFO_LIST";
 pub const DOBJ_COND_NTACLS = @as(i32, 8);
 pub const DOBJ_RES_CONT = @as(i32, 1);
@@ -47,7 +66,7 @@ pub const IID_IEffectivePermission = &IID_IEffectivePermission_Value;
 pub const IEffectivePermission = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetEffectivePermission: *const fn(
+        GetEffectivePermission: *const fn (
             self: *const IEffectivePermission,
             pguidObjectType: ?*const Guid,
             pUserSid: ?PSID,
@@ -61,7 +80,7 @@ pub const IEffectivePermission = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetEffectivePermission(self: *const IEffectivePermission, pguidObjectType: ?*const Guid, pUserSid: ?PSID, pszServerName: ?[*:0]const u16, pSD: ?PSECURITY_DESCRIPTOR, ppObjectTypeList: ?*?*OBJECT_TYPE_LIST, pcObjectTypeListLength: ?*u32, ppGrantedAccessList: ?*?*u32, pcGrantedAccessListLength: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetEffectivePermission(self: *const IEffectivePermission, pguidObjectType: ?*const Guid, pUserSid: ?PSID, pszServerName: ?[*:0]const u16, pSD: ?PSECURITY_DESCRIPTOR, ppObjectTypeList: ?*?*OBJECT_TYPE_LIST, pcObjectTypeListLength: ?*u32, ppGrantedAccessList: ?*?*u32, pcGrantedAccessListLength: ?*u32) HRESULT {
         return self.vtable.GetEffectivePermission(self, pguidObjectType, pUserSid, pszServerName, pSD, ppObjectTypeList, pcObjectTypeListLength, ppGrantedAccessList, pcGrantedAccessListLength);
     }
 };
@@ -72,7 +91,7 @@ pub const IID_IEffectivePermission2 = &IID_IEffectivePermission2_Value;
 pub const IEffectivePermission2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ComputeEffectivePermissionWithSecondarySecurity: *const fn(
+        ComputeEffectivePermissionWithSecondarySecurity: *const fn (
             self: *const IEffectivePermission2,
             pSid: ?PSID,
             pDeviceSid: ?PSID,
@@ -92,7 +111,7 @@ pub const IEffectivePermission2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ComputeEffectivePermissionWithSecondarySecurity(self: *const IEffectivePermission2, pSid: ?PSID, pDeviceSid: ?PSID, pszServerName: ?[*:0]const u16, pSecurityObjects: [*]SECURITY_OBJECT, dwSecurityObjectCount: u32, pUserGroups: ?*TOKEN_GROUPS, pAuthzUserGroupsOperations: ?*AUTHZ_SID_OPERATION, pDeviceGroups: ?*TOKEN_GROUPS, pAuthzDeviceGroupsOperations: ?*AUTHZ_SID_OPERATION, pAuthzUserClaims: ?*AUTHZ_SECURITY_ATTRIBUTES_INFORMATION, pAuthzUserClaimsOperations: ?*AUTHZ_SECURITY_ATTRIBUTE_OPERATION, pAuthzDeviceClaims: ?*AUTHZ_SECURITY_ATTRIBUTES_INFORMATION, pAuthzDeviceClaimsOperations: ?*AUTHZ_SECURITY_ATTRIBUTE_OPERATION, pEffpermResultLists: [*]EFFPERM_RESULT_LIST) callconv(.@"inline") HRESULT {
+    pub inline fn ComputeEffectivePermissionWithSecondarySecurity(self: *const IEffectivePermission2, pSid: ?PSID, pDeviceSid: ?PSID, pszServerName: ?[*:0]const u16, pSecurityObjects: [*]SECURITY_OBJECT, dwSecurityObjectCount: u32, pUserGroups: ?*TOKEN_GROUPS, pAuthzUserGroupsOperations: ?*AUTHZ_SID_OPERATION, pDeviceGroups: ?*TOKEN_GROUPS, pAuthzDeviceGroupsOperations: ?*AUTHZ_SID_OPERATION, pAuthzUserClaims: ?*AUTHZ_SECURITY_ATTRIBUTES_INFORMATION, pAuthzUserClaimsOperations: ?*AUTHZ_SECURITY_ATTRIBUTE_OPERATION, pAuthzDeviceClaims: ?*AUTHZ_SECURITY_ATTRIBUTES_INFORMATION, pAuthzDeviceClaimsOperations: ?*AUTHZ_SECURITY_ATTRIBUTE_OPERATION, pEffpermResultLists: [*]EFFPERM_RESULT_LIST) HRESULT {
         return self.vtable.ComputeEffectivePermissionWithSecondarySecurity(self, pSid, pDeviceSid, pszServerName, pSecurityObjects, dwSecurityObjectCount, pUserGroups, pAuthzUserGroupsOperations, pDeviceGroups, pAuthzDeviceGroupsOperations, pAuthzUserClaims, pAuthzUserClaimsOperations, pAuthzDeviceClaims, pAuthzDeviceClaimsOperations, pEffpermResultLists);
     }
 };
@@ -103,22 +122,22 @@ pub const IID_ISecurityInformation = &IID_ISecurityInformation_Value;
 pub const ISecurityInformation = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetObjectInformation: *const fn(
+        GetObjectInformation: *const fn (
             self: *const ISecurityInformation,
             pObjectInfo: ?*SI_OBJECT_INFO,
         ) callconv(.winapi) HRESULT,
-        GetSecurity: *const fn(
+        GetSecurity: *const fn (
             self: *const ISecurityInformation,
             RequestedInformation: OBJECT_SECURITY_INFORMATION,
             ppSecurityDescriptor: ?*?PSECURITY_DESCRIPTOR,
             fDefault: BOOL,
         ) callconv(.winapi) HRESULT,
-        SetSecurity: *const fn(
+        SetSecurity: *const fn (
             self: *const ISecurityInformation,
             SecurityInformation: OBJECT_SECURITY_INFORMATION,
             pSecurityDescriptor: ?PSECURITY_DESCRIPTOR,
         ) callconv(.winapi) HRESULT,
-        GetAccessRights: *const fn(
+        GetAccessRights: *const fn (
             self: *const ISecurityInformation,
             pguidObjectType: ?*const Guid,
             dwFlags: SECURITY_INFO_PAGE_FLAGS,
@@ -126,18 +145,18 @@ pub const ISecurityInformation = extern union {
             pcAccesses: ?*u32,
             piDefaultAccess: ?*u32,
         ) callconv(.winapi) HRESULT,
-        MapGeneric: *const fn(
+        MapGeneric: *const fn (
             self: *const ISecurityInformation,
             pguidObjectType: ?*const Guid,
             pAceFlags: ?*u8,
             pMask: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetInheritTypes: *const fn(
+        GetInheritTypes: *const fn (
             self: *const ISecurityInformation,
             ppInheritTypes: ?*?*SI_INHERIT_TYPE,
             pcInheritTypes: ?*u32,
         ) callconv(.winapi) HRESULT,
-        PropertySheetPageCallback: *const fn(
+        PropertySheetPageCallback: *const fn (
             self: *const ISecurityInformation,
             hwnd: ?HWND,
             uMsg: PSPCB_MESSAGE,
@@ -146,25 +165,25 @@ pub const ISecurityInformation = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetObjectInformation(self: *const ISecurityInformation, pObjectInfo: ?*SI_OBJECT_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjectInformation(self: *const ISecurityInformation, pObjectInfo: ?*SI_OBJECT_INFO) HRESULT {
         return self.vtable.GetObjectInformation(self, pObjectInfo);
     }
-    pub fn GetSecurity(self: *const ISecurityInformation, RequestedInformation: OBJECT_SECURITY_INFORMATION, ppSecurityDescriptor: ?*?PSECURITY_DESCRIPTOR, fDefault: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetSecurity(self: *const ISecurityInformation, RequestedInformation: OBJECT_SECURITY_INFORMATION, ppSecurityDescriptor: ?*?PSECURITY_DESCRIPTOR, fDefault: BOOL) HRESULT {
         return self.vtable.GetSecurity(self, RequestedInformation, ppSecurityDescriptor, fDefault);
     }
-    pub fn SetSecurity(self: *const ISecurityInformation, SecurityInformation: OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: ?PSECURITY_DESCRIPTOR) callconv(.@"inline") HRESULT {
+    pub inline fn SetSecurity(self: *const ISecurityInformation, SecurityInformation: OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: ?PSECURITY_DESCRIPTOR) HRESULT {
         return self.vtable.SetSecurity(self, SecurityInformation, pSecurityDescriptor);
     }
-    pub fn GetAccessRights(self: *const ISecurityInformation, pguidObjectType: ?*const Guid, dwFlags: SECURITY_INFO_PAGE_FLAGS, ppAccess: ?*?*SI_ACCESS, pcAccesses: ?*u32, piDefaultAccess: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetAccessRights(self: *const ISecurityInformation, pguidObjectType: ?*const Guid, dwFlags: SECURITY_INFO_PAGE_FLAGS, ppAccess: ?*?*SI_ACCESS, pcAccesses: ?*u32, piDefaultAccess: ?*u32) HRESULT {
         return self.vtable.GetAccessRights(self, pguidObjectType, dwFlags, ppAccess, pcAccesses, piDefaultAccess);
     }
-    pub fn MapGeneric(self: *const ISecurityInformation, pguidObjectType: ?*const Guid, pAceFlags: ?*u8, pMask: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn MapGeneric(self: *const ISecurityInformation, pguidObjectType: ?*const Guid, pAceFlags: ?*u8, pMask: ?*u32) HRESULT {
         return self.vtable.MapGeneric(self, pguidObjectType, pAceFlags, pMask);
     }
-    pub fn GetInheritTypes(self: *const ISecurityInformation, ppInheritTypes: ?*?*SI_INHERIT_TYPE, pcInheritTypes: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInheritTypes(self: *const ISecurityInformation, ppInheritTypes: ?*?*SI_INHERIT_TYPE, pcInheritTypes: ?*u32) HRESULT {
         return self.vtable.GetInheritTypes(self, ppInheritTypes, pcInheritTypes);
     }
-    pub fn PropertySheetPageCallback(self: *const ISecurityInformation, hwnd: ?HWND, uMsg: PSPCB_MESSAGE, uPage: SI_PAGE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn PropertySheetPageCallback(self: *const ISecurityInformation, hwnd: ?HWND, uMsg: PSPCB_MESSAGE, uPage: SI_PAGE_TYPE) HRESULT {
         return self.vtable.PropertySheetPageCallback(self, hwnd, uMsg, uPage);
     }
 };
@@ -175,11 +194,11 @@ pub const IID_ISecurityInformation2 = &IID_ISecurityInformation2_Value;
 pub const ISecurityInformation2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        IsDaclCanonical: *const fn(
+        IsDaclCanonical: *const fn (
             self: *const ISecurityInformation2,
             pDacl: ?*ACL,
         ) callconv(.winapi) BOOL,
-        LookupSids: *const fn(
+        LookupSids: *const fn (
             self: *const ISecurityInformation2,
             cSids: u32,
             rgpSids: ?*?PSID,
@@ -188,10 +207,10 @@ pub const ISecurityInformation2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn IsDaclCanonical(self: *const ISecurityInformation2, pDacl: ?*ACL) callconv(.@"inline") BOOL {
+    pub inline fn IsDaclCanonical(self: *const ISecurityInformation2, pDacl: ?*ACL) BOOL {
         return self.vtable.IsDaclCanonical(self, pDacl);
     }
-    pub fn LookupSids(self: *const ISecurityInformation2, cSids: u32, rgpSids: ?*?PSID, ppdo: ?*?*IDataObject) callconv(.@"inline") HRESULT {
+    pub inline fn LookupSids(self: *const ISecurityInformation2, cSids: u32, rgpSids: ?*?PSID, ppdo: ?*?*IDataObject) HRESULT {
         return self.vtable.LookupSids(self, cSids, rgpSids, ppdo);
     }
 };
@@ -202,11 +221,11 @@ pub const IID_ISecurityInformation3 = &IID_ISecurityInformation3_Value;
 pub const ISecurityInformation3 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetFullResourceName: *const fn(
+        GetFullResourceName: *const fn (
             self: *const ISecurityInformation3,
             ppszResourceName: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        OpenElevatedEditor: *const fn(
+        OpenElevatedEditor: *const fn (
             self: *const ISecurityInformation3,
             hWnd: ?HWND,
             uPage: SI_PAGE_TYPE,
@@ -214,10 +233,10 @@ pub const ISecurityInformation3 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetFullResourceName(self: *const ISecurityInformation3, ppszResourceName: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetFullResourceName(self: *const ISecurityInformation3, ppszResourceName: ?*?[*:0]u16) HRESULT {
         return self.vtable.GetFullResourceName(self, ppszResourceName);
     }
-    pub fn OpenElevatedEditor(self: *const ISecurityInformation3, hWnd: ?HWND, uPage: SI_PAGE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn OpenElevatedEditor(self: *const ISecurityInformation3, hWnd: ?HWND, uPage: SI_PAGE_TYPE) HRESULT {
         return self.vtable.OpenElevatedEditor(self, hWnd, uPage);
     }
 };
@@ -228,7 +247,7 @@ pub const IID_ISecurityInformation4 = &IID_ISecurityInformation4_Value;
 pub const ISecurityInformation4 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSecondarySecurity: *const fn(
+        GetSecondarySecurity: *const fn (
             self: *const ISecurityInformation4,
             pSecurityObjects: ?*?*SECURITY_OBJECT,
             pSecurityObjectCount: ?*u32,
@@ -236,7 +255,7 @@ pub const ISecurityInformation4 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSecondarySecurity(self: *const ISecurityInformation4, pSecurityObjects: ?*?*SECURITY_OBJECT, pSecurityObjectCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSecondarySecurity(self: *const ISecurityInformation4, pSecurityObjects: ?*?*SECURITY_OBJECT, pSecurityObjectCount: ?*u32) HRESULT {
         return self.vtable.GetSecondarySecurity(self, pSecurityObjects, pSecurityObjectCount);
     }
 };
@@ -247,7 +266,7 @@ pub const IID_ISecurityObjectTypeInfo = &IID_ISecurityObjectTypeInfo_Value;
 pub const ISecurityObjectTypeInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetInheritSource: *const fn(
+        GetInheritSource: *const fn (
             self: *const ISecurityObjectTypeInfo,
             si: u32,
             pACL: ?*ACL,
@@ -256,12 +275,12 @@ pub const ISecurityObjectTypeInfo = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetInheritSource(self: *const ISecurityObjectTypeInfo, si: u32, pACL: ?*ACL, ppInheritArray: ?*?*INHERITED_FROMA) callconv(.@"inline") HRESULT {
+    pub inline fn GetInheritSource(self: *const ISecurityObjectTypeInfo, si: u32, pACL: ?*ACL, ppInheritArray: ?*?*INHERITED_FROMA) HRESULT {
         return self.vtable.GetInheritSource(self, si, pACL, ppInheritArray);
     }
 };
 
-pub const SECURITY_INFO_PAGE_FLAGS = packed struct(u32) {
+pub const SECURITY_INFO_PAGE_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     EDIT_AUDITS: u1 = 0,
     _2: u1 = 0,
@@ -331,7 +350,7 @@ pub const SI_OBJECT_INFO = extern struct {
     guidObjectType: Guid,
 };
 
-pub const SI_OBJECT_INFO_FLAGS = packed struct(u32) {
+pub const SI_OBJECT_INFO_FLAGS = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -426,35 +445,15 @@ pub const SID_INFO_LIST = extern struct {
     aSidInfo: [1]SID_INFO,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (20)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
-const ACE_FLAGS = @import("../../security.zig").ACE_FLAGS;
-const ACL = @import("../../security.zig").ACL;
-const AUTHZ_SECURITY_ATTRIBUTE_OPERATION = @import("../../security/authorization.zig").AUTHZ_SECURITY_ATTRIBUTE_OPERATION;
-const AUTHZ_SECURITY_ATTRIBUTES_INFORMATION = @import("../../security/authorization.zig").AUTHZ_SECURITY_ATTRIBUTES_INFORMATION;
-const AUTHZ_SID_OPERATION = @import("../../security/authorization.zig").AUTHZ_SID_OPERATION;
+
 const BOOL = i32;
 const BOOLEAN = u8;
-const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const HWND = @import("../../foundation.zig").HWND;
-const IDataObject = @import("../../system/com.zig").IDataObject;
-const INHERITED_FROMA = @import("../../security/authorization.zig").INHERITED_FROMA;
-const IUnknown = @import("../../system/com.zig").IUnknown;
-const OBJECT_SECURITY_INFORMATION = @import("../../security.zig").OBJECT_SECURITY_INFORMATION;
-const OBJECT_TYPE_LIST = @import("../../security.zig").OBJECT_TYPE_LIST;
-const PSECURITY_DESCRIPTOR = @import("../../security.zig").PSECURITY_DESCRIPTOR;
-const PSID = @import("../../foundation.zig").PSID;
-const PSPCB_MESSAGE = @import("../../ui/controls.zig").PSPCB_MESSAGE;
-const TOKEN_GROUPS = @import("../../security.zig").TOKEN_GROUPS;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

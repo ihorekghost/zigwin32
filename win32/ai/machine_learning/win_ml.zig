@@ -2,6 +2,12 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (1)
 //--------------------------------------------------------------------------------
+const ID3D12Device = @import("../../graphics/direct3d12.zig").ID3D12Device;
+const ID3D12Resource = @import("../../graphics/direct3d12.zig").ID3D12Resource;
+const IUnknown = @import("../../system/com.zig").IUnknown;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const WINML_TENSOR_DIMENSION_COUNT_MAX = @as(u32, 4);
 
 //--------------------------------------------------------------------------------
@@ -12,13 +18,13 @@ pub const IID_IMLOperatorAttributes = &IID_IMLOperatorAttributes_Value;
 pub const IMLOperatorAttributes = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetAttributeElementCount: *const fn(
+        GetAttributeElementCount: *const fn (
             self: *const IMLOperatorAttributes,
             name: ?[*:0]const u8,
             type: MLOperatorAttributeType,
             elementCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetAttribute: *const fn(
+        GetAttribute: *const fn (
             self: *const IMLOperatorAttributes,
             name: ?[*:0]const u8,
             type: MLOperatorAttributeType,
@@ -26,13 +32,13 @@ pub const IMLOperatorAttributes = extern union {
             elementByteSize: usize,
             value: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetStringAttributeElementLength: *const fn(
+        GetStringAttributeElementLength: *const fn (
             self: *const IMLOperatorAttributes,
             name: ?[*:0]const u8,
             elementIndex: u32,
             attributeElementByteSize: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetStringAttributeElement: *const fn(
+        GetStringAttributeElement: *const fn (
             self: *const IMLOperatorAttributes,
             name: ?[*:0]const u8,
             elementIndex: u32,
@@ -42,16 +48,16 @@ pub const IMLOperatorAttributes = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetAttributeElementCount(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, @"type": MLOperatorAttributeType, elementCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetAttributeElementCount(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, @"type": MLOperatorAttributeType, elementCount: ?*u32) HRESULT {
         return self.vtable.GetAttributeElementCount(self, name, @"type", elementCount);
     }
-    pub fn GetAttribute(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, @"type": MLOperatorAttributeType, elementCount: u32, elementByteSize: usize, value: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAttribute(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, @"type": MLOperatorAttributeType, elementCount: u32, elementByteSize: usize, value: ?*anyopaque) HRESULT {
         return self.vtable.GetAttribute(self, name, @"type", elementCount, elementByteSize, value);
     }
-    pub fn GetStringAttributeElementLength(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, elementIndex: u32, attributeElementByteSize: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStringAttributeElementLength(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, elementIndex: u32, attributeElementByteSize: ?*u32) HRESULT {
         return self.vtable.GetStringAttributeElementLength(self, name, elementIndex, attributeElementByteSize);
     }
-    pub fn GetStringAttributeElement(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, elementIndex: u32, attributeElementByteSize: u32, attributeElement: [*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn GetStringAttributeElement(self: *const IMLOperatorAttributes, name: ?[*:0]const u8, elementIndex: u32, attributeElementByteSize: u32, attributeElement: [*:0]u8) HRESULT {
         return self.vtable.GetStringAttributeElement(self, name, elementIndex, attributeElementByteSize, attributeElement);
     }
 };
@@ -61,14 +67,14 @@ pub const IID_IMLOperatorKernel = &IID_IMLOperatorKernel_Value;
 pub const IMLOperatorKernel = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Compute: *const fn(
+        Compute: *const fn (
             self: *const IMLOperatorKernel,
             context: ?*IMLOperatorKernelContext,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Compute(self: *const IMLOperatorKernel, context: ?*IMLOperatorKernelContext) callconv(.@"inline") HRESULT {
+    pub inline fn Compute(self: *const IMLOperatorKernel, context: ?*IMLOperatorKernelContext) HRESULT {
         return self.vtable.Compute(self, context);
     }
 };
@@ -78,29 +84,29 @@ pub const IID_IMLOperatorKernelContext = &IID_IMLOperatorKernelContext_Value;
 pub const IMLOperatorKernelContext = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetInputTensor: *const fn(
+        GetInputTensor: *const fn (
             self: *const IMLOperatorKernelContext,
             inputIndex: u32,
             tensor: **IMLOperatorTensor,
         ) callconv(.winapi) HRESULT,
-        GetOutputTensorWithShape: *const fn(
+        GetOutputTensorWithShape: *const fn (
             self: *const IMLOperatorKernelContext,
             outputIndex: u32,
             dimensionCount: u32,
             dimensionSizes: [*]const u32,
             tensor: **IMLOperatorTensor,
         ) callconv(.winapi) HRESULT,
-        GetOutputTensorDefault: *const fn(
+        GetOutputTensorDefault: *const fn (
             self: *const IMLOperatorKernelContext,
             outputIndex: u32,
             tensor: **IMLOperatorTensor,
         ) callconv(.winapi) HRESULT,
-        AllocateTemporaryData: *const fn(
+        AllocateTemporaryData: *const fn (
             self: *const IMLOperatorKernelContext,
             size: usize,
             data: **IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetExecutionInterface: *const fn(
+        GetExecutionInterface: *const fn (
             self: *const IMLOperatorKernelContext,
             executionObject: ?*?*IUnknown,
         ) callconv(.winapi) void,
@@ -108,19 +114,19 @@ pub const IMLOperatorKernelContext = extern union {
     vtable: *const VTable,
     IUnknown: IUnknown,
     pub const GetOutputTensor = @compileError("COM method 'GetOutputTensor' must be called using one of the following overload names: GetOutputTensorDefault, GetOutputTensorWithShape");
-    pub fn GetInputTensor(self: *const IMLOperatorKernelContext, inputIndex: u32, tensor: **IMLOperatorTensor) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputTensor(self: *const IMLOperatorKernelContext, inputIndex: u32, tensor: **IMLOperatorTensor) HRESULT {
         return self.vtable.GetInputTensor(self, inputIndex, tensor);
     }
-    pub fn GetOutputTensorWithShape(self: *const IMLOperatorKernelContext, outputIndex: u32, dimensionCount: u32, dimensionSizes: [*]const u32, tensor: **IMLOperatorTensor) callconv(.@"inline") HRESULT {
+    pub inline fn GetOutputTensorWithShape(self: *const IMLOperatorKernelContext, outputIndex: u32, dimensionCount: u32, dimensionSizes: [*]const u32, tensor: **IMLOperatorTensor) HRESULT {
         return self.vtable.GetOutputTensorWithShape(self, outputIndex, dimensionCount, dimensionSizes, tensor);
     }
-    pub fn GetOutputTensorDefault(self: *const IMLOperatorKernelContext, outputIndex: u32, tensor: **IMLOperatorTensor) callconv(.@"inline") HRESULT {
+    pub inline fn GetOutputTensorDefault(self: *const IMLOperatorKernelContext, outputIndex: u32, tensor: **IMLOperatorTensor) HRESULT {
         return self.vtable.GetOutputTensorDefault(self, outputIndex, tensor);
     }
-    pub fn AllocateTemporaryData(self: *const IMLOperatorKernelContext, size: usize, data: **IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn AllocateTemporaryData(self: *const IMLOperatorKernelContext, size: usize, data: **IUnknown) HRESULT {
         return self.vtable.AllocateTemporaryData(self, size, data);
     }
-    pub fn GetExecutionInterface(self: *const IMLOperatorKernelContext, executionObject: ?*?*IUnknown) callconv(.@"inline") void {
+    pub inline fn GetExecutionInterface(self: *const IMLOperatorKernelContext, executionObject: ?*?*IUnknown) void {
         return self.vtable.GetExecutionInterface(self, executionObject);
     }
 };
@@ -130,38 +136,38 @@ pub const IID_IMLOperatorKernelCreationContext = &IID_IMLOperatorKernelCreationC
 pub const IMLOperatorKernelCreationContext = extern union {
     pub const VTable = extern struct {
         base: IMLOperatorAttributes.VTable,
-        GetInputCount: *const fn(
+        GetInputCount: *const fn (
             self: *const IMLOperatorKernelCreationContext,
         ) callconv(.winapi) u32,
-        GetOutputCount: *const fn(
+        GetOutputCount: *const fn (
             self: *const IMLOperatorKernelCreationContext,
         ) callconv(.winapi) u32,
-        IsInputValid: *const fn(
+        IsInputValid: *const fn (
             self: *const IMLOperatorKernelCreationContext,
             inputIndex: u32,
         ) callconv(.winapi) bool,
-        IsOutputValid: *const fn(
+        IsOutputValid: *const fn (
             self: *const IMLOperatorKernelCreationContext,
             outputIndex: u32,
         ) callconv(.winapi) bool,
-        GetInputEdgeDescription: *const fn(
+        GetInputEdgeDescription: *const fn (
             self: *const IMLOperatorKernelCreationContext,
             inputIndex: u32,
             edgeDescription: ?*MLOperatorEdgeDescription,
         ) callconv(.winapi) HRESULT,
-        GetOutputEdgeDescription: *const fn(
+        GetOutputEdgeDescription: *const fn (
             self: *const IMLOperatorKernelCreationContext,
             outputIndex: u32,
             edgeDescription: ?*MLOperatorEdgeDescription,
         ) callconv(.winapi) HRESULT,
-        HasTensorShapeDescription: *const fn(
+        HasTensorShapeDescription: *const fn (
             self: *const IMLOperatorKernelCreationContext,
         ) callconv(.winapi) bool,
-        GetTensorShapeDescription: *const fn(
+        GetTensorShapeDescription: *const fn (
             self: *const IMLOperatorKernelCreationContext,
             shapeDescription: **IMLOperatorTensorShapeDescription,
         ) callconv(.winapi) HRESULT,
-        GetExecutionInterface: *const fn(
+        GetExecutionInterface: *const fn (
             self: *const IMLOperatorKernelCreationContext,
             executionObject: **IUnknown,
         ) callconv(.winapi) void,
@@ -169,31 +175,31 @@ pub const IMLOperatorKernelCreationContext = extern union {
     vtable: *const VTable,
     IMLOperatorAttributes: IMLOperatorAttributes,
     IUnknown: IUnknown,
-    pub fn GetInputCount(self: *const IMLOperatorKernelCreationContext) callconv(.@"inline") u32 {
+    pub inline fn GetInputCount(self: *const IMLOperatorKernelCreationContext) u32 {
         return self.vtable.GetInputCount(self);
     }
-    pub fn GetOutputCount(self: *const IMLOperatorKernelCreationContext) callconv(.@"inline") u32 {
+    pub inline fn GetOutputCount(self: *const IMLOperatorKernelCreationContext) u32 {
         return self.vtable.GetOutputCount(self);
     }
-    pub fn IsInputValid(self: *const IMLOperatorKernelCreationContext, inputIndex: u32) callconv(.@"inline") bool {
+    pub inline fn IsInputValid(self: *const IMLOperatorKernelCreationContext, inputIndex: u32) bool {
         return self.vtable.IsInputValid(self, inputIndex);
     }
-    pub fn IsOutputValid(self: *const IMLOperatorKernelCreationContext, outputIndex: u32) callconv(.@"inline") bool {
+    pub inline fn IsOutputValid(self: *const IMLOperatorKernelCreationContext, outputIndex: u32) bool {
         return self.vtable.IsOutputValid(self, outputIndex);
     }
-    pub fn GetInputEdgeDescription(self: *const IMLOperatorKernelCreationContext, inputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputEdgeDescription(self: *const IMLOperatorKernelCreationContext, inputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) HRESULT {
         return self.vtable.GetInputEdgeDescription(self, inputIndex, edgeDescription);
     }
-    pub fn GetOutputEdgeDescription(self: *const IMLOperatorKernelCreationContext, outputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetOutputEdgeDescription(self: *const IMLOperatorKernelCreationContext, outputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) HRESULT {
         return self.vtable.GetOutputEdgeDescription(self, outputIndex, edgeDescription);
     }
-    pub fn HasTensorShapeDescription(self: *const IMLOperatorKernelCreationContext) callconv(.@"inline") bool {
+    pub inline fn HasTensorShapeDescription(self: *const IMLOperatorKernelCreationContext) bool {
         return self.vtable.HasTensorShapeDescription(self);
     }
-    pub fn GetTensorShapeDescription(self: *const IMLOperatorKernelCreationContext, shapeDescription: **IMLOperatorTensorShapeDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetTensorShapeDescription(self: *const IMLOperatorKernelCreationContext, shapeDescription: **IMLOperatorTensorShapeDescription) HRESULT {
         return self.vtable.GetTensorShapeDescription(self, shapeDescription);
     }
-    pub fn GetExecutionInterface(self: *const IMLOperatorKernelCreationContext, executionObject: **IUnknown) callconv(.@"inline") void {
+    pub inline fn GetExecutionInterface(self: *const IMLOperatorKernelCreationContext, executionObject: **IUnknown) void {
         return self.vtable.GetExecutionInterface(self, executionObject);
     }
 };
@@ -203,7 +209,7 @@ pub const IID_IMLOperatorKernelFactory = &IID_IMLOperatorKernelFactory_Value;
 pub const IMLOperatorKernelFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateKernel: *const fn(
+        CreateKernel: *const fn (
             self: *const IMLOperatorKernelFactory,
             context: ?*IMLOperatorKernelCreationContext,
             kernel: **IMLOperatorKernel,
@@ -211,7 +217,7 @@ pub const IMLOperatorKernelFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateKernel(self: *const IMLOperatorKernelFactory, context: ?*IMLOperatorKernelCreationContext, kernel: **IMLOperatorKernel) callconv(.@"inline") HRESULT {
+    pub inline fn CreateKernel(self: *const IMLOperatorKernelFactory, context: ?*IMLOperatorKernelCreationContext, kernel: **IMLOperatorKernel) HRESULT {
         return self.vtable.CreateKernel(self, context, kernel);
     }
 };
@@ -221,7 +227,7 @@ pub const IID_IMLOperatorRegistry = &IID_IMLOperatorRegistry_Value;
 pub const IMLOperatorRegistry = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterOperatorSetSchema: *const fn(
+        RegisterOperatorSetSchema: *const fn (
             self: *const IMLOperatorRegistry,
             operatorSetId: ?*const MLOperatorSetId,
             baselineVersion: i32,
@@ -230,7 +236,7 @@ pub const IMLOperatorRegistry = extern union {
             typeInferrer: ?*IMLOperatorTypeInferrer,
             shapeInferrer: ?*IMLOperatorShapeInferrer,
         ) callconv(.winapi) HRESULT,
-        RegisterOperatorKernel: *const fn(
+        RegisterOperatorKernel: *const fn (
             self: *const IMLOperatorRegistry,
             operatorKernel: ?*const MLOperatorKernelDescription,
             operatorKernelFactory: ?*IMLOperatorKernelFactory,
@@ -239,10 +245,10 @@ pub const IMLOperatorRegistry = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterOperatorSetSchema(self: *const IMLOperatorRegistry, operatorSetId: ?*const MLOperatorSetId, baselineVersion: i32, schema: ?[*]const ?*const MLOperatorSchemaDescription, schemaCount: u32, typeInferrer: ?*IMLOperatorTypeInferrer, shapeInferrer: ?*IMLOperatorShapeInferrer) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterOperatorSetSchema(self: *const IMLOperatorRegistry, operatorSetId: ?*const MLOperatorSetId, baselineVersion: i32, schema: ?[*]const ?*const MLOperatorSchemaDescription, schemaCount: u32, typeInferrer: ?*IMLOperatorTypeInferrer, shapeInferrer: ?*IMLOperatorShapeInferrer) HRESULT {
         return self.vtable.RegisterOperatorSetSchema(self, operatorSetId, baselineVersion, schema, schemaCount, typeInferrer, shapeInferrer);
     }
-    pub fn RegisterOperatorKernel(self: *const IMLOperatorRegistry, operatorKernel: ?*const MLOperatorKernelDescription, operatorKernelFactory: ?*IMLOperatorKernelFactory, shapeInferrer: ?*IMLOperatorShapeInferrer) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterOperatorKernel(self: *const IMLOperatorRegistry, operatorKernel: ?*const MLOperatorKernelDescription, operatorKernelFactory: ?*IMLOperatorKernelFactory, shapeInferrer: ?*IMLOperatorShapeInferrer) HRESULT {
         return self.vtable.RegisterOperatorKernel(self, operatorKernel, operatorKernelFactory, shapeInferrer);
     }
 };
@@ -252,37 +258,37 @@ pub const IID_IMLOperatorShapeInferenceContext = &IID_IMLOperatorShapeInferenceC
 pub const IMLOperatorShapeInferenceContext = extern union {
     pub const VTable = extern struct {
         base: IMLOperatorAttributes.VTable,
-        GetInputCount: *const fn(
+        GetInputCount: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
         ) callconv(.winapi) u32,
-        GetOutputCount: *const fn(
+        GetOutputCount: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
         ) callconv(.winapi) u32,
-        IsInputValid: *const fn(
+        IsInputValid: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
             inputIndex: u32,
         ) callconv(.winapi) bool,
-        IsOutputValid: *const fn(
+        IsOutputValid: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
             outputIndex: u32,
         ) callconv(.winapi) bool,
-        GetInputEdgeDescription: *const fn(
+        GetInputEdgeDescription: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
             inputIndex: u32,
             edgeDescription: ?*MLOperatorEdgeDescription,
         ) callconv(.winapi) HRESULT,
-        GetInputTensorDimensionCount: *const fn(
+        GetInputTensorDimensionCount: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
             inputIndex: u32,
             dimensionCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetInputTensorShape: *const fn(
+        GetInputTensorShape: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
             inputIndex: u32,
             dimensionCount: u32,
             dimensions: [*]u32,
         ) callconv(.winapi) HRESULT,
-        SetOutputTensorShape: *const fn(
+        SetOutputTensorShape: *const fn (
             self: *const IMLOperatorShapeInferenceContext,
             outputIndex: u32,
             dimensionCount: u32,
@@ -292,28 +298,28 @@ pub const IMLOperatorShapeInferenceContext = extern union {
     vtable: *const VTable,
     IMLOperatorAttributes: IMLOperatorAttributes,
     IUnknown: IUnknown,
-    pub fn GetInputCount(self: *const IMLOperatorShapeInferenceContext) callconv(.@"inline") u32 {
+    pub inline fn GetInputCount(self: *const IMLOperatorShapeInferenceContext) u32 {
         return self.vtable.GetInputCount(self);
     }
-    pub fn GetOutputCount(self: *const IMLOperatorShapeInferenceContext) callconv(.@"inline") u32 {
+    pub inline fn GetOutputCount(self: *const IMLOperatorShapeInferenceContext) u32 {
         return self.vtable.GetOutputCount(self);
     }
-    pub fn IsInputValid(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32) callconv(.@"inline") bool {
+    pub inline fn IsInputValid(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32) bool {
         return self.vtable.IsInputValid(self, inputIndex);
     }
-    pub fn IsOutputValid(self: *const IMLOperatorShapeInferenceContext, outputIndex: u32) callconv(.@"inline") bool {
+    pub inline fn IsOutputValid(self: *const IMLOperatorShapeInferenceContext, outputIndex: u32) bool {
         return self.vtable.IsOutputValid(self, outputIndex);
     }
-    pub fn GetInputEdgeDescription(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputEdgeDescription(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) HRESULT {
         return self.vtable.GetInputEdgeDescription(self, inputIndex, edgeDescription);
     }
-    pub fn GetInputTensorDimensionCount(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32, dimensionCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputTensorDimensionCount(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32, dimensionCount: ?*u32) HRESULT {
         return self.vtable.GetInputTensorDimensionCount(self, inputIndex, dimensionCount);
     }
-    pub fn GetInputTensorShape(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32, dimensionCount: u32, dimensions: [*]u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputTensorShape(self: *const IMLOperatorShapeInferenceContext, inputIndex: u32, dimensionCount: u32, dimensions: [*]u32) HRESULT {
         return self.vtable.GetInputTensorShape(self, inputIndex, dimensionCount, dimensions);
     }
-    pub fn SetOutputTensorShape(self: *const IMLOperatorShapeInferenceContext, outputIndex: u32, dimensionCount: u32, dimensions: ?*const u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetOutputTensorShape(self: *const IMLOperatorShapeInferenceContext, outputIndex: u32, dimensionCount: u32, dimensions: ?*const u32) HRESULT {
         return self.vtable.SetOutputTensorShape(self, outputIndex, dimensionCount, dimensions);
     }
 };
@@ -323,14 +329,14 @@ pub const IID_IMLOperatorShapeInferrer = &IID_IMLOperatorShapeInferrer_Value;
 pub const IMLOperatorShapeInferrer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        InferOutputShapes: *const fn(
+        InferOutputShapes: *const fn (
             self: *const IMLOperatorShapeInferrer,
             context: ?*IMLOperatorShapeInferenceContext,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn InferOutputShapes(self: *const IMLOperatorShapeInferrer, context: ?*IMLOperatorShapeInferenceContext) callconv(.@"inline") HRESULT {
+    pub inline fn InferOutputShapes(self: *const IMLOperatorShapeInferrer, context: ?*IMLOperatorShapeInferenceContext) HRESULT {
         return self.vtable.InferOutputShapes(self, context);
     }
 };
@@ -340,52 +346,52 @@ pub const IID_IMLOperatorTensor = &IID_IMLOperatorTensor_Value;
 pub const IMLOperatorTensor = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDimensionCount: *const fn(
+        GetDimensionCount: *const fn (
             self: *const IMLOperatorTensor,
         ) callconv(.winapi) u32,
-        GetShape: *const fn(
+        GetShape: *const fn (
             self: *const IMLOperatorTensor,
             dimensionCount: u32,
             dimensions: [*]u32,
         ) callconv(.winapi) HRESULT,
-        GetTensorDataType: *const fn(
+        GetTensorDataType: *const fn (
             self: *const IMLOperatorTensor,
         ) callconv(.winapi) MLOperatorTensorDataType,
-        IsCpuData: *const fn(
+        IsCpuData: *const fn (
             self: *const IMLOperatorTensor,
         ) callconv(.winapi) bool,
-        IsDataInterface: *const fn(
+        IsDataInterface: *const fn (
             self: *const IMLOperatorTensor,
         ) callconv(.winapi) bool,
-        GetData: *const fn(
+        GetData: *const fn (
             self: *const IMLOperatorTensor,
         ) callconv(.winapi) ?*anyopaque,
-        GetDataInterface: *const fn(
+        GetDataInterface: *const fn (
             self: *const IMLOperatorTensor,
             dataInterface: **IUnknown,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDimensionCount(self: *const IMLOperatorTensor) callconv(.@"inline") u32 {
+    pub inline fn GetDimensionCount(self: *const IMLOperatorTensor) u32 {
         return self.vtable.GetDimensionCount(self);
     }
-    pub fn GetShape(self: *const IMLOperatorTensor, dimensionCount: u32, dimensions: [*]u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetShape(self: *const IMLOperatorTensor, dimensionCount: u32, dimensions: [*]u32) HRESULT {
         return self.vtable.GetShape(self, dimensionCount, dimensions);
     }
-    pub fn GetTensorDataType(self: *const IMLOperatorTensor) callconv(.@"inline") MLOperatorTensorDataType {
+    pub inline fn GetTensorDataType(self: *const IMLOperatorTensor) MLOperatorTensorDataType {
         return self.vtable.GetTensorDataType(self);
     }
-    pub fn IsCpuData(self: *const IMLOperatorTensor) callconv(.@"inline") bool {
+    pub inline fn IsCpuData(self: *const IMLOperatorTensor) bool {
         return self.vtable.IsCpuData(self);
     }
-    pub fn IsDataInterface(self: *const IMLOperatorTensor) callconv(.@"inline") bool {
+    pub inline fn IsDataInterface(self: *const IMLOperatorTensor) bool {
         return self.vtable.IsDataInterface(self);
     }
-    pub fn GetData(self: *const IMLOperatorTensor) callconv(.@"inline") ?*anyopaque {
+    pub inline fn GetData(self: *const IMLOperatorTensor) ?*anyopaque {
         return self.vtable.GetData(self);
     }
-    pub fn GetDataInterface(self: *const IMLOperatorTensor, dataInterface: **IUnknown) callconv(.@"inline") void {
+    pub inline fn GetDataInterface(self: *const IMLOperatorTensor, dataInterface: **IUnknown) void {
         return self.vtable.GetDataInterface(self, dataInterface);
     }
 };
@@ -395,26 +401,26 @@ pub const IID_IMLOperatorTensorShapeDescription = &IID_IMLOperatorTensorShapeDes
 pub const IMLOperatorTensorShapeDescription = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetInputTensorDimensionCount: *const fn(
+        GetInputTensorDimensionCount: *const fn (
             self: *const IMLOperatorTensorShapeDescription,
             inputIndex: u32,
             dimensionCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetInputTensorShape: *const fn(
+        GetInputTensorShape: *const fn (
             self: *const IMLOperatorTensorShapeDescription,
             inputIndex: u32,
             dimensionCount: u32,
             dimensions: [*]u32,
         ) callconv(.winapi) HRESULT,
-        HasOutputShapeDescription: *const fn(
+        HasOutputShapeDescription: *const fn (
             self: *const IMLOperatorTensorShapeDescription,
         ) callconv(.winapi) bool,
-        GetOutputTensorDimensionCount: *const fn(
+        GetOutputTensorDimensionCount: *const fn (
             self: *const IMLOperatorTensorShapeDescription,
             outputIndex: u32,
             dimensionCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetOutputTensorShape: *const fn(
+        GetOutputTensorShape: *const fn (
             self: *const IMLOperatorTensorShapeDescription,
             outputIndex: u32,
             dimensionCount: u32,
@@ -423,19 +429,19 @@ pub const IMLOperatorTensorShapeDescription = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetInputTensorDimensionCount(self: *const IMLOperatorTensorShapeDescription, inputIndex: u32, dimensionCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputTensorDimensionCount(self: *const IMLOperatorTensorShapeDescription, inputIndex: u32, dimensionCount: ?*u32) HRESULT {
         return self.vtable.GetInputTensorDimensionCount(self, inputIndex, dimensionCount);
     }
-    pub fn GetInputTensorShape(self: *const IMLOperatorTensorShapeDescription, inputIndex: u32, dimensionCount: u32, dimensions: [*]u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputTensorShape(self: *const IMLOperatorTensorShapeDescription, inputIndex: u32, dimensionCount: u32, dimensions: [*]u32) HRESULT {
         return self.vtable.GetInputTensorShape(self, inputIndex, dimensionCount, dimensions);
     }
-    pub fn HasOutputShapeDescription(self: *const IMLOperatorTensorShapeDescription) callconv(.@"inline") bool {
+    pub inline fn HasOutputShapeDescription(self: *const IMLOperatorTensorShapeDescription) bool {
         return self.vtable.HasOutputShapeDescription(self);
     }
-    pub fn GetOutputTensorDimensionCount(self: *const IMLOperatorTensorShapeDescription, outputIndex: u32, dimensionCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOutputTensorDimensionCount(self: *const IMLOperatorTensorShapeDescription, outputIndex: u32, dimensionCount: ?*u32) HRESULT {
         return self.vtable.GetOutputTensorDimensionCount(self, outputIndex, dimensionCount);
     }
-    pub fn GetOutputTensorShape(self: *const IMLOperatorTensorShapeDescription, outputIndex: u32, dimensionCount: u32, dimensions: [*]u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetOutputTensorShape(self: *const IMLOperatorTensorShapeDescription, outputIndex: u32, dimensionCount: u32, dimensions: [*]u32) HRESULT {
         return self.vtable.GetOutputTensorShape(self, outputIndex, dimensionCount, dimensions);
     }
 };
@@ -445,26 +451,26 @@ pub const IID_IMLOperatorTypeInferenceContext = &IID_IMLOperatorTypeInferenceCon
 pub const IMLOperatorTypeInferenceContext = extern union {
     pub const VTable = extern struct {
         base: IMLOperatorAttributes.VTable,
-        GetInputCount: *const fn(
+        GetInputCount: *const fn (
             self: *const IMLOperatorTypeInferenceContext,
         ) callconv(.winapi) u32,
-        GetOutputCount: *const fn(
+        GetOutputCount: *const fn (
             self: *const IMLOperatorTypeInferenceContext,
         ) callconv(.winapi) u32,
-        IsInputValid: *const fn(
+        IsInputValid: *const fn (
             self: *const IMLOperatorTypeInferenceContext,
             inputIndex: u32,
         ) callconv(.winapi) bool,
-        IsOutputValid: *const fn(
+        IsOutputValid: *const fn (
             self: *const IMLOperatorTypeInferenceContext,
             outputIndex: u32,
         ) callconv(.winapi) bool,
-        GetInputEdgeDescription: *const fn(
+        GetInputEdgeDescription: *const fn (
             self: *const IMLOperatorTypeInferenceContext,
             inputIndex: u32,
             edgeDescription: ?*MLOperatorEdgeDescription,
         ) callconv(.winapi) HRESULT,
-        SetOutputEdgeDescription: *const fn(
+        SetOutputEdgeDescription: *const fn (
             self: *const IMLOperatorTypeInferenceContext,
             outputIndex: u32,
             edgeDescription: ?*const MLOperatorEdgeDescription,
@@ -473,22 +479,22 @@ pub const IMLOperatorTypeInferenceContext = extern union {
     vtable: *const VTable,
     IMLOperatorAttributes: IMLOperatorAttributes,
     IUnknown: IUnknown,
-    pub fn GetInputCount(self: *const IMLOperatorTypeInferenceContext) callconv(.@"inline") u32 {
+    pub inline fn GetInputCount(self: *const IMLOperatorTypeInferenceContext) u32 {
         return self.vtable.GetInputCount(self);
     }
-    pub fn GetOutputCount(self: *const IMLOperatorTypeInferenceContext) callconv(.@"inline") u32 {
+    pub inline fn GetOutputCount(self: *const IMLOperatorTypeInferenceContext) u32 {
         return self.vtable.GetOutputCount(self);
     }
-    pub fn IsInputValid(self: *const IMLOperatorTypeInferenceContext, inputIndex: u32) callconv(.@"inline") bool {
+    pub inline fn IsInputValid(self: *const IMLOperatorTypeInferenceContext, inputIndex: u32) bool {
         return self.vtable.IsInputValid(self, inputIndex);
     }
-    pub fn IsOutputValid(self: *const IMLOperatorTypeInferenceContext, outputIndex: u32) callconv(.@"inline") bool {
+    pub inline fn IsOutputValid(self: *const IMLOperatorTypeInferenceContext, outputIndex: u32) bool {
         return self.vtable.IsOutputValid(self, outputIndex);
     }
-    pub fn GetInputEdgeDescription(self: *const IMLOperatorTypeInferenceContext, inputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputEdgeDescription(self: *const IMLOperatorTypeInferenceContext, inputIndex: u32, edgeDescription: ?*MLOperatorEdgeDescription) HRESULT {
         return self.vtable.GetInputEdgeDescription(self, inputIndex, edgeDescription);
     }
-    pub fn SetOutputEdgeDescription(self: *const IMLOperatorTypeInferenceContext, outputIndex: u32, edgeDescription: ?*const MLOperatorEdgeDescription) callconv(.@"inline") HRESULT {
+    pub inline fn SetOutputEdgeDescription(self: *const IMLOperatorTypeInferenceContext, outputIndex: u32, edgeDescription: ?*const MLOperatorEdgeDescription) HRESULT {
         return self.vtable.SetOutputEdgeDescription(self, outputIndex, edgeDescription);
     }
 };
@@ -498,14 +504,14 @@ pub const IID_IMLOperatorTypeInferrer = &IID_IMLOperatorTypeInferrer_Value;
 pub const IMLOperatorTypeInferrer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        InferOutputTypes: *const fn(
+        InferOutputTypes: *const fn (
             self: *const IMLOperatorTypeInferrer,
             context: ?*IMLOperatorTypeInferenceContext,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn InferOutputTypes(self: *const IMLOperatorTypeInferrer, context: ?*IMLOperatorTypeInferenceContext) callconv(.@"inline") HRESULT {
+    pub inline fn InferOutputTypes(self: *const IMLOperatorTypeInferrer, context: ?*IMLOperatorTypeInferenceContext) HRESULT {
         return self.vtable.InferOutputTypes(self, context);
     }
 };
@@ -516,28 +522,28 @@ pub const IID_IWinMLEvaluationContext = &IID_IWinMLEvaluationContext_Value;
 pub const IWinMLEvaluationContext = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        BindValue: *const fn(
+        BindValue: *const fn (
             self: *const IWinMLEvaluationContext,
             pDescriptor: ?*WINML_BINDING_DESC,
         ) callconv(.winapi) HRESULT,
-        GetValueByName: *const fn(
+        GetValueByName: *const fn (
             self: *const IWinMLEvaluationContext,
             Name: ?[*:0]const u16,
             pDescriptor: ?*?*WINML_BINDING_DESC,
         ) callconv(.winapi) HRESULT,
-        Clear: *const fn(
+        Clear: *const fn (
             self: *const IWinMLEvaluationContext,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn BindValue(self: *const IWinMLEvaluationContext, pDescriptor: ?*WINML_BINDING_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn BindValue(self: *const IWinMLEvaluationContext, pDescriptor: ?*WINML_BINDING_DESC) HRESULT {
         return self.vtable.BindValue(self, pDescriptor);
     }
-    pub fn GetValueByName(self: *const IWinMLEvaluationContext, Name: ?[*:0]const u16, pDescriptor: ?*?*WINML_BINDING_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetValueByName(self: *const IWinMLEvaluationContext, Name: ?[*:0]const u16, pDescriptor: ?*?*WINML_BINDING_DESC) HRESULT {
         return self.vtable.GetValueByName(self, Name, pDescriptor);
     }
-    pub fn Clear(self: *const IWinMLEvaluationContext) callconv(.@"inline") HRESULT {
+    pub inline fn Clear(self: *const IWinMLEvaluationContext) HRESULT {
         return self.vtable.Clear(self);
     }
 };
@@ -548,22 +554,22 @@ pub const IID_IWinMLModel = &IID_IWinMLModel_Value;
 pub const IWinMLModel = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetDescription: *const fn(
+        GetDescription: *const fn (
             self: *const IWinMLModel,
             ppDescription: ?*?*WINML_MODEL_DESC,
         ) callconv(.winapi) HRESULT,
-        EnumerateMetadata: *const fn(
+        EnumerateMetadata: *const fn (
             self: *const IWinMLModel,
             Index: u32,
             pKey: ?*?[*:0]u16,
             pValue: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        EnumerateModelInputs: *const fn(
+        EnumerateModelInputs: *const fn (
             self: *const IWinMLModel,
             Index: u32,
             ppInputDescriptor: ?*?*WINML_VARIABLE_DESC,
         ) callconv(.winapi) HRESULT,
-        EnumerateModelOutputs: *const fn(
+        EnumerateModelOutputs: *const fn (
             self: *const IWinMLModel,
             Index: u32,
             ppOutputDescriptor: ?*?*WINML_VARIABLE_DESC,
@@ -571,16 +577,16 @@ pub const IWinMLModel = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetDescription(self: *const IWinMLModel, ppDescription: ?*?*WINML_MODEL_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn GetDescription(self: *const IWinMLModel, ppDescription: ?*?*WINML_MODEL_DESC) HRESULT {
         return self.vtable.GetDescription(self, ppDescription);
     }
-    pub fn EnumerateMetadata(self: *const IWinMLModel, Index: u32, pKey: ?*?[*:0]u16, pValue: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateMetadata(self: *const IWinMLModel, Index: u32, pKey: ?*?[*:0]u16, pValue: ?*?[*:0]u16) HRESULT {
         return self.vtable.EnumerateMetadata(self, Index, pKey, pValue);
     }
-    pub fn EnumerateModelInputs(self: *const IWinMLModel, Index: u32, ppInputDescriptor: ?*?*WINML_VARIABLE_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateModelInputs(self: *const IWinMLModel, Index: u32, ppInputDescriptor: ?*?*WINML_VARIABLE_DESC) HRESULT {
         return self.vtable.EnumerateModelInputs(self, Index, ppInputDescriptor);
     }
-    pub fn EnumerateModelOutputs(self: *const IWinMLModel, Index: u32, ppOutputDescriptor: ?*?*WINML_VARIABLE_DESC) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateModelOutputs(self: *const IWinMLModel, Index: u32, ppOutputDescriptor: ?*?*WINML_VARIABLE_DESC) HRESULT {
         return self.vtable.EnumerateModelOutputs(self, Index, ppOutputDescriptor);
     }
 };
@@ -591,30 +597,30 @@ pub const IID_IWinMLRuntime = &IID_IWinMLRuntime_Value;
 pub const IWinMLRuntime = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        LoadModel: *const fn(
+        LoadModel: *const fn (
             self: *const IWinMLRuntime,
             Path: ?[*:0]const u16,
             ppModel: **IWinMLModel,
         ) callconv(.winapi) HRESULT,
-        CreateEvaluationContext: *const fn(
+        CreateEvaluationContext: *const fn (
             self: *const IWinMLRuntime,
             device: ?*ID3D12Device,
             ppContext: **IWinMLEvaluationContext,
         ) callconv(.winapi) HRESULT,
-        EvaluateModel: *const fn(
+        EvaluateModel: *const fn (
             self: *const IWinMLRuntime,
             pContext: ?*IWinMLEvaluationContext,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn LoadModel(self: *const IWinMLRuntime, Path: ?[*:0]const u16, ppModel: **IWinMLModel) callconv(.@"inline") HRESULT {
+    pub inline fn LoadModel(self: *const IWinMLRuntime, Path: ?[*:0]const u16, ppModel: **IWinMLModel) HRESULT {
         return self.vtable.LoadModel(self, Path, ppModel);
     }
-    pub fn CreateEvaluationContext(self: *const IWinMLRuntime, device: ?*ID3D12Device, ppContext: **IWinMLEvaluationContext) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEvaluationContext(self: *const IWinMLRuntime, device: ?*ID3D12Device, ppContext: **IWinMLEvaluationContext) HRESULT {
         return self.vtable.CreateEvaluationContext(self, device, ppContext);
     }
-    pub fn EvaluateModel(self: *const IWinMLRuntime, pContext: ?*IWinMLEvaluationContext) callconv(.@"inline") HRESULT {
+    pub inline fn EvaluateModel(self: *const IWinMLRuntime, pContext: ?*IWinMLEvaluationContext) HRESULT {
         return self.vtable.EvaluateModel(self, pContext);
     }
 };
@@ -625,7 +631,7 @@ pub const IID_IWinMLRuntimeFactory = &IID_IWinMLRuntimeFactory_Value;
 pub const IWinMLRuntimeFactory = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateRuntime: *const fn(
+        CreateRuntime: *const fn (
             self: *const IWinMLRuntimeFactory,
             RuntimeType: WINML_RUNTIME_TYPE,
             ppRuntime: **IWinMLRuntime,
@@ -633,7 +639,7 @@ pub const IWinMLRuntimeFactory = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateRuntime(self: *const IWinMLRuntimeFactory, RuntimeType: WINML_RUNTIME_TYPE, ppRuntime: **IWinMLRuntime) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRuntime(self: *const IWinMLRuntimeFactory, RuntimeType: WINML_RUNTIME_TYPE, ppRuntime: **IWinMLRuntime) HRESULT {
         return self.vtable.CreateRuntime(self, RuntimeType, ppRuntime);
     }
 };
@@ -707,7 +713,7 @@ pub const MLOperatorKernelDescription = extern struct {
     executionOptions: u32,
 };
 
-pub const MLOperatorKernelOptions = packed struct(u32) {
+pub const MLOperatorKernelOptions = bitpack struct(u32) {
     s: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -743,7 +749,7 @@ pub const MLOperatorKernelOptions = packed struct(u32) {
 };
 // NOTE: not creating aliases because this enum is 'Scoped'
 
-pub const MLOperatorParameterOptions = packed struct(u32) {
+pub const MLOperatorParameterOptions = bitpack struct(u32) {
     Optional: u1 = 0,
     Variadic: u1 = 0,
     _2: u1 = 0,
@@ -1007,21 +1013,14 @@ pub const WINML_VARIABLE_DESC = extern struct {
     },
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (6)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const ID3D12Device = @import("../../graphics/direct3d12.zig").ID3D12Device;
-const ID3D12Resource = @import("../../graphics/direct3d12.zig").ID3D12Resource;
-const IUnknown = @import("../../system/com.zig").IUnknown;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

@@ -2,6 +2,15 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (230)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
+const IRpcChannelBuffer = @import("../system/com.zig").IRpcChannelBuffer;
+const RPC_C_IMP_LEVEL = @import("../system/com.zig").RPC_C_IMP_LEVEL;
+const OVERLAPPED = @import("../system/io.zig").OVERLAPPED;
+const Guid = @import("../zig.zig").Guid;
+
 pub const __RPCPROXY_H_VERSION__ = @as(u32, 475);
 pub const cbNDRContext = @as(u32, 20);
 pub const DCE_C_ERROR_STRING_LEN = @as(u32, 256);
@@ -272,7 +281,7 @@ pub const COMM_FAULT_OFFSETS = extern struct {
     FaultOffset: i16,
 };
 
-pub const CS_TAG_GETTING_ROUTINE = *const fn(
+pub const CS_TAG_GETTING_ROUTINE = *const fn (
     hBinding: ?*anyopaque,
     fServerSide: i32,
     pulSendingTag: ?*u32,
@@ -281,7 +290,7 @@ pub const CS_TAG_GETTING_ROUTINE = *const fn(
     pStatus: ?*u32,
 ) callconv(.winapi) void;
 
-pub const CS_TYPE_FROM_NETCS_ROUTINE = *const fn(
+pub const CS_TYPE_FROM_NETCS_ROUTINE = *const fn (
     hBinding: ?*anyopaque,
     ulNetworkCodeSet: u32,
     pNetworkData: ?*u8,
@@ -292,7 +301,7 @@ pub const CS_TYPE_FROM_NETCS_ROUTINE = *const fn(
     pStatus: ?*u32,
 ) callconv(.winapi) void;
 
-pub const CS_TYPE_LOCAL_SIZE_ROUTINE = *const fn(
+pub const CS_TYPE_LOCAL_SIZE_ROUTINE = *const fn (
     hBinding: ?*anyopaque,
     ulNetworkCodeSet: u32,
     ulNetworkBufferSize: u32,
@@ -301,7 +310,7 @@ pub const CS_TYPE_LOCAL_SIZE_ROUTINE = *const fn(
     pStatus: ?*u32,
 ) callconv(.winapi) void;
 
-pub const CS_TYPE_NET_SIZE_ROUTINE = *const fn(
+pub const CS_TYPE_NET_SIZE_ROUTINE = *const fn (
     hBinding: ?*anyopaque,
     ulNetworkCodeSet: u32,
     ulLocalBufferSize: u32,
@@ -310,7 +319,7 @@ pub const CS_TYPE_NET_SIZE_ROUTINE = *const fn(
     pStatus: ?*u32,
 ) callconv(.winapi) void;
 
-pub const CS_TYPE_TO_NETCS_ROUTINE = *const fn(
+pub const CS_TYPE_TO_NETCS_ROUTINE = *const fn (
     hBinding: ?*anyopaque,
     ulNetworkCodeSet: u32,
     pLocalData: ?*anyopaque,
@@ -321,7 +330,7 @@ pub const CS_TYPE_TO_NETCS_ROUTINE = *const fn(
 ) callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const EXPR_EVAL = *const fn() callconv(.winapi) void;
+pub const EXPR_EVAL = *const fn () callconv(.winapi) void;
 
 pub const EXPR_TOKEN = enum(i32) {
     START = 0,
@@ -373,7 +382,7 @@ pub const GENERIC_BINDING_INFO = extern struct {
     pfnUnbind: ?GENERIC_UNBIND_ROUTINE,
 };
 
-pub const GENERIC_BINDING_ROUTINE = *const fn(
+pub const GENERIC_BINDING_ROUTINE = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) ?*anyopaque;
 
@@ -382,7 +391,7 @@ pub const GENERIC_BINDING_ROUTINE_PAIR = extern struct {
     pfnUnbind: ?GENERIC_UNBIND_ROUTINE,
 };
 
-pub const GENERIC_UNBIND_ROUTINE = *const fn(
+pub const GENERIC_UNBIND_ROUTINE = *const fn (
     param0: ?*anyopaque,
     param1: ?*u8,
 ) callconv(.winapi) void;
@@ -394,11 +403,11 @@ pub const GROUP_NAME_SYNTAX = enum(u32) {
 pub const RPC_C_NS_SYNTAX_DEFAULT = GROUP_NAME_SYNTAX.EFAULT;
 pub const RPC_C_NS_SYNTAX_DCE = GROUP_NAME_SYNTAX.CE;
 
-pub const I_RpcFreeCalloutStateFn = *const fn(
+pub const I_RpcFreeCalloutStateFn = *const fn (
     CallOutState: ?*RDR_CALLOUT_STATE,
 ) callconv(.winapi) void;
 
-pub const I_RpcPerformCalloutFn = *const fn(
+pub const I_RpcPerformCalloutFn = *const fn (
     Context: ?*anyopaque,
     CallOutState: ?*RDR_CALLOUT_STATE,
     Stage: RPC_HTTP_REDIRECTOR_STAGE,
@@ -416,20 +425,20 @@ pub const I_RpcProxyCallbackInterface = extern struct {
     RpcProxyUpdatePerfCounterBackendServerFn: ?I_RpcProxyUpdatePerfCounterBackendServerFn,
 };
 
-pub const I_RpcProxyFilterIfFn = *const fn(
+pub const I_RpcProxyFilterIfFn = *const fn (
     Context: ?*anyopaque,
     IfUuid: ?*Guid,
     IfMajorVersion: u16,
     fAllow: ?*i32,
 ) callconv(.winapi) RPC_STATUS;
 
-pub const I_RpcProxyGetClientAddressFn = *const fn(
+pub const I_RpcProxyGetClientAddressFn = *const fn (
     Context: ?*anyopaque,
     Buffer: ?[*:0]u8,
     BufferLength: ?*u32,
 ) callconv(.winapi) RPC_STATUS;
 
-pub const I_RpcProxyGetClientSessionAndResourceUUID = *const fn(
+pub const I_RpcProxyGetClientSessionAndResourceUUID = *const fn (
     Context: ?*anyopaque,
     SessionIdPresent: ?*i32,
     SessionId: ?*Guid,
@@ -437,22 +446,22 @@ pub const I_RpcProxyGetClientSessionAndResourceUUID = *const fn(
     ResourceId: ?*Guid,
 ) callconv(.winapi) RPC_STATUS;
 
-pub const I_RpcProxyGetConnectionTimeoutFn = *const fn(
+pub const I_RpcProxyGetConnectionTimeoutFn = *const fn (
     ConnectionTimeout: ?*u32,
 ) callconv(.winapi) RPC_STATUS;
 
-pub const I_RpcProxyIsValidMachineFn = *const fn(
+pub const I_RpcProxyIsValidMachineFn = *const fn (
     Machine: ?*u16,
     DotMachine: ?*u16,
     PortNumber: u32,
 ) callconv(.winapi) RPC_STATUS;
 
-pub const I_RpcProxyUpdatePerfCounterBackendServerFn = *const fn(
+pub const I_RpcProxyUpdatePerfCounterBackendServerFn = *const fn (
     MachineName: ?*u16,
     IsConnectEvent: i32,
 ) callconv(.winapi) void;
 
-pub const I_RpcProxyUpdatePerfCounterFn = *const fn(
+pub const I_RpcProxyUpdatePerfCounterFn = *const fn (
     Counter: RpcPerfCounters,
     ModifyTrend: i32,
     Size: u32,
@@ -479,7 +488,7 @@ pub const MALLOC_FREE_STRUCT = extern struct {
     pfnFree: isize,
 };
 
-pub const MIDL_ES_ALLOC = *const fn(
+pub const MIDL_ES_ALLOC = *const fn (
     state: ?*anyopaque,
     pbuffer: ?*?*i8,
     psize: ?*u32,
@@ -503,13 +512,13 @@ pub const MES_INCREMENTAL_HANDLE = MIDL_ES_HANDLE_STYLE.INCREMENTAL_HANDLE;
 pub const MES_FIXED_BUFFER_HANDLE = MIDL_ES_HANDLE_STYLE.FIXED_BUFFER_HANDLE;
 pub const MES_DYNAMIC_BUFFER_HANDLE = MIDL_ES_HANDLE_STYLE.DYNAMIC_BUFFER_HANDLE;
 
-pub const MIDL_ES_READ = *const fn(
+pub const MIDL_ES_READ = *const fn (
     state: ?*anyopaque,
     pbuffer: ?*?*i8,
     psize: ?*u32,
 ) callconv(.winapi) void;
 
-pub const MIDL_ES_WRITE = *const fn(
+pub const MIDL_ES_WRITE = *const fn (
     state: ?*anyopaque,
     buffer: ?[*:0]u8,
     size: u32,
@@ -1147,18 +1156,17 @@ pub const NDR_EXPR_DESC = extern struct {
     pFormatExpr: ?*u8,
 };
 
-pub const NDR_NOTIFY2_ROUTINE = *const fn(
+pub const NDR_NOTIFY2_ROUTINE = *const fn (
     flag: u8,
 ) callconv(.winapi) void;
 
-pub const NDR_NOTIFY_ROUTINE = *const fn(
-) callconv(.winapi) void;
+pub const NDR_NOTIFY_ROUTINE = *const fn () callconv(.winapi) void;
 
 pub const NDR_POINTER_QUEUE_STATE = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const NDR_RUNDOWN = *const fn(
+pub const NDR_RUNDOWN = *const fn (
     context: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -1184,7 +1192,7 @@ pub const NDR_USER_MARSHAL_INFO_LEVEL1 = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const PFN_RPCNOTIFICATION_ROUTINE = *const fn() callconv(.winapi) void;
+pub const PFN_RPCNOTIFICATION_ROUTINE = *const fn () callconv(.winapi) void;
 
 pub const PROXY_PHASE = enum(i32) {
     CALCSIZE = 0,
@@ -1199,7 +1207,7 @@ pub const PROXY_MARSHAL = PROXY_PHASE.MARSHAL;
 pub const PROXY_SENDRECEIVE = PROXY_PHASE.SENDRECEIVE;
 pub const PROXY_UNMARSHAL = PROXY_PHASE.UNMARSHAL;
 
-pub const PRPC_RUNDOWN = *const fn(
+pub const PRPC_RUNDOWN = *const fn (
     AssociationContext: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -1220,7 +1228,7 @@ pub const RDR_CALLOUT_STATE = extern struct {
     CertContext: ?*anyopaque,
 };
 
-pub const RPC_ADDRESS_CHANGE_FN = *const fn(
+pub const RPC_ADDRESS_CHANGE_FN = *const fn (
     arg: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -1279,7 +1287,7 @@ pub const RPC_ASYNC_STATE = extern struct {
     Reserved: [4]isize,
 };
 
-pub const RPC_AUTH_KEY_RETRIEVAL_FN = *const fn(
+pub const RPC_AUTH_KEY_RETRIEVAL_FN = *const fn (
     Arg: ?*anyopaque,
     ServerPrincName: ?*u16,
     KeyVer: u32,
@@ -1287,7 +1295,7 @@ pub const RPC_AUTH_KEY_RETRIEVAL_FN = *const fn(
     Status: ?*RPC_STATUS,
 ) callconv(.winapi) void;
 
-pub const RPC_BINDING_HANDLE_OPTIONS_FLAGS = packed struct(u32) {
+pub const RPC_BINDING_HANDLE_OPTIONS_FLAGS = bitpack struct(u32) {
     NONCAUSAL: u1 = 0,
     DONTLINGER: u1 = 0,
     _2: u1 = 0,
@@ -1378,7 +1386,7 @@ pub const RPC_BINDING_VECTOR = extern struct {
     BindingH: [1]?*anyopaque,
 };
 
-pub const RPC_BLOCKING_FN = *const fn(
+pub const RPC_BLOCKING_FN = *const fn (
     hWnd: ?*anyopaque,
     Context: ?*anyopaque,
     hSyncEvent: ?*anyopaque,
@@ -1391,7 +1399,7 @@ pub const RPC_C_AUTHN_INFO_TYPE = enum(u32) {
 pub const RPC_C_AUTHN_INFO_NONE = RPC_C_AUTHN_INFO_TYPE.NONE;
 pub const RPC_C_AUTHN_INFO_TYPE_HTTP = RPC_C_AUTHN_INFO_TYPE.TYPE_HTTP;
 
-pub const RPC_C_HTTP_AUTHN_TARGET = packed struct(u32) {
+pub const RPC_C_HTTP_AUTHN_TARGET = bitpack struct(u32) {
     SERVER: u1 = 0,
     PROXY: u1 = 0,
     _2: u1 = 0,
@@ -1428,7 +1436,7 @@ pub const RPC_C_HTTP_AUTHN_TARGET = packed struct(u32) {
 pub const RPC_C_HTTP_AUTHN_TARGET_SERVER = RPC_C_HTTP_AUTHN_TARGET{ .SERVER = 1 };
 pub const RPC_C_HTTP_AUTHN_TARGET_PROXY = RPC_C_HTTP_AUTHN_TARGET{ .PROXY = 1 };
 
-pub const RPC_C_HTTP_FLAGS = packed struct(u32) {
+pub const RPC_C_HTTP_FLAGS = bitpack struct(u32) {
     USE_SSL: u1 = 0,
     USE_FIRST_AUTH_SCHEME: u1 = 0,
     _2: u1 = 0,
@@ -1472,7 +1480,7 @@ pub const RPC_C_OPT_COOKIE_AUTH_DESCRIPTOR = extern struct {
     Buffer: ?[*:0]u8,
 };
 
-pub const RPC_C_QOS_CAPABILITIES = packed struct(u32) {
+pub const RPC_C_QOS_CAPABILITIES = bitpack struct(u32) {
     MUTUAL_AUTH: u1 = 0,
     MAKE_FULLSIC: u1 = 0,
     ANY_AUTHORITY: u1 = 0,
@@ -1506,7 +1514,7 @@ pub const RPC_C_QOS_CAPABILITIES = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const RPC_C_QOS_CAPABILITIES_DEFAULT = RPC_C_QOS_CAPABILITIES{ };
+pub const RPC_C_QOS_CAPABILITIES_DEFAULT = RPC_C_QOS_CAPABILITIES{};
 pub const RPC_C_QOS_CAPABILITIES_MUTUAL_AUTH = RPC_C_QOS_CAPABILITIES{ .MUTUAL_AUTH = 1 };
 pub const RPC_C_QOS_CAPABILITIES_MAKE_FULLSIC = RPC_C_QOS_CAPABILITIES{ .MAKE_FULLSIC = 1 };
 pub const RPC_C_QOS_CAPABILITIES_ANY_AUTHORITY = RPC_C_QOS_CAPABILITIES{ .ANY_AUTHORITY = 1 };
@@ -1640,11 +1648,11 @@ pub const RPC_CALL_LOCAL_ADDRESS_V1 = extern struct {
     AddressFormat: RpcLocalAddressFormat,
 };
 
-pub const RPC_CLIENT_ALLOC = *const fn(
+pub const RPC_CLIENT_ALLOC = *const fn (
     Size: usize,
 ) callconv(.winapi) ?*anyopaque;
 
-pub const RPC_CLIENT_FREE = *const fn(
+pub const RPC_CLIENT_FREE = *const fn (
     Ptr: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -1667,7 +1675,7 @@ pub const RPC_CLIENT_INTERFACE = extern struct {
     Flags: u32,
 };
 
-pub const RPC_DISPATCH_FUNCTION = *const fn(
+pub const RPC_DISPATCH_FUNCTION = *const fn (
     Message: ?*RPC_MESSAGE,
 ) callconv(.winapi) void;
 
@@ -1727,7 +1735,7 @@ pub const RPC_EXTENDED_ERROR_INFO = extern struct {
     Parameters: [4]RPC_EE_INFO_PARAM,
 };
 
-pub const RPC_FORWARD_FUNCTION = *const fn(
+pub const RPC_FORWARD_FUNCTION = *const fn (
     InterfaceId: ?*Guid,
     InterfaceVersion: ?*RPC_VERSION,
     ObjectId: ?*Guid,
@@ -1735,7 +1743,7 @@ pub const RPC_FORWARD_FUNCTION = *const fn(
     ppDestEndpoint: ?*?*anyopaque,
 ) callconv(.winapi) RPC_STATUS;
 
-pub const RPC_HTTP_PROXY_FREE_STRING = *const fn(
+pub const RPC_HTTP_PROXY_FREE_STRING = *const fn (
     String: ?*u16,
 ) callconv(.winapi) void;
 
@@ -1818,7 +1826,7 @@ pub const RPC_HTTP_TRANSPORT_CREDENTIALS_W = extern struct {
     ServerCertificateSubject: ?*u16,
 };
 
-pub const RPC_IF_CALLBACK_FN = *const fn(
+pub const RPC_IF_CALLBACK_FN = *const fn (
     InterfaceUuid: ?*anyopaque,
     Context: ?*anyopaque,
 ) callconv(.winapi) RPC_STATUS;
@@ -1840,7 +1848,7 @@ pub const RPC_IMPORT_CONTEXT_P = extern struct {
     Bindings: ?*RPC_BINDING_VECTOR,
 };
 
-pub const RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN = *const fn(
+pub const RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN = *const fn (
     IfGroup: ?*anyopaque,
     IdleCallbackContext: ?*anyopaque,
     IsGroupIdle: u32,
@@ -1888,13 +1896,13 @@ pub const RPC_MESSAGE = extern struct {
     RpcFlags: u32,
 };
 
-pub const RPC_MGMT_AUTHORIZATION_FN = *const fn(
+pub const RPC_MGMT_AUTHORIZATION_FN = *const fn (
     ClientBinding: ?*anyopaque,
     RequestedMgmtOperation: u32,
     Status: ?*RPC_STATUS,
 ) callconv(.winapi) i32;
 
-pub const RPC_NEW_HTTP_PROXY_CHANNEL = *const fn(
+pub const RPC_NEW_HTTP_PROXY_CHANNEL = *const fn (
     RedirectorStage: RPC_HTTP_REDIRECTOR_STAGE,
     ServerName: ?*u16,
     ServerPort: ?*u16,
@@ -1933,7 +1941,7 @@ pub const RpcNotificationCallNone = RPC_NOTIFICATIONS.allNone;
 pub const RpcNotificationClientDisconnect = RPC_NOTIFICATIONS.lientDisconnect;
 pub const RpcNotificationCallCancel = RPC_NOTIFICATIONS.allCancel;
 
-pub const RPC_OBJECT_INQ_FN = *const fn(
+pub const RPC_OBJECT_INQ_FN = *const fn (
     ObjectUuid: ?*Guid,
     TypeUuid: ?*Guid,
     Status: ?*RPC_STATUS,
@@ -1966,7 +1974,7 @@ pub const RPC_SEC_CONTEXT_KEY_INFO = extern struct {
     SignatureAlgorithm: u32,
 };
 
-pub const RPC_SECURITY_CALLBACK_FN = *const fn(
+pub const RPC_SECURITY_CALLBACK_FN = *const fn (
     Context: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -2089,7 +2097,7 @@ pub const RPC_SERVER_INTERFACE = extern struct {
     Flags: u32,
 };
 
-pub const RPC_SETFILTER_FUNC = *const fn(
+pub const RPC_SETFILTER_FUNC = *const fn (
     pfnFilter: ?RPCLT_PDU_FILTER_FUNC,
 ) callconv(.winapi) void;
 
@@ -2348,7 +2356,7 @@ pub const rlafInvalid = RpcLocalAddressFormat.nvalid;
 pub const rlafIPv4 = RpcLocalAddressFormat.Pv4;
 pub const rlafIPv6 = RpcLocalAddressFormat.Pv6;
 
-pub const RPCLT_PDU_FILTER_FUNC = *const fn(
+pub const RPCLT_PDU_FILTER_FUNC = *const fn (
     Buffer: ?*anyopaque,
     BufferLength: u32,
     fDatagram: i32,
@@ -2413,8 +2421,7 @@ pub const SEC_WINNT_AUTH_IDENTITY_W = extern struct {
     Flags: SEC_WINNT_AUTH_IDENTITY,
 };
 
-pub const SERVER_ROUTINE = *const fn(
-) callconv(.winapi) i32;
+pub const SERVER_ROUTINE = *const fn () callconv(.winapi) i32;
 
 pub const STUB_PHASE = enum(i32) {
     UNMARSHAL = 0,
@@ -2427,7 +2434,7 @@ pub const STUB_CALL_SERVER = STUB_PHASE.CALL_SERVER;
 pub const STUB_MARSHAL = STUB_PHASE.MARSHAL;
 pub const STUB_CALL_SERVER_NO_HRESULT = STUB_PHASE.CALL_SERVER_NO_HRESULT;
 
-pub const STUB_THUNK = *const fn(
+pub const STUB_THUNK = *const fn (
     param0: ?*MIDL_STUB_MESSAGE,
 ) callconv(.winapi) void;
 
@@ -2485,12 +2492,12 @@ pub const USER_MARSHAL_CB_MARSHALL = USER_MARSHAL_CB_TYPE.MARSHALL;
 pub const USER_MARSHAL_CB_UNMARSHALL = USER_MARSHAL_CB_TYPE.UNMARSHALL;
 pub const USER_MARSHAL_CB_FREE = USER_MARSHAL_CB_TYPE.FREE;
 
-pub const USER_MARSHAL_FREEING_ROUTINE = *const fn(
+pub const USER_MARSHAL_FREEING_ROUTINE = *const fn (
     param0: ?*u32,
     param1: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const USER_MARSHAL_MARSHALLING_ROUTINE = *const fn(
+pub const USER_MARSHAL_MARSHALLING_ROUTINE = *const fn (
     param0: ?*u32,
     param1: ?*u8,
     param2: ?*anyopaque,
@@ -2503,13 +2510,13 @@ pub const USER_MARSHAL_ROUTINE_QUADRUPLE = extern struct {
     pfnFree: ?USER_MARSHAL_FREEING_ROUTINE,
 };
 
-pub const USER_MARSHAL_SIZING_ROUTINE = *const fn(
+pub const USER_MARSHAL_SIZING_ROUTINE = *const fn (
     param0: ?*u32,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const USER_MARSHAL_UNMARSHALLING_ROUTINE = *const fn(
+pub const USER_MARSHAL_UNMARSHALLING_ROUTINE = *const fn (
     param0: ?*u32,
     param1: ?*u8,
     param2: ?*anyopaque,
@@ -2528,7 +2535,7 @@ pub const XLAT_SERVER = XLAT_SIDE.SERVER;
 pub const XLAT_CLIENT = XLAT_SIDE.CLIENT;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const XMIT_HELPER_ROUTINE = *const fn() callconv(.winapi) void;
+pub const XMIT_HELPER_ROUTINE = *const fn () callconv(.winapi) void;
 
 pub const XMIT_ROUTINE_QUINTUPLE = extern struct {
     pfnTranslateToXmit: ?XMIT_HELPER_ROUTINE,
@@ -2537,71 +2544,151 @@ pub const XMIT_ROUTINE_QUINTUPLE = extern struct {
     pfnFreeInst: ?XMIT_HELPER_ROUTINE,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (9)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HWND = @import("../foundation.zig").HWND;
-const IRpcChannelBuffer = @import("../system/com.zig").IRpcChannelBuffer;
-const OVERLAPPED = @import("../system/io.zig").OVERLAPPED;
-const RPC_C_IMP_LEVEL = @import("../system/com.zig").RPC_C_IMP_LEVEL;
-const SYSTEMTIME = @import("../foundation.zig").SYSTEMTIME;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CS_TAG_GETTING_ROUTINE")) { _ = CS_TAG_GETTING_ROUTINE; }
-    if (@hasDecl(@This(), "CS_TYPE_FROM_NETCS_ROUTINE")) { _ = CS_TYPE_FROM_NETCS_ROUTINE; }
-    if (@hasDecl(@This(), "CS_TYPE_LOCAL_SIZE_ROUTINE")) { _ = CS_TYPE_LOCAL_SIZE_ROUTINE; }
-    if (@hasDecl(@This(), "CS_TYPE_NET_SIZE_ROUTINE")) { _ = CS_TYPE_NET_SIZE_ROUTINE; }
-    if (@hasDecl(@This(), "CS_TYPE_TO_NETCS_ROUTINE")) { _ = CS_TYPE_TO_NETCS_ROUTINE; }
-    if (@hasDecl(@This(), "GENERIC_BINDING_ROUTINE")) { _ = GENERIC_BINDING_ROUTINE; }
-    if (@hasDecl(@This(), "GENERIC_UNBIND_ROUTINE")) { _ = GENERIC_UNBIND_ROUTINE; }
-    if (@hasDecl(@This(), "I_RpcFreeCalloutStateFn")) { _ = I_RpcFreeCalloutStateFn; }
-    if (@hasDecl(@This(), "I_RpcPerformCalloutFn")) { _ = I_RpcPerformCalloutFn; }
-    if (@hasDecl(@This(), "I_RpcProxyFilterIfFn")) { _ = I_RpcProxyFilterIfFn; }
-    if (@hasDecl(@This(), "I_RpcProxyGetClientAddressFn")) { _ = I_RpcProxyGetClientAddressFn; }
-    if (@hasDecl(@This(), "I_RpcProxyGetClientSessionAndResourceUUID")) { _ = I_RpcProxyGetClientSessionAndResourceUUID; }
-    if (@hasDecl(@This(), "I_RpcProxyGetConnectionTimeoutFn")) { _ = I_RpcProxyGetConnectionTimeoutFn; }
-    if (@hasDecl(@This(), "I_RpcProxyIsValidMachineFn")) { _ = I_RpcProxyIsValidMachineFn; }
-    if (@hasDecl(@This(), "I_RpcProxyUpdatePerfCounterBackendServerFn")) { _ = I_RpcProxyUpdatePerfCounterBackendServerFn; }
-    if (@hasDecl(@This(), "I_RpcProxyUpdatePerfCounterFn")) { _ = I_RpcProxyUpdatePerfCounterFn; }
-    if (@hasDecl(@This(), "MIDL_ES_ALLOC")) { _ = MIDL_ES_ALLOC; }
-    if (@hasDecl(@This(), "MIDL_ES_READ")) { _ = MIDL_ES_READ; }
-    if (@hasDecl(@This(), "MIDL_ES_WRITE")) { _ = MIDL_ES_WRITE; }
-    if (@hasDecl(@This(), "NDR_NOTIFY2_ROUTINE")) { _ = NDR_NOTIFY2_ROUTINE; }
-    if (@hasDecl(@This(), "NDR_NOTIFY_ROUTINE")) { _ = NDR_NOTIFY_ROUTINE; }
-    if (@hasDecl(@This(), "NDR_RUNDOWN")) { _ = NDR_RUNDOWN; }
-    if (@hasDecl(@This(), "PRPC_RUNDOWN")) { _ = PRPC_RUNDOWN; }
-    if (@hasDecl(@This(), "RPC_ADDRESS_CHANGE_FN")) { _ = RPC_ADDRESS_CHANGE_FN; }
-    if (@hasDecl(@This(), "RPC_AUTH_KEY_RETRIEVAL_FN")) { _ = RPC_AUTH_KEY_RETRIEVAL_FN; }
-    if (@hasDecl(@This(), "RPC_BLOCKING_FN")) { _ = RPC_BLOCKING_FN; }
-    if (@hasDecl(@This(), "RPC_CLIENT_ALLOC")) { _ = RPC_CLIENT_ALLOC; }
-    if (@hasDecl(@This(), "RPC_CLIENT_FREE")) { _ = RPC_CLIENT_FREE; }
-    if (@hasDecl(@This(), "RPC_DISPATCH_FUNCTION")) { _ = RPC_DISPATCH_FUNCTION; }
-    if (@hasDecl(@This(), "RPC_FORWARD_FUNCTION")) { _ = RPC_FORWARD_FUNCTION; }
-    if (@hasDecl(@This(), "RPC_HTTP_PROXY_FREE_STRING")) { _ = RPC_HTTP_PROXY_FREE_STRING; }
-    if (@hasDecl(@This(), "RPC_IF_CALLBACK_FN")) { _ = RPC_IF_CALLBACK_FN; }
-    if (@hasDecl(@This(), "RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN")) { _ = RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN; }
-    if (@hasDecl(@This(), "RPC_MGMT_AUTHORIZATION_FN")) { _ = RPC_MGMT_AUTHORIZATION_FN; }
-    if (@hasDecl(@This(), "RPC_NEW_HTTP_PROXY_CHANNEL")) { _ = RPC_NEW_HTTP_PROXY_CHANNEL; }
-    if (@hasDecl(@This(), "RPC_OBJECT_INQ_FN")) { _ = RPC_OBJECT_INQ_FN; }
-    if (@hasDecl(@This(), "RPC_SECURITY_CALLBACK_FN")) { _ = RPC_SECURITY_CALLBACK_FN; }
-    if (@hasDecl(@This(), "RPC_SETFILTER_FUNC")) { _ = RPC_SETFILTER_FUNC; }
-    if (@hasDecl(@This(), "RPCLT_PDU_FILTER_FUNC")) { _ = RPCLT_PDU_FILTER_FUNC; }
-    if (@hasDecl(@This(), "SERVER_ROUTINE")) { _ = SERVER_ROUTINE; }
-    if (@hasDecl(@This(), "STUB_THUNK")) { _ = STUB_THUNK; }
-    if (@hasDecl(@This(), "USER_MARSHAL_FREEING_ROUTINE")) { _ = USER_MARSHAL_FREEING_ROUTINE; }
-    if (@hasDecl(@This(), "USER_MARSHAL_MARSHALLING_ROUTINE")) { _ = USER_MARSHAL_MARSHALLING_ROUTINE; }
-    if (@hasDecl(@This(), "USER_MARSHAL_SIZING_ROUTINE")) { _ = USER_MARSHAL_SIZING_ROUTINE; }
-    if (@hasDecl(@This(), "USER_MARSHAL_UNMARSHALLING_ROUTINE")) { _ = USER_MARSHAL_UNMARSHALLING_ROUTINE; }
+    if (@hasDecl(@This(), "CS_TAG_GETTING_ROUTINE")) {
+        _ = CS_TAG_GETTING_ROUTINE;
+    }
+    if (@hasDecl(@This(), "CS_TYPE_FROM_NETCS_ROUTINE")) {
+        _ = CS_TYPE_FROM_NETCS_ROUTINE;
+    }
+    if (@hasDecl(@This(), "CS_TYPE_LOCAL_SIZE_ROUTINE")) {
+        _ = CS_TYPE_LOCAL_SIZE_ROUTINE;
+    }
+    if (@hasDecl(@This(), "CS_TYPE_NET_SIZE_ROUTINE")) {
+        _ = CS_TYPE_NET_SIZE_ROUTINE;
+    }
+    if (@hasDecl(@This(), "CS_TYPE_TO_NETCS_ROUTINE")) {
+        _ = CS_TYPE_TO_NETCS_ROUTINE;
+    }
+    if (@hasDecl(@This(), "GENERIC_BINDING_ROUTINE")) {
+        _ = GENERIC_BINDING_ROUTINE;
+    }
+    if (@hasDecl(@This(), "GENERIC_UNBIND_ROUTINE")) {
+        _ = GENERIC_UNBIND_ROUTINE;
+    }
+    if (@hasDecl(@This(), "I_RpcFreeCalloutStateFn")) {
+        _ = I_RpcFreeCalloutStateFn;
+    }
+    if (@hasDecl(@This(), "I_RpcPerformCalloutFn")) {
+        _ = I_RpcPerformCalloutFn;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyFilterIfFn")) {
+        _ = I_RpcProxyFilterIfFn;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyGetClientAddressFn")) {
+        _ = I_RpcProxyGetClientAddressFn;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyGetClientSessionAndResourceUUID")) {
+        _ = I_RpcProxyGetClientSessionAndResourceUUID;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyGetConnectionTimeoutFn")) {
+        _ = I_RpcProxyGetConnectionTimeoutFn;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyIsValidMachineFn")) {
+        _ = I_RpcProxyIsValidMachineFn;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyUpdatePerfCounterBackendServerFn")) {
+        _ = I_RpcProxyUpdatePerfCounterBackendServerFn;
+    }
+    if (@hasDecl(@This(), "I_RpcProxyUpdatePerfCounterFn")) {
+        _ = I_RpcProxyUpdatePerfCounterFn;
+    }
+    if (@hasDecl(@This(), "MIDL_ES_ALLOC")) {
+        _ = MIDL_ES_ALLOC;
+    }
+    if (@hasDecl(@This(), "MIDL_ES_READ")) {
+        _ = MIDL_ES_READ;
+    }
+    if (@hasDecl(@This(), "MIDL_ES_WRITE")) {
+        _ = MIDL_ES_WRITE;
+    }
+    if (@hasDecl(@This(), "NDR_NOTIFY2_ROUTINE")) {
+        _ = NDR_NOTIFY2_ROUTINE;
+    }
+    if (@hasDecl(@This(), "NDR_NOTIFY_ROUTINE")) {
+        _ = NDR_NOTIFY_ROUTINE;
+    }
+    if (@hasDecl(@This(), "NDR_RUNDOWN")) {
+        _ = NDR_RUNDOWN;
+    }
+    if (@hasDecl(@This(), "PRPC_RUNDOWN")) {
+        _ = PRPC_RUNDOWN;
+    }
+    if (@hasDecl(@This(), "RPC_ADDRESS_CHANGE_FN")) {
+        _ = RPC_ADDRESS_CHANGE_FN;
+    }
+    if (@hasDecl(@This(), "RPC_AUTH_KEY_RETRIEVAL_FN")) {
+        _ = RPC_AUTH_KEY_RETRIEVAL_FN;
+    }
+    if (@hasDecl(@This(), "RPC_BLOCKING_FN")) {
+        _ = RPC_BLOCKING_FN;
+    }
+    if (@hasDecl(@This(), "RPC_CLIENT_ALLOC")) {
+        _ = RPC_CLIENT_ALLOC;
+    }
+    if (@hasDecl(@This(), "RPC_CLIENT_FREE")) {
+        _ = RPC_CLIENT_FREE;
+    }
+    if (@hasDecl(@This(), "RPC_DISPATCH_FUNCTION")) {
+        _ = RPC_DISPATCH_FUNCTION;
+    }
+    if (@hasDecl(@This(), "RPC_FORWARD_FUNCTION")) {
+        _ = RPC_FORWARD_FUNCTION;
+    }
+    if (@hasDecl(@This(), "RPC_HTTP_PROXY_FREE_STRING")) {
+        _ = RPC_HTTP_PROXY_FREE_STRING;
+    }
+    if (@hasDecl(@This(), "RPC_IF_CALLBACK_FN")) {
+        _ = RPC_IF_CALLBACK_FN;
+    }
+    if (@hasDecl(@This(), "RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN")) {
+        _ = RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN;
+    }
+    if (@hasDecl(@This(), "RPC_MGMT_AUTHORIZATION_FN")) {
+        _ = RPC_MGMT_AUTHORIZATION_FN;
+    }
+    if (@hasDecl(@This(), "RPC_NEW_HTTP_PROXY_CHANNEL")) {
+        _ = RPC_NEW_HTTP_PROXY_CHANNEL;
+    }
+    if (@hasDecl(@This(), "RPC_OBJECT_INQ_FN")) {
+        _ = RPC_OBJECT_INQ_FN;
+    }
+    if (@hasDecl(@This(), "RPC_SECURITY_CALLBACK_FN")) {
+        _ = RPC_SECURITY_CALLBACK_FN;
+    }
+    if (@hasDecl(@This(), "RPC_SETFILTER_FUNC")) {
+        _ = RPC_SETFILTER_FUNC;
+    }
+    if (@hasDecl(@This(), "RPCLT_PDU_FILTER_FUNC")) {
+        _ = RPCLT_PDU_FILTER_FUNC;
+    }
+    if (@hasDecl(@This(), "SERVER_ROUTINE")) {
+        _ = SERVER_ROUTINE;
+    }
+    if (@hasDecl(@This(), "STUB_THUNK")) {
+        _ = STUB_THUNK;
+    }
+    if (@hasDecl(@This(), "USER_MARSHAL_FREEING_ROUTINE")) {
+        _ = USER_MARSHAL_FREEING_ROUTINE;
+    }
+    if (@hasDecl(@This(), "USER_MARSHAL_MARSHALLING_ROUTINE")) {
+        _ = USER_MARSHAL_MARSHALLING_ROUTINE;
+    }
+    if (@hasDecl(@This(), "USER_MARSHAL_SIZING_ROUTINE")) {
+        _ = USER_MARSHAL_SIZING_ROUTINE;
+    }
+    if (@hasDecl(@This(), "USER_MARSHAL_UNMARSHALLING_ROUTINE")) {
+        _ = USER_MARSHAL_UNMARSHALLING_ROUTINE;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

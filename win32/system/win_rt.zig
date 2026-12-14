@@ -103,10 +103,10 @@ pub const EventRegistrationToken = extern struct {
 };
 
 // TODO: this type has a FreeFunc 'WindowsDeleteString', what can Zig do with this information?
-pub const HSTRING = *opaque{};
+pub const HSTRING = *opaque {};
 
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HSTRING_BUFFER = *opaque{};
+pub const HSTRING_BUFFER = *opaque {};
 
 pub const HSTRING_HEADER = extern struct {
     flags: u32,
@@ -121,19 +121,19 @@ pub const IID_IAccountsSettingsPaneInterop = &IID_IAccountsSettingsPaneInterop_V
 pub const IAccountsSettingsPaneInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IAccountsSettingsPaneInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
             accountsSettingsPane: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        ShowManageAccountsForWindowAsync: *const fn(
+        ShowManageAccountsForWindowAsync: *const fn (
             self: *const IAccountsSettingsPaneInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
             asyncAction: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        ShowAddAccountForWindowAsync: *const fn(
+        ShowAddAccountForWindowAsync: *const fn (
             self: *const IAccountsSettingsPaneInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
@@ -143,13 +143,13 @@ pub const IAccountsSettingsPaneInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IAccountsSettingsPaneInterop, appWindow: ?HWND, riid: ?*const Guid, accountsSettingsPane: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IAccountsSettingsPaneInterop, appWindow: ?HWND, riid: ?*const Guid, accountsSettingsPane: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, appWindow, riid, accountsSettingsPane);
     }
-    pub fn ShowManageAccountsForWindowAsync(self: *const IAccountsSettingsPaneInterop, appWindow: ?HWND, riid: ?*const Guid, asyncAction: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn ShowManageAccountsForWindowAsync(self: *const IAccountsSettingsPaneInterop, appWindow: ?HWND, riid: ?*const Guid, asyncAction: **anyopaque) HRESULT {
         return self.vtable.ShowManageAccountsForWindowAsync(self, appWindow, riid, asyncAction);
     }
-    pub fn ShowAddAccountForWindowAsync(self: *const IAccountsSettingsPaneInterop, appWindow: ?HWND, riid: ?*const Guid, asyncAction: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn ShowAddAccountForWindowAsync(self: *const IAccountsSettingsPaneInterop, appWindow: ?HWND, riid: ?*const Guid, asyncAction: **anyopaque) HRESULT {
         return self.vtable.ShowAddAccountForWindowAsync(self, appWindow, riid, asyncAction);
     }
 };
@@ -160,7 +160,7 @@ pub const IID_IActivationFactory = &IID_IActivationFactory_Value;
 pub const IActivationFactory = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        ActivateInstance: *const fn(
+        ActivateInstance: *const fn (
             self: *const IActivationFactory,
             instance: ?*?*IInspectable,
         ) callconv(.winapi) HRESULT,
@@ -168,7 +168,7 @@ pub const IActivationFactory = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn ActivateInstance(self: *const IActivationFactory, instance: ?*?*IInspectable) callconv(.@"inline") HRESULT {
+    pub inline fn ActivateInstance(self: *const IActivationFactory, instance: ?*?*IInspectable) HRESULT {
         return self.vtable.ActivateInstance(self, instance);
     }
 };
@@ -179,7 +179,7 @@ pub const IID_IAgileReference = &IID_IAgileReference_Value;
 pub const IAgileReference = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Resolve: *const fn(
+        Resolve: *const fn (
             self: *const IAgileReference,
             riid: ?*const Guid,
             ppvObjectReference: **anyopaque,
@@ -187,7 +187,7 @@ pub const IAgileReference = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Resolve(self: *const IAgileReference, riid: ?*const Guid, ppvObjectReference: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Resolve(self: *const IAgileReference, riid: ?*const Guid, ppvObjectReference: **anyopaque) HRESULT {
         return self.vtable.Resolve(self, riid, ppvObjectReference);
     }
 };
@@ -198,14 +198,14 @@ pub const IID_IApartmentShutdown = &IID_IApartmentShutdown_Value;
 pub const IApartmentShutdown = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnUninitialize: *const fn(
+        OnUninitialize: *const fn (
             self: *const IApartmentShutdown,
             ui64ApartmentIdentifier: u64,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnUninitialize(self: *const IApartmentShutdown, ui64ApartmentIdentifier: u64) callconv(.@"inline") void {
+    pub inline fn OnUninitialize(self: *const IApartmentShutdown, ui64ApartmentIdentifier: u64) void {
         return self.vtable.OnUninitialize(self, ui64ApartmentIdentifier);
     }
 };
@@ -215,7 +215,7 @@ pub const IID_IAppServiceConnectionExtendedExecution = &IID_IAppServiceConnectio
 pub const IAppServiceConnectionExtendedExecution = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OpenForExtendedExecutionAsync: *const fn(
+        OpenForExtendedExecutionAsync: *const fn (
             self: *const IAppServiceConnectionExtendedExecution,
             riid: ?*const Guid,
             operation: **anyopaque,
@@ -223,7 +223,7 @@ pub const IAppServiceConnectionExtendedExecution = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OpenForExtendedExecutionAsync(self: *const IAppServiceConnectionExtendedExecution, riid: ?*const Guid, operation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn OpenForExtendedExecutionAsync(self: *const IAppServiceConnectionExtendedExecution, riid: ?*const Guid, operation: **anyopaque) HRESULT {
         return self.vtable.OpenForExtendedExecutionAsync(self, riid, operation);
     }
 };
@@ -233,14 +233,14 @@ pub const IID_IBufferByteAccess = &IID_IBufferByteAccess_Value;
 pub const IBufferByteAccess = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Buffer: *const fn(
+        Buffer: *const fn (
             self: *const IBufferByteAccess,
             value: ?*?*u8,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Buffer(self: *const IBufferByteAccess, value: ?*?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn Buffer(self: *const IBufferByteAccess, value: ?*?*u8) HRESULT {
         return self.vtable.Buffer(self, value);
     }
 };
@@ -250,42 +250,42 @@ pub const IID_ICastingController = &IID_ICastingController_Value;
 pub const ICastingController = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const ICastingController,
             castingEngine: ?*IUnknown,
             castingSource: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const ICastingController,
         ) callconv(.winapi) HRESULT,
-        Disconnect: *const fn(
+        Disconnect: *const fn (
             self: *const ICastingController,
         ) callconv(.winapi) HRESULT,
-        Advise: *const fn(
+        Advise: *const fn (
             self: *const ICastingController,
             eventHandler: ?*ICastingEventHandler,
             cookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UnAdvise: *const fn(
+        UnAdvise: *const fn (
             self: *const ICastingController,
             cookie: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const ICastingController, castingEngine: ?*IUnknown, castingSource: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const ICastingController, castingEngine: ?*IUnknown, castingSource: ?*IUnknown) HRESULT {
         return self.vtable.Initialize(self, castingEngine, castingSource);
     }
-    pub fn Connect(self: *const ICastingController) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const ICastingController) HRESULT {
         return self.vtable.Connect(self);
     }
-    pub fn Disconnect(self: *const ICastingController) callconv(.@"inline") HRESULT {
+    pub inline fn Disconnect(self: *const ICastingController) HRESULT {
         return self.vtable.Disconnect(self);
     }
-    pub fn Advise(self: *const ICastingController, eventHandler: ?*ICastingEventHandler, cookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Advise(self: *const ICastingController, eventHandler: ?*ICastingEventHandler, cookie: ?*u32) HRESULT {
         return self.vtable.Advise(self, eventHandler, cookie);
     }
-    pub fn UnAdvise(self: *const ICastingController, cookie: u32) callconv(.@"inline") HRESULT {
+    pub inline fn UnAdvise(self: *const ICastingController, cookie: u32) HRESULT {
         return self.vtable.UnAdvise(self, cookie);
     }
 };
@@ -295,11 +295,11 @@ pub const IID_ICastingEventHandler = &IID_ICastingEventHandler_Value;
 pub const ICastingEventHandler = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnStateChanged: *const fn(
+        OnStateChanged: *const fn (
             self: *const ICastingEventHandler,
             newState: CASTING_CONNECTION_STATE,
         ) callconv(.winapi) HRESULT,
-        OnError: *const fn(
+        OnError: *const fn (
             self: *const ICastingEventHandler,
             errorStatus: CASTING_CONNECTION_ERROR_STATUS,
             errorMessage: ?[*:0]const u16,
@@ -307,10 +307,10 @@ pub const ICastingEventHandler = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnStateChanged(self: *const ICastingEventHandler, newState: CASTING_CONNECTION_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn OnStateChanged(self: *const ICastingEventHandler, newState: CASTING_CONNECTION_STATE) HRESULT {
         return self.vtable.OnStateChanged(self, newState);
     }
-    pub fn OnError(self: *const ICastingEventHandler, errorStatus: CASTING_CONNECTION_ERROR_STATUS, errorMessage: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn OnError(self: *const ICastingEventHandler, errorStatus: CASTING_CONNECTION_ERROR_STATUS, errorMessage: ?[*:0]const u16) HRESULT {
         return self.vtable.OnError(self, errorStatus, errorMessage);
     }
 };
@@ -320,21 +320,21 @@ pub const IID_ICastingSourceInfo = &IID_ICastingSourceInfo_Value;
 pub const ICastingSourceInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetController: *const fn(
+        GetController: *const fn (
             self: *const ICastingSourceInfo,
             controller: ?*?*ICastingController,
         ) callconv(.winapi) HRESULT,
-        GetProperties: *const fn(
+        GetProperties: *const fn (
             self: *const ICastingSourceInfo,
             props: ?*?*INamedPropertyStore,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetController(self: *const ICastingSourceInfo, controller: ?*?*ICastingController) callconv(.@"inline") HRESULT {
+    pub inline fn GetController(self: *const ICastingSourceInfo, controller: ?*?*ICastingController) HRESULT {
         return self.vtable.GetController(self, controller);
     }
-    pub fn GetProperties(self: *const ICastingSourceInfo, props: ?*?*INamedPropertyStore) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperties(self: *const ICastingSourceInfo, props: ?*?*INamedPropertyStore) HRESULT {
         return self.vtable.GetProperties(self, props);
     }
 };
@@ -344,22 +344,22 @@ pub const IID_ICoreInputInterop = &IID_ICoreInputInterop_Value;
 pub const ICoreInputInterop = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetInputSource: *const fn(
+        SetInputSource: *const fn (
             self: *const ICoreInputInterop,
             value: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MessageHandled: *const fn(
+        put_MessageHandled: *const fn (
             self: *const ICoreInputInterop,
             value: u8,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetInputSource(self: *const ICoreInputInterop, value: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetInputSource(self: *const ICoreInputInterop, value: ?*IUnknown) HRESULT {
         return self.vtable.SetInputSource(self, value);
     }
-    pub fn put_MessageHandled(self: *const ICoreInputInterop, value: u8) callconv(.@"inline") HRESULT {
+    pub inline fn put_MessageHandled(self: *const ICoreInputInterop, value: u8) HRESULT {
         return self.vtable.put_MessageHandled(self, value);
     }
 };
@@ -370,41 +370,41 @@ pub const ICoreWindowAdapterInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppActivationClientAdapter: *const fn(
+        get_AppActivationClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationViewClientAdapter: *const fn(
+        get_ApplicationViewClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CoreApplicationViewClientAdapter: *const fn(
+        get_CoreApplicationViewClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_HoloViewClientAdapter: *const fn(
+        get_HoloViewClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PositionerClientAdapter: *const fn(
+        get_PositionerClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SystemNavigationClientAdapter: *const fn(
+        get_SystemNavigationClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TitleBarClientAdapter: *const fn(
+        get_TitleBarClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        SetWindowClientAdapter: *const fn(
+        SetWindowClientAdapter: *const fn (
             self: *const ICoreWindowAdapterInterop,
             value: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -412,28 +412,28 @@ pub const ICoreWindowAdapterInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn get_AppActivationClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppActivationClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_AppActivationClientAdapter(self, value);
     }
-    pub fn get_ApplicationViewClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationViewClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_ApplicationViewClientAdapter(self, value);
     }
-    pub fn get_CoreApplicationViewClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_CoreApplicationViewClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_CoreApplicationViewClientAdapter(self, value);
     }
-    pub fn get_HoloViewClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_HoloViewClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_HoloViewClientAdapter(self, value);
     }
-    pub fn get_PositionerClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_PositionerClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_PositionerClientAdapter(self, value);
     }
-    pub fn get_SystemNavigationClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_SystemNavigationClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_SystemNavigationClientAdapter(self, value);
     }
-    pub fn get_TitleBarClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get_TitleBarClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*?*IUnknown) HRESULT {
         return self.vtable.get_TitleBarClientAdapter(self, value);
     }
-    pub fn SetWindowClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn SetWindowClientAdapter(self: *const ICoreWindowAdapterInterop, value: ?*IUnknown) HRESULT {
         return self.vtable.SetWindowClientAdapter(self, value);
     }
 };
@@ -443,23 +443,23 @@ pub const IID_ICoreWindowComponentInterop = &IID_ICoreWindowComponentInterop_Val
 pub const ICoreWindowComponentInterop = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ConfigureComponentInput: *const fn(
+        ConfigureComponentInput: *const fn (
             self: *const ICoreWindowComponentInterop,
             hostViewInstanceId: u32,
             hwndHost: ?HWND,
             inputSourceVisual: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetViewInstanceId: *const fn(
+        GetViewInstanceId: *const fn (
             self: *const ICoreWindowComponentInterop,
             componentViewInstanceId: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ConfigureComponentInput(self: *const ICoreWindowComponentInterop, hostViewInstanceId: u32, hwndHost: ?HWND, inputSourceVisual: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn ConfigureComponentInput(self: *const ICoreWindowComponentInterop, hostViewInstanceId: u32, hwndHost: ?HWND, inputSourceVisual: ?*IUnknown) HRESULT {
         return self.vtable.ConfigureComponentInput(self, hostViewInstanceId, hwndHost, inputSourceVisual);
     }
-    pub fn GetViewInstanceId(self: *const ICoreWindowComponentInterop, componentViewInstanceId: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetViewInstanceId(self: *const ICoreWindowComponentInterop, componentViewInstanceId: ?*u32) HRESULT {
         return self.vtable.GetViewInstanceId(self, componentViewInstanceId);
     }
 };
@@ -470,22 +470,22 @@ pub const ICoreWindowInterop = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_WindowHandle: *const fn(
+        get_WindowHandle: *const fn (
             self: *const ICoreWindowInterop,
             hwnd: ?*?HWND,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MessageHandled: *const fn(
+        put_MessageHandled: *const fn (
             self: *const ICoreWindowInterop,
             value: u8,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_WindowHandle(self: *const ICoreWindowInterop, hwnd: ?*?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn get_WindowHandle(self: *const ICoreWindowInterop, hwnd: ?*?HWND) HRESULT {
         return self.vtable.get_WindowHandle(self, hwnd);
     }
-    pub fn put_MessageHandled(self: *const ICoreWindowInterop, value: u8) callconv(.@"inline") HRESULT {
+    pub inline fn put_MessageHandled(self: *const ICoreWindowInterop, value: u8) HRESULT {
         return self.vtable.put_MessageHandled(self, value);
     }
 };
@@ -496,17 +496,17 @@ pub const ICorrelationVectorInformation = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LastCorrelationVectorForThread: *const fn(
+        get_LastCorrelationVectorForThread: *const fn (
             self: *const ICorrelationVectorInformation,
             cv: ?*?HSTRING,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NextCorrelationVectorForThread: *const fn(
+        get_NextCorrelationVectorForThread: *const fn (
             self: *const ICorrelationVectorInformation,
             cv: ?*?HSTRING,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_NextCorrelationVectorForThread: *const fn(
+        put_NextCorrelationVectorForThread: *const fn (
             self: *const ICorrelationVectorInformation,
             cv: ?HSTRING,
         ) callconv(.winapi) HRESULT,
@@ -514,13 +514,13 @@ pub const ICorrelationVectorInformation = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn get_LastCorrelationVectorForThread(self: *const ICorrelationVectorInformation, cv: ?*?HSTRING) callconv(.@"inline") HRESULT {
+    pub inline fn get_LastCorrelationVectorForThread(self: *const ICorrelationVectorInformation, cv: ?*?HSTRING) HRESULT {
         return self.vtable.get_LastCorrelationVectorForThread(self, cv);
     }
-    pub fn get_NextCorrelationVectorForThread(self: *const ICorrelationVectorInformation, cv: ?*?HSTRING) callconv(.@"inline") HRESULT {
+    pub inline fn get_NextCorrelationVectorForThread(self: *const ICorrelationVectorInformation, cv: ?*?HSTRING) HRESULT {
         return self.vtable.get_NextCorrelationVectorForThread(self, cv);
     }
-    pub fn put_NextCorrelationVectorForThread(self: *const ICorrelationVectorInformation, cv: ?HSTRING) callconv(.@"inline") HRESULT {
+    pub inline fn put_NextCorrelationVectorForThread(self: *const ICorrelationVectorInformation, cv: ?HSTRING) HRESULT {
         return self.vtable.put_NextCorrelationVectorForThread(self, cv);
     }
 };
@@ -531,14 +531,14 @@ pub const ICorrelationVectorSource = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CorrelationVector: *const fn(
+        get_CorrelationVector: *const fn (
             self: *const ICorrelationVectorSource,
             cv: ?*?HSTRING,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_CorrelationVector(self: *const ICorrelationVectorSource, cv: ?*?HSTRING) callconv(.@"inline") HRESULT {
+    pub inline fn get_CorrelationVector(self: *const ICorrelationVectorSource, cv: ?*?HSTRING) HRESULT {
         return self.vtable.get_CorrelationVector(self, cv);
     }
 };
@@ -548,7 +548,7 @@ pub const IID_IDragDropManagerInterop = &IID_IDragDropManagerInterop_Value;
 pub const IDragDropManagerInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IDragDropManagerInterop,
             hwnd: ?HWND,
             riid: ?*const Guid,
@@ -558,7 +558,7 @@ pub const IDragDropManagerInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IDragDropManagerInterop, hwnd: ?HWND, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IDragDropManagerInterop, hwnd: ?HWND, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, hwnd, riid, ppv);
     }
 };
@@ -569,7 +569,7 @@ pub const IID_IHolographicSpaceInterop = &IID_IHolographicSpaceInterop_Value;
 pub const IHolographicSpaceInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        CreateForWindow: *const fn(
+        CreateForWindow: *const fn (
             self: *const IHolographicSpaceInterop,
             window: ?HWND,
             riid: ?*const Guid,
@@ -579,7 +579,7 @@ pub const IHolographicSpaceInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn CreateForWindow(self: *const IHolographicSpaceInterop, window: ?HWND, riid: ?*const Guid, holographicSpace: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateForWindow(self: *const IHolographicSpaceInterop, window: ?HWND, riid: ?*const Guid, holographicSpace: **anyopaque) HRESULT {
         return self.vtable.CreateForWindow(self, window, riid, holographicSpace);
     }
 };
@@ -590,7 +590,7 @@ pub const IID_IInputPaneInterop = &IID_IInputPaneInterop_Value;
 pub const IInputPaneInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IInputPaneInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
@@ -600,7 +600,7 @@ pub const IInputPaneInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IInputPaneInterop, appWindow: ?HWND, riid: ?*const Guid, inputPane: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IInputPaneInterop, appWindow: ?HWND, riid: ?*const Guid, inputPane: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, appWindow, riid, inputPane);
     }
 };
@@ -611,29 +611,29 @@ pub const IID_IInspectable = &IID_IInspectable_Value;
 pub const IInspectable = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetIids: *const fn(
+        GetIids: *const fn (
             self: *const IInspectable,
             iidCount: ?*u32,
             iids: [*]?*Guid,
         ) callconv(.winapi) HRESULT,
-        GetRuntimeClassName: *const fn(
+        GetRuntimeClassName: *const fn (
             self: *const IInspectable,
             className: ?*?HSTRING,
         ) callconv(.winapi) HRESULT,
-        GetTrustLevel: *const fn(
+        GetTrustLevel: *const fn (
             self: *const IInspectable,
             trustLevel: ?*TrustLevel,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetIids(self: *const IInspectable, iidCount: ?*u32, iids: [*]?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GetIids(self: *const IInspectable, iidCount: ?*u32, iids: [*]?*Guid) HRESULT {
         return self.vtable.GetIids(self, iidCount, iids);
     }
-    pub fn GetRuntimeClassName(self: *const IInspectable, className: ?*?HSTRING) callconv(.@"inline") HRESULT {
+    pub inline fn GetRuntimeClassName(self: *const IInspectable, className: ?*?HSTRING) HRESULT {
         return self.vtable.GetRuntimeClassName(self, className);
     }
-    pub fn GetTrustLevel(self: *const IInspectable, trustLevel: ?*TrustLevel) callconv(.@"inline") HRESULT {
+    pub inline fn GetTrustLevel(self: *const IInspectable, trustLevel: ?*TrustLevel) HRESULT {
         return self.vtable.GetTrustLevel(self, trustLevel);
     }
 };
@@ -644,14 +644,14 @@ pub const IID_ILanguageExceptionErrorInfo = &IID_ILanguageExceptionErrorInfo_Val
 pub const ILanguageExceptionErrorInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetLanguageException: *const fn(
+        GetLanguageException: *const fn (
             self: *const ILanguageExceptionErrorInfo,
             languageException: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetLanguageException(self: *const ILanguageExceptionErrorInfo, languageException: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetLanguageException(self: *const ILanguageExceptionErrorInfo, languageException: ?*?*IUnknown) HRESULT {
         return self.vtable.GetLanguageException(self, languageException);
     }
 };
@@ -662,15 +662,15 @@ pub const IID_ILanguageExceptionErrorInfo2 = &IID_ILanguageExceptionErrorInfo2_V
 pub const ILanguageExceptionErrorInfo2 = extern union {
     pub const VTable = extern struct {
         base: ILanguageExceptionErrorInfo.VTable,
-        GetPreviousLanguageExceptionErrorInfo: *const fn(
+        GetPreviousLanguageExceptionErrorInfo: *const fn (
             self: *const ILanguageExceptionErrorInfo2,
             previousLanguageExceptionErrorInfo: ?*?*ILanguageExceptionErrorInfo2,
         ) callconv(.winapi) HRESULT,
-        CapturePropagationContext: *const fn(
+        CapturePropagationContext: *const fn (
             self: *const ILanguageExceptionErrorInfo2,
             languageException: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        GetPropagationContextHead: *const fn(
+        GetPropagationContextHead: *const fn (
             self: *const ILanguageExceptionErrorInfo2,
             propagatedLanguageExceptionErrorInfoHead: ?*?*ILanguageExceptionErrorInfo2,
         ) callconv(.winapi) HRESULT,
@@ -678,13 +678,13 @@ pub const ILanguageExceptionErrorInfo2 = extern union {
     vtable: *const VTable,
     ILanguageExceptionErrorInfo: ILanguageExceptionErrorInfo,
     IUnknown: IUnknown,
-    pub fn GetPreviousLanguageExceptionErrorInfo(self: *const ILanguageExceptionErrorInfo2, previousLanguageExceptionErrorInfo: ?*?*ILanguageExceptionErrorInfo2) callconv(.@"inline") HRESULT {
+    pub inline fn GetPreviousLanguageExceptionErrorInfo(self: *const ILanguageExceptionErrorInfo2, previousLanguageExceptionErrorInfo: ?*?*ILanguageExceptionErrorInfo2) HRESULT {
         return self.vtable.GetPreviousLanguageExceptionErrorInfo(self, previousLanguageExceptionErrorInfo);
     }
-    pub fn CapturePropagationContext(self: *const ILanguageExceptionErrorInfo2, languageException: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn CapturePropagationContext(self: *const ILanguageExceptionErrorInfo2, languageException: ?*IUnknown) HRESULT {
         return self.vtable.CapturePropagationContext(self, languageException);
     }
-    pub fn GetPropagationContextHead(self: *const ILanguageExceptionErrorInfo2, propagatedLanguageExceptionErrorInfoHead: ?*?*ILanguageExceptionErrorInfo2) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropagationContextHead(self: *const ILanguageExceptionErrorInfo2, propagatedLanguageExceptionErrorInfoHead: ?*?*ILanguageExceptionErrorInfo2) HRESULT {
         return self.vtable.GetPropagationContextHead(self, propagatedLanguageExceptionErrorInfoHead);
     }
 };
@@ -695,7 +695,7 @@ pub const IID_ILanguageExceptionStackBackTrace = &IID_ILanguageExceptionStackBac
 pub const ILanguageExceptionStackBackTrace = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetStackBackTrace: *const fn(
+        GetStackBackTrace: *const fn (
             self: *const ILanguageExceptionStackBackTrace,
             maxFramesToCapture: u32,
             stackBackTrace: ?*usize,
@@ -704,7 +704,7 @@ pub const ILanguageExceptionStackBackTrace = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetStackBackTrace(self: *const ILanguageExceptionStackBackTrace, maxFramesToCapture: u32, stackBackTrace: ?*usize, framesCaptured: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetStackBackTrace(self: *const ILanguageExceptionStackBackTrace, maxFramesToCapture: u32, stackBackTrace: ?*usize, framesCaptured: ?*u32) HRESULT {
         return self.vtable.GetStackBackTrace(self, maxFramesToCapture, stackBackTrace, framesCaptured);
     }
 };
@@ -715,14 +715,14 @@ pub const IID_ILanguageExceptionTransform = &IID_ILanguageExceptionTransform_Val
 pub const ILanguageExceptionTransform = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetTransformedRestrictedErrorInfo: *const fn(
+        GetTransformedRestrictedErrorInfo: *const fn (
             self: *const ILanguageExceptionTransform,
             restrictedErrorInfo: ?*?*IRestrictedErrorInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetTransformedRestrictedErrorInfo(self: *const ILanguageExceptionTransform, restrictedErrorInfo: ?*?*IRestrictedErrorInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetTransformedRestrictedErrorInfo(self: *const ILanguageExceptionTransform, restrictedErrorInfo: ?*?*IRestrictedErrorInfo) HRESULT {
         return self.vtable.GetTransformedRestrictedErrorInfo(self, restrictedErrorInfo);
     }
 };
@@ -732,7 +732,7 @@ pub const IID_IMemoryBufferByteAccess = &IID_IMemoryBufferByteAccess_Value;
 pub const IMemoryBufferByteAccess = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetBuffer: *const fn(
+        GetBuffer: *const fn (
             self: *const IMemoryBufferByteAccess,
             value: ?*?*u8,
             capacity: ?*u32,
@@ -740,7 +740,7 @@ pub const IMemoryBufferByteAccess = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetBuffer(self: *const IMemoryBufferByteAccess, value: ?*?*u8, capacity: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetBuffer(self: *const IMemoryBufferByteAccess, value: ?*?*u8, capacity: ?*u32) HRESULT {
         return self.vtable.GetBuffer(self, value, capacity);
     }
 };
@@ -750,14 +750,14 @@ pub const IID_IMessageDispatcher = &IID_IMessageDispatcher_Value;
 pub const IMessageDispatcher = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        PumpMessages: *const fn(
+        PumpMessages: *const fn (
             self: *const IMessageDispatcher,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn PumpMessages(self: *const IMessageDispatcher) callconv(.@"inline") HRESULT {
+    pub inline fn PumpMessages(self: *const IMessageDispatcher) HRESULT {
         return self.vtable.PumpMessages(self);
     }
 };
@@ -768,13 +768,13 @@ pub const IID_IPlayToManagerInterop = &IID_IPlayToManagerInterop_Value;
 pub const IPlayToManagerInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IPlayToManagerInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
             playToManager: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        ShowPlayToUIForWindow: *const fn(
+        ShowPlayToUIForWindow: *const fn (
             self: *const IPlayToManagerInterop,
             appWindow: ?HWND,
         ) callconv(.winapi) HRESULT,
@@ -782,10 +782,10 @@ pub const IPlayToManagerInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IPlayToManagerInterop, appWindow: ?HWND, riid: ?*const Guid, playToManager: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IPlayToManagerInterop, appWindow: ?HWND, riid: ?*const Guid, playToManager: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, appWindow, riid, playToManager);
     }
-    pub fn ShowPlayToUIForWindow(self: *const IPlayToManagerInterop, appWindow: ?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn ShowPlayToUIForWindow(self: *const IPlayToManagerInterop, appWindow: ?HWND) HRESULT {
         return self.vtable.ShowPlayToUIForWindow(self, appWindow);
     }
 };
@@ -797,127 +797,127 @@ pub const IID_IRestrictedErrorInfo = &IID_IRestrictedErrorInfo_Value;
 pub const IRestrictedErrorInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetErrorDetails: *const fn(
+        GetErrorDetails: *const fn (
             self: *const IRestrictedErrorInfo,
             description: ?*?BSTR,
             @"error": ?*HRESULT,
             restrictedDescription: ?*?BSTR,
             capabilitySid: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetReference: *const fn(
+        GetReference: *const fn (
             self: *const IRestrictedErrorInfo,
             reference: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetErrorDetails(self: *const IRestrictedErrorInfo, description: ?*?BSTR, @"error": ?*HRESULT, restrictedDescription: ?*?BSTR, capabilitySid: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetErrorDetails(self: *const IRestrictedErrorInfo, description: ?*?BSTR, @"error": ?*HRESULT, restrictedDescription: ?*?BSTR, capabilitySid: ?*?BSTR) HRESULT {
         return self.vtable.GetErrorDetails(self, description, @"error", restrictedDescription, capabilitySid);
     }
-    pub fn GetReference(self: *const IRestrictedErrorInfo, reference: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetReference(self: *const IRestrictedErrorInfo, reference: ?*?BSTR) HRESULT {
         return self.vtable.GetReference(self, reference);
     }
 };
 
 pub const IRoMetaDataLocator = extern union {
     pub const VTable = extern struct {
-        Locate: *const fn(
+        Locate: *const fn (
             self: *const IRoMetaDataLocator,
             nameElement: ?[*:0]const u16,
             metaDataDestination: ?*IRoSimpleMetaDataBuilder,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
-    pub fn Locate(self: *const IRoMetaDataLocator, nameElement: ?[*:0]const u16, metaDataDestination: ?*IRoSimpleMetaDataBuilder) callconv(.@"inline") HRESULT {
+    pub inline fn Locate(self: *const IRoMetaDataLocator, nameElement: ?[*:0]const u16, metaDataDestination: ?*IRoSimpleMetaDataBuilder) HRESULT {
         return self.vtable.Locate(self, nameElement, metaDataDestination);
     }
 };
 
 pub const IRoSimpleMetaDataBuilder = extern union {
     pub const VTable = extern struct {
-        SetWinRtInterface: *const fn(
+        SetWinRtInterface: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             iid: Guid,
         ) callconv(.winapi) HRESULT,
-        SetDelegate: *const fn(
+        SetDelegate: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             iid: Guid,
         ) callconv(.winapi) HRESULT,
-        SetInterfaceGroupSimpleDefault: *const fn(
+        SetInterfaceGroupSimpleDefault: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             name: ?[*:0]const u16,
             defaultInterfaceName: ?[*:0]const u16,
             defaultInterfaceIID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        SetInterfaceGroupParameterizedDefault: *const fn(
+        SetInterfaceGroupParameterizedDefault: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             name: ?[*:0]const u16,
             elementCount: u32,
             defaultInterfaceNameElements: [*]?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetRuntimeClassSimpleDefault: *const fn(
+        SetRuntimeClassSimpleDefault: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             name: ?[*:0]const u16,
             defaultInterfaceName: ?[*:0]const u16,
             defaultInterfaceIID: ?*const Guid,
         ) callconv(.winapi) HRESULT,
-        SetRuntimeClassParameterizedDefault: *const fn(
+        SetRuntimeClassParameterizedDefault: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             name: ?[*:0]const u16,
             elementCount: u32,
             defaultInterfaceNameElements: [*]const ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetStruct: *const fn(
+        SetStruct: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             name: ?[*:0]const u16,
             numFields: u32,
             fieldTypeNames: [*]const ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetEnum: *const fn(
+        SetEnum: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             name: ?[*:0]const u16,
             baseType: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        SetParameterizedInterface: *const fn(
+        SetParameterizedInterface: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             piid: Guid,
             numArgs: u32,
         ) callconv(.winapi) HRESULT,
-        SetParameterizedDelegate: *const fn(
+        SetParameterizedDelegate: *const fn (
             self: *const IRoSimpleMetaDataBuilder,
             piid: Guid,
             numArgs: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
-    pub fn SetWinRtInterface(self: *const IRoSimpleMetaDataBuilder, iid: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetWinRtInterface(self: *const IRoSimpleMetaDataBuilder, iid: Guid) HRESULT {
         return self.vtable.SetWinRtInterface(self, iid);
     }
-    pub fn SetDelegate(self: *const IRoSimpleMetaDataBuilder, iid: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetDelegate(self: *const IRoSimpleMetaDataBuilder, iid: Guid) HRESULT {
         return self.vtable.SetDelegate(self, iid);
     }
-    pub fn SetInterfaceGroupSimpleDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, defaultInterfaceName: ?[*:0]const u16, defaultInterfaceIID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetInterfaceGroupSimpleDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, defaultInterfaceName: ?[*:0]const u16, defaultInterfaceIID: ?*const Guid) HRESULT {
         return self.vtable.SetInterfaceGroupSimpleDefault(self, name, defaultInterfaceName, defaultInterfaceIID);
     }
-    pub fn SetInterfaceGroupParameterizedDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, elementCount: u32, defaultInterfaceNameElements: [*]?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetInterfaceGroupParameterizedDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, elementCount: u32, defaultInterfaceNameElements: [*]?[*:0]u16) HRESULT {
         return self.vtable.SetInterfaceGroupParameterizedDefault(self, name, elementCount, defaultInterfaceNameElements);
     }
-    pub fn SetRuntimeClassSimpleDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, defaultInterfaceName: ?[*:0]const u16, defaultInterfaceIID: ?*const Guid) callconv(.@"inline") HRESULT {
+    pub inline fn SetRuntimeClassSimpleDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, defaultInterfaceName: ?[*:0]const u16, defaultInterfaceIID: ?*const Guid) HRESULT {
         return self.vtable.SetRuntimeClassSimpleDefault(self, name, defaultInterfaceName, defaultInterfaceIID);
     }
-    pub fn SetRuntimeClassParameterizedDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, elementCount: u32, defaultInterfaceNameElements: [*]const ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetRuntimeClassParameterizedDefault(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, elementCount: u32, defaultInterfaceNameElements: [*]const ?[*:0]const u16) HRESULT {
         return self.vtable.SetRuntimeClassParameterizedDefault(self, name, elementCount, defaultInterfaceNameElements);
     }
-    pub fn SetStruct(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, numFields: u32, fieldTypeNames: [*]const ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetStruct(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, numFields: u32, fieldTypeNames: [*]const ?[*:0]const u16) HRESULT {
         return self.vtable.SetStruct(self, name, numFields, fieldTypeNames);
     }
-    pub fn SetEnum(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, baseType: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetEnum(self: *const IRoSimpleMetaDataBuilder, name: ?[*:0]const u16, baseType: ?[*:0]const u16) HRESULT {
         return self.vtable.SetEnum(self, name, baseType);
     }
-    pub fn SetParameterizedInterface(self: *const IRoSimpleMetaDataBuilder, piid: Guid, numArgs: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetParameterizedInterface(self: *const IRoSimpleMetaDataBuilder, piid: Guid, numArgs: u32) HRESULT {
         return self.vtable.SetParameterizedInterface(self, piid, numArgs);
     }
-    pub fn SetParameterizedDelegate(self: *const IRoSimpleMetaDataBuilder, piid: Guid, numArgs: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetParameterizedDelegate(self: *const IRoSimpleMetaDataBuilder, piid: Guid, numArgs: u32) HRESULT {
         return self.vtable.SetParameterizedDelegate(self, piid, numArgs);
     }
 };
@@ -927,14 +927,14 @@ pub const IID_IShareWindowCommandEventArgsInterop = &IID_IShareWindowCommandEven
 pub const IShareWindowCommandEventArgsInterop = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetWindow: *const fn(
+        GetWindow: *const fn (
             self: *const IShareWindowCommandEventArgsInterop,
             value: ?*?HWND,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetWindow(self: *const IShareWindowCommandEventArgsInterop, value: ?*?HWND) callconv(.@"inline") HRESULT {
+    pub inline fn GetWindow(self: *const IShareWindowCommandEventArgsInterop, value: ?*?HWND) HRESULT {
         return self.vtable.GetWindow(self, value);
     }
 };
@@ -944,7 +944,7 @@ pub const IID_IShareWindowCommandSourceInterop = &IID_IShareWindowCommandSourceI
 pub const IShareWindowCommandSourceInterop = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IShareWindowCommandSourceInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
@@ -953,7 +953,7 @@ pub const IShareWindowCommandSourceInterop = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IShareWindowCommandSourceInterop, appWindow: ?HWND, riid: ?*const Guid, shareWindowCommandSource: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IShareWindowCommandSourceInterop, appWindow: ?HWND, riid: ?*const Guid, shareWindowCommandSource: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, appWindow, riid, shareWindowCommandSource);
     }
 };
@@ -964,7 +964,7 @@ pub const IID_ISpatialInteractionManagerInterop = &IID_ISpatialInteractionManage
 pub const ISpatialInteractionManagerInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const ISpatialInteractionManagerInterop,
             window: ?HWND,
             riid: ?*const Guid,
@@ -974,7 +974,7 @@ pub const ISpatialInteractionManagerInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const ISpatialInteractionManagerInterop, window: ?HWND, riid: ?*const Guid, spatialInteractionManager: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const ISpatialInteractionManagerInterop, window: ?HWND, riid: ?*const Guid, spatialInteractionManager: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, window, riid, spatialInteractionManager);
     }
 };
@@ -984,7 +984,7 @@ pub const IID_ISystemMediaTransportControlsInterop = &IID_ISystemMediaTransportC
 pub const ISystemMediaTransportControlsInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const ISystemMediaTransportControlsInterop,
             appWindow: ?HWND,
             riid: ?*const Guid,
@@ -994,7 +994,7 @@ pub const ISystemMediaTransportControlsInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const ISystemMediaTransportControlsInterop, appWindow: ?HWND, riid: ?*const Guid, mediaTransportControl: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const ISystemMediaTransportControlsInterop, appWindow: ?HWND, riid: ?*const Guid, mediaTransportControl: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, appWindow, riid, mediaTransportControl);
     }
 };
@@ -1004,7 +1004,7 @@ pub const IID_IUIViewSettingsInterop = &IID_IUIViewSettingsInterop_Value;
 pub const IUIViewSettingsInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IUIViewSettingsInterop,
             hwnd: ?HWND,
             riid: ?*const Guid,
@@ -1014,7 +1014,7 @@ pub const IUIViewSettingsInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IUIViewSettingsInterop, hwnd: ?HWND, riid: ?*const Guid, ppv: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IUIViewSettingsInterop, hwnd: ?HWND, riid: ?*const Guid, ppv: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, hwnd, riid, ppv);
     }
 };
@@ -1024,7 +1024,7 @@ pub const IID_IUserActivityInterop = &IID_IUserActivityInterop_Value;
 pub const IUserActivityInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        CreateSessionForWindow: *const fn(
+        CreateSessionForWindow: *const fn (
             self: *const IUserActivityInterop,
             window: ?HWND,
             iid: ?*const Guid,
@@ -1034,7 +1034,7 @@ pub const IUserActivityInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn CreateSessionForWindow(self: *const IUserActivityInterop, window: ?HWND, iid: ?*const Guid, value: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSessionForWindow(self: *const IUserActivityInterop, window: ?HWND, iid: ?*const Guid, value: **anyopaque) HRESULT {
         return self.vtable.CreateSessionForWindow(self, window, iid, value);
     }
 };
@@ -1044,7 +1044,7 @@ pub const IID_IUserActivityRequestManagerInterop = &IID_IUserActivityRequestMana
 pub const IUserActivityRequestManagerInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        GetForWindow: *const fn(
+        GetForWindow: *const fn (
             self: *const IUserActivityRequestManagerInterop,
             window: ?HWND,
             iid: ?*const Guid,
@@ -1054,7 +1054,7 @@ pub const IUserActivityRequestManagerInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn GetForWindow(self: *const IUserActivityRequestManagerInterop, window: ?HWND, iid: ?*const Guid, value: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetForWindow(self: *const IUserActivityRequestManagerInterop, window: ?HWND, iid: ?*const Guid, value: **anyopaque) HRESULT {
         return self.vtable.GetForWindow(self, window, iid, value);
     }
 };
@@ -1064,7 +1064,7 @@ pub const IID_IUserActivitySourceHostInterop = &IID_IUserActivitySourceHostInter
 pub const IUserActivitySourceHostInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        SetActivitySourceHost: *const fn(
+        SetActivitySourceHost: *const fn (
             self: *const IUserActivitySourceHostInterop,
             activitySourceHost: ?HSTRING,
         ) callconv(.winapi) HRESULT,
@@ -1072,7 +1072,7 @@ pub const IUserActivitySourceHostInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn SetActivitySourceHost(self: *const IUserActivitySourceHostInterop, activitySourceHost: ?HSTRING) callconv(.@"inline") HRESULT {
+    pub inline fn SetActivitySourceHost(self: *const IUserActivitySourceHostInterop, activitySourceHost: ?HSTRING) HRESULT {
         return self.vtable.SetActivitySourceHost(self, activitySourceHost);
     }
 };
@@ -1082,7 +1082,7 @@ pub const IID_IUserConsentVerifierInterop = &IID_IUserConsentVerifierInterop_Val
 pub const IUserConsentVerifierInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        RequestVerificationForWindowAsync: *const fn(
+        RequestVerificationForWindowAsync: *const fn (
             self: *const IUserConsentVerifierInterop,
             appWindow: ?HWND,
             message: ?HSTRING,
@@ -1093,7 +1093,7 @@ pub const IUserConsentVerifierInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn RequestVerificationForWindowAsync(self: *const IUserConsentVerifierInterop, appWindow: ?HWND, message: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestVerificationForWindowAsync(self: *const IUserConsentVerifierInterop, appWindow: ?HWND, message: ?HSTRING, riid: ?*const Guid, asyncOperation: **anyopaque) HRESULT {
         return self.vtable.RequestVerificationForWindowAsync(self, appWindow, message, riid, asyncOperation);
     }
 };
@@ -1104,7 +1104,7 @@ pub const IID_IWeakReference = &IID_IWeakReference_Value;
 pub const IWeakReference = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Resolve: *const fn(
+        Resolve: *const fn (
             self: *const IWeakReference,
             riid: ?*const Guid,
             objectReference: **anyopaque,
@@ -1112,7 +1112,7 @@ pub const IWeakReference = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Resolve(self: *const IWeakReference, riid: ?*const Guid, objectReference: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Resolve(self: *const IWeakReference, riid: ?*const Guid, objectReference: **anyopaque) HRESULT {
         return self.vtable.Resolve(self, riid, objectReference);
     }
 };
@@ -1123,14 +1123,14 @@ pub const IID_IWeakReferenceSource = &IID_IWeakReferenceSource_Value;
 pub const IWeakReferenceSource = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetWeakReference: *const fn(
+        GetWeakReference: *const fn (
             self: *const IWeakReferenceSource,
             weakReference: ?*?*IWeakReference,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetWeakReference(self: *const IWeakReferenceSource, weakReference: ?*?*IWeakReference) callconv(.@"inline") HRESULT {
+    pub inline fn GetWeakReference(self: *const IWeakReferenceSource, weakReference: ?*?*IWeakReference) HRESULT {
         return self.vtable.GetWeakReference(self, weakReference);
     }
 };
@@ -1140,14 +1140,14 @@ pub const IID_IWebAuthenticationCoreManagerInterop = &IID_IWebAuthenticationCore
 pub const IWebAuthenticationCoreManagerInterop = extern union {
     pub const VTable = extern struct {
         base: IInspectable.VTable,
-        RequestTokenForWindowAsync: *const fn(
+        RequestTokenForWindowAsync: *const fn (
             self: *const IWebAuthenticationCoreManagerInterop,
             appWindow: ?HWND,
             request: ?*IInspectable,
             riid: ?*const Guid,
             asyncInfo: **anyopaque,
         ) callconv(.winapi) HRESULT,
-        RequestTokenWithWebAccountForWindowAsync: *const fn(
+        RequestTokenWithWebAccountForWindowAsync: *const fn (
             self: *const IWebAuthenticationCoreManagerInterop,
             appWindow: ?HWND,
             request: ?*IInspectable,
@@ -1159,36 +1159,36 @@ pub const IWebAuthenticationCoreManagerInterop = extern union {
     vtable: *const VTable,
     IInspectable: IInspectable,
     IUnknown: IUnknown,
-    pub fn RequestTokenForWindowAsync(self: *const IWebAuthenticationCoreManagerInterop, appWindow: ?HWND, request: ?*IInspectable, riid: ?*const Guid, asyncInfo: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestTokenForWindowAsync(self: *const IWebAuthenticationCoreManagerInterop, appWindow: ?HWND, request: ?*IInspectable, riid: ?*const Guid, asyncInfo: **anyopaque) HRESULT {
         return self.vtable.RequestTokenForWindowAsync(self, appWindow, request, riid, asyncInfo);
     }
-    pub fn RequestTokenWithWebAccountForWindowAsync(self: *const IWebAuthenticationCoreManagerInterop, appWindow: ?HWND, request: ?*IInspectable, webAccount: ?*IInspectable, riid: ?*const Guid, asyncInfo: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn RequestTokenWithWebAccountForWindowAsync(self: *const IWebAuthenticationCoreManagerInterop, appWindow: ?HWND, request: ?*IInspectable, webAccount: ?*IInspectable, riid: ?*const Guid, asyncInfo: **anyopaque) HRESULT {
         return self.vtable.RequestTokenWithWebAccountForWindowAsync(self, appWindow, request, webAccount, riid, asyncInfo);
     }
 };
 
-pub const PINSPECT_HSTRING_CALLBACK = *const fn(
+pub const PINSPECT_HSTRING_CALLBACK = *const fn (
     context: ?*anyopaque,
     readAddress: usize,
     length: u32,
     buffer: [*:0]u8,
 ) callconv(.winapi) HRESULT;
 
-pub const PINSPECT_HSTRING_CALLBACK2 = *const fn(
+pub const PINSPECT_HSTRING_CALLBACK2 = *const fn (
     context: ?*anyopaque,
     readAddress: u64,
     length: u32,
     buffer: [*:0]u8,
 ) callconv(.winapi) HRESULT;
 
-pub const PINSPECT_MEMORY_CALLBACK = *const fn(
+pub const PINSPECT_MEMORY_CALLBACK = *const fn (
     context: ?*anyopaque,
     readAddress: usize,
     length: u32,
     buffer: [*:0]u8,
 ) callconv(.winapi) HRESULT;
 
-pub const RO_ERROR_REPORTING_FLAGS = packed struct(u32) {
+pub const RO_ERROR_REPORTING_FLAGS = bitpack struct(u32) {
     SUPPRESSEXCEPTIONS: u1 = 0,
     FORCEEXCEPTIONS: u1 = 0,
     USESETERRORINFO: u1 = 0,
@@ -1222,7 +1222,7 @@ pub const RO_ERROR_REPORTING_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const RO_ERROR_REPORTING_NONE = RO_ERROR_REPORTING_FLAGS{ };
+pub const RO_ERROR_REPORTING_NONE = RO_ERROR_REPORTING_FLAGS{};
 pub const RO_ERROR_REPORTING_SUPPRESSEXCEPTIONS = RO_ERROR_REPORTING_FLAGS{ .SUPPRESSEXCEPTIONS = 1 };
 pub const RO_ERROR_REPORTING_FORCEEXCEPTIONS = RO_ERROR_REPORTING_FLAGS{ .FORCEEXCEPTIONS = 1 };
 pub const RO_ERROR_REPORTING_USESETERRORINFO = RO_ERROR_REPORTING_FLAGS{ .USESETERRORINFO = 1 };
@@ -1253,26 +1253,25 @@ pub const BaseTrust = TrustLevel.BaseTrust;
 pub const PartialTrust = TrustLevel.PartialTrust;
 pub const FullTrust = TrustLevel.FullTrust;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (6)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BSTR = *u16;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const INamedPropertyStore = @import("../ui/shell/properties_system.zig").INamedPropertyStore;
-const IUnknown = @import("../system/com.zig").IUnknown;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PINSPECT_HSTRING_CALLBACK")) { _ = PINSPECT_HSTRING_CALLBACK; }
-    if (@hasDecl(@This(), "PINSPECT_HSTRING_CALLBACK2")) { _ = PINSPECT_HSTRING_CALLBACK2; }
-    if (@hasDecl(@This(), "PINSPECT_MEMORY_CALLBACK")) { _ = PINSPECT_MEMORY_CALLBACK; }
+    if (@hasDecl(@This(), "PINSPECT_HSTRING_CALLBACK")) {
+        _ = PINSPECT_HSTRING_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PINSPECT_HSTRING_CALLBACK2")) {
+        _ = PINSPECT_HSTRING_CALLBACK2;
+    }
+    if (@hasDecl(@This(), "PINSPECT_MEMORY_CALLBACK")) {
+        _ = PINSPECT_MEMORY_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
@@ -1285,6 +1284,12 @@ test {
 //--------------------------------------------------------------------------------
 // Section: SubModules (15)
 //--------------------------------------------------------------------------------
+
+const HWND = @import("../foundation.zig").HWND;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const INamedPropertyStore = @import("../ui/shell/properties_system.zig").INamedPropertyStore;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
 pub const all_joyn = @import("win_rt/all_joyn.zig");
 pub const composition = @import("win_rt/composition.zig");
 pub const core_input_view = @import("win_rt/core_input_view.zig");

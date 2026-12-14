@@ -2,6 +2,13 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (66)
 //--------------------------------------------------------------------------------
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const SAFEARRAY = @import("../system/com.zig").SAFEARRAY;
+const VARIANT = @import("../system/com.zig").VARIANT;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const MI_CALL_VERSION = @as(u32, 1);
 pub const MI_CHAR_TYPE = @as(u32, 2);
 pub const MI_FLAG_ABSTRACT = @as(u32, 131072);
@@ -119,26 +126,26 @@ pub const IID_IEnumWbemClassObject = &IID_IEnumWbemClassObject_Value;
 pub const IEnumWbemClassObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumWbemClassObject,
             lTimeout: i32,
             uCount: u32,
             apObjects: [*]?*IWbemClassObject,
             puReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        NextAsync: *const fn(
+        NextAsync: *const fn (
             self: *const IEnumWbemClassObject,
             uCount: u32,
             pSink: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumWbemClassObject,
             ppEnum: ?*?*IEnumWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumWbemClassObject,
             lTimeout: i32,
             nCount: u32,
@@ -146,19 +153,19 @@ pub const IEnumWbemClassObject = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Reset(self: *const IEnumWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumWbemClassObject) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Next(self: *const IEnumWbemClassObject, lTimeout: i32, uCount: u32, apObjects: [*]?*IWbemClassObject, puReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumWbemClassObject, lTimeout: i32, uCount: u32, apObjects: [*]?*IWbemClassObject, puReturned: ?*u32) HRESULT {
         return self.vtable.Next(self, lTimeout, uCount, apObjects, puReturned);
     }
-    pub fn NextAsync(self: *const IEnumWbemClassObject, uCount: u32, pSink: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn NextAsync(self: *const IEnumWbemClassObject, uCount: u32, pSink: ?*IWbemObjectSink) HRESULT {
         return self.vtable.NextAsync(self, uCount, pSink);
     }
-    pub fn Clone(self: *const IEnumWbemClassObject, ppEnum: ?*?*IEnumWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumWbemClassObject, ppEnum: ?*?*IEnumWbemClassObject) HRESULT {
         return self.vtable.Clone(self, ppEnum);
     }
-    pub fn Skip(self: *const IEnumWbemClassObject, lTimeout: i32, nCount: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumWbemClassObject, lTimeout: i32, nCount: u32) HRESULT {
         return self.vtable.Skip(self, lTimeout, nCount);
     }
 };
@@ -169,7 +176,7 @@ pub const IID_IMofCompiler = &IID_IMofCompiler_Value;
 pub const IMofCompiler = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CompileFile: *const fn(
+        CompileFile: *const fn (
             self: *const IMofCompiler,
             FileName: ?[*:0]u16,
             ServerAndNamespace: ?[*:0]u16,
@@ -181,7 +188,7 @@ pub const IMofCompiler = extern union {
             lInstanceFlags: i32,
             pInfo: ?*WBEM_COMPILE_STATUS_INFO,
         ) callconv(.winapi) HRESULT,
-        CompileBuffer: *const fn(
+        CompileBuffer: *const fn (
             self: *const IMofCompiler,
             BuffSize: i32,
             /// parameter "BuffSize" is the size in bytes
@@ -195,7 +202,7 @@ pub const IMofCompiler = extern union {
             lInstanceFlags: i32,
             pInfo: ?*WBEM_COMPILE_STATUS_INFO,
         ) callconv(.winapi) HRESULT,
-        CreateBMOF: *const fn(
+        CreateBMOF: *const fn (
             self: *const IMofCompiler,
             TextFileName: ?[*:0]u16,
             BMOFFileName: ?[*:0]u16,
@@ -208,13 +215,13 @@ pub const IMofCompiler = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CompileFile(self: *const IMofCompiler, FileName: ?[*:0]u16, ServerAndNamespace: ?[*:0]u16, User: ?[*:0]u16, Authority: ?[*:0]u16, Password: ?[*:0]u16, lOptionFlags: i32, lClassFlags: i32, lInstanceFlags: i32, pInfo: ?*WBEM_COMPILE_STATUS_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn CompileFile(self: *const IMofCompiler, FileName: ?[*:0]u16, ServerAndNamespace: ?[*:0]u16, User: ?[*:0]u16, Authority: ?[*:0]u16, Password: ?[*:0]u16, lOptionFlags: i32, lClassFlags: i32, lInstanceFlags: i32, pInfo: ?*WBEM_COMPILE_STATUS_INFO) HRESULT {
         return self.vtable.CompileFile(self, FileName, ServerAndNamespace, User, Authority, Password, lOptionFlags, lClassFlags, lInstanceFlags, pInfo);
     }
-    pub fn CompileBuffer(self: *const IMofCompiler, BuffSize: i32, pBuffer: ?*u8, ServerAndNamespace: ?[*:0]u16, User: ?[*:0]u16, Authority: ?[*:0]u16, Password: ?[*:0]u16, lOptionFlags: i32, lClassFlags: i32, lInstanceFlags: i32, pInfo: ?*WBEM_COMPILE_STATUS_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn CompileBuffer(self: *const IMofCompiler, BuffSize: i32, pBuffer: ?*u8, ServerAndNamespace: ?[*:0]u16, User: ?[*:0]u16, Authority: ?[*:0]u16, Password: ?[*:0]u16, lOptionFlags: i32, lClassFlags: i32, lInstanceFlags: i32, pInfo: ?*WBEM_COMPILE_STATUS_INFO) HRESULT {
         return self.vtable.CompileBuffer(self, BuffSize, pBuffer, ServerAndNamespace, User, Authority, Password, lOptionFlags, lClassFlags, lInstanceFlags, pInfo);
     }
-    pub fn CreateBMOF(self: *const IMofCompiler, TextFileName: ?[*:0]u16, BMOFFileName: ?[*:0]u16, ServerAndNamespace: ?[*:0]u16, lOptionFlags: i32, lClassFlags: i32, lInstanceFlags: i32, pInfo: ?*WBEM_COMPILE_STATUS_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn CreateBMOF(self: *const IMofCompiler, TextFileName: ?[*:0]u16, BMOFFileName: ?[*:0]u16, ServerAndNamespace: ?[*:0]u16, lOptionFlags: i32, lClassFlags: i32, lInstanceFlags: i32, pInfo: ?*WBEM_COMPILE_STATUS_INFO) HRESULT {
         return self.vtable.CreateBMOF(self, TextFileName, BMOFFileName, ServerAndNamespace, lOptionFlags, lClassFlags, lInstanceFlags, pInfo);
     }
 };
@@ -225,201 +232,201 @@ pub const ISWbemDateTime = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Value: *const fn(
+        get_Value: *const fn (
             self: *const ISWbemDateTime,
             strValue: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Value: *const fn(
+        put_Value: *const fn (
             self: *const ISWbemDateTime,
             strValue: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Year: *const fn(
+        get_Year: *const fn (
             self: *const ISWbemDateTime,
             iYear: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Year: *const fn(
+        put_Year: *const fn (
             self: *const ISWbemDateTime,
             iYear: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_YearSpecified: *const fn(
+        get_YearSpecified: *const fn (
             self: *const ISWbemDateTime,
             bYearSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_YearSpecified: *const fn(
+        put_YearSpecified: *const fn (
             self: *const ISWbemDateTime,
             bYearSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Month: *const fn(
+        get_Month: *const fn (
             self: *const ISWbemDateTime,
             iMonth: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Month: *const fn(
+        put_Month: *const fn (
             self: *const ISWbemDateTime,
             iMonth: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MonthSpecified: *const fn(
+        get_MonthSpecified: *const fn (
             self: *const ISWbemDateTime,
             bMonthSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MonthSpecified: *const fn(
+        put_MonthSpecified: *const fn (
             self: *const ISWbemDateTime,
             bMonthSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Day: *const fn(
+        get_Day: *const fn (
             self: *const ISWbemDateTime,
             iDay: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Day: *const fn(
+        put_Day: *const fn (
             self: *const ISWbemDateTime,
             iDay: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DaySpecified: *const fn(
+        get_DaySpecified: *const fn (
             self: *const ISWbemDateTime,
             bDaySpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_DaySpecified: *const fn(
+        put_DaySpecified: *const fn (
             self: *const ISWbemDateTime,
             bDaySpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Hours: *const fn(
+        get_Hours: *const fn (
             self: *const ISWbemDateTime,
             iHours: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Hours: *const fn(
+        put_Hours: *const fn (
             self: *const ISWbemDateTime,
             iHours: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_HoursSpecified: *const fn(
+        get_HoursSpecified: *const fn (
             self: *const ISWbemDateTime,
             bHoursSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_HoursSpecified: *const fn(
+        put_HoursSpecified: *const fn (
             self: *const ISWbemDateTime,
             bHoursSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Minutes: *const fn(
+        get_Minutes: *const fn (
             self: *const ISWbemDateTime,
             iMinutes: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Minutes: *const fn(
+        put_Minutes: *const fn (
             self: *const ISWbemDateTime,
             iMinutes: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MinutesSpecified: *const fn(
+        get_MinutesSpecified: *const fn (
             self: *const ISWbemDateTime,
             bMinutesSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MinutesSpecified: *const fn(
+        put_MinutesSpecified: *const fn (
             self: *const ISWbemDateTime,
             bMinutesSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Seconds: *const fn(
+        get_Seconds: *const fn (
             self: *const ISWbemDateTime,
             iSeconds: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Seconds: *const fn(
+        put_Seconds: *const fn (
             self: *const ISWbemDateTime,
             iSeconds: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SecondsSpecified: *const fn(
+        get_SecondsSpecified: *const fn (
             self: *const ISWbemDateTime,
             bSecondsSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_SecondsSpecified: *const fn(
+        put_SecondsSpecified: *const fn (
             self: *const ISWbemDateTime,
             bSecondsSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Microseconds: *const fn(
+        get_Microseconds: *const fn (
             self: *const ISWbemDateTime,
             iMicroseconds: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Microseconds: *const fn(
+        put_Microseconds: *const fn (
             self: *const ISWbemDateTime,
             iMicroseconds: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MicrosecondsSpecified: *const fn(
+        get_MicrosecondsSpecified: *const fn (
             self: *const ISWbemDateTime,
             bMicrosecondsSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MicrosecondsSpecified: *const fn(
+        put_MicrosecondsSpecified: *const fn (
             self: *const ISWbemDateTime,
             bMicrosecondsSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UTC: *const fn(
+        get_UTC: *const fn (
             self: *const ISWbemDateTime,
             iUTC: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_UTC: *const fn(
+        put_UTC: *const fn (
             self: *const ISWbemDateTime,
             iUTC: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UTCSpecified: *const fn(
+        get_UTCSpecified: *const fn (
             self: *const ISWbemDateTime,
             bUTCSpecified: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_UTCSpecified: *const fn(
+        put_UTCSpecified: *const fn (
             self: *const ISWbemDateTime,
             bUTCSpecified: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsInterval: *const fn(
+        get_IsInterval: *const fn (
             self: *const ISWbemDateTime,
             bIsInterval: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IsInterval: *const fn(
+        put_IsInterval: *const fn (
             self: *const ISWbemDateTime,
             bIsInterval: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetVarDate: *const fn(
+        GetVarDate: *const fn (
             self: *const ISWbemDateTime,
             bIsLocal: VARIANT_BOOL,
             dVarDate: ?*f64,
         ) callconv(.winapi) HRESULT,
-        SetVarDate: *const fn(
+        SetVarDate: *const fn (
             self: *const ISWbemDateTime,
             dVarDate: f64,
             bIsLocal: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        GetFileTime: *const fn(
+        GetFileTime: *const fn (
             self: *const ISWbemDateTime,
             bIsLocal: VARIANT_BOOL,
             strFileTime: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetFileTime: *const fn(
+        SetFileTime: *const fn (
             self: *const ISWbemDateTime,
             strFileTime: ?BSTR,
             bIsLocal: VARIANT_BOOL,
@@ -428,124 +435,124 @@ pub const ISWbemDateTime = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Value(self: *const ISWbemDateTime, strValue: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Value(self: *const ISWbemDateTime, strValue: ?*?BSTR) HRESULT {
         return self.vtable.get_Value(self, strValue);
     }
-    pub fn put_Value(self: *const ISWbemDateTime, strValue: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Value(self: *const ISWbemDateTime, strValue: ?BSTR) HRESULT {
         return self.vtable.put_Value(self, strValue);
     }
-    pub fn get_Year(self: *const ISWbemDateTime, iYear: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Year(self: *const ISWbemDateTime, iYear: ?*i32) HRESULT {
         return self.vtable.get_Year(self, iYear);
     }
-    pub fn put_Year(self: *const ISWbemDateTime, iYear: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Year(self: *const ISWbemDateTime, iYear: i32) HRESULT {
         return self.vtable.put_Year(self, iYear);
     }
-    pub fn get_YearSpecified(self: *const ISWbemDateTime, bYearSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_YearSpecified(self: *const ISWbemDateTime, bYearSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_YearSpecified(self, bYearSpecified);
     }
-    pub fn put_YearSpecified(self: *const ISWbemDateTime, bYearSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_YearSpecified(self: *const ISWbemDateTime, bYearSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_YearSpecified(self, bYearSpecified);
     }
-    pub fn get_Month(self: *const ISWbemDateTime, iMonth: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Month(self: *const ISWbemDateTime, iMonth: ?*i32) HRESULT {
         return self.vtable.get_Month(self, iMonth);
     }
-    pub fn put_Month(self: *const ISWbemDateTime, iMonth: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Month(self: *const ISWbemDateTime, iMonth: i32) HRESULT {
         return self.vtable.put_Month(self, iMonth);
     }
-    pub fn get_MonthSpecified(self: *const ISWbemDateTime, bMonthSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_MonthSpecified(self: *const ISWbemDateTime, bMonthSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_MonthSpecified(self, bMonthSpecified);
     }
-    pub fn put_MonthSpecified(self: *const ISWbemDateTime, bMonthSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_MonthSpecified(self: *const ISWbemDateTime, bMonthSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_MonthSpecified(self, bMonthSpecified);
     }
-    pub fn get_Day(self: *const ISWbemDateTime, iDay: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Day(self: *const ISWbemDateTime, iDay: ?*i32) HRESULT {
         return self.vtable.get_Day(self, iDay);
     }
-    pub fn put_Day(self: *const ISWbemDateTime, iDay: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Day(self: *const ISWbemDateTime, iDay: i32) HRESULT {
         return self.vtable.put_Day(self, iDay);
     }
-    pub fn get_DaySpecified(self: *const ISWbemDateTime, bDaySpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_DaySpecified(self: *const ISWbemDateTime, bDaySpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_DaySpecified(self, bDaySpecified);
     }
-    pub fn put_DaySpecified(self: *const ISWbemDateTime, bDaySpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_DaySpecified(self: *const ISWbemDateTime, bDaySpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_DaySpecified(self, bDaySpecified);
     }
-    pub fn get_Hours(self: *const ISWbemDateTime, iHours: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Hours(self: *const ISWbemDateTime, iHours: ?*i32) HRESULT {
         return self.vtable.get_Hours(self, iHours);
     }
-    pub fn put_Hours(self: *const ISWbemDateTime, iHours: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Hours(self: *const ISWbemDateTime, iHours: i32) HRESULT {
         return self.vtable.put_Hours(self, iHours);
     }
-    pub fn get_HoursSpecified(self: *const ISWbemDateTime, bHoursSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_HoursSpecified(self: *const ISWbemDateTime, bHoursSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_HoursSpecified(self, bHoursSpecified);
     }
-    pub fn put_HoursSpecified(self: *const ISWbemDateTime, bHoursSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_HoursSpecified(self: *const ISWbemDateTime, bHoursSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_HoursSpecified(self, bHoursSpecified);
     }
-    pub fn get_Minutes(self: *const ISWbemDateTime, iMinutes: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Minutes(self: *const ISWbemDateTime, iMinutes: ?*i32) HRESULT {
         return self.vtable.get_Minutes(self, iMinutes);
     }
-    pub fn put_Minutes(self: *const ISWbemDateTime, iMinutes: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Minutes(self: *const ISWbemDateTime, iMinutes: i32) HRESULT {
         return self.vtable.put_Minutes(self, iMinutes);
     }
-    pub fn get_MinutesSpecified(self: *const ISWbemDateTime, bMinutesSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_MinutesSpecified(self: *const ISWbemDateTime, bMinutesSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_MinutesSpecified(self, bMinutesSpecified);
     }
-    pub fn put_MinutesSpecified(self: *const ISWbemDateTime, bMinutesSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_MinutesSpecified(self: *const ISWbemDateTime, bMinutesSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_MinutesSpecified(self, bMinutesSpecified);
     }
-    pub fn get_Seconds(self: *const ISWbemDateTime, iSeconds: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Seconds(self: *const ISWbemDateTime, iSeconds: ?*i32) HRESULT {
         return self.vtable.get_Seconds(self, iSeconds);
     }
-    pub fn put_Seconds(self: *const ISWbemDateTime, iSeconds: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Seconds(self: *const ISWbemDateTime, iSeconds: i32) HRESULT {
         return self.vtable.put_Seconds(self, iSeconds);
     }
-    pub fn get_SecondsSpecified(self: *const ISWbemDateTime, bSecondsSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SecondsSpecified(self: *const ISWbemDateTime, bSecondsSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_SecondsSpecified(self, bSecondsSpecified);
     }
-    pub fn put_SecondsSpecified(self: *const ISWbemDateTime, bSecondsSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_SecondsSpecified(self: *const ISWbemDateTime, bSecondsSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_SecondsSpecified(self, bSecondsSpecified);
     }
-    pub fn get_Microseconds(self: *const ISWbemDateTime, iMicroseconds: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Microseconds(self: *const ISWbemDateTime, iMicroseconds: ?*i32) HRESULT {
         return self.vtable.get_Microseconds(self, iMicroseconds);
     }
-    pub fn put_Microseconds(self: *const ISWbemDateTime, iMicroseconds: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_Microseconds(self: *const ISWbemDateTime, iMicroseconds: i32) HRESULT {
         return self.vtable.put_Microseconds(self, iMicroseconds);
     }
-    pub fn get_MicrosecondsSpecified(self: *const ISWbemDateTime, bMicrosecondsSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_MicrosecondsSpecified(self: *const ISWbemDateTime, bMicrosecondsSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_MicrosecondsSpecified(self, bMicrosecondsSpecified);
     }
-    pub fn put_MicrosecondsSpecified(self: *const ISWbemDateTime, bMicrosecondsSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_MicrosecondsSpecified(self: *const ISWbemDateTime, bMicrosecondsSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_MicrosecondsSpecified(self, bMicrosecondsSpecified);
     }
-    pub fn get_UTC(self: *const ISWbemDateTime, iUTC: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_UTC(self: *const ISWbemDateTime, iUTC: ?*i32) HRESULT {
         return self.vtable.get_UTC(self, iUTC);
     }
-    pub fn put_UTC(self: *const ISWbemDateTime, iUTC: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_UTC(self: *const ISWbemDateTime, iUTC: i32) HRESULT {
         return self.vtable.put_UTC(self, iUTC);
     }
-    pub fn get_UTCSpecified(self: *const ISWbemDateTime, bUTCSpecified: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_UTCSpecified(self: *const ISWbemDateTime, bUTCSpecified: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_UTCSpecified(self, bUTCSpecified);
     }
-    pub fn put_UTCSpecified(self: *const ISWbemDateTime, bUTCSpecified: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_UTCSpecified(self: *const ISWbemDateTime, bUTCSpecified: VARIANT_BOOL) HRESULT {
         return self.vtable.put_UTCSpecified(self, bUTCSpecified);
     }
-    pub fn get_IsInterval(self: *const ISWbemDateTime, bIsInterval: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsInterval(self: *const ISWbemDateTime, bIsInterval: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsInterval(self, bIsInterval);
     }
-    pub fn put_IsInterval(self: *const ISWbemDateTime, bIsInterval: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_IsInterval(self: *const ISWbemDateTime, bIsInterval: VARIANT_BOOL) HRESULT {
         return self.vtable.put_IsInterval(self, bIsInterval);
     }
-    pub fn GetVarDate(self: *const ISWbemDateTime, bIsLocal: VARIANT_BOOL, dVarDate: ?*f64) callconv(.@"inline") HRESULT {
+    pub inline fn GetVarDate(self: *const ISWbemDateTime, bIsLocal: VARIANT_BOOL, dVarDate: ?*f64) HRESULT {
         return self.vtable.GetVarDate(self, bIsLocal, dVarDate);
     }
-    pub fn SetVarDate(self: *const ISWbemDateTime, dVarDate: f64, bIsLocal: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetVarDate(self: *const ISWbemDateTime, dVarDate: f64, bIsLocal: VARIANT_BOOL) HRESULT {
         return self.vtable.SetVarDate(self, dVarDate, bIsLocal);
     }
-    pub fn GetFileTime(self: *const ISWbemDateTime, bIsLocal: VARIANT_BOOL, strFileTime: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetFileTime(self: *const ISWbemDateTime, bIsLocal: VARIANT_BOOL, strFileTime: ?*?BSTR) HRESULT {
         return self.vtable.GetFileTime(self, bIsLocal, strFileTime);
     }
-    pub fn SetFileTime(self: *const ISWbemDateTime, strFileTime: ?BSTR, bIsLocal: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SetFileTime(self: *const ISWbemDateTime, strFileTime: ?BSTR, bIsLocal: VARIANT_BOOL) HRESULT {
         return self.vtable.SetFileTime(self, strFileTime, bIsLocal);
     }
 };
@@ -555,13 +562,13 @@ pub const IID_ISWbemEventSource = &IID_ISWbemEventSource_Value;
 pub const ISWbemEventSource = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        NextEvent: *const fn(
+        NextEvent: *const fn (
             self: *const ISWbemEventSource,
             iTimeoutMs: i32,
             objWbemObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Security_: *const fn(
+        get_Security_: *const fn (
             self: *const ISWbemEventSource,
             objWbemSecurity: ?*?*ISWbemSecurity,
         ) callconv(.winapi) HRESULT,
@@ -569,10 +576,10 @@ pub const ISWbemEventSource = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn NextEvent(self: *const ISWbemEventSource, iTimeoutMs: i32, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn NextEvent(self: *const ISWbemEventSource, iTimeoutMs: i32, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.NextEvent(self, iTimeoutMs, objWbemObject);
     }
-    pub fn get_Security_(self: *const ISWbemEventSource, objWbemSecurity: ?*?*ISWbemSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn get_Security_(self: *const ISWbemEventSource, objWbemSecurity: ?*?*ISWbemSecurity) HRESULT {
         return self.vtable.get_Security_(self, objWbemSecurity);
     }
 };
@@ -594,7 +601,7 @@ pub const IID_ISWbemLocator = &IID_ISWbemLocator_Value;
 pub const ISWbemLocator = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        ConnectServer: *const fn(
+        ConnectServer: *const fn (
             self: *const ISWbemLocator,
             strServer: ?BSTR,
             strNamespace: ?BSTR,
@@ -607,7 +614,7 @@ pub const ISWbemLocator = extern union {
             objWbemServices: ?*?*ISWbemServices,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Security_: *const fn(
+        get_Security_: *const fn (
             self: *const ISWbemLocator,
             objWbemSecurity: ?*?*ISWbemSecurity,
         ) callconv(.winapi) HRESULT,
@@ -615,10 +622,10 @@ pub const ISWbemLocator = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn ConnectServer(self: *const ISWbemLocator, strServer: ?BSTR, strNamespace: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, strAuthority: ?BSTR, iSecurityFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemServices: ?*?*ISWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectServer(self: *const ISWbemLocator, strServer: ?BSTR, strNamespace: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, strAuthority: ?BSTR, iSecurityFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemServices: ?*?*ISWbemServices) HRESULT {
         return self.vtable.ConnectServer(self, strServer, strNamespace, strUser, strPassword, strLocale, strAuthority, iSecurityFlags, objWbemNamedValueSet, objWbemServices);
     }
-    pub fn get_Security_(self: *const ISWbemLocator, objWbemSecurity: ?*?*ISWbemSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn get_Security_(self: *const ISWbemLocator, objWbemSecurity: ?*?*ISWbemSecurity) HRESULT {
         return self.vtable.get_Security_(self, objWbemSecurity);
     }
 };
@@ -629,27 +636,27 @@ pub const ISWbemMethod = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const ISWbemMethod,
             strName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Origin: *const fn(
+        get_Origin: *const fn (
             self: *const ISWbemMethod,
             strOrigin: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InParameters: *const fn(
+        get_InParameters: *const fn (
             self: *const ISWbemMethod,
             objWbemInParameters: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OutParameters: *const fn(
+        get_OutParameters: *const fn (
             self: *const ISWbemMethod,
             objWbemOutParameters: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Qualifiers_: *const fn(
+        get_Qualifiers_: *const fn (
             self: *const ISWbemMethod,
             objWbemQualifierSet: ?*?*ISWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
@@ -657,19 +664,19 @@ pub const ISWbemMethod = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const ISWbemMethod, strName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const ISWbemMethod, strName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, strName);
     }
-    pub fn get_Origin(self: *const ISWbemMethod, strOrigin: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Origin(self: *const ISWbemMethod, strOrigin: ?*?BSTR) HRESULT {
         return self.vtable.get_Origin(self, strOrigin);
     }
-    pub fn get_InParameters(self: *const ISWbemMethod, objWbemInParameters: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn get_InParameters(self: *const ISWbemMethod, objWbemInParameters: ?*?*ISWbemObject) HRESULT {
         return self.vtable.get_InParameters(self, objWbemInParameters);
     }
-    pub fn get_OutParameters(self: *const ISWbemMethod, objWbemOutParameters: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn get_OutParameters(self: *const ISWbemMethod, objWbemOutParameters: ?*?*ISWbemObject) HRESULT {
         return self.vtable.get_OutParameters(self, objWbemOutParameters);
     }
-    pub fn get_Qualifiers_(self: *const ISWbemMethod, objWbemQualifierSet: ?*?*ISWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Qualifiers_(self: *const ISWbemMethod, objWbemQualifierSet: ?*?*ISWbemQualifierSet) HRESULT {
         return self.vtable.get_Qualifiers_(self, objWbemQualifierSet);
     }
 };
@@ -680,18 +687,18 @@ pub const ISWbemMethodSet = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemMethodSet,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemMethodSet,
             strName: ?BSTR,
             iFlags: i32,
             objWbemMethod: ?*?*ISWbemMethod,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemMethodSet,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
@@ -699,13 +706,13 @@ pub const ISWbemMethodSet = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemMethodSet, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemMethodSet, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemMethodSet, strName: ?BSTR, iFlags: i32, objWbemMethod: ?*?*ISWbemMethod) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemMethodSet, strName: ?BSTR, iFlags: i32, objWbemMethod: ?*?*ISWbemMethod) HRESULT {
         return self.vtable.Item(self, strName, iFlags, objWbemMethod);
     }
-    pub fn get_Count(self: *const ISWbemMethodSet, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemMethodSet, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
 };
@@ -716,17 +723,17 @@ pub const ISWbemNamedValue = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Value: *const fn(
+        get_Value: *const fn (
             self: *const ISWbemNamedValue,
             varValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Value: *const fn(
+        put_Value: *const fn (
             self: *const ISWbemNamedValue,
             varValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const ISWbemNamedValue,
             strName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -734,13 +741,13 @@ pub const ISWbemNamedValue = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Value(self: *const ISWbemNamedValue, varValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Value(self: *const ISWbemNamedValue, varValue: ?*VARIANT) HRESULT {
         return self.vtable.get_Value(self, varValue);
     }
-    pub fn put_Value(self: *const ISWbemNamedValue, varValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_Value(self: *const ISWbemNamedValue, varValue: ?*VARIANT) HRESULT {
         return self.vtable.put_Value(self, varValue);
     }
-    pub fn get_Name(self: *const ISWbemNamedValue, strName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const ISWbemNamedValue, strName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, strName);
     }
 };
@@ -751,63 +758,63 @@ pub const ISWbemNamedValueSet = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemNamedValueSet,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemNamedValueSet,
             strName: ?BSTR,
             iFlags: i32,
             objWbemNamedValue: ?*?*ISWbemNamedValue,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemNamedValueSet,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ISWbemNamedValueSet,
             strName: ?BSTR,
             varValue: ?*VARIANT,
             iFlags: i32,
             objWbemNamedValue: ?*?*ISWbemNamedValue,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISWbemNamedValueSet,
             strName: ?BSTR,
             iFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const ISWbemNamedValueSet,
             objWbemNamedValueSet: ?*?*ISWbemNamedValueSet,
         ) callconv(.winapi) HRESULT,
-        DeleteAll: *const fn(
+        DeleteAll: *const fn (
             self: *const ISWbemNamedValueSet,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemNamedValueSet, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemNamedValueSet, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemNamedValueSet, strName: ?BSTR, iFlags: i32, objWbemNamedValue: ?*?*ISWbemNamedValue) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemNamedValueSet, strName: ?BSTR, iFlags: i32, objWbemNamedValue: ?*?*ISWbemNamedValue) HRESULT {
         return self.vtable.Item(self, strName, iFlags, objWbemNamedValue);
     }
-    pub fn get_Count(self: *const ISWbemNamedValueSet, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemNamedValueSet, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
-    pub fn Add(self: *const ISWbemNamedValueSet, strName: ?BSTR, varValue: ?*VARIANT, iFlags: i32, objWbemNamedValue: ?*?*ISWbemNamedValue) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ISWbemNamedValueSet, strName: ?BSTR, varValue: ?*VARIANT, iFlags: i32, objWbemNamedValue: ?*?*ISWbemNamedValue) HRESULT {
         return self.vtable.Add(self, strName, varValue, iFlags, objWbemNamedValue);
     }
-    pub fn Remove(self: *const ISWbemNamedValueSet, strName: ?BSTR, iFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISWbemNamedValueSet, strName: ?BSTR, iFlags: i32) HRESULT {
         return self.vtable.Remove(self, strName, iFlags);
     }
-    pub fn Clone(self: *const ISWbemNamedValueSet, objWbemNamedValueSet: ?*?*ISWbemNamedValueSet) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const ISWbemNamedValueSet, objWbemNamedValueSet: ?*?*ISWbemNamedValueSet) HRESULT {
         return self.vtable.Clone(self, objWbemNamedValueSet);
     }
-    pub fn DeleteAll(self: *const ISWbemNamedValueSet) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAll(self: *const ISWbemNamedValueSet) HRESULT {
         return self.vtable.DeleteAll(self);
     }
 };
@@ -817,58 +824,58 @@ pub const IID_ISWbemObject = &IID_ISWbemObject_Value;
 pub const ISWbemObject = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Put_: *const fn(
+        Put_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectPath: ?*?*ISWbemObjectPath,
         ) callconv(.winapi) HRESULT,
-        PutAsync_: *const fn(
+        PutAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Delete_: *const fn(
+        Delete_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        DeleteAsync_: *const fn(
+        DeleteAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Instances_: *const fn(
+        Instances_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        InstancesAsync_: *const fn(
+        InstancesAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Subclasses_: *const fn(
+        Subclasses_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        SubclassesAsync_: *const fn(
+        SubclassesAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Associators_: *const fn(
+        Associators_: *const fn (
             self: *const ISWbemObject,
             strAssocClass: ?BSTR,
             strResultClass: ?BSTR,
@@ -882,7 +889,7 @@ pub const ISWbemObject = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        AssociatorsAsync_: *const fn(
+        AssociatorsAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             strAssocClass: ?BSTR,
@@ -897,7 +904,7 @@ pub const ISWbemObject = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        References_: *const fn(
+        References_: *const fn (
             self: *const ISWbemObject,
             strResultClass: ?BSTR,
             strRole: ?BSTR,
@@ -908,7 +915,7 @@ pub const ISWbemObject = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        ReferencesAsync_: *const fn(
+        ReferencesAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             strResultClass: ?BSTR,
@@ -920,7 +927,7 @@ pub const ISWbemObject = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        ExecMethod_: *const fn(
+        ExecMethod_: *const fn (
             self: *const ISWbemObject,
             strMethodName: ?BSTR,
             objWbemInParameters: ?*IDispatch,
@@ -928,7 +935,7 @@ pub const ISWbemObject = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemOutParameters: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        ExecMethodAsync_: *const fn(
+        ExecMethodAsync_: *const fn (
             self: *const ISWbemObject,
             objWbemSink: ?*IDispatch,
             strMethodName: ?BSTR,
@@ -937,58 +944,58 @@ pub const ISWbemObject = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Clone_: *const fn(
+        Clone_: *const fn (
             self: *const ISWbemObject,
             objWbemObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        GetObjectText_: *const fn(
+        GetObjectText_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             strObjectText: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SpawnDerivedClass_: *const fn(
+        SpawnDerivedClass_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             objWbemObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        SpawnInstance_: *const fn(
+        SpawnInstance_: *const fn (
             self: *const ISWbemObject,
             iFlags: i32,
             objWbemObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        CompareTo_: *const fn(
+        CompareTo_: *const fn (
             self: *const ISWbemObject,
             objWbemObject: ?*IDispatch,
             iFlags: i32,
             bResult: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Qualifiers_: *const fn(
+        get_Qualifiers_: *const fn (
             self: *const ISWbemObject,
             objWbemQualifierSet: ?*?*ISWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Properties_: *const fn(
+        get_Properties_: *const fn (
             self: *const ISWbemObject,
             objWbemPropertySet: ?*?*ISWbemPropertySet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Methods_: *const fn(
+        get_Methods_: *const fn (
             self: *const ISWbemObject,
             objWbemMethodSet: ?*?*ISWbemMethodSet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Derivation_: *const fn(
+        get_Derivation_: *const fn (
             self: *const ISWbemObject,
             strClassNameArray: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Path_: *const fn(
+        get_Path_: *const fn (
             self: *const ISWbemObject,
             objWbemObjectPath: ?*?*ISWbemObjectPath,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Security_: *const fn(
+        get_Security_: *const fn (
             self: *const ISWbemObject,
             objWbemSecurity: ?*?*ISWbemSecurity,
         ) callconv(.winapi) HRESULT,
@@ -996,79 +1003,79 @@ pub const ISWbemObject = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Put_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectPath: ?*?*ISWbemObjectPath) callconv(.@"inline") HRESULT {
+    pub inline fn Put_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectPath: ?*?*ISWbemObjectPath) HRESULT {
         return self.vtable.Put_(self, iFlags, objWbemNamedValueSet, objWbemObjectPath);
     }
-    pub fn PutAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn PutAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.PutAsync_(self, objWbemSink, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn Delete_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn Delete_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) HRESULT {
         return self.vtable.Delete_(self, iFlags, objWbemNamedValueSet);
     }
-    pub fn DeleteAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.DeleteAsync_(self, objWbemSink, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn Instances_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn Instances_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.Instances_(self, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn InstancesAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn InstancesAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.InstancesAsync_(self, objWbemSink, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn Subclasses_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn Subclasses_(self: *const ISWbemObject, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.Subclasses_(self, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn SubclassesAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn SubclassesAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.SubclassesAsync_(self, objWbemSink, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn Associators_(self: *const ISWbemObject, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn Associators_(self: *const ISWbemObject, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.Associators_(self, strAssocClass, strResultClass, strResultRole, strRole, bClassesOnly, bSchemaOnly, strRequiredAssocQualifier, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn AssociatorsAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn AssociatorsAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.AssociatorsAsync_(self, objWbemSink, strAssocClass, strResultClass, strResultRole, strRole, bClassesOnly, bSchemaOnly, strRequiredAssocQualifier, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn References_(self: *const ISWbemObject, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn References_(self: *const ISWbemObject, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.References_(self, strResultClass, strRole, bClassesOnly, bSchemaOnly, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn ReferencesAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn ReferencesAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.ReferencesAsync_(self, objWbemSink, strResultClass, strRole, bClassesOnly, bSchemaOnly, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn ExecMethod_(self: *const ISWbemObject, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemOutParameters: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn ExecMethod_(self: *const ISWbemObject, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemOutParameters: ?*?*ISWbemObject) HRESULT {
         return self.vtable.ExecMethod_(self, strMethodName, objWbemInParameters, iFlags, objWbemNamedValueSet, objWbemOutParameters);
     }
-    pub fn ExecMethodAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn ExecMethodAsync_(self: *const ISWbemObject, objWbemSink: ?*IDispatch, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.ExecMethodAsync_(self, objWbemSink, strMethodName, objWbemInParameters, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn Clone_(self: *const ISWbemObject, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn Clone_(self: *const ISWbemObject, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.Clone_(self, objWbemObject);
     }
-    pub fn GetObjectText_(self: *const ISWbemObject, iFlags: i32, strObjectText: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjectText_(self: *const ISWbemObject, iFlags: i32, strObjectText: ?*?BSTR) HRESULT {
         return self.vtable.GetObjectText_(self, iFlags, strObjectText);
     }
-    pub fn SpawnDerivedClass_(self: *const ISWbemObject, iFlags: i32, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn SpawnDerivedClass_(self: *const ISWbemObject, iFlags: i32, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.SpawnDerivedClass_(self, iFlags, objWbemObject);
     }
-    pub fn SpawnInstance_(self: *const ISWbemObject, iFlags: i32, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn SpawnInstance_(self: *const ISWbemObject, iFlags: i32, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.SpawnInstance_(self, iFlags, objWbemObject);
     }
-    pub fn CompareTo_(self: *const ISWbemObject, objWbemObject: ?*IDispatch, iFlags: i32, bResult: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn CompareTo_(self: *const ISWbemObject, objWbemObject: ?*IDispatch, iFlags: i32, bResult: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.CompareTo_(self, objWbemObject, iFlags, bResult);
     }
-    pub fn get_Qualifiers_(self: *const ISWbemObject, objWbemQualifierSet: ?*?*ISWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Qualifiers_(self: *const ISWbemObject, objWbemQualifierSet: ?*?*ISWbemQualifierSet) HRESULT {
         return self.vtable.get_Qualifiers_(self, objWbemQualifierSet);
     }
-    pub fn get_Properties_(self: *const ISWbemObject, objWbemPropertySet: ?*?*ISWbemPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Properties_(self: *const ISWbemObject, objWbemPropertySet: ?*?*ISWbemPropertySet) HRESULT {
         return self.vtable.get_Properties_(self, objWbemPropertySet);
     }
-    pub fn get_Methods_(self: *const ISWbemObject, objWbemMethodSet: ?*?*ISWbemMethodSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Methods_(self: *const ISWbemObject, objWbemMethodSet: ?*?*ISWbemMethodSet) HRESULT {
         return self.vtable.get_Methods_(self, objWbemMethodSet);
     }
-    pub fn get_Derivation_(self: *const ISWbemObject, strClassNameArray: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Derivation_(self: *const ISWbemObject, strClassNameArray: ?*VARIANT) HRESULT {
         return self.vtable.get_Derivation_(self, strClassNameArray);
     }
-    pub fn get_Path_(self: *const ISWbemObject, objWbemObjectPath: ?*?*ISWbemObjectPath) callconv(.@"inline") HRESULT {
+    pub inline fn get_Path_(self: *const ISWbemObject, objWbemObjectPath: ?*?*ISWbemObjectPath) HRESULT {
         return self.vtable.get_Path_(self, objWbemObjectPath);
     }
-    pub fn get_Security_(self: *const ISWbemObject, objWbemSecurity: ?*?*ISWbemSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn get_Security_(self: *const ISWbemObject, objWbemSecurity: ?*?*ISWbemSecurity) HRESULT {
         return self.vtable.get_Security_(self, objWbemSecurity);
     }
 };
@@ -1078,24 +1085,24 @@ pub const IID_ISWbemObjectEx = &IID_ISWbemObjectEx_Value;
 pub const ISWbemObjectEx = extern union {
     pub const VTable = extern struct {
         base: ISWbemObject.VTable,
-        Refresh_: *const fn(
+        Refresh_: *const fn (
             self: *const ISWbemObjectEx,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SystemProperties_: *const fn(
+        get_SystemProperties_: *const fn (
             self: *const ISWbemObjectEx,
             objWbemPropertySet: ?*?*ISWbemPropertySet,
         ) callconv(.winapi) HRESULT,
-        GetText_: *const fn(
+        GetText_: *const fn (
             self: *const ISWbemObjectEx,
             iObjectTextFormat: WbemObjectTextFormatEnum,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             bsText: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetFromText_: *const fn(
+        SetFromText_: *const fn (
             self: *const ISWbemObjectEx,
             bsText: ?BSTR,
             iObjectTextFormat: WbemObjectTextFormatEnum,
@@ -1107,16 +1114,16 @@ pub const ISWbemObjectEx = extern union {
     ISWbemObject: ISWbemObject,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Refresh_(self: *const ISWbemObjectEx, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn Refresh_(self: *const ISWbemObjectEx, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) HRESULT {
         return self.vtable.Refresh_(self, iFlags, objWbemNamedValueSet);
     }
-    pub fn get_SystemProperties_(self: *const ISWbemObjectEx, objWbemPropertySet: ?*?*ISWbemPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn get_SystemProperties_(self: *const ISWbemObjectEx, objWbemPropertySet: ?*?*ISWbemPropertySet) HRESULT {
         return self.vtable.get_SystemProperties_(self, objWbemPropertySet);
     }
-    pub fn GetText_(self: *const ISWbemObjectEx, iObjectTextFormat: WbemObjectTextFormatEnum, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, bsText: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetText_(self: *const ISWbemObjectEx, iObjectTextFormat: WbemObjectTextFormatEnum, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, bsText: ?*?BSTR) HRESULT {
         return self.vtable.GetText_(self, iObjectTextFormat, iFlags, objWbemNamedValueSet, bsText);
     }
-    pub fn SetFromText_(self: *const ISWbemObjectEx, bsText: ?BSTR, iObjectTextFormat: WbemObjectTextFormatEnum, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn SetFromText_(self: *const ISWbemObjectEx, bsText: ?BSTR, iObjectTextFormat: WbemObjectTextFormatEnum, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) HRESULT {
         return self.vtable.SetFromText_(self, bsText, iObjectTextFormat, iFlags, objWbemNamedValueSet);
     }
 };
@@ -1127,113 +1134,113 @@ pub const ISWbemObjectPath = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Path: *const fn(
+        get_Path: *const fn (
             self: *const ISWbemObjectPath,
             strPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Path: *const fn(
+        put_Path: *const fn (
             self: *const ISWbemObjectPath,
             strPath: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RelPath: *const fn(
+        get_RelPath: *const fn (
             self: *const ISWbemObjectPath,
             strRelPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_RelPath: *const fn(
+        put_RelPath: *const fn (
             self: *const ISWbemObjectPath,
             strRelPath: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Server: *const fn(
+        get_Server: *const fn (
             self: *const ISWbemObjectPath,
             strServer: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Server: *const fn(
+        put_Server: *const fn (
             self: *const ISWbemObjectPath,
             strServer: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Namespace: *const fn(
+        get_Namespace: *const fn (
             self: *const ISWbemObjectPath,
             strNamespace: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Namespace: *const fn(
+        put_Namespace: *const fn (
             self: *const ISWbemObjectPath,
             strNamespace: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ParentNamespace: *const fn(
+        get_ParentNamespace: *const fn (
             self: *const ISWbemObjectPath,
             strParentNamespace: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisplayName: *const fn(
+        get_DisplayName: *const fn (
             self: *const ISWbemObjectPath,
             strDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_DisplayName: *const fn(
+        put_DisplayName: *const fn (
             self: *const ISWbemObjectPath,
             strDisplayName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Class: *const fn(
+        get_Class: *const fn (
             self: *const ISWbemObjectPath,
             strClass: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Class: *const fn(
+        put_Class: *const fn (
             self: *const ISWbemObjectPath,
             strClass: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsClass: *const fn(
+        get_IsClass: *const fn (
             self: *const ISWbemObjectPath,
             bIsClass: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        SetAsClass: *const fn(
+        SetAsClass: *const fn (
             self: *const ISWbemObjectPath,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsSingleton: *const fn(
+        get_IsSingleton: *const fn (
             self: *const ISWbemObjectPath,
             bIsSingleton: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        SetAsSingleton: *const fn(
+        SetAsSingleton: *const fn (
             self: *const ISWbemObjectPath,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Keys: *const fn(
+        get_Keys: *const fn (
             self: *const ISWbemObjectPath,
             objWbemNamedValueSet: ?*?*ISWbemNamedValueSet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Security_: *const fn(
+        get_Security_: *const fn (
             self: *const ISWbemObjectPath,
             objWbemSecurity: ?*?*ISWbemSecurity,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Locale: *const fn(
+        get_Locale: *const fn (
             self: *const ISWbemObjectPath,
             strLocale: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Locale: *const fn(
+        put_Locale: *const fn (
             self: *const ISWbemObjectPath,
             strLocale: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Authority: *const fn(
+        get_Authority: *const fn (
             self: *const ISWbemObjectPath,
             strAuthority: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Authority: *const fn(
+        put_Authority: *const fn (
             self: *const ISWbemObjectPath,
             strAuthority: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -1241,73 +1248,73 @@ pub const ISWbemObjectPath = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Path(self: *const ISWbemObjectPath, strPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Path(self: *const ISWbemObjectPath, strPath: ?*?BSTR) HRESULT {
         return self.vtable.get_Path(self, strPath);
     }
-    pub fn put_Path(self: *const ISWbemObjectPath, strPath: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Path(self: *const ISWbemObjectPath, strPath: ?BSTR) HRESULT {
         return self.vtable.put_Path(self, strPath);
     }
-    pub fn get_RelPath(self: *const ISWbemObjectPath, strRelPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_RelPath(self: *const ISWbemObjectPath, strRelPath: ?*?BSTR) HRESULT {
         return self.vtable.get_RelPath(self, strRelPath);
     }
-    pub fn put_RelPath(self: *const ISWbemObjectPath, strRelPath: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_RelPath(self: *const ISWbemObjectPath, strRelPath: ?BSTR) HRESULT {
         return self.vtable.put_RelPath(self, strRelPath);
     }
-    pub fn get_Server(self: *const ISWbemObjectPath, strServer: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Server(self: *const ISWbemObjectPath, strServer: ?*?BSTR) HRESULT {
         return self.vtable.get_Server(self, strServer);
     }
-    pub fn put_Server(self: *const ISWbemObjectPath, strServer: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Server(self: *const ISWbemObjectPath, strServer: ?BSTR) HRESULT {
         return self.vtable.put_Server(self, strServer);
     }
-    pub fn get_Namespace(self: *const ISWbemObjectPath, strNamespace: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Namespace(self: *const ISWbemObjectPath, strNamespace: ?*?BSTR) HRESULT {
         return self.vtable.get_Namespace(self, strNamespace);
     }
-    pub fn put_Namespace(self: *const ISWbemObjectPath, strNamespace: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Namespace(self: *const ISWbemObjectPath, strNamespace: ?BSTR) HRESULT {
         return self.vtable.put_Namespace(self, strNamespace);
     }
-    pub fn get_ParentNamespace(self: *const ISWbemObjectPath, strParentNamespace: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ParentNamespace(self: *const ISWbemObjectPath, strParentNamespace: ?*?BSTR) HRESULT {
         return self.vtable.get_ParentNamespace(self, strParentNamespace);
     }
-    pub fn get_DisplayName(self: *const ISWbemObjectPath, strDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisplayName(self: *const ISWbemObjectPath, strDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.get_DisplayName(self, strDisplayName);
     }
-    pub fn put_DisplayName(self: *const ISWbemObjectPath, strDisplayName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_DisplayName(self: *const ISWbemObjectPath, strDisplayName: ?BSTR) HRESULT {
         return self.vtable.put_DisplayName(self, strDisplayName);
     }
-    pub fn get_Class(self: *const ISWbemObjectPath, strClass: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Class(self: *const ISWbemObjectPath, strClass: ?*?BSTR) HRESULT {
         return self.vtable.get_Class(self, strClass);
     }
-    pub fn put_Class(self: *const ISWbemObjectPath, strClass: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Class(self: *const ISWbemObjectPath, strClass: ?BSTR) HRESULT {
         return self.vtable.put_Class(self, strClass);
     }
-    pub fn get_IsClass(self: *const ISWbemObjectPath, bIsClass: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsClass(self: *const ISWbemObjectPath, bIsClass: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsClass(self, bIsClass);
     }
-    pub fn SetAsClass(self: *const ISWbemObjectPath) callconv(.@"inline") HRESULT {
+    pub inline fn SetAsClass(self: *const ISWbemObjectPath) HRESULT {
         return self.vtable.SetAsClass(self);
     }
-    pub fn get_IsSingleton(self: *const ISWbemObjectPath, bIsSingleton: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsSingleton(self: *const ISWbemObjectPath, bIsSingleton: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsSingleton(self, bIsSingleton);
     }
-    pub fn SetAsSingleton(self: *const ISWbemObjectPath) callconv(.@"inline") HRESULT {
+    pub inline fn SetAsSingleton(self: *const ISWbemObjectPath) HRESULT {
         return self.vtable.SetAsSingleton(self);
     }
-    pub fn get_Keys(self: *const ISWbemObjectPath, objWbemNamedValueSet: ?*?*ISWbemNamedValueSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Keys(self: *const ISWbemObjectPath, objWbemNamedValueSet: ?*?*ISWbemNamedValueSet) HRESULT {
         return self.vtable.get_Keys(self, objWbemNamedValueSet);
     }
-    pub fn get_Security_(self: *const ISWbemObjectPath, objWbemSecurity: ?*?*ISWbemSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn get_Security_(self: *const ISWbemObjectPath, objWbemSecurity: ?*?*ISWbemSecurity) HRESULT {
         return self.vtable.get_Security_(self, objWbemSecurity);
     }
-    pub fn get_Locale(self: *const ISWbemObjectPath, strLocale: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Locale(self: *const ISWbemObjectPath, strLocale: ?*?BSTR) HRESULT {
         return self.vtable.get_Locale(self, strLocale);
     }
-    pub fn put_Locale(self: *const ISWbemObjectPath, strLocale: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Locale(self: *const ISWbemObjectPath, strLocale: ?BSTR) HRESULT {
         return self.vtable.put_Locale(self, strLocale);
     }
-    pub fn get_Authority(self: *const ISWbemObjectPath, strAuthority: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Authority(self: *const ISWbemObjectPath, strAuthority: ?*?BSTR) HRESULT {
         return self.vtable.get_Authority(self, strAuthority);
     }
-    pub fn put_Authority(self: *const ISWbemObjectPath, strAuthority: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_Authority(self: *const ISWbemObjectPath, strAuthority: ?BSTR) HRESULT {
         return self.vtable.put_Authority(self, strAuthority);
     }
 };
@@ -1318,27 +1325,27 @@ pub const ISWbemObjectSet = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemObjectSet,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemObjectSet,
             strObjectPath: ?BSTR,
             iFlags: i32,
             objWbemObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemObjectSet,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Security_: *const fn(
+        get_Security_: *const fn (
             self: *const ISWbemObjectSet,
             objWbemSecurity: ?*?*ISWbemSecurity,
         ) callconv(.winapi) HRESULT,
-        ItemIndex: *const fn(
+        ItemIndex: *const fn (
             self: *const ISWbemObjectSet,
             lIndex: i32,
             objWbemObject: ?*?*ISWbemObject,
@@ -1347,19 +1354,19 @@ pub const ISWbemObjectSet = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemObjectSet, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemObjectSet, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemObjectSet, strObjectPath: ?BSTR, iFlags: i32, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemObjectSet, strObjectPath: ?BSTR, iFlags: i32, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.Item(self, strObjectPath, iFlags, objWbemObject);
     }
-    pub fn get_Count(self: *const ISWbemObjectSet, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemObjectSet, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
-    pub fn get_Security_(self: *const ISWbemObjectSet, objWbemSecurity: ?*?*ISWbemSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn get_Security_(self: *const ISWbemObjectSet, objWbemSecurity: ?*?*ISWbemSecurity) HRESULT {
         return self.vtable.get_Security_(self, objWbemSecurity);
     }
-    pub fn ItemIndex(self: *const ISWbemObjectSet, lIndex: i32, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn ItemIndex(self: *const ISWbemObjectSet, lIndex: i32, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.ItemIndex(self, lIndex, objWbemObject);
     }
 };
@@ -1370,27 +1377,27 @@ pub const ISWbemPrivilege = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsEnabled: *const fn(
+        get_IsEnabled: *const fn (
             self: *const ISWbemPrivilege,
             bIsEnabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IsEnabled: *const fn(
+        put_IsEnabled: *const fn (
             self: *const ISWbemPrivilege,
             bIsEnabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const ISWbemPrivilege,
             strDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisplayName: *const fn(
+        get_DisplayName: *const fn (
             self: *const ISWbemPrivilege,
             strDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Identifier: *const fn(
+        get_Identifier: *const fn (
             self: *const ISWbemPrivilege,
             iPrivilege: ?*WbemPrivilegeEnum,
         ) callconv(.winapi) HRESULT,
@@ -1398,19 +1405,19 @@ pub const ISWbemPrivilege = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_IsEnabled(self: *const ISWbemPrivilege, bIsEnabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsEnabled(self: *const ISWbemPrivilege, bIsEnabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsEnabled(self, bIsEnabled);
     }
-    pub fn put_IsEnabled(self: *const ISWbemPrivilege, bIsEnabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_IsEnabled(self: *const ISWbemPrivilege, bIsEnabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_IsEnabled(self, bIsEnabled);
     }
-    pub fn get_Name(self: *const ISWbemPrivilege, strDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const ISWbemPrivilege, strDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, strDisplayName);
     }
-    pub fn get_DisplayName(self: *const ISWbemPrivilege, strDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisplayName(self: *const ISWbemPrivilege, strDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.get_DisplayName(self, strDisplayName);
     }
-    pub fn get_Identifier(self: *const ISWbemPrivilege, iPrivilege: ?*WbemPrivilegeEnum) callconv(.@"inline") HRESULT {
+    pub inline fn get_Identifier(self: *const ISWbemPrivilege, iPrivilege: ?*WbemPrivilegeEnum) HRESULT {
         return self.vtable.get_Identifier(self, iPrivilege);
     }
 };
@@ -1421,34 +1428,34 @@ pub const ISWbemPrivilegeSet = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemPrivilegeSet,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemPrivilegeSet,
             iPrivilege: WbemPrivilegeEnum,
             objWbemPrivilege: ?*?*ISWbemPrivilege,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemPrivilegeSet,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ISWbemPrivilegeSet,
             iPrivilege: WbemPrivilegeEnum,
             bIsEnabled: VARIANT_BOOL,
             objWbemPrivilege: ?*?*ISWbemPrivilege,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISWbemPrivilegeSet,
             iPrivilege: WbemPrivilegeEnum,
         ) callconv(.winapi) HRESULT,
-        DeleteAll: *const fn(
+        DeleteAll: *const fn (
             self: *const ISWbemPrivilegeSet,
         ) callconv(.winapi) HRESULT,
-        AddAsString: *const fn(
+        AddAsString: *const fn (
             self: *const ISWbemPrivilegeSet,
             strPrivilege: ?BSTR,
             bIsEnabled: VARIANT_BOOL,
@@ -1458,25 +1465,25 @@ pub const ISWbemPrivilegeSet = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemPrivilegeSet, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemPrivilegeSet, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemPrivilegeSet, iPrivilege: WbemPrivilegeEnum, objWbemPrivilege: ?*?*ISWbemPrivilege) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemPrivilegeSet, iPrivilege: WbemPrivilegeEnum, objWbemPrivilege: ?*?*ISWbemPrivilege) HRESULT {
         return self.vtable.Item(self, iPrivilege, objWbemPrivilege);
     }
-    pub fn get_Count(self: *const ISWbemPrivilegeSet, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemPrivilegeSet, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
-    pub fn Add(self: *const ISWbemPrivilegeSet, iPrivilege: WbemPrivilegeEnum, bIsEnabled: VARIANT_BOOL, objWbemPrivilege: ?*?*ISWbemPrivilege) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ISWbemPrivilegeSet, iPrivilege: WbemPrivilegeEnum, bIsEnabled: VARIANT_BOOL, objWbemPrivilege: ?*?*ISWbemPrivilege) HRESULT {
         return self.vtable.Add(self, iPrivilege, bIsEnabled, objWbemPrivilege);
     }
-    pub fn Remove(self: *const ISWbemPrivilegeSet, iPrivilege: WbemPrivilegeEnum) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISWbemPrivilegeSet, iPrivilege: WbemPrivilegeEnum) HRESULT {
         return self.vtable.Remove(self, iPrivilege);
     }
-    pub fn DeleteAll(self: *const ISWbemPrivilegeSet) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAll(self: *const ISWbemPrivilegeSet) HRESULT {
         return self.vtable.DeleteAll(self);
     }
-    pub fn AddAsString(self: *const ISWbemPrivilegeSet, strPrivilege: ?BSTR, bIsEnabled: VARIANT_BOOL, objWbemPrivilege: ?*?*ISWbemPrivilege) callconv(.@"inline") HRESULT {
+    pub inline fn AddAsString(self: *const ISWbemPrivilegeSet, strPrivilege: ?BSTR, bIsEnabled: VARIANT_BOOL, objWbemPrivilege: ?*?*ISWbemPrivilege) HRESULT {
         return self.vtable.AddAsString(self, strPrivilege, bIsEnabled, objWbemPrivilege);
     }
 };
@@ -1487,42 +1494,42 @@ pub const ISWbemProperty = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Value: *const fn(
+        get_Value: *const fn (
             self: *const ISWbemProperty,
             varValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Value: *const fn(
+        put_Value: *const fn (
             self: *const ISWbemProperty,
             varValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const ISWbemProperty,
             strName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsLocal: *const fn(
+        get_IsLocal: *const fn (
             self: *const ISWbemProperty,
             bIsLocal: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Origin: *const fn(
+        get_Origin: *const fn (
             self: *const ISWbemProperty,
             strOrigin: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CIMType: *const fn(
+        get_CIMType: *const fn (
             self: *const ISWbemProperty,
             iCimType: ?*WbemCimtypeEnum,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Qualifiers_: *const fn(
+        get_Qualifiers_: *const fn (
             self: *const ISWbemProperty,
             objWbemQualifierSet: ?*?*ISWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsArray: *const fn(
+        get_IsArray: *const fn (
             self: *const ISWbemProperty,
             bIsArray: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -1530,28 +1537,28 @@ pub const ISWbemProperty = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Value(self: *const ISWbemProperty, varValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Value(self: *const ISWbemProperty, varValue: ?*VARIANT) HRESULT {
         return self.vtable.get_Value(self, varValue);
     }
-    pub fn put_Value(self: *const ISWbemProperty, varValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_Value(self: *const ISWbemProperty, varValue: ?*VARIANT) HRESULT {
         return self.vtable.put_Value(self, varValue);
     }
-    pub fn get_Name(self: *const ISWbemProperty, strName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const ISWbemProperty, strName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, strName);
     }
-    pub fn get_IsLocal(self: *const ISWbemProperty, bIsLocal: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsLocal(self: *const ISWbemProperty, bIsLocal: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsLocal(self, bIsLocal);
     }
-    pub fn get_Origin(self: *const ISWbemProperty, strOrigin: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Origin(self: *const ISWbemProperty, strOrigin: ?*?BSTR) HRESULT {
         return self.vtable.get_Origin(self, strOrigin);
     }
-    pub fn get_CIMType(self: *const ISWbemProperty, iCimType: ?*WbemCimtypeEnum) callconv(.@"inline") HRESULT {
+    pub inline fn get_CIMType(self: *const ISWbemProperty, iCimType: ?*WbemCimtypeEnum) HRESULT {
         return self.vtable.get_CIMType(self, iCimType);
     }
-    pub fn get_Qualifiers_(self: *const ISWbemProperty, objWbemQualifierSet: ?*?*ISWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Qualifiers_(self: *const ISWbemProperty, objWbemQualifierSet: ?*?*ISWbemQualifierSet) HRESULT {
         return self.vtable.get_Qualifiers_(self, objWbemQualifierSet);
     }
-    pub fn get_IsArray(self: *const ISWbemProperty, bIsArray: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsArray(self: *const ISWbemProperty, bIsArray: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsArray(self, bIsArray);
     }
 };
@@ -1562,22 +1569,22 @@ pub const ISWbemPropertySet = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemPropertySet,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemPropertySet,
             strName: ?BSTR,
             iFlags: i32,
             objWbemProperty: ?*?*ISWbemProperty,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemPropertySet,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ISWbemPropertySet,
             strName: ?BSTR,
             iCIMType: WbemCimtypeEnum,
@@ -1585,7 +1592,7 @@ pub const ISWbemPropertySet = extern union {
             iFlags: i32,
             objWbemProperty: ?*?*ISWbemProperty,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISWbemPropertySet,
             strName: ?BSTR,
             iFlags: i32,
@@ -1594,19 +1601,19 @@ pub const ISWbemPropertySet = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemPropertySet, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemPropertySet, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemPropertySet, strName: ?BSTR, iFlags: i32, objWbemProperty: ?*?*ISWbemProperty) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemPropertySet, strName: ?BSTR, iFlags: i32, objWbemProperty: ?*?*ISWbemProperty) HRESULT {
         return self.vtable.Item(self, strName, iFlags, objWbemProperty);
     }
-    pub fn get_Count(self: *const ISWbemPropertySet, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemPropertySet, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
-    pub fn Add(self: *const ISWbemPropertySet, strName: ?BSTR, iCIMType: WbemCimtypeEnum, bIsArray: VARIANT_BOOL, iFlags: i32, objWbemProperty: ?*?*ISWbemProperty) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ISWbemPropertySet, strName: ?BSTR, iCIMType: WbemCimtypeEnum, bIsArray: VARIANT_BOOL, iFlags: i32, objWbemProperty: ?*?*ISWbemProperty) HRESULT {
         return self.vtable.Add(self, strName, iCIMType, bIsArray, iFlags, objWbemProperty);
     }
-    pub fn Remove(self: *const ISWbemPropertySet, strName: ?BSTR, iFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISWbemPropertySet, strName: ?BSTR, iFlags: i32) HRESULT {
         return self.vtable.Remove(self, strName, iFlags);
     }
 };
@@ -1617,57 +1624,57 @@ pub const ISWbemQualifier = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Value: *const fn(
+        get_Value: *const fn (
             self: *const ISWbemQualifier,
             varValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Value: *const fn(
+        put_Value: *const fn (
             self: *const ISWbemQualifier,
             varValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const ISWbemQualifier,
             strName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsLocal: *const fn(
+        get_IsLocal: *const fn (
             self: *const ISWbemQualifier,
             bIsLocal: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PropagatesToSubclass: *const fn(
+        get_PropagatesToSubclass: *const fn (
             self: *const ISWbemQualifier,
             bPropagatesToSubclass: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_PropagatesToSubclass: *const fn(
+        put_PropagatesToSubclass: *const fn (
             self: *const ISWbemQualifier,
             bPropagatesToSubclass: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PropagatesToInstance: *const fn(
+        get_PropagatesToInstance: *const fn (
             self: *const ISWbemQualifier,
             bPropagatesToInstance: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_PropagatesToInstance: *const fn(
+        put_PropagatesToInstance: *const fn (
             self: *const ISWbemQualifier,
             bPropagatesToInstance: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsOverridable: *const fn(
+        get_IsOverridable: *const fn (
             self: *const ISWbemQualifier,
             bIsOverridable: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_IsOverridable: *const fn(
+        put_IsOverridable: *const fn (
             self: *const ISWbemQualifier,
             bIsOverridable: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsAmended: *const fn(
+        get_IsAmended: *const fn (
             self: *const ISWbemQualifier,
             bIsAmended: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
@@ -1675,37 +1682,37 @@ pub const ISWbemQualifier = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Value(self: *const ISWbemQualifier, varValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn get_Value(self: *const ISWbemQualifier, varValue: ?*VARIANT) HRESULT {
         return self.vtable.get_Value(self, varValue);
     }
-    pub fn put_Value(self: *const ISWbemQualifier, varValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn put_Value(self: *const ISWbemQualifier, varValue: ?*VARIANT) HRESULT {
         return self.vtable.put_Value(self, varValue);
     }
-    pub fn get_Name(self: *const ISWbemQualifier, strName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const ISWbemQualifier, strName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, strName);
     }
-    pub fn get_IsLocal(self: *const ISWbemQualifier, bIsLocal: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsLocal(self: *const ISWbemQualifier, bIsLocal: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsLocal(self, bIsLocal);
     }
-    pub fn get_PropagatesToSubclass(self: *const ISWbemQualifier, bPropagatesToSubclass: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_PropagatesToSubclass(self: *const ISWbemQualifier, bPropagatesToSubclass: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_PropagatesToSubclass(self, bPropagatesToSubclass);
     }
-    pub fn put_PropagatesToSubclass(self: *const ISWbemQualifier, bPropagatesToSubclass: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_PropagatesToSubclass(self: *const ISWbemQualifier, bPropagatesToSubclass: VARIANT_BOOL) HRESULT {
         return self.vtable.put_PropagatesToSubclass(self, bPropagatesToSubclass);
     }
-    pub fn get_PropagatesToInstance(self: *const ISWbemQualifier, bPropagatesToInstance: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_PropagatesToInstance(self: *const ISWbemQualifier, bPropagatesToInstance: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_PropagatesToInstance(self, bPropagatesToInstance);
     }
-    pub fn put_PropagatesToInstance(self: *const ISWbemQualifier, bPropagatesToInstance: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_PropagatesToInstance(self: *const ISWbemQualifier, bPropagatesToInstance: VARIANT_BOOL) HRESULT {
         return self.vtable.put_PropagatesToInstance(self, bPropagatesToInstance);
     }
-    pub fn get_IsOverridable(self: *const ISWbemQualifier, bIsOverridable: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsOverridable(self: *const ISWbemQualifier, bIsOverridable: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsOverridable(self, bIsOverridable);
     }
-    pub fn put_IsOverridable(self: *const ISWbemQualifier, bIsOverridable: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_IsOverridable(self: *const ISWbemQualifier, bIsOverridable: VARIANT_BOOL) HRESULT {
         return self.vtable.put_IsOverridable(self, bIsOverridable);
     }
-    pub fn get_IsAmended(self: *const ISWbemQualifier, bIsAmended: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsAmended(self: *const ISWbemQualifier, bIsAmended: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsAmended(self, bIsAmended);
     }
 };
@@ -1716,22 +1723,22 @@ pub const ISWbemQualifierSet = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemQualifierSet,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemQualifierSet,
             name: ?BSTR,
             iFlags: i32,
             objWbemQualifier: ?*?*ISWbemQualifier,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemQualifierSet,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ISWbemQualifierSet,
             strName: ?BSTR,
             varVal: ?*VARIANT,
@@ -1741,7 +1748,7 @@ pub const ISWbemQualifierSet = extern union {
             iFlags: i32,
             objWbemQualifier: ?*?*ISWbemQualifier,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISWbemQualifierSet,
             strName: ?BSTR,
             iFlags: i32,
@@ -1750,19 +1757,19 @@ pub const ISWbemQualifierSet = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemQualifierSet, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemQualifierSet, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemQualifierSet, name: ?BSTR, iFlags: i32, objWbemQualifier: ?*?*ISWbemQualifier) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemQualifierSet, name: ?BSTR, iFlags: i32, objWbemQualifier: ?*?*ISWbemQualifier) HRESULT {
         return self.vtable.Item(self, name, iFlags, objWbemQualifier);
     }
-    pub fn get_Count(self: *const ISWbemQualifierSet, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemQualifierSet, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
-    pub fn Add(self: *const ISWbemQualifierSet, strName: ?BSTR, varVal: ?*VARIANT, bPropagatesToSubclass: VARIANT_BOOL, bPropagatesToInstance: VARIANT_BOOL, bIsOverridable: VARIANT_BOOL, iFlags: i32, objWbemQualifier: ?*?*ISWbemQualifier) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ISWbemQualifierSet, strName: ?BSTR, varVal: ?*VARIANT, bPropagatesToSubclass: VARIANT_BOOL, bPropagatesToInstance: VARIANT_BOOL, bIsOverridable: VARIANT_BOOL, iFlags: i32, objWbemQualifier: ?*?*ISWbemQualifier) HRESULT {
         return self.vtable.Add(self, strName, varVal, bPropagatesToSubclass, bPropagatesToInstance, bIsOverridable, iFlags, objWbemQualifier);
     }
-    pub fn Remove(self: *const ISWbemQualifierSet, strName: ?BSTR, iFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISWbemQualifierSet, strName: ?BSTR, iFlags: i32) HRESULT {
         return self.vtable.Remove(self, strName, iFlags);
     }
 };
@@ -1773,31 +1780,31 @@ pub const ISWbemRefreshableItem = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Index: *const fn(
+        get_Index: *const fn (
             self: *const ISWbemRefreshableItem,
             iIndex: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Refresher: *const fn(
+        get_Refresher: *const fn (
             self: *const ISWbemRefreshableItem,
             objWbemRefresher: ?*?*ISWbemRefresher,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsSet: *const fn(
+        get_IsSet: *const fn (
             self: *const ISWbemRefreshableItem,
             bIsSet: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Object: *const fn(
+        get_Object: *const fn (
             self: *const ISWbemRefreshableItem,
             objWbemObject: ?*?*ISWbemObjectEx,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ObjectSet: *const fn(
+        get_ObjectSet: *const fn (
             self: *const ISWbemRefreshableItem,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISWbemRefreshableItem,
             iFlags: i32,
         ) callconv(.winapi) HRESULT,
@@ -1805,22 +1812,22 @@ pub const ISWbemRefreshableItem = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Index(self: *const ISWbemRefreshableItem, iIndex: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Index(self: *const ISWbemRefreshableItem, iIndex: ?*i32) HRESULT {
         return self.vtable.get_Index(self, iIndex);
     }
-    pub fn get_Refresher(self: *const ISWbemRefreshableItem, objWbemRefresher: ?*?*ISWbemRefresher) callconv(.@"inline") HRESULT {
+    pub inline fn get_Refresher(self: *const ISWbemRefreshableItem, objWbemRefresher: ?*?*ISWbemRefresher) HRESULT {
         return self.vtable.get_Refresher(self, objWbemRefresher);
     }
-    pub fn get_IsSet(self: *const ISWbemRefreshableItem, bIsSet: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsSet(self: *const ISWbemRefreshableItem, bIsSet: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_IsSet(self, bIsSet);
     }
-    pub fn get_Object(self: *const ISWbemRefreshableItem, objWbemObject: ?*?*ISWbemObjectEx) callconv(.@"inline") HRESULT {
+    pub inline fn get_Object(self: *const ISWbemRefreshableItem, objWbemObject: ?*?*ISWbemObjectEx) HRESULT {
         return self.vtable.get_Object(self, objWbemObject);
     }
-    pub fn get_ObjectSet(self: *const ISWbemRefreshableItem, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_ObjectSet(self: *const ISWbemRefreshableItem, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.get_ObjectSet(self, objWbemObjectSet);
     }
-    pub fn Remove(self: *const ISWbemRefreshableItem, iFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISWbemRefreshableItem, iFlags: i32) HRESULT {
         return self.vtable.Remove(self, iFlags);
     }
 };
@@ -1831,21 +1838,21 @@ pub const ISWbemRefresher = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const ISWbemRefresher,
             pUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Item: *const fn(
+        Item: *const fn (
             self: *const ISWbemRefresher,
             iIndex: i32,
             objWbemRefreshableItem: ?*?*ISWbemRefreshableItem,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const ISWbemRefresher,
             iCount: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Add: *const fn(
+        Add: *const fn (
             self: *const ISWbemRefresher,
             objWbemServices: ?*ISWbemServicesEx,
             bsInstancePath: ?BSTR,
@@ -1853,7 +1860,7 @@ pub const ISWbemRefresher = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemRefreshableItem: ?*?*ISWbemRefreshableItem,
         ) callconv(.winapi) HRESULT,
-        AddEnum: *const fn(
+        AddEnum: *const fn (
             self: *const ISWbemRefresher,
             objWbemServices: ?*ISWbemServicesEx,
             bsClassName: ?BSTR,
@@ -1861,60 +1868,60 @@ pub const ISWbemRefresher = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemRefreshableItem: ?*?*ISWbemRefreshableItem,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const ISWbemRefresher,
             iIndex: i32,
             iFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Refresh: *const fn(
+        Refresh: *const fn (
             self: *const ISWbemRefresher,
             iFlags: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AutoReconnect: *const fn(
+        get_AutoReconnect: *const fn (
             self: *const ISWbemRefresher,
             bCount: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AutoReconnect: *const fn(
+        put_AutoReconnect: *const fn (
             self: *const ISWbemRefresher,
             bCount: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        DeleteAll: *const fn(
+        DeleteAll: *const fn (
             self: *const ISWbemRefresher,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get__NewEnum(self: *const ISWbemRefresher, pUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const ISWbemRefresher, pUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, pUnk);
     }
-    pub fn Item(self: *const ISWbemRefresher, iIndex: i32, objWbemRefreshableItem: ?*?*ISWbemRefreshableItem) callconv(.@"inline") HRESULT {
+    pub inline fn Item(self: *const ISWbemRefresher, iIndex: i32, objWbemRefreshableItem: ?*?*ISWbemRefreshableItem) HRESULT {
         return self.vtable.Item(self, iIndex, objWbemRefreshableItem);
     }
-    pub fn get_Count(self: *const ISWbemRefresher, iCount: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const ISWbemRefresher, iCount: ?*i32) HRESULT {
         return self.vtable.get_Count(self, iCount);
     }
-    pub fn Add(self: *const ISWbemRefresher, objWbemServices: ?*ISWbemServicesEx, bsInstancePath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemRefreshableItem: ?*?*ISWbemRefreshableItem) callconv(.@"inline") HRESULT {
+    pub inline fn Add(self: *const ISWbemRefresher, objWbemServices: ?*ISWbemServicesEx, bsInstancePath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemRefreshableItem: ?*?*ISWbemRefreshableItem) HRESULT {
         return self.vtable.Add(self, objWbemServices, bsInstancePath, iFlags, objWbemNamedValueSet, objWbemRefreshableItem);
     }
-    pub fn AddEnum(self: *const ISWbemRefresher, objWbemServices: ?*ISWbemServicesEx, bsClassName: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemRefreshableItem: ?*?*ISWbemRefreshableItem) callconv(.@"inline") HRESULT {
+    pub inline fn AddEnum(self: *const ISWbemRefresher, objWbemServices: ?*ISWbemServicesEx, bsClassName: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemRefreshableItem: ?*?*ISWbemRefreshableItem) HRESULT {
         return self.vtable.AddEnum(self, objWbemServices, bsClassName, iFlags, objWbemNamedValueSet, objWbemRefreshableItem);
     }
-    pub fn Remove(self: *const ISWbemRefresher, iIndex: i32, iFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const ISWbemRefresher, iIndex: i32, iFlags: i32) HRESULT {
         return self.vtable.Remove(self, iIndex, iFlags);
     }
-    pub fn Refresh(self: *const ISWbemRefresher, iFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Refresh(self: *const ISWbemRefresher, iFlags: i32) HRESULT {
         return self.vtable.Refresh(self, iFlags);
     }
-    pub fn get_AutoReconnect(self: *const ISWbemRefresher, bCount: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_AutoReconnect(self: *const ISWbemRefresher, bCount: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_AutoReconnect(self, bCount);
     }
-    pub fn put_AutoReconnect(self: *const ISWbemRefresher, bCount: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_AutoReconnect(self: *const ISWbemRefresher, bCount: VARIANT_BOOL) HRESULT {
         return self.vtable.put_AutoReconnect(self, bCount);
     }
-    pub fn DeleteAll(self: *const ISWbemRefresher) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAll(self: *const ISWbemRefresher) HRESULT {
         return self.vtable.DeleteAll(self);
     }
 };
@@ -1925,27 +1932,27 @@ pub const ISWbemSecurity = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ImpersonationLevel: *const fn(
+        get_ImpersonationLevel: *const fn (
             self: *const ISWbemSecurity,
             iImpersonationLevel: ?*WbemImpersonationLevelEnum,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ImpersonationLevel: *const fn(
+        put_ImpersonationLevel: *const fn (
             self: *const ISWbemSecurity,
             iImpersonationLevel: WbemImpersonationLevelEnum,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AuthenticationLevel: *const fn(
+        get_AuthenticationLevel: *const fn (
             self: *const ISWbemSecurity,
             iAuthenticationLevel: ?*WbemAuthenticationLevelEnum,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AuthenticationLevel: *const fn(
+        put_AuthenticationLevel: *const fn (
             self: *const ISWbemSecurity,
             iAuthenticationLevel: WbemAuthenticationLevelEnum,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Privileges: *const fn(
+        get_Privileges: *const fn (
             self: *const ISWbemSecurity,
             objWbemPrivilegeSet: ?*?*ISWbemPrivilegeSet,
         ) callconv(.winapi) HRESULT,
@@ -1953,19 +1960,19 @@ pub const ISWbemSecurity = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ImpersonationLevel(self: *const ISWbemSecurity, iImpersonationLevel: ?*WbemImpersonationLevelEnum) callconv(.@"inline") HRESULT {
+    pub inline fn get_ImpersonationLevel(self: *const ISWbemSecurity, iImpersonationLevel: ?*WbemImpersonationLevelEnum) HRESULT {
         return self.vtable.get_ImpersonationLevel(self, iImpersonationLevel);
     }
-    pub fn put_ImpersonationLevel(self: *const ISWbemSecurity, iImpersonationLevel: WbemImpersonationLevelEnum) callconv(.@"inline") HRESULT {
+    pub inline fn put_ImpersonationLevel(self: *const ISWbemSecurity, iImpersonationLevel: WbemImpersonationLevelEnum) HRESULT {
         return self.vtable.put_ImpersonationLevel(self, iImpersonationLevel);
     }
-    pub fn get_AuthenticationLevel(self: *const ISWbemSecurity, iAuthenticationLevel: ?*WbemAuthenticationLevelEnum) callconv(.@"inline") HRESULT {
+    pub inline fn get_AuthenticationLevel(self: *const ISWbemSecurity, iAuthenticationLevel: ?*WbemAuthenticationLevelEnum) HRESULT {
         return self.vtable.get_AuthenticationLevel(self, iAuthenticationLevel);
     }
-    pub fn put_AuthenticationLevel(self: *const ISWbemSecurity, iAuthenticationLevel: WbemAuthenticationLevelEnum) callconv(.@"inline") HRESULT {
+    pub inline fn put_AuthenticationLevel(self: *const ISWbemSecurity, iAuthenticationLevel: WbemAuthenticationLevelEnum) HRESULT {
         return self.vtable.put_AuthenticationLevel(self, iAuthenticationLevel);
     }
-    pub fn get_Privileges(self: *const ISWbemSecurity, objWbemPrivilegeSet: ?*?*ISWbemPrivilegeSet) callconv(.@"inline") HRESULT {
+    pub inline fn get_Privileges(self: *const ISWbemSecurity, objWbemPrivilegeSet: ?*?*ISWbemPrivilegeSet) HRESULT {
         return self.vtable.get_Privileges(self, objWbemPrivilegeSet);
     }
 };
@@ -1975,14 +1982,14 @@ pub const IID_ISWbemServices = &IID_ISWbemServices_Value;
 pub const ISWbemServices = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Get: *const fn(
+        Get: *const fn (
             self: *const ISWbemServices,
             strObjectPath: ?BSTR,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        GetAsync: *const fn(
+        GetAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strObjectPath: ?BSTR,
@@ -1990,13 +1997,13 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const ISWbemServices,
             strObjectPath: ?BSTR,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        DeleteAsync: *const fn(
+        DeleteAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strObjectPath: ?BSTR,
@@ -2004,14 +2011,14 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        InstancesOf: *const fn(
+        InstancesOf: *const fn (
             self: *const ISWbemServices,
             strClass: ?BSTR,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        InstancesOfAsync: *const fn(
+        InstancesOfAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strClass: ?BSTR,
@@ -2019,14 +2026,14 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        SubclassesOf: *const fn(
+        SubclassesOf: *const fn (
             self: *const ISWbemServices,
             strSuperclass: ?BSTR,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        SubclassesOfAsync: *const fn(
+        SubclassesOfAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strSuperclass: ?BSTR,
@@ -2034,7 +2041,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        ExecQuery: *const fn(
+        ExecQuery: *const fn (
             self: *const ISWbemServices,
             strQuery: ?BSTR,
             strQueryLanguage: ?BSTR,
@@ -2042,7 +2049,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        ExecQueryAsync: *const fn(
+        ExecQueryAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strQuery: ?BSTR,
@@ -2051,7 +2058,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        AssociatorsOf: *const fn(
+        AssociatorsOf: *const fn (
             self: *const ISWbemServices,
             strObjectPath: ?BSTR,
             strAssocClass: ?BSTR,
@@ -2066,7 +2073,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        AssociatorsOfAsync: *const fn(
+        AssociatorsOfAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strObjectPath: ?BSTR,
@@ -2082,7 +2089,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        ReferencesTo: *const fn(
+        ReferencesTo: *const fn (
             self: *const ISWbemServices,
             strObjectPath: ?BSTR,
             strResultClass: ?BSTR,
@@ -2094,7 +2101,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectSet: ?*?*ISWbemObjectSet,
         ) callconv(.winapi) HRESULT,
-        ReferencesToAsync: *const fn(
+        ReferencesToAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strObjectPath: ?BSTR,
@@ -2107,7 +2114,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        ExecNotificationQuery: *const fn(
+        ExecNotificationQuery: *const fn (
             self: *const ISWbemServices,
             strQuery: ?BSTR,
             strQueryLanguage: ?BSTR,
@@ -2115,7 +2122,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemEventSource: ?*?*ISWbemEventSource,
         ) callconv(.winapi) HRESULT,
-        ExecNotificationQueryAsync: *const fn(
+        ExecNotificationQueryAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strQuery: ?BSTR,
@@ -2124,7 +2131,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        ExecMethod: *const fn(
+        ExecMethod: *const fn (
             self: *const ISWbemServices,
             strObjectPath: ?BSTR,
             strMethodName: ?BSTR,
@@ -2133,7 +2140,7 @@ pub const ISWbemServices = extern union {
             objWbemNamedValueSet: ?*IDispatch,
             objWbemOutParameters: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        ExecMethodAsync: *const fn(
+        ExecMethodAsync: *const fn (
             self: *const ISWbemServices,
             objWbemSink: ?*IDispatch,
             strObjectPath: ?BSTR,
@@ -2144,7 +2151,7 @@ pub const ISWbemServices = extern union {
             objWbemAsyncContext: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Security_: *const fn(
+        get_Security_: *const fn (
             self: *const ISWbemServices,
             objWbemSecurity: ?*?*ISWbemSecurity,
         ) callconv(.winapi) HRESULT,
@@ -2152,61 +2159,61 @@ pub const ISWbemServices = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Get(self: *const ISWbemServices, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn Get(self: *const ISWbemServices, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.Get(self, strObjectPath, iFlags, objWbemNamedValueSet, objWbemObject);
     }
-    pub fn GetAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn GetAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.GetAsync(self, objWbemSink, strObjectPath, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn Delete(self: *const ISWbemServices, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const ISWbemServices, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch) HRESULT {
         return self.vtable.Delete(self, strObjectPath, iFlags, objWbemNamedValueSet);
     }
-    pub fn DeleteAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.DeleteAsync(self, objWbemSink, strObjectPath, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn InstancesOf(self: *const ISWbemServices, strClass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn InstancesOf(self: *const ISWbemServices, strClass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.InstancesOf(self, strClass, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn InstancesOfAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strClass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn InstancesOfAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strClass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.InstancesOfAsync(self, objWbemSink, strClass, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn SubclassesOf(self: *const ISWbemServices, strSuperclass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn SubclassesOf(self: *const ISWbemServices, strSuperclass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.SubclassesOf(self, strSuperclass, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn SubclassesOfAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strSuperclass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn SubclassesOfAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strSuperclass: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.SubclassesOfAsync(self, objWbemSink, strSuperclass, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn ExecQuery(self: *const ISWbemServices, strQuery: ?BSTR, strQueryLanguage: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn ExecQuery(self: *const ISWbemServices, strQuery: ?BSTR, strQueryLanguage: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.ExecQuery(self, strQuery, strQueryLanguage, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn ExecQueryAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strQuery: ?BSTR, strQueryLanguage: ?BSTR, lFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn ExecQueryAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strQuery: ?BSTR, strQueryLanguage: ?BSTR, lFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.ExecQueryAsync(self, objWbemSink, strQuery, strQueryLanguage, lFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn AssociatorsOf(self: *const ISWbemServices, strObjectPath: ?BSTR, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn AssociatorsOf(self: *const ISWbemServices, strObjectPath: ?BSTR, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.AssociatorsOf(self, strObjectPath, strAssocClass, strResultClass, strResultRole, strRole, bClassesOnly, bSchemaOnly, strRequiredAssocQualifier, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn AssociatorsOfAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn AssociatorsOfAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, strAssocClass: ?BSTR, strResultClass: ?BSTR, strResultRole: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredAssocQualifier: ?BSTR, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.AssociatorsOfAsync(self, objWbemSink, strObjectPath, strAssocClass, strResultClass, strResultRole, strRole, bClassesOnly, bSchemaOnly, strRequiredAssocQualifier, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn ReferencesTo(self: *const ISWbemServices, strObjectPath: ?BSTR, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) callconv(.@"inline") HRESULT {
+    pub inline fn ReferencesTo(self: *const ISWbemServices, strObjectPath: ?BSTR, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectSet: ?*?*ISWbemObjectSet) HRESULT {
         return self.vtable.ReferencesTo(self, strObjectPath, strResultClass, strRole, bClassesOnly, bSchemaOnly, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemObjectSet);
     }
-    pub fn ReferencesToAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn ReferencesToAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, strResultClass: ?BSTR, strRole: ?BSTR, bClassesOnly: VARIANT_BOOL, bSchemaOnly: VARIANT_BOOL, strRequiredQualifier: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.ReferencesToAsync(self, objWbemSink, strObjectPath, strResultClass, strRole, bClassesOnly, bSchemaOnly, strRequiredQualifier, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn ExecNotificationQuery(self: *const ISWbemServices, strQuery: ?BSTR, strQueryLanguage: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemEventSource: ?*?*ISWbemEventSource) callconv(.@"inline") HRESULT {
+    pub inline fn ExecNotificationQuery(self: *const ISWbemServices, strQuery: ?BSTR, strQueryLanguage: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemEventSource: ?*?*ISWbemEventSource) HRESULT {
         return self.vtable.ExecNotificationQuery(self, strQuery, strQueryLanguage, iFlags, objWbemNamedValueSet, objWbemEventSource);
     }
-    pub fn ExecNotificationQueryAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strQuery: ?BSTR, strQueryLanguage: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn ExecNotificationQueryAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strQuery: ?BSTR, strQueryLanguage: ?BSTR, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.ExecNotificationQueryAsync(self, objWbemSink, strQuery, strQueryLanguage, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn ExecMethod(self: *const ISWbemServices, strObjectPath: ?BSTR, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemOutParameters: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn ExecMethod(self: *const ISWbemServices, strObjectPath: ?BSTR, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemOutParameters: ?*?*ISWbemObject) HRESULT {
         return self.vtable.ExecMethod(self, strObjectPath, strMethodName, objWbemInParameters, iFlags, objWbemNamedValueSet, objWbemOutParameters);
     }
-    pub fn ExecMethodAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn ExecMethodAsync(self: *const ISWbemServices, objWbemSink: ?*IDispatch, strObjectPath: ?BSTR, strMethodName: ?BSTR, objWbemInParameters: ?*IDispatch, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.ExecMethodAsync(self, objWbemSink, strObjectPath, strMethodName, objWbemInParameters, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
-    pub fn get_Security_(self: *const ISWbemServices, objWbemSecurity: ?*?*ISWbemSecurity) callconv(.@"inline") HRESULT {
+    pub inline fn get_Security_(self: *const ISWbemServices, objWbemSecurity: ?*?*ISWbemSecurity) HRESULT {
         return self.vtable.get_Security_(self, objWbemSecurity);
     }
 };
@@ -2216,14 +2223,14 @@ pub const IID_ISWbemServicesEx = &IID_ISWbemServicesEx_Value;
 pub const ISWbemServicesEx = extern union {
     pub const VTable = extern struct {
         base: ISWbemServices.VTable,
-        Put: *const fn(
+        Put: *const fn (
             self: *const ISWbemServicesEx,
             objWbemObject: ?*ISWbemObjectEx,
             iFlags: i32,
             objWbemNamedValueSet: ?*IDispatch,
             objWbemObjectPath: ?*?*ISWbemObjectPath,
         ) callconv(.winapi) HRESULT,
-        PutAsync: *const fn(
+        PutAsync: *const fn (
             self: *const ISWbemServicesEx,
             objWbemSink: ?*ISWbemSink,
             objWbemObject: ?*ISWbemObjectEx,
@@ -2236,10 +2243,10 @@ pub const ISWbemServicesEx = extern union {
     ISWbemServices: ISWbemServices,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Put(self: *const ISWbemServicesEx, objWbemObject: ?*ISWbemObjectEx, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectPath: ?*?*ISWbemObjectPath) callconv(.@"inline") HRESULT {
+    pub inline fn Put(self: *const ISWbemServicesEx, objWbemObject: ?*ISWbemObjectEx, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemObjectPath: ?*?*ISWbemObjectPath) HRESULT {
         return self.vtable.Put(self, objWbemObject, iFlags, objWbemNamedValueSet, objWbemObjectPath);
     }
-    pub fn PutAsync(self: *const ISWbemServicesEx, objWbemSink: ?*ISWbemSink, objWbemObject: ?*ISWbemObjectEx, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn PutAsync(self: *const ISWbemServicesEx, objWbemSink: ?*ISWbemSink, objWbemObject: ?*ISWbemObjectEx, iFlags: i32, objWbemNamedValueSet: ?*IDispatch, objWbemAsyncContext: ?*IDispatch) HRESULT {
         return self.vtable.PutAsync(self, objWbemSink, objWbemObject, iFlags, objWbemNamedValueSet, objWbemAsyncContext);
     }
 };
@@ -2249,14 +2256,14 @@ pub const IID_ISWbemSink = &IID_ISWbemSink_Value;
 pub const ISWbemSink = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const ISWbemSink,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Cancel(self: *const ISWbemSink) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const ISWbemSink) HRESULT {
         return self.vtable.Cancel(self);
     }
 };
@@ -2278,7 +2285,7 @@ pub const IID_IUnsecuredApartment = &IID_IUnsecuredApartment_Value;
 pub const IUnsecuredApartment = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateObjectStub: *const fn(
+        CreateObjectStub: *const fn (
             self: *const IUnsecuredApartment,
             pObject: ?*IUnknown,
             ppStub: ?*?*IUnknown,
@@ -2286,7 +2293,7 @@ pub const IUnsecuredApartment = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateObjectStub(self: *const IUnsecuredApartment, pObject: ?*IUnknown, ppStub: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn CreateObjectStub(self: *const IUnsecuredApartment, pObject: ?*IUnknown, ppStub: ?*?*IUnknown) HRESULT {
         return self.vtable.CreateObjectStub(self, pObject, ppStub);
     }
 };
@@ -2296,7 +2303,7 @@ pub const IID_IWbemAddressResolution = &IID_IWbemAddressResolution_Value;
 pub const IWbemAddressResolution = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Resolve: *const fn(
+        Resolve: *const fn (
             self: *const IWbemAddressResolution,
             wszNamespacePath: ?[*:0]u16,
             wszAddressType: ?[*:0]u16,
@@ -2306,7 +2313,7 @@ pub const IWbemAddressResolution = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Resolve(self: *const IWbemAddressResolution, wszNamespacePath: ?[*:0]u16, wszAddressType: ?[*:0]u16, pdwAddressLength: ?*u32, pabBinaryAddress: ?*?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn Resolve(self: *const IWbemAddressResolution, wszNamespacePath: ?[*:0]u16, wszAddressType: ?[*:0]u16, pdwAddressLength: ?*u32, pabBinaryAddress: ?*?*u8) HRESULT {
         return self.vtable.Resolve(self, wszNamespacePath, wszAddressType, pdwAddressLength, pabBinaryAddress);
     }
 };
@@ -2317,12 +2324,12 @@ pub const IID_IWbemBackupRestore = &IID_IWbemBackupRestore_Value;
 pub const IWbemBackupRestore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Backup: *const fn(
+        Backup: *const fn (
             self: *const IWbemBackupRestore,
             strBackupToFile: ?[*:0]const u16,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Restore: *const fn(
+        Restore: *const fn (
             self: *const IWbemBackupRestore,
             strRestoreFromFile: ?[*:0]const u16,
             lFlags: i32,
@@ -2330,10 +2337,10 @@ pub const IWbemBackupRestore = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Backup(self: *const IWbemBackupRestore, strBackupToFile: ?[*:0]const u16, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Backup(self: *const IWbemBackupRestore, strBackupToFile: ?[*:0]const u16, lFlags: i32) HRESULT {
         return self.vtable.Backup(self, strBackupToFile, lFlags);
     }
-    pub fn Restore(self: *const IWbemBackupRestore, strRestoreFromFile: ?[*:0]const u16, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Restore(self: *const IWbemBackupRestore, strRestoreFromFile: ?[*:0]const u16, lFlags: i32) HRESULT {
         return self.vtable.Restore(self, strRestoreFromFile, lFlags);
     }
 };
@@ -2344,20 +2351,20 @@ pub const IID_IWbemBackupRestoreEx = &IID_IWbemBackupRestoreEx_Value;
 pub const IWbemBackupRestoreEx = extern union {
     pub const VTable = extern struct {
         base: IWbemBackupRestore.VTable,
-        Pause: *const fn(
+        Pause: *const fn (
             self: *const IWbemBackupRestoreEx,
         ) callconv(.winapi) HRESULT,
-        Resume: *const fn(
+        Resume: *const fn (
             self: *const IWbemBackupRestoreEx,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IWbemBackupRestore: IWbemBackupRestore,
     IUnknown: IUnknown,
-    pub fn Pause(self: *const IWbemBackupRestoreEx) callconv(.@"inline") HRESULT {
+    pub inline fn Pause(self: *const IWbemBackupRestoreEx) HRESULT {
         return self.vtable.Pause(self);
     }
-    pub fn Resume(self: *const IWbemBackupRestoreEx) callconv(.@"inline") HRESULT {
+    pub inline fn Resume(self: *const IWbemBackupRestoreEx) HRESULT {
         return self.vtable.Resume(self);
     }
 };
@@ -2368,22 +2375,22 @@ pub const IID_IWbemCallResult = &IID_IWbemCallResult_Value;
 pub const IWbemCallResult = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetResultObject: *const fn(
+        GetResultObject: *const fn (
             self: *const IWbemCallResult,
             lTimeout: i32,
             ppResultObject: ?*?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        GetResultString: *const fn(
+        GetResultString: *const fn (
             self: *const IWbemCallResult,
             lTimeout: i32,
             pstrResultString: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetResultServices: *const fn(
+        GetResultServices: *const fn (
             self: *const IWbemCallResult,
             lTimeout: i32,
             ppServices: ?*?*IWbemServices,
         ) callconv(.winapi) HRESULT,
-        GetCallStatus: *const fn(
+        GetCallStatus: *const fn (
             self: *const IWbemCallResult,
             lTimeout: i32,
             plStatus: ?*i32,
@@ -2391,16 +2398,16 @@ pub const IWbemCallResult = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetResultObject(self: *const IWbemCallResult, lTimeout: i32, ppResultObject: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn GetResultObject(self: *const IWbemCallResult, lTimeout: i32, ppResultObject: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.GetResultObject(self, lTimeout, ppResultObject);
     }
-    pub fn GetResultString(self: *const IWbemCallResult, lTimeout: i32, pstrResultString: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetResultString(self: *const IWbemCallResult, lTimeout: i32, pstrResultString: ?*?BSTR) HRESULT {
         return self.vtable.GetResultString(self, lTimeout, pstrResultString);
     }
-    pub fn GetResultServices(self: *const IWbemCallResult, lTimeout: i32, ppServices: ?*?*IWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn GetResultServices(self: *const IWbemCallResult, lTimeout: i32, ppServices: ?*?*IWbemServices) HRESULT {
         return self.vtable.GetResultServices(self, lTimeout, ppServices);
     }
-    pub fn GetCallStatus(self: *const IWbemCallResult, lTimeout: i32, plStatus: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCallStatus(self: *const IWbemCallResult, lTimeout: i32, plStatus: ?*i32) HRESULT {
         return self.vtable.GetCallStatus(self, lTimeout, plStatus);
     }
 };
@@ -2411,11 +2418,11 @@ pub const IID_IWbemClassObject = &IID_IWbemClassObject_Value;
 pub const IWbemClassObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetQualifierSet: *const fn(
+        GetQualifierSet: *const fn (
             self: *const IWbemClassObject,
             ppQualSet: ?*?*IWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
-        Get: *const fn(
+        Get: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
             lFlags: i32,
@@ -2423,29 +2430,29 @@ pub const IWbemClassObject = extern union {
             pType: ?*i32,
             plFlavor: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Put: *const fn(
+        Put: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
             lFlags: i32,
             pVal: ?*VARIANT,
             Type: i32,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetNames: *const fn(
+        GetNames: *const fn (
             self: *const IWbemClassObject,
             wszQualifierName: ?[*:0]const u16,
             lFlags: i32,
             pQualifierVal: ?*VARIANT,
             pNames: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        BeginEnumeration: *const fn(
+        BeginEnumeration: *const fn (
             self: *const IWbemClassObject,
             lEnumFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IWbemClassObject,
             lFlags: i32,
             strName: ?*?BSTR,
@@ -2453,85 +2460,85 @@ pub const IWbemClassObject = extern union {
             pType: ?*i32,
             plFlavor: ?*i32,
         ) callconv(.winapi) HRESULT,
-        EndEnumeration: *const fn(
+        EndEnumeration: *const fn (
             self: *const IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        GetPropertyQualifierSet: *const fn(
+        GetPropertyQualifierSet: *const fn (
             self: *const IWbemClassObject,
             wszProperty: ?[*:0]const u16,
             ppQualSet: ?*?*IWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IWbemClassObject,
             ppCopy: ?*?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        GetObjectText: *const fn(
+        GetObjectText: *const fn (
             self: *const IWbemClassObject,
             lFlags: i32,
             pstrObjectText: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SpawnDerivedClass: *const fn(
+        SpawnDerivedClass: *const fn (
             self: *const IWbemClassObject,
             lFlags: i32,
             ppNewClass: ?*?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        SpawnInstance: *const fn(
+        SpawnInstance: *const fn (
             self: *const IWbemClassObject,
             lFlags: i32,
             ppNewInstance: ?*?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        CompareTo: *const fn(
+        CompareTo: *const fn (
             self: *const IWbemClassObject,
             lFlags: i32,
             pCompareTo: ?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        GetPropertyOrigin: *const fn(
+        GetPropertyOrigin: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
             pstrClassName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        InheritsFrom: *const fn(
+        InheritsFrom: *const fn (
             self: *const IWbemClassObject,
             strAncestor: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetMethod: *const fn(
+        GetMethod: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
             lFlags: i32,
             ppInSignature: ?*?*IWbemClassObject,
             ppOutSignature: ?*?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        PutMethod: *const fn(
+        PutMethod: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
             lFlags: i32,
             pInSignature: ?*IWbemClassObject,
             pOutSignature: ?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        DeleteMethod: *const fn(
+        DeleteMethod: *const fn (
             self: *const IWbemClassObject,
             wszName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        BeginMethodEnumeration: *const fn(
+        BeginMethodEnumeration: *const fn (
             self: *const IWbemClassObject,
             lEnumFlags: i32,
         ) callconv(.winapi) HRESULT,
-        NextMethod: *const fn(
+        NextMethod: *const fn (
             self: *const IWbemClassObject,
             lFlags: i32,
             pstrName: ?*?BSTR,
             ppInSignature: ?*?*IWbemClassObject,
             ppOutSignature: ?*?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        EndMethodEnumeration: *const fn(
+        EndMethodEnumeration: *const fn (
             self: *const IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        GetMethodQualifierSet: *const fn(
+        GetMethodQualifierSet: *const fn (
             self: *const IWbemClassObject,
             wszMethod: ?[*:0]const u16,
             ppQualSet: ?*?*IWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
-        GetMethodOrigin: *const fn(
+        GetMethodOrigin: *const fn (
             self: *const IWbemClassObject,
             wszMethodName: ?[*:0]const u16,
             pstrClassName: ?*?BSTR,
@@ -2539,76 +2546,76 @@ pub const IWbemClassObject = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetQualifierSet(self: *const IWbemClassObject, ppQualSet: ?*?*IWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetQualifierSet(self: *const IWbemClassObject, ppQualSet: ?*?*IWbemQualifierSet) HRESULT {
         return self.vtable.GetQualifierSet(self, ppQualSet);
     }
-    pub fn Get(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, pVal: ?*VARIANT, pType: ?*i32, plFlavor: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Get(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, pVal: ?*VARIANT, pType: ?*i32, plFlavor: ?*i32) HRESULT {
         return self.vtable.Get(self, wszName, lFlags, pVal, pType, plFlavor);
     }
-    pub fn Put(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, pVal: ?*VARIANT, Type: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Put(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, pVal: ?*VARIANT, Type: i32) HRESULT {
         return self.vtable.Put(self, wszName, lFlags, pVal, Type);
     }
-    pub fn Delete(self: *const IWbemClassObject, wszName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IWbemClassObject, wszName: ?[*:0]const u16) HRESULT {
         return self.vtable.Delete(self, wszName);
     }
-    pub fn GetNames(self: *const IWbemClassObject, wszQualifierName: ?[*:0]const u16, lFlags: i32, pQualifierVal: ?*VARIANT, pNames: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn GetNames(self: *const IWbemClassObject, wszQualifierName: ?[*:0]const u16, lFlags: i32, pQualifierVal: ?*VARIANT, pNames: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.GetNames(self, wszQualifierName, lFlags, pQualifierVal, pNames);
     }
-    pub fn BeginEnumeration(self: *const IWbemClassObject, lEnumFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginEnumeration(self: *const IWbemClassObject, lEnumFlags: i32) HRESULT {
         return self.vtable.BeginEnumeration(self, lEnumFlags);
     }
-    pub fn Next(self: *const IWbemClassObject, lFlags: i32, strName: ?*?BSTR, pVal: ?*VARIANT, pType: ?*i32, plFlavor: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IWbemClassObject, lFlags: i32, strName: ?*?BSTR, pVal: ?*VARIANT, pType: ?*i32, plFlavor: ?*i32) HRESULT {
         return self.vtable.Next(self, lFlags, strName, pVal, pType, plFlavor);
     }
-    pub fn EndEnumeration(self: *const IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn EndEnumeration(self: *const IWbemClassObject) HRESULT {
         return self.vtable.EndEnumeration(self);
     }
-    pub fn GetPropertyQualifierSet(self: *const IWbemClassObject, wszProperty: ?[*:0]const u16, ppQualSet: ?*?*IWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyQualifierSet(self: *const IWbemClassObject, wszProperty: ?[*:0]const u16, ppQualSet: ?*?*IWbemQualifierSet) HRESULT {
         return self.vtable.GetPropertyQualifierSet(self, wszProperty, ppQualSet);
     }
-    pub fn Clone(self: *const IWbemClassObject, ppCopy: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IWbemClassObject, ppCopy: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.Clone(self, ppCopy);
     }
-    pub fn GetObjectText(self: *const IWbemClassObject, lFlags: i32, pstrObjectText: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjectText(self: *const IWbemClassObject, lFlags: i32, pstrObjectText: ?*?BSTR) HRESULT {
         return self.vtable.GetObjectText(self, lFlags, pstrObjectText);
     }
-    pub fn SpawnDerivedClass(self: *const IWbemClassObject, lFlags: i32, ppNewClass: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn SpawnDerivedClass(self: *const IWbemClassObject, lFlags: i32, ppNewClass: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.SpawnDerivedClass(self, lFlags, ppNewClass);
     }
-    pub fn SpawnInstance(self: *const IWbemClassObject, lFlags: i32, ppNewInstance: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn SpawnInstance(self: *const IWbemClassObject, lFlags: i32, ppNewInstance: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.SpawnInstance(self, lFlags, ppNewInstance);
     }
-    pub fn CompareTo(self: *const IWbemClassObject, lFlags: i32, pCompareTo: ?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn CompareTo(self: *const IWbemClassObject, lFlags: i32, pCompareTo: ?*IWbemClassObject) HRESULT {
         return self.vtable.CompareTo(self, lFlags, pCompareTo);
     }
-    pub fn GetPropertyOrigin(self: *const IWbemClassObject, wszName: ?[*:0]const u16, pstrClassName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyOrigin(self: *const IWbemClassObject, wszName: ?[*:0]const u16, pstrClassName: ?*?BSTR) HRESULT {
         return self.vtable.GetPropertyOrigin(self, wszName, pstrClassName);
     }
-    pub fn InheritsFrom(self: *const IWbemClassObject, strAncestor: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn InheritsFrom(self: *const IWbemClassObject, strAncestor: ?[*:0]const u16) HRESULT {
         return self.vtable.InheritsFrom(self, strAncestor);
     }
-    pub fn GetMethod(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, ppInSignature: ?*?*IWbemClassObject, ppOutSignature: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn GetMethod(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, ppInSignature: ?*?*IWbemClassObject, ppOutSignature: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.GetMethod(self, wszName, lFlags, ppInSignature, ppOutSignature);
     }
-    pub fn PutMethod(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, pInSignature: ?*IWbemClassObject, pOutSignature: ?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn PutMethod(self: *const IWbemClassObject, wszName: ?[*:0]const u16, lFlags: i32, pInSignature: ?*IWbemClassObject, pOutSignature: ?*IWbemClassObject) HRESULT {
         return self.vtable.PutMethod(self, wszName, lFlags, pInSignature, pOutSignature);
     }
-    pub fn DeleteMethod(self: *const IWbemClassObject, wszName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteMethod(self: *const IWbemClassObject, wszName: ?[*:0]const u16) HRESULT {
         return self.vtable.DeleteMethod(self, wszName);
     }
-    pub fn BeginMethodEnumeration(self: *const IWbemClassObject, lEnumFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginMethodEnumeration(self: *const IWbemClassObject, lEnumFlags: i32) HRESULT {
         return self.vtable.BeginMethodEnumeration(self, lEnumFlags);
     }
-    pub fn NextMethod(self: *const IWbemClassObject, lFlags: i32, pstrName: ?*?BSTR, ppInSignature: ?*?*IWbemClassObject, ppOutSignature: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn NextMethod(self: *const IWbemClassObject, lFlags: i32, pstrName: ?*?BSTR, ppInSignature: ?*?*IWbemClassObject, ppOutSignature: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.NextMethod(self, lFlags, pstrName, ppInSignature, ppOutSignature);
     }
-    pub fn EndMethodEnumeration(self: *const IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn EndMethodEnumeration(self: *const IWbemClassObject) HRESULT {
         return self.vtable.EndMethodEnumeration(self);
     }
-    pub fn GetMethodQualifierSet(self: *const IWbemClassObject, wszMethod: ?[*:0]const u16, ppQualSet: ?*?*IWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn GetMethodQualifierSet(self: *const IWbemClassObject, wszMethod: ?[*:0]const u16, ppQualSet: ?*?*IWbemQualifierSet) HRESULT {
         return self.vtable.GetMethodQualifierSet(self, wszMethod, ppQualSet);
     }
-    pub fn GetMethodOrigin(self: *const IWbemClassObject, wszMethodName: ?[*:0]const u16, pstrClassName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetMethodOrigin(self: *const IWbemClassObject, wszMethodName: ?[*:0]const u16, pstrClassName: ?*?BSTR) HRESULT {
         return self.vtable.GetMethodOrigin(self, wszMethodName, pstrClassName);
     }
 };
@@ -2618,7 +2625,7 @@ pub const IID_IWbemClientConnectionTransport = &IID_IWbemClientConnectionTranspo
 pub const IWbemClientConnectionTransport = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Open: *const fn(
+        Open: *const fn (
             self: *const IWbemClientConnectionTransport,
             strAddressType: ?BSTR,
             dwBinaryAddressLength: u32,
@@ -2633,7 +2640,7 @@ pub const IWbemClientConnectionTransport = extern union {
             pInterface: **anyopaque,
             pCallRes: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        OpenAsync: *const fn(
+        OpenAsync: *const fn (
             self: *const IWbemClientConnectionTransport,
             strAddressType: ?BSTR,
             dwBinaryAddressLength: u32,
@@ -2647,7 +2654,7 @@ pub const IWbemClientConnectionTransport = extern union {
             riid: ?*const Guid,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        Cancel: *const fn(
+        Cancel: *const fn (
             self: *const IWbemClientConnectionTransport,
             lFlags: i32,
             pHandler: ?*IWbemObjectSink,
@@ -2655,13 +2662,13 @@ pub const IWbemClientConnectionTransport = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Open(self: *const IWbemClientConnectionTransport, strAddressType: ?BSTR, dwBinaryAddressLength: u32, abBinaryAddress: [*:0]u8, strObject: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, riid: ?*const Guid, pInterface: **anyopaque, pCallRes: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn Open(self: *const IWbemClientConnectionTransport, strAddressType: ?BSTR, dwBinaryAddressLength: u32, abBinaryAddress: [*:0]u8, strObject: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, riid: ?*const Guid, pInterface: **anyopaque, pCallRes: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.Open(self, strAddressType, dwBinaryAddressLength, abBinaryAddress, strObject, strUser, strPassword, strLocale, lFlags, pCtx, riid, pInterface, pCallRes);
     }
-    pub fn OpenAsync(self: *const IWbemClientConnectionTransport, strAddressType: ?BSTR, dwBinaryAddressLength: u32, abBinaryAddress: [*:0]u8, strObject: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, riid: ?*const Guid, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn OpenAsync(self: *const IWbemClientConnectionTransport, strAddressType: ?BSTR, dwBinaryAddressLength: u32, abBinaryAddress: [*:0]u8, strObject: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, riid: ?*const Guid, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.OpenAsync(self, strAddressType, dwBinaryAddressLength, abBinaryAddress, strObject, strUser, strPassword, strLocale, lFlags, pCtx, riid, pResponseHandler);
     }
-    pub fn Cancel(self: *const IWbemClientConnectionTransport, lFlags: i32, pHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn Cancel(self: *const IWbemClientConnectionTransport, lFlags: i32, pHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.Cancel(self, lFlags, pHandler);
     }
 };
@@ -2671,7 +2678,7 @@ pub const IID_IWbemClientTransport = &IID_IWbemClientTransport_Value;
 pub const IWbemClientTransport = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ConnectServer: *const fn(
+        ConnectServer: *const fn (
             self: *const IWbemClientTransport,
             strAddressType: ?BSTR,
             dwBinaryAddressLength: u32,
@@ -2688,7 +2695,7 @@ pub const IWbemClientTransport = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ConnectServer(self: *const IWbemClientTransport, strAddressType: ?BSTR, dwBinaryAddressLength: u32, abBinaryAddress: [*:0]u8, strNetworkResource: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lSecurityFlags: i32, strAuthority: ?BSTR, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectServer(self: *const IWbemClientTransport, strAddressType: ?BSTR, dwBinaryAddressLength: u32, abBinaryAddress: [*:0]u8, strNetworkResource: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lSecurityFlags: i32, strAuthority: ?BSTR, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) HRESULT {
         return self.vtable.ConnectServer(self, strAddressType, dwBinaryAddressLength, abBinaryAddress, strNetworkResource, strUser, strPassword, strLocale, lSecurityFlags, strAuthority, pCtx, ppNamespace);
     }
 };
@@ -2699,7 +2706,7 @@ pub const IID_IWbemConfigureRefresher = &IID_IWbemConfigureRefresher_Value;
 pub const IWbemConfigureRefresher = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddObjectByPath: *const fn(
+        AddObjectByPath: *const fn (
             self: *const IWbemConfigureRefresher,
             pNamespace: ?*IWbemServices,
             wszPath: ?[*:0]const u16,
@@ -2708,7 +2715,7 @@ pub const IWbemConfigureRefresher = extern union {
             ppRefreshable: ?*?*IWbemClassObject,
             plId: ?*i32,
         ) callconv(.winapi) HRESULT,
-        AddObjectByTemplate: *const fn(
+        AddObjectByTemplate: *const fn (
             self: *const IWbemConfigureRefresher,
             pNamespace: ?*IWbemServices,
             pTemplate: ?*IWbemClassObject,
@@ -2717,18 +2724,18 @@ pub const IWbemConfigureRefresher = extern union {
             ppRefreshable: ?*?*IWbemClassObject,
             plId: ?*i32,
         ) callconv(.winapi) HRESULT,
-        AddRefresher: *const fn(
+        AddRefresher: *const fn (
             self: *const IWbemConfigureRefresher,
             pRefresher: ?*IWbemRefresher,
             lFlags: i32,
             plId: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Remove: *const fn(
+        Remove: *const fn (
             self: *const IWbemConfigureRefresher,
             lId: i32,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        AddEnum: *const fn(
+        AddEnum: *const fn (
             self: *const IWbemConfigureRefresher,
             pNamespace: ?*IWbemServices,
             wszClassName: ?[*:0]const u16,
@@ -2740,19 +2747,19 @@ pub const IWbemConfigureRefresher = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddObjectByPath(self: *const IWbemConfigureRefresher, pNamespace: ?*IWbemServices, wszPath: ?[*:0]const u16, lFlags: i32, pContext: ?*IWbemContext, ppRefreshable: ?*?*IWbemClassObject, plId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AddObjectByPath(self: *const IWbemConfigureRefresher, pNamespace: ?*IWbemServices, wszPath: ?[*:0]const u16, lFlags: i32, pContext: ?*IWbemContext, ppRefreshable: ?*?*IWbemClassObject, plId: ?*i32) HRESULT {
         return self.vtable.AddObjectByPath(self, pNamespace, wszPath, lFlags, pContext, ppRefreshable, plId);
     }
-    pub fn AddObjectByTemplate(self: *const IWbemConfigureRefresher, pNamespace: ?*IWbemServices, pTemplate: ?*IWbemClassObject, lFlags: i32, pContext: ?*IWbemContext, ppRefreshable: ?*?*IWbemClassObject, plId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AddObjectByTemplate(self: *const IWbemConfigureRefresher, pNamespace: ?*IWbemServices, pTemplate: ?*IWbemClassObject, lFlags: i32, pContext: ?*IWbemContext, ppRefreshable: ?*?*IWbemClassObject, plId: ?*i32) HRESULT {
         return self.vtable.AddObjectByTemplate(self, pNamespace, pTemplate, lFlags, pContext, ppRefreshable, plId);
     }
-    pub fn AddRefresher(self: *const IWbemConfigureRefresher, pRefresher: ?*IWbemRefresher, lFlags: i32, plId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AddRefresher(self: *const IWbemConfigureRefresher, pRefresher: ?*IWbemRefresher, lFlags: i32, plId: ?*i32) HRESULT {
         return self.vtable.AddRefresher(self, pRefresher, lFlags, plId);
     }
-    pub fn Remove(self: *const IWbemConfigureRefresher, lId: i32, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Remove(self: *const IWbemConfigureRefresher, lId: i32, lFlags: i32) HRESULT {
         return self.vtable.Remove(self, lId, lFlags);
     }
-    pub fn AddEnum(self: *const IWbemConfigureRefresher, pNamespace: ?*IWbemServices, wszClassName: ?[*:0]const u16, lFlags: i32, pContext: ?*IWbemContext, ppEnum: ?*?*IWbemHiPerfEnum, plId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn AddEnum(self: *const IWbemConfigureRefresher, pNamespace: ?*IWbemServices, wszClassName: ?[*:0]const u16, lFlags: i32, pContext: ?*IWbemContext, ppEnum: ?*?*IWbemHiPerfEnum, plId: ?*i32) HRESULT {
         return self.vtable.AddEnum(self, pNamespace, wszClassName, lFlags, pContext, ppEnum, plId);
     }
 };
@@ -2762,7 +2769,7 @@ pub const IID_IWbemConnectorLogin = &IID_IWbemConnectorLogin_Value;
 pub const IWbemConnectorLogin = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ConnectorLogin: *const fn(
+        ConnectorLogin: *const fn (
             self: *const IWbemConnectorLogin,
             wszNetworkResource: ?[*:0]u16,
             wszPreferredLocale: ?[*:0]u16,
@@ -2774,7 +2781,7 @@ pub const IWbemConnectorLogin = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ConnectorLogin(self: *const IWbemConnectorLogin, wszNetworkResource: ?[*:0]u16, wszPreferredLocale: ?[*:0]u16, lFlags: i32, pCtx: ?*IWbemContext, riid: ?*const Guid, pInterface: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectorLogin(self: *const IWbemConnectorLogin, wszNetworkResource: ?[*:0]u16, wszPreferredLocale: ?[*:0]u16, lFlags: i32, pCtx: ?*IWbemContext, riid: ?*const Guid, pInterface: **anyopaque) HRESULT {
         return self.vtable.ConnectorLogin(self, wszNetworkResource, wszPreferredLocale, lFlags, pCtx, riid, pInterface);
     }
 };
@@ -2784,23 +2791,23 @@ pub const IID_IWbemConstructClassObject = &IID_IWbemConstructClassObject_Value;
 pub const IWbemConstructClassObject = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetInheritanceChain: *const fn(
+        SetInheritanceChain: *const fn (
             self: *const IWbemConstructClassObject,
             lNumAntecedents: i32,
             /// parameter "lNumAntecedents" is the size in bytes
             awszAntecedents: ?*?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetPropertyOrigin: *const fn(
+        SetPropertyOrigin: *const fn (
             self: *const IWbemConstructClassObject,
             wszPropertyName: ?[*:0]const u16,
             lOriginIndex: i32,
         ) callconv(.winapi) HRESULT,
-        SetMethodOrigin: *const fn(
+        SetMethodOrigin: *const fn (
             self: *const IWbemConstructClassObject,
             wszMethodName: ?[*:0]const u16,
             lOriginIndex: i32,
         ) callconv(.winapi) HRESULT,
-        SetServerNamespace: *const fn(
+        SetServerNamespace: *const fn (
             self: *const IWbemConstructClassObject,
             wszServer: ?[*:0]const u16,
             wszNamespace: ?[*:0]const u16,
@@ -2808,16 +2815,16 @@ pub const IWbemConstructClassObject = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetInheritanceChain(self: *const IWbemConstructClassObject, lNumAntecedents: i32, awszAntecedents: ?*?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetInheritanceChain(self: *const IWbemConstructClassObject, lNumAntecedents: i32, awszAntecedents: ?*?[*:0]u16) HRESULT {
         return self.vtable.SetInheritanceChain(self, lNumAntecedents, awszAntecedents);
     }
-    pub fn SetPropertyOrigin(self: *const IWbemConstructClassObject, wszPropertyName: ?[*:0]const u16, lOriginIndex: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetPropertyOrigin(self: *const IWbemConstructClassObject, wszPropertyName: ?[*:0]const u16, lOriginIndex: i32) HRESULT {
         return self.vtable.SetPropertyOrigin(self, wszPropertyName, lOriginIndex);
     }
-    pub fn SetMethodOrigin(self: *const IWbemConstructClassObject, wszMethodName: ?[*:0]const u16, lOriginIndex: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetMethodOrigin(self: *const IWbemConstructClassObject, wszMethodName: ?[*:0]const u16, lOriginIndex: i32) HRESULT {
         return self.vtable.SetMethodOrigin(self, wszMethodName, lOriginIndex);
     }
-    pub fn SetServerNamespace(self: *const IWbemConstructClassObject, wszServer: ?[*:0]const u16, wszNamespace: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetServerNamespace(self: *const IWbemConstructClassObject, wszServer: ?[*:0]const u16, wszNamespace: ?[*:0]const u16) HRESULT {
         return self.vtable.SetServerNamespace(self, wszServer, wszNamespace);
     }
 };
@@ -2828,76 +2835,76 @@ pub const IID_IWbemContext = &IID_IWbemContext_Value;
 pub const IWbemContext = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IWbemContext,
             ppNewCopy: ?*?*IWbemContext,
         ) callconv(.winapi) HRESULT,
-        GetNames: *const fn(
+        GetNames: *const fn (
             self: *const IWbemContext,
             lFlags: i32,
             pNames: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        BeginEnumeration: *const fn(
+        BeginEnumeration: *const fn (
             self: *const IWbemContext,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IWbemContext,
             lFlags: i32,
             pstrName: ?*?BSTR,
             pValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        EndEnumeration: *const fn(
+        EndEnumeration: *const fn (
             self: *const IWbemContext,
         ) callconv(.winapi) HRESULT,
-        SetValue: *const fn(
-            self: *const IWbemContext,
-            wszName: ?[*:0]const u16,
-            lFlags: i32,
-            pValue: ?*VARIANT,
-        ) callconv(.winapi) HRESULT,
-        GetValue: *const fn(
+        SetValue: *const fn (
             self: *const IWbemContext,
             wszName: ?[*:0]const u16,
             lFlags: i32,
             pValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteValue: *const fn(
+        GetValue: *const fn (
+            self: *const IWbemContext,
+            wszName: ?[*:0]const u16,
+            lFlags: i32,
+            pValue: ?*VARIANT,
+        ) callconv(.winapi) HRESULT,
+        DeleteValue: *const fn (
             self: *const IWbemContext,
             wszName: ?[*:0]const u16,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        DeleteAll: *const fn(
+        DeleteAll: *const fn (
             self: *const IWbemContext,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Clone(self: *const IWbemContext, ppNewCopy: ?*?*IWbemContext) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IWbemContext, ppNewCopy: ?*?*IWbemContext) HRESULT {
         return self.vtable.Clone(self, ppNewCopy);
     }
-    pub fn GetNames(self: *const IWbemContext, lFlags: i32, pNames: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn GetNames(self: *const IWbemContext, lFlags: i32, pNames: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.GetNames(self, lFlags, pNames);
     }
-    pub fn BeginEnumeration(self: *const IWbemContext, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginEnumeration(self: *const IWbemContext, lFlags: i32) HRESULT {
         return self.vtable.BeginEnumeration(self, lFlags);
     }
-    pub fn Next(self: *const IWbemContext, lFlags: i32, pstrName: ?*?BSTR, pValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IWbemContext, lFlags: i32, pstrName: ?*?BSTR, pValue: ?*VARIANT) HRESULT {
         return self.vtable.Next(self, lFlags, pstrName, pValue);
     }
-    pub fn EndEnumeration(self: *const IWbemContext) callconv(.@"inline") HRESULT {
+    pub inline fn EndEnumeration(self: *const IWbemContext) HRESULT {
         return self.vtable.EndEnumeration(self);
     }
-    pub fn SetValue(self: *const IWbemContext, wszName: ?[*:0]const u16, lFlags: i32, pValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetValue(self: *const IWbemContext, wszName: ?[*:0]const u16, lFlags: i32, pValue: ?*VARIANT) HRESULT {
         return self.vtable.SetValue(self, wszName, lFlags, pValue);
     }
-    pub fn GetValue(self: *const IWbemContext, wszName: ?[*:0]const u16, lFlags: i32, pValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetValue(self: *const IWbemContext, wszName: ?[*:0]const u16, lFlags: i32, pValue: ?*VARIANT) HRESULT {
         return self.vtable.GetValue(self, wszName, lFlags, pValue);
     }
-    pub fn DeleteValue(self: *const IWbemContext, wszName: ?[*:0]const u16, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteValue(self: *const IWbemContext, wszName: ?[*:0]const u16, lFlags: i32) HRESULT {
         return self.vtable.DeleteValue(self, wszName, lFlags);
     }
-    pub fn DeleteAll(self: *const IWbemContext) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteAll(self: *const IWbemContext) HRESULT {
         return self.vtable.DeleteAll(self);
     }
 };
@@ -2908,13 +2915,13 @@ pub const IID_IWbemDecoupledBasicEventProvider = &IID_IWbemDecoupledBasicEventPr
 pub const IWbemDecoupledBasicEventProvider = extern union {
     pub const VTable = extern struct {
         base: IWbemDecoupledRegistrar.VTable,
-        GetSink: *const fn(
+        GetSink: *const fn (
             self: *const IWbemDecoupledBasicEventProvider,
             a_Flags: i32,
             a_Context: ?*IWbemContext,
             a_Sink: ?*?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        GetService: *const fn(
+        GetService: *const fn (
             self: *const IWbemDecoupledBasicEventProvider,
             a_Flags: i32,
             a_Context: ?*IWbemContext,
@@ -2924,10 +2931,10 @@ pub const IWbemDecoupledBasicEventProvider = extern union {
     vtable: *const VTable,
     IWbemDecoupledRegistrar: IWbemDecoupledRegistrar,
     IUnknown: IUnknown,
-    pub fn GetSink(self: *const IWbemDecoupledBasicEventProvider, a_Flags: i32, a_Context: ?*IWbemContext, a_Sink: ?*?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn GetSink(self: *const IWbemDecoupledBasicEventProvider, a_Flags: i32, a_Context: ?*IWbemContext, a_Sink: ?*?*IWbemObjectSink) HRESULT {
         return self.vtable.GetSink(self, a_Flags, a_Context, a_Sink);
     }
-    pub fn GetService(self: *const IWbemDecoupledBasicEventProvider, a_Flags: i32, a_Context: ?*IWbemContext, a_Service: ?*?*IWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn GetService(self: *const IWbemDecoupledBasicEventProvider, a_Flags: i32, a_Context: ?*IWbemContext, a_Service: ?*?*IWbemServices) HRESULT {
         return self.vtable.GetService(self, a_Flags, a_Context, a_Service);
     }
 };
@@ -2938,7 +2945,7 @@ pub const IID_IWbemDecoupledRegistrar = &IID_IWbemDecoupledRegistrar_Value;
 pub const IWbemDecoupledRegistrar = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Register: *const fn(
+        Register: *const fn (
             self: *const IWbemDecoupledRegistrar,
             a_Flags: i32,
             a_Context: ?*IWbemContext,
@@ -2948,16 +2955,16 @@ pub const IWbemDecoupledRegistrar = extern union {
             a_Registration: ?[*:0]const u16,
             pIUnknown: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        UnRegister: *const fn(
+        UnRegister: *const fn (
             self: *const IWbemDecoupledRegistrar,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Register(self: *const IWbemDecoupledRegistrar, a_Flags: i32, a_Context: ?*IWbemContext, a_User: ?[*:0]const u16, a_Locale: ?[*:0]const u16, a_Scope: ?[*:0]const u16, a_Registration: ?[*:0]const u16, pIUnknown: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Register(self: *const IWbemDecoupledRegistrar, a_Flags: i32, a_Context: ?*IWbemContext, a_User: ?[*:0]const u16, a_Locale: ?[*:0]const u16, a_Scope: ?[*:0]const u16, a_Registration: ?[*:0]const u16, pIUnknown: ?*IUnknown) HRESULT {
         return self.vtable.Register(self, a_Flags, a_Context, a_User, a_Locale, a_Scope, a_Registration, pIUnknown);
     }
-    pub fn UnRegister(self: *const IWbemDecoupledRegistrar) callconv(.@"inline") HRESULT {
+    pub inline fn UnRegister(self: *const IWbemDecoupledRegistrar) HRESULT {
         return self.vtable.UnRegister(self);
     }
 };
@@ -2968,7 +2975,7 @@ pub const IID_IWbemEventConsumerProvider = &IID_IWbemEventConsumerProvider_Value
 pub const IWbemEventConsumerProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        FindConsumer: *const fn(
+        FindConsumer: *const fn (
             self: *const IWbemEventConsumerProvider,
             pLogicalConsumer: ?*IWbemClassObject,
             ppConsumer: ?*?*IWbemUnboundObjectSink,
@@ -2976,7 +2983,7 @@ pub const IWbemEventConsumerProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn FindConsumer(self: *const IWbemEventConsumerProvider, pLogicalConsumer: ?*IWbemClassObject, ppConsumer: ?*?*IWbemUnboundObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn FindConsumer(self: *const IWbemEventConsumerProvider, pLogicalConsumer: ?*IWbemClassObject, ppConsumer: ?*?*IWbemUnboundObjectSink) HRESULT {
         return self.vtable.FindConsumer(self, pLogicalConsumer, ppConsumer);
     }
 };
@@ -2987,7 +2994,7 @@ pub const IID_IWbemEventProvider = &IID_IWbemEventProvider_Value;
 pub const IWbemEventProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ProvideEvents: *const fn(
+        ProvideEvents: *const fn (
             self: *const IWbemEventProvider,
             pSink: ?*IWbemObjectSink,
             lFlags: i32,
@@ -2995,7 +3002,7 @@ pub const IWbemEventProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ProvideEvents(self: *const IWbemEventProvider, pSink: ?*IWbemObjectSink, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn ProvideEvents(self: *const IWbemEventProvider, pSink: ?*IWbemObjectSink, lFlags: i32) HRESULT {
         return self.vtable.ProvideEvents(self, pSink, lFlags);
     }
 };
@@ -3006,23 +3013,23 @@ pub const IID_IWbemEventProviderQuerySink = &IID_IWbemEventProviderQuerySink_Val
 pub const IWbemEventProviderQuerySink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NewQuery: *const fn(
+        NewQuery: *const fn (
             self: *const IWbemEventProviderQuerySink,
             dwId: u32,
             wszQueryLanguage: ?*u16,
             wszQuery: ?*u16,
         ) callconv(.winapi) HRESULT,
-        CancelQuery: *const fn(
+        CancelQuery: *const fn (
             self: *const IWbemEventProviderQuerySink,
             dwId: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NewQuery(self: *const IWbemEventProviderQuerySink, dwId: u32, wszQueryLanguage: ?*u16, wszQuery: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn NewQuery(self: *const IWbemEventProviderQuerySink, dwId: u32, wszQueryLanguage: ?*u16, wszQuery: ?*u16) HRESULT {
         return self.vtable.NewQuery(self, dwId, wszQueryLanguage, wszQuery);
     }
-    pub fn CancelQuery(self: *const IWbemEventProviderQuerySink, dwId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn CancelQuery(self: *const IWbemEventProviderQuerySink, dwId: u32) HRESULT {
         return self.vtable.CancelQuery(self, dwId);
     }
 };
@@ -3033,7 +3040,7 @@ pub const IID_IWbemEventProviderSecurity = &IID_IWbemEventProviderSecurity_Value
 pub const IWbemEventProviderSecurity = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AccessCheck: *const fn(
+        AccessCheck: *const fn (
             self: *const IWbemEventProviderSecurity,
             wszQueryLanguage: ?*u16,
             wszQuery: ?*u16,
@@ -3043,7 +3050,7 @@ pub const IWbemEventProviderSecurity = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AccessCheck(self: *const IWbemEventProviderSecurity, wszQueryLanguage: ?*u16, wszQuery: ?*u16, lSidLength: i32, pSid: [*:0]const u8) callconv(.@"inline") HRESULT {
+    pub inline fn AccessCheck(self: *const IWbemEventProviderSecurity, wszQueryLanguage: ?*u16, wszQuery: ?*u16, lSidLength: i32, pSid: [*:0]const u8) HRESULT {
         return self.vtable.AccessCheck(self, wszQueryLanguage, wszQuery, lSidLength, pSid);
     }
 };
@@ -3054,22 +3061,22 @@ pub const IID_IWbemEventSink = &IID_IWbemEventSink_Value;
 pub const IWbemEventSink = extern union {
     pub const VTable = extern struct {
         base: IWbemObjectSink.VTable,
-        SetSinkSecurity: *const fn(
+        SetSinkSecurity: *const fn (
             self: *const IWbemEventSink,
             lSDLength: i32,
             pSD: [*:0]u8,
         ) callconv(.winapi) HRESULT,
-        IsActive: *const fn(
+        IsActive: *const fn (
             self: *const IWbemEventSink,
         ) callconv(.winapi) HRESULT,
-        GetRestrictedSink: *const fn(
+        GetRestrictedSink: *const fn (
             self: *const IWbemEventSink,
             lNumQueries: i32,
             awszQueries: [*]const ?[*:0]const u16,
             pCallback: ?*IUnknown,
             ppSink: ?*?*IWbemEventSink,
         ) callconv(.winapi) HRESULT,
-        SetBatchingParameters: *const fn(
+        SetBatchingParameters: *const fn (
             self: *const IWbemEventSink,
             lFlags: i32,
             dwMaxBufferSize: u32,
@@ -3079,16 +3086,16 @@ pub const IWbemEventSink = extern union {
     vtable: *const VTable,
     IWbemObjectSink: IWbemObjectSink,
     IUnknown: IUnknown,
-    pub fn SetSinkSecurity(self: *const IWbemEventSink, lSDLength: i32, pSD: [*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn SetSinkSecurity(self: *const IWbemEventSink, lSDLength: i32, pSD: [*:0]u8) HRESULT {
         return self.vtable.SetSinkSecurity(self, lSDLength, pSD);
     }
-    pub fn IsActive(self: *const IWbemEventSink) callconv(.@"inline") HRESULT {
+    pub inline fn IsActive(self: *const IWbemEventSink) HRESULT {
         return self.vtable.IsActive(self);
     }
-    pub fn GetRestrictedSink(self: *const IWbemEventSink, lNumQueries: i32, awszQueries: [*]const ?[*:0]const u16, pCallback: ?*IUnknown, ppSink: ?*?*IWbemEventSink) callconv(.@"inline") HRESULT {
+    pub inline fn GetRestrictedSink(self: *const IWbemEventSink, lNumQueries: i32, awszQueries: [*]const ?[*:0]const u16, pCallback: ?*IUnknown, ppSink: ?*?*IWbemEventSink) HRESULT {
         return self.vtable.GetRestrictedSink(self, lNumQueries, awszQueries, pCallback, ppSink);
     }
-    pub fn SetBatchingParameters(self: *const IWbemEventSink, lFlags: i32, dwMaxBufferSize: u32, dwMaxSendLatency: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetBatchingParameters(self: *const IWbemEventSink, lFlags: i32, dwMaxBufferSize: u32, dwMaxSendLatency: u32) HRESULT {
         return self.vtable.SetBatchingParameters(self, lFlags, dwMaxBufferSize, dwMaxSendLatency);
     }
 };
@@ -3099,43 +3106,43 @@ pub const IID_IWbemHiPerfEnum = &IID_IWbemHiPerfEnum_Value;
 pub const IWbemHiPerfEnum = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddObjects: *const fn(
+        AddObjects: *const fn (
             self: *const IWbemHiPerfEnum,
             lFlags: i32,
             uNumObjects: u32,
             apIds: [*]i32,
             apObj: [*]?*IWbemObjectAccess,
         ) callconv(.winapi) HRESULT,
-        RemoveObjects: *const fn(
+        RemoveObjects: *const fn (
             self: *const IWbemHiPerfEnum,
             lFlags: i32,
             uNumObjects: u32,
             apIds: [*]i32,
         ) callconv(.winapi) HRESULT,
-        GetObjects: *const fn(
+        GetObjects: *const fn (
             self: *const IWbemHiPerfEnum,
             lFlags: i32,
             uNumObjects: u32,
             apObj: [*]?*IWbemObjectAccess,
             puReturned: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RemoveAll: *const fn(
+        RemoveAll: *const fn (
             self: *const IWbemHiPerfEnum,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddObjects(self: *const IWbemHiPerfEnum, lFlags: i32, uNumObjects: u32, apIds: [*]i32, apObj: [*]?*IWbemObjectAccess) callconv(.@"inline") HRESULT {
+    pub inline fn AddObjects(self: *const IWbemHiPerfEnum, lFlags: i32, uNumObjects: u32, apIds: [*]i32, apObj: [*]?*IWbemObjectAccess) HRESULT {
         return self.vtable.AddObjects(self, lFlags, uNumObjects, apIds, apObj);
     }
-    pub fn RemoveObjects(self: *const IWbemHiPerfEnum, lFlags: i32, uNumObjects: u32, apIds: [*]i32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveObjects(self: *const IWbemHiPerfEnum, lFlags: i32, uNumObjects: u32, apIds: [*]i32) HRESULT {
         return self.vtable.RemoveObjects(self, lFlags, uNumObjects, apIds);
     }
-    pub fn GetObjects(self: *const IWbemHiPerfEnum, lFlags: i32, uNumObjects: u32, apObj: [*]?*IWbemObjectAccess, puReturned: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjects(self: *const IWbemHiPerfEnum, lFlags: i32, uNumObjects: u32, apObj: [*]?*IWbemObjectAccess, puReturned: ?*u32) HRESULT {
         return self.vtable.GetObjects(self, lFlags, uNumObjects, apObj, puReturned);
     }
-    pub fn RemoveAll(self: *const IWbemHiPerfEnum, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAll(self: *const IWbemHiPerfEnum, lFlags: i32) HRESULT {
         return self.vtable.RemoveAll(self, lFlags);
     }
 };
@@ -3146,7 +3153,7 @@ pub const IID_IWbemHiPerfProvider = &IID_IWbemHiPerfProvider_Value;
 pub const IWbemHiPerfProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryInstances: *const fn(
+        QueryInstances: *const fn (
             self: *const IWbemHiPerfProvider,
             pNamespace: ?*IWbemServices,
             wszClass: ?[*:0]u16,
@@ -3154,13 +3161,13 @@ pub const IWbemHiPerfProvider = extern union {
             pCtx: ?*IWbemContext,
             pSink: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        CreateRefresher: *const fn(
+        CreateRefresher: *const fn (
             self: *const IWbemHiPerfProvider,
             pNamespace: ?*IWbemServices,
             lFlags: i32,
             ppRefresher: ?*?*IWbemRefresher,
         ) callconv(.winapi) HRESULT,
-        CreateRefreshableObject: *const fn(
+        CreateRefreshableObject: *const fn (
             self: *const IWbemHiPerfProvider,
             pNamespace: ?*IWbemServices,
             pTemplate: ?*IWbemObjectAccess,
@@ -3170,13 +3177,13 @@ pub const IWbemHiPerfProvider = extern union {
             ppRefreshable: ?*?*IWbemObjectAccess,
             plId: ?*i32,
         ) callconv(.winapi) HRESULT,
-        StopRefreshing: *const fn(
+        StopRefreshing: *const fn (
             self: *const IWbemHiPerfProvider,
             pRefresher: ?*IWbemRefresher,
             lId: i32,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        CreateRefreshableEnum: *const fn(
+        CreateRefreshableEnum: *const fn (
             self: *const IWbemHiPerfProvider,
             pNamespace: ?*IWbemServices,
             wszClass: ?[*:0]const u16,
@@ -3186,7 +3193,7 @@ pub const IWbemHiPerfProvider = extern union {
             pHiPerfEnum: ?*IWbemHiPerfEnum,
             plId: ?*i32,
         ) callconv(.winapi) HRESULT,
-        GetObjects: *const fn(
+        GetObjects: *const fn (
             self: *const IWbemHiPerfProvider,
             pNamespace: ?*IWbemServices,
             lNumObjects: i32,
@@ -3197,22 +3204,22 @@ pub const IWbemHiPerfProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryInstances(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, wszClass: ?[*:0]u16, lFlags: i32, pCtx: ?*IWbemContext, pSink: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn QueryInstances(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, wszClass: ?[*:0]u16, lFlags: i32, pCtx: ?*IWbemContext, pSink: ?*IWbemObjectSink) HRESULT {
         return self.vtable.QueryInstances(self, pNamespace, wszClass, lFlags, pCtx, pSink);
     }
-    pub fn CreateRefresher(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, lFlags: i32, ppRefresher: ?*?*IWbemRefresher) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRefresher(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, lFlags: i32, ppRefresher: ?*?*IWbemRefresher) HRESULT {
         return self.vtable.CreateRefresher(self, pNamespace, lFlags, ppRefresher);
     }
-    pub fn CreateRefreshableObject(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, pTemplate: ?*IWbemObjectAccess, pRefresher: ?*IWbemRefresher, lFlags: i32, pContext: ?*IWbemContext, ppRefreshable: ?*?*IWbemObjectAccess, plId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRefreshableObject(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, pTemplate: ?*IWbemObjectAccess, pRefresher: ?*IWbemRefresher, lFlags: i32, pContext: ?*IWbemContext, ppRefreshable: ?*?*IWbemObjectAccess, plId: ?*i32) HRESULT {
         return self.vtable.CreateRefreshableObject(self, pNamespace, pTemplate, pRefresher, lFlags, pContext, ppRefreshable, plId);
     }
-    pub fn StopRefreshing(self: *const IWbemHiPerfProvider, pRefresher: ?*IWbemRefresher, lId: i32, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn StopRefreshing(self: *const IWbemHiPerfProvider, pRefresher: ?*IWbemRefresher, lId: i32, lFlags: i32) HRESULT {
         return self.vtable.StopRefreshing(self, pRefresher, lId, lFlags);
     }
-    pub fn CreateRefreshableEnum(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, wszClass: ?[*:0]const u16, pRefresher: ?*IWbemRefresher, lFlags: i32, pContext: ?*IWbemContext, pHiPerfEnum: ?*IWbemHiPerfEnum, plId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn CreateRefreshableEnum(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, wszClass: ?[*:0]const u16, pRefresher: ?*IWbemRefresher, lFlags: i32, pContext: ?*IWbemContext, pHiPerfEnum: ?*IWbemHiPerfEnum, plId: ?*i32) HRESULT {
         return self.vtable.CreateRefreshableEnum(self, pNamespace, wszClass, pRefresher, lFlags, pContext, pHiPerfEnum, plId);
     }
-    pub fn GetObjects(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, lNumObjects: i32, apObj: [*]?*IWbemObjectAccess, lFlags: i32, pContext: ?*IWbemContext) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjects(self: *const IWbemHiPerfProvider, pNamespace: ?*IWbemServices, lNumObjects: i32, apObj: [*]?*IWbemObjectAccess, lFlags: i32, pContext: ?*IWbemContext) HRESULT {
         return self.vtable.GetObjects(self, pNamespace, lNumObjects, apObj, lFlags, pContext);
     }
 };
@@ -3222,19 +3229,19 @@ pub const IID_IWbemLevel1Login = &IID_IWbemLevel1Login_Value;
 pub const IWbemLevel1Login = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        EstablishPosition: *const fn(
+        EstablishPosition: *const fn (
             self: *const IWbemLevel1Login,
             wszLocaleList: ?[*:0]u16,
             dwNumLocales: u32,
             reserved: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RequestChallenge: *const fn(
+        RequestChallenge: *const fn (
             self: *const IWbemLevel1Login,
             wszNetworkResource: ?[*:0]u16,
             wszUser: ?[*:0]u16,
             Nonce: ?*u8,
         ) callconv(.winapi) HRESULT,
-        WBEMLogin: *const fn(
+        WBEMLogin: *const fn (
             self: *const IWbemLevel1Login,
             wszPreferredLocale: ?[*:0]u16,
             AccessToken: ?*u8,
@@ -3242,7 +3249,7 @@ pub const IWbemLevel1Login = extern union {
             pCtx: ?*IWbemContext,
             ppNamespace: ?*?*IWbemServices,
         ) callconv(.winapi) HRESULT,
-        NTLMLogin: *const fn(
+        NTLMLogin: *const fn (
             self: *const IWbemLevel1Login,
             wszNetworkResource: ?[*:0]u16,
             wszPreferredLocale: ?[*:0]u16,
@@ -3253,16 +3260,16 @@ pub const IWbemLevel1Login = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn EstablishPosition(self: *const IWbemLevel1Login, wszLocaleList: ?[*:0]u16, dwNumLocales: u32, reserved: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn EstablishPosition(self: *const IWbemLevel1Login, wszLocaleList: ?[*:0]u16, dwNumLocales: u32, reserved: ?*u32) HRESULT {
         return self.vtable.EstablishPosition(self, wszLocaleList, dwNumLocales, reserved);
     }
-    pub fn RequestChallenge(self: *const IWbemLevel1Login, wszNetworkResource: ?[*:0]u16, wszUser: ?[*:0]u16, Nonce: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn RequestChallenge(self: *const IWbemLevel1Login, wszNetworkResource: ?[*:0]u16, wszUser: ?[*:0]u16, Nonce: ?*u8) HRESULT {
         return self.vtable.RequestChallenge(self, wszNetworkResource, wszUser, Nonce);
     }
-    pub fn WBEMLogin(self: *const IWbemLevel1Login, wszPreferredLocale: ?[*:0]u16, AccessToken: ?*u8, lFlags: i32, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn WBEMLogin(self: *const IWbemLevel1Login, wszPreferredLocale: ?[*:0]u16, AccessToken: ?*u8, lFlags: i32, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) HRESULT {
         return self.vtable.WBEMLogin(self, wszPreferredLocale, AccessToken, lFlags, pCtx, ppNamespace);
     }
-    pub fn NTLMLogin(self: *const IWbemLevel1Login, wszNetworkResource: ?[*:0]u16, wszPreferredLocale: ?[*:0]u16, lFlags: i32, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn NTLMLogin(self: *const IWbemLevel1Login, wszNetworkResource: ?[*:0]u16, wszPreferredLocale: ?[*:0]u16, lFlags: i32, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) HRESULT {
         return self.vtable.NTLMLogin(self, wszNetworkResource, wszPreferredLocale, lFlags, pCtx, ppNamespace);
     }
 };
@@ -3273,7 +3280,7 @@ pub const IID_IWbemLocator = &IID_IWbemLocator_Value;
 pub const IWbemLocator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ConnectServer: *const fn(
+        ConnectServer: *const fn (
             self: *const IWbemLocator,
             strNetworkResource: ?BSTR,
             strUser: ?BSTR,
@@ -3287,7 +3294,7 @@ pub const IWbemLocator = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ConnectServer(self: *const IWbemLocator, strNetworkResource: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lSecurityFlags: i32, strAuthority: ?BSTR, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectServer(self: *const IWbemLocator, strNetworkResource: ?BSTR, strUser: ?BSTR, strPassword: ?BSTR, strLocale: ?BSTR, lSecurityFlags: i32, strAuthority: ?BSTR, pCtx: ?*IWbemContext, ppNamespace: ?*?*IWbemServices) HRESULT {
         return self.vtable.ConnectServer(self, strNetworkResource, strUser, strPassword, strLocale, lSecurityFlags, strAuthority, pCtx, ppNamespace);
     }
 };
@@ -3298,56 +3305,56 @@ pub const IID_IWbemObjectAccess = &IID_IWbemObjectAccess_Value;
 pub const IWbemObjectAccess = extern union {
     pub const VTable = extern struct {
         base: IWbemClassObject.VTable,
-        GetPropertyHandle: *const fn(
+        GetPropertyHandle: *const fn (
             self: *const IWbemObjectAccess,
             wszPropertyName: ?[*:0]const u16,
             pType: ?*i32,
             plHandle: ?*i32,
         ) callconv(.winapi) HRESULT,
-        WritePropertyValue: *const fn(
+        WritePropertyValue: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             lNumBytes: i32,
             aData: [*:0]const u8,
         ) callconv(.winapi) HRESULT,
-        ReadPropertyValue: *const fn(
+        ReadPropertyValue: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             lBufferSize: i32,
             plNumBytes: ?*i32,
             aData: [*:0]u8,
         ) callconv(.winapi) HRESULT,
-        ReadDWORD: *const fn(
+        ReadDWORD: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             pdw: ?*u32,
         ) callconv(.winapi) HRESULT,
-        WriteDWORD: *const fn(
+        WriteDWORD: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             dw: u32,
         ) callconv(.winapi) HRESULT,
-        ReadQWORD: *const fn(
+        ReadQWORD: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             pqw: ?*u64,
         ) callconv(.winapi) HRESULT,
-        WriteQWORD: *const fn(
+        WriteQWORD: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             pw: u64,
         ) callconv(.winapi) HRESULT,
-        GetPropertyInfoByHandle: *const fn(
+        GetPropertyInfoByHandle: *const fn (
             self: *const IWbemObjectAccess,
             lHandle: i32,
             pstrName: ?*?BSTR,
             pType: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Lock: *const fn(
+        Lock: *const fn (
             self: *const IWbemObjectAccess,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Unlock: *const fn(
+        Unlock: *const fn (
             self: *const IWbemObjectAccess,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
@@ -3355,34 +3362,34 @@ pub const IWbemObjectAccess = extern union {
     vtable: *const VTable,
     IWbemClassObject: IWbemClassObject,
     IUnknown: IUnknown,
-    pub fn GetPropertyHandle(self: *const IWbemObjectAccess, wszPropertyName: ?[*:0]const u16, pType: ?*i32, plHandle: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyHandle(self: *const IWbemObjectAccess, wszPropertyName: ?[*:0]const u16, pType: ?*i32, plHandle: ?*i32) HRESULT {
         return self.vtable.GetPropertyHandle(self, wszPropertyName, pType, plHandle);
     }
-    pub fn WritePropertyValue(self: *const IWbemObjectAccess, lHandle: i32, lNumBytes: i32, aData: [*:0]const u8) callconv(.@"inline") HRESULT {
+    pub inline fn WritePropertyValue(self: *const IWbemObjectAccess, lHandle: i32, lNumBytes: i32, aData: [*:0]const u8) HRESULT {
         return self.vtable.WritePropertyValue(self, lHandle, lNumBytes, aData);
     }
-    pub fn ReadPropertyValue(self: *const IWbemObjectAccess, lHandle: i32, lBufferSize: i32, plNumBytes: ?*i32, aData: [*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn ReadPropertyValue(self: *const IWbemObjectAccess, lHandle: i32, lBufferSize: i32, plNumBytes: ?*i32, aData: [*:0]u8) HRESULT {
         return self.vtable.ReadPropertyValue(self, lHandle, lBufferSize, plNumBytes, aData);
     }
-    pub fn ReadDWORD(self: *const IWbemObjectAccess, lHandle: i32, pdw: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn ReadDWORD(self: *const IWbemObjectAccess, lHandle: i32, pdw: ?*u32) HRESULT {
         return self.vtable.ReadDWORD(self, lHandle, pdw);
     }
-    pub fn WriteDWORD(self: *const IWbemObjectAccess, lHandle: i32, dw: u32) callconv(.@"inline") HRESULT {
+    pub inline fn WriteDWORD(self: *const IWbemObjectAccess, lHandle: i32, dw: u32) HRESULT {
         return self.vtable.WriteDWORD(self, lHandle, dw);
     }
-    pub fn ReadQWORD(self: *const IWbemObjectAccess, lHandle: i32, pqw: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn ReadQWORD(self: *const IWbemObjectAccess, lHandle: i32, pqw: ?*u64) HRESULT {
         return self.vtable.ReadQWORD(self, lHandle, pqw);
     }
-    pub fn WriteQWORD(self: *const IWbemObjectAccess, lHandle: i32, pw: u64) callconv(.@"inline") HRESULT {
+    pub inline fn WriteQWORD(self: *const IWbemObjectAccess, lHandle: i32, pw: u64) HRESULT {
         return self.vtable.WriteQWORD(self, lHandle, pw);
     }
-    pub fn GetPropertyInfoByHandle(self: *const IWbemObjectAccess, lHandle: i32, pstrName: ?*?BSTR, pType: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetPropertyInfoByHandle(self: *const IWbemObjectAccess, lHandle: i32, pstrName: ?*?BSTR, pType: ?*i32) HRESULT {
         return self.vtable.GetPropertyInfoByHandle(self, lHandle, pstrName, pType);
     }
-    pub fn Lock(self: *const IWbemObjectAccess, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Lock(self: *const IWbemObjectAccess, lFlags: i32) HRESULT {
         return self.vtable.Lock(self, lFlags);
     }
-    pub fn Unlock(self: *const IWbemObjectAccess, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Unlock(self: *const IWbemObjectAccess, lFlags: i32) HRESULT {
         return self.vtable.Unlock(self, lFlags);
     }
 };
@@ -3393,12 +3400,12 @@ pub const IID_IWbemObjectSink = &IID_IWbemObjectSink_Value;
 pub const IWbemObjectSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Indicate: *const fn(
+        Indicate: *const fn (
             self: *const IWbemObjectSink,
             lObjectCount: i32,
             apObjArray: [*]?*IWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        SetStatus: *const fn(
+        SetStatus: *const fn (
             self: *const IWbemObjectSink,
             lFlags: i32,
             hResult: HRESULT,
@@ -3408,10 +3415,10 @@ pub const IWbemObjectSink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Indicate(self: *const IWbemObjectSink, lObjectCount: i32, apObjArray: [*]?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn Indicate(self: *const IWbemObjectSink, lObjectCount: i32, apObjArray: [*]?*IWbemClassObject) HRESULT {
         return self.vtable.Indicate(self, lObjectCount, apObjArray);
     }
-    pub fn SetStatus(self: *const IWbemObjectSink, lFlags: i32, hResult: HRESULT, strParam: ?BSTR, pObjParam: ?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn SetStatus(self: *const IWbemObjectSink, lFlags: i32, hResult: HRESULT, strParam: ?BSTR, pObjParam: ?*IWbemClassObject) HRESULT {
         return self.vtable.SetStatus(self, lFlags, hResult, strParam, pObjParam);
     }
 };
@@ -3422,23 +3429,23 @@ pub const IID_IWbemObjectSinkEx = &IID_IWbemObjectSinkEx_Value;
 pub const IWbemObjectSinkEx = extern union {
     pub const VTable = extern struct {
         base: IWbemObjectSink.VTable,
-        WriteMessage: *const fn(
+        WriteMessage: *const fn (
             self: *const IWbemObjectSinkEx,
             uChannel: u32,
             strMessage: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        WriteError: *const fn(
+        WriteError: *const fn (
             self: *const IWbemObjectSinkEx,
             pObjError: ?*IWbemClassObject,
             puReturned: ?*u8,
         ) callconv(.winapi) HRESULT,
-        PromptUser: *const fn(
+        PromptUser: *const fn (
             self: *const IWbemObjectSinkEx,
             strMessage: ?BSTR,
             uPromptType: u8,
             puReturned: ?*u8,
         ) callconv(.winapi) HRESULT,
-        WriteProgress: *const fn(
+        WriteProgress: *const fn (
             self: *const IWbemObjectSinkEx,
             strActivity: ?BSTR,
             strCurrentOperation: ?BSTR,
@@ -3446,7 +3453,7 @@ pub const IWbemObjectSinkEx = extern union {
             uPercentComplete: u32,
             uSecondsRemaining: u32,
         ) callconv(.winapi) HRESULT,
-        WriteStreamParameter: *const fn(
+        WriteStreamParameter: *const fn (
             self: *const IWbemObjectSinkEx,
             strName: ?BSTR,
             vtValue: ?*VARIANT,
@@ -3457,19 +3464,19 @@ pub const IWbemObjectSinkEx = extern union {
     vtable: *const VTable,
     IWbemObjectSink: IWbemObjectSink,
     IUnknown: IUnknown,
-    pub fn WriteMessage(self: *const IWbemObjectSinkEx, uChannel: u32, strMessage: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn WriteMessage(self: *const IWbemObjectSinkEx, uChannel: u32, strMessage: ?BSTR) HRESULT {
         return self.vtable.WriteMessage(self, uChannel, strMessage);
     }
-    pub fn WriteError(self: *const IWbemObjectSinkEx, pObjError: ?*IWbemClassObject, puReturned: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn WriteError(self: *const IWbemObjectSinkEx, pObjError: ?*IWbemClassObject, puReturned: ?*u8) HRESULT {
         return self.vtable.WriteError(self, pObjError, puReturned);
     }
-    pub fn PromptUser(self: *const IWbemObjectSinkEx, strMessage: ?BSTR, uPromptType: u8, puReturned: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn PromptUser(self: *const IWbemObjectSinkEx, strMessage: ?BSTR, uPromptType: u8, puReturned: ?*u8) HRESULT {
         return self.vtable.PromptUser(self, strMessage, uPromptType, puReturned);
     }
-    pub fn WriteProgress(self: *const IWbemObjectSinkEx, strActivity: ?BSTR, strCurrentOperation: ?BSTR, strStatusDescription: ?BSTR, uPercentComplete: u32, uSecondsRemaining: u32) callconv(.@"inline") HRESULT {
+    pub inline fn WriteProgress(self: *const IWbemObjectSinkEx, strActivity: ?BSTR, strCurrentOperation: ?BSTR, strStatusDescription: ?BSTR, uPercentComplete: u32, uSecondsRemaining: u32) HRESULT {
         return self.vtable.WriteProgress(self, strActivity, strCurrentOperation, strStatusDescription, uPercentComplete, uSecondsRemaining);
     }
-    pub fn WriteStreamParameter(self: *const IWbemObjectSinkEx, strName: ?BSTR, vtValue: ?*VARIANT, ulType: u32, ulFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn WriteStreamParameter(self: *const IWbemObjectSinkEx, strName: ?BSTR, vtValue: ?*VARIANT, ulType: u32, ulFlags: u32) HRESULT {
         return self.vtable.WriteStreamParameter(self, strName, vtValue, ulType, ulFlags);
     }
 };
@@ -3480,7 +3487,7 @@ pub const IID_IWbemObjectTextSrc = &IID_IWbemObjectTextSrc_Value;
 pub const IWbemObjectTextSrc = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetText: *const fn(
+        GetText: *const fn (
             self: *const IWbemObjectTextSrc,
             lFlags: i32,
             pObj: ?*IWbemClassObject,
@@ -3488,7 +3495,7 @@ pub const IWbemObjectTextSrc = extern union {
             pCtx: ?*IWbemContext,
             strText: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        CreateFromText: *const fn(
+        CreateFromText: *const fn (
             self: *const IWbemObjectTextSrc,
             lFlags: i32,
             strText: ?BSTR,
@@ -3499,10 +3506,10 @@ pub const IWbemObjectTextSrc = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetText(self: *const IWbemObjectTextSrc, lFlags: i32, pObj: ?*IWbemClassObject, uObjTextFormat: u32, pCtx: ?*IWbemContext, strText: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetText(self: *const IWbemObjectTextSrc, lFlags: i32, pObj: ?*IWbemClassObject, uObjTextFormat: u32, pCtx: ?*IWbemContext, strText: ?*?BSTR) HRESULT {
         return self.vtable.GetText(self, lFlags, pObj, uObjTextFormat, pCtx, strText);
     }
-    pub fn CreateFromText(self: *const IWbemObjectTextSrc, lFlags: i32, strText: ?BSTR, uObjTextFormat: u32, pCtx: ?*IWbemContext, pNewObj: ?*?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn CreateFromText(self: *const IWbemObjectTextSrc, lFlags: i32, strText: ?BSTR, uObjTextFormat: u32, pCtx: ?*IWbemContext, pNewObj: ?*?*IWbemClassObject) HRESULT {
         return self.vtable.CreateFromText(self, lFlags, strText, uObjTextFormat, pCtx, pNewObj);
     }
 };
@@ -3513,207 +3520,207 @@ pub const IID_IWbemPath = &IID_IWbemPath_Value;
 pub const IWbemPath = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetText: *const fn(
+        SetText: *const fn (
             self: *const IWbemPath,
             uMode: u32,
             pszPath: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetText: *const fn(
+        GetText: *const fn (
             self: *const IWbemPath,
             lFlags: i32,
             puBuffLength: ?*u32,
             pszText: [*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetInfo: *const fn(
+        GetInfo: *const fn (
             self: *const IWbemPath,
             uRequestedInfo: u32,
             puResponse: ?*u64,
         ) callconv(.winapi) HRESULT,
-        SetServer: *const fn(
+        SetServer: *const fn (
             self: *const IWbemPath,
             Name: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetServer: *const fn(
+        GetServer: *const fn (
             self: *const IWbemPath,
             puNameBufLength: ?*u32,
             pName: [*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetNamespaceCount: *const fn(
+        GetNamespaceCount: *const fn (
             self: *const IWbemPath,
             puCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetNamespaceAt: *const fn(
+        SetNamespaceAt: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
             pszName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetNamespaceAt: *const fn(
+        GetNamespaceAt: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
             puNameBufLength: ?*u32,
             pName: [*:0]u16,
         ) callconv(.winapi) HRESULT,
-        RemoveNamespaceAt: *const fn(
+        RemoveNamespaceAt: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
         ) callconv(.winapi) HRESULT,
-        RemoveAllNamespaces: *const fn(
+        RemoveAllNamespaces: *const fn (
             self: *const IWbemPath,
         ) callconv(.winapi) HRESULT,
-        GetScopeCount: *const fn(
+        GetScopeCount: *const fn (
             self: *const IWbemPath,
             puCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetScope: *const fn(
+        SetScope: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
             pszClass: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SetScopeFromText: *const fn(
+        SetScopeFromText: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
             pszText: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetScope: *const fn(
+        GetScope: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
             puClassNameBufSize: ?*u32,
             pszClass: [*:0]u16,
             pKeyList: ?*?*IWbemPathKeyList,
         ) callconv(.winapi) HRESULT,
-        GetScopeAsText: *const fn(
+        GetScopeAsText: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
             puTextBufSize: ?*u32,
             pszText: [*:0]u16,
         ) callconv(.winapi) HRESULT,
-        RemoveScope: *const fn(
+        RemoveScope: *const fn (
             self: *const IWbemPath,
             uIndex: u32,
         ) callconv(.winapi) HRESULT,
-        RemoveAllScopes: *const fn(
+        RemoveAllScopes: *const fn (
             self: *const IWbemPath,
         ) callconv(.winapi) HRESULT,
-        SetClassName: *const fn(
+        SetClassName: *const fn (
             self: *const IWbemPath,
             Name: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetClassName: *const fn(
+        GetClassName: *const fn (
             self: *const IWbemPath,
             puBuffLength: ?*u32,
             pszName: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetKeyList: *const fn(
+        GetKeyList: *const fn (
             self: *const IWbemPath,
             pOut: ?*?*IWbemPathKeyList,
         ) callconv(.winapi) HRESULT,
-        CreateClassPart: *const fn(
+        CreateClassPart: *const fn (
             self: *const IWbemPath,
             lFlags: i32,
             Name: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        DeleteClassPart: *const fn(
+        DeleteClassPart: *const fn (
             self: *const IWbemPath,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        IsRelative: *const fn(
+        IsRelative: *const fn (
             self: *const IWbemPath,
             wszMachine: ?[*:0]u16,
             wszNamespace: ?[*:0]u16,
         ) callconv(.winapi) BOOL,
-        IsRelativeOrChild: *const fn(
+        IsRelativeOrChild: *const fn (
             self: *const IWbemPath,
             wszMachine: ?[*:0]u16,
             wszNamespace: ?[*:0]u16,
             lFlags: i32,
         ) callconv(.winapi) BOOL,
-        IsLocal: *const fn(
+        IsLocal: *const fn (
             self: *const IWbemPath,
             wszMachine: ?[*:0]const u16,
         ) callconv(.winapi) BOOL,
-        IsSameClassName: *const fn(
+        IsSameClassName: *const fn (
             self: *const IWbemPath,
             wszClass: ?[*:0]const u16,
         ) callconv(.winapi) BOOL,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetText(self: *const IWbemPath, uMode: u32, pszPath: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetText(self: *const IWbemPath, uMode: u32, pszPath: ?[*:0]const u16) HRESULT {
         return self.vtable.SetText(self, uMode, pszPath);
     }
-    pub fn GetText(self: *const IWbemPath, lFlags: i32, puBuffLength: ?*u32, pszText: [*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetText(self: *const IWbemPath, lFlags: i32, puBuffLength: ?*u32, pszText: [*:0]u16) HRESULT {
         return self.vtable.GetText(self, lFlags, puBuffLength, pszText);
     }
-    pub fn GetInfo(self: *const IWbemPath, uRequestedInfo: u32, puResponse: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetInfo(self: *const IWbemPath, uRequestedInfo: u32, puResponse: ?*u64) HRESULT {
         return self.vtable.GetInfo(self, uRequestedInfo, puResponse);
     }
-    pub fn SetServer(self: *const IWbemPath, Name: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetServer(self: *const IWbemPath, Name: ?[*:0]const u16) HRESULT {
         return self.vtable.SetServer(self, Name);
     }
-    pub fn GetServer(self: *const IWbemPath, puNameBufLength: ?*u32, pName: [*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetServer(self: *const IWbemPath, puNameBufLength: ?*u32, pName: [*:0]u16) HRESULT {
         return self.vtable.GetServer(self, puNameBufLength, pName);
     }
-    pub fn GetNamespaceCount(self: *const IWbemPath, puCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetNamespaceCount(self: *const IWbemPath, puCount: ?*u32) HRESULT {
         return self.vtable.GetNamespaceCount(self, puCount);
     }
-    pub fn SetNamespaceAt(self: *const IWbemPath, uIndex: u32, pszName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetNamespaceAt(self: *const IWbemPath, uIndex: u32, pszName: ?[*:0]const u16) HRESULT {
         return self.vtable.SetNamespaceAt(self, uIndex, pszName);
     }
-    pub fn GetNamespaceAt(self: *const IWbemPath, uIndex: u32, puNameBufLength: ?*u32, pName: [*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetNamespaceAt(self: *const IWbemPath, uIndex: u32, puNameBufLength: ?*u32, pName: [*:0]u16) HRESULT {
         return self.vtable.GetNamespaceAt(self, uIndex, puNameBufLength, pName);
     }
-    pub fn RemoveNamespaceAt(self: *const IWbemPath, uIndex: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveNamespaceAt(self: *const IWbemPath, uIndex: u32) HRESULT {
         return self.vtable.RemoveNamespaceAt(self, uIndex);
     }
-    pub fn RemoveAllNamespaces(self: *const IWbemPath) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAllNamespaces(self: *const IWbemPath) HRESULT {
         return self.vtable.RemoveAllNamespaces(self);
     }
-    pub fn GetScopeCount(self: *const IWbemPath, puCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetScopeCount(self: *const IWbemPath, puCount: ?*u32) HRESULT {
         return self.vtable.GetScopeCount(self, puCount);
     }
-    pub fn SetScope(self: *const IWbemPath, uIndex: u32, pszClass: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetScope(self: *const IWbemPath, uIndex: u32, pszClass: ?[*:0]u16) HRESULT {
         return self.vtable.SetScope(self, uIndex, pszClass);
     }
-    pub fn SetScopeFromText(self: *const IWbemPath, uIndex: u32, pszText: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetScopeFromText(self: *const IWbemPath, uIndex: u32, pszText: ?[*:0]u16) HRESULT {
         return self.vtable.SetScopeFromText(self, uIndex, pszText);
     }
-    pub fn GetScope(self: *const IWbemPath, uIndex: u32, puClassNameBufSize: ?*u32, pszClass: [*:0]u16, pKeyList: ?*?*IWbemPathKeyList) callconv(.@"inline") HRESULT {
+    pub inline fn GetScope(self: *const IWbemPath, uIndex: u32, puClassNameBufSize: ?*u32, pszClass: [*:0]u16, pKeyList: ?*?*IWbemPathKeyList) HRESULT {
         return self.vtable.GetScope(self, uIndex, puClassNameBufSize, pszClass, pKeyList);
     }
-    pub fn GetScopeAsText(self: *const IWbemPath, uIndex: u32, puTextBufSize: ?*u32, pszText: [*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetScopeAsText(self: *const IWbemPath, uIndex: u32, puTextBufSize: ?*u32, pszText: [*:0]u16) HRESULT {
         return self.vtable.GetScopeAsText(self, uIndex, puTextBufSize, pszText);
     }
-    pub fn RemoveScope(self: *const IWbemPath, uIndex: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveScope(self: *const IWbemPath, uIndex: u32) HRESULT {
         return self.vtable.RemoveScope(self, uIndex);
     }
-    pub fn RemoveAllScopes(self: *const IWbemPath) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAllScopes(self: *const IWbemPath) HRESULT {
         return self.vtable.RemoveAllScopes(self);
     }
-    pub fn SetClassName(self: *const IWbemPath, Name: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetClassName(self: *const IWbemPath, Name: ?[*:0]const u16) HRESULT {
         return self.vtable.SetClassName(self, Name);
     }
-    pub fn GetClassName(self: *const IWbemPath, puBuffLength: ?*u32, pszName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetClassName(self: *const IWbemPath, puBuffLength: ?*u32, pszName: ?[*:0]u16) HRESULT {
         return self.vtable.GetClassName(self, puBuffLength, pszName);
     }
-    pub fn GetKeyList(self: *const IWbemPath, pOut: ?*?*IWbemPathKeyList) callconv(.@"inline") HRESULT {
+    pub inline fn GetKeyList(self: *const IWbemPath, pOut: ?*?*IWbemPathKeyList) HRESULT {
         return self.vtable.GetKeyList(self, pOut);
     }
-    pub fn CreateClassPart(self: *const IWbemPath, lFlags: i32, Name: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn CreateClassPart(self: *const IWbemPath, lFlags: i32, Name: ?[*:0]const u16) HRESULT {
         return self.vtable.CreateClassPart(self, lFlags, Name);
     }
-    pub fn DeleteClassPart(self: *const IWbemPath, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteClassPart(self: *const IWbemPath, lFlags: i32) HRESULT {
         return self.vtable.DeleteClassPart(self, lFlags);
     }
-    pub fn IsRelative(self: *const IWbemPath, wszMachine: ?[*:0]u16, wszNamespace: ?[*:0]u16) callconv(.@"inline") BOOL {
+    pub inline fn IsRelative(self: *const IWbemPath, wszMachine: ?[*:0]u16, wszNamespace: ?[*:0]u16) BOOL {
         return self.vtable.IsRelative(self, wszMachine, wszNamespace);
     }
-    pub fn IsRelativeOrChild(self: *const IWbemPath, wszMachine: ?[*:0]u16, wszNamespace: ?[*:0]u16, lFlags: i32) callconv(.@"inline") BOOL {
+    pub inline fn IsRelativeOrChild(self: *const IWbemPath, wszMachine: ?[*:0]u16, wszNamespace: ?[*:0]u16, lFlags: i32) BOOL {
         return self.vtable.IsRelativeOrChild(self, wszMachine, wszNamespace, lFlags);
     }
-    pub fn IsLocal(self: *const IWbemPath, wszMachine: ?[*:0]const u16) callconv(.@"inline") BOOL {
+    pub inline fn IsLocal(self: *const IWbemPath, wszMachine: ?[*:0]const u16) BOOL {
         return self.vtable.IsLocal(self, wszMachine);
     }
-    pub fn IsSameClassName(self: *const IWbemPath, wszClass: ?[*:0]const u16) callconv(.@"inline") BOOL {
+    pub inline fn IsSameClassName(self: *const IWbemPath, wszClass: ?[*:0]const u16) BOOL {
         return self.vtable.IsSameClassName(self, wszClass);
     }
 };
@@ -3724,25 +3731,25 @@ pub const IID_IWbemPathKeyList = &IID_IWbemPathKeyList_Value;
 pub const IWbemPathKeyList = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCount: *const fn(
+        GetCount: *const fn (
             self: *const IWbemPathKeyList,
             puKeyCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SetKey: *const fn(
+        SetKey: *const fn (
             self: *const IWbemPathKeyList,
             wszName: ?[*:0]const u16,
             uFlags: u32,
             uCimType: u32,
             pKeyVal: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        SetKey2: *const fn(
+        SetKey2: *const fn (
             self: *const IWbemPathKeyList,
             wszName: ?[*:0]const u16,
             uFlags: u32,
             uCimType: u32,
             pKeyVal: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetKey: *const fn(
+        GetKey: *const fn (
             self: *const IWbemPathKeyList,
             uKeyIx: u32,
             uFlags: u32,
@@ -3752,7 +3759,7 @@ pub const IWbemPathKeyList = extern union {
             pKeyVal: ?*anyopaque,
             puApparentCimType: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetKey2: *const fn(
+        GetKey2: *const fn (
             self: *const IWbemPathKeyList,
             uKeyIx: u32,
             uFlags: u32,
@@ -3761,25 +3768,25 @@ pub const IWbemPathKeyList = extern union {
             pKeyValue: ?*VARIANT,
             puApparentCimType: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RemoveKey: *const fn(
+        RemoveKey: *const fn (
             self: *const IWbemPathKeyList,
             wszName: ?[*:0]const u16,
             uFlags: u32,
         ) callconv(.winapi) HRESULT,
-        RemoveAllKeys: *const fn(
+        RemoveAllKeys: *const fn (
             self: *const IWbemPathKeyList,
             uFlags: u32,
         ) callconv(.winapi) HRESULT,
-        MakeSingleton: *const fn(
+        MakeSingleton: *const fn (
             self: *const IWbemPathKeyList,
             bSet: u8,
         ) callconv(.winapi) HRESULT,
-        GetInfo: *const fn(
+        GetInfo: *const fn (
             self: *const IWbemPathKeyList,
             uRequestedInfo: u32,
             puResponse: ?*u64,
         ) callconv(.winapi) HRESULT,
-        GetText: *const fn(
+        GetText: *const fn (
             self: *const IWbemPathKeyList,
             lFlags: i32,
             puBuffLength: ?*u32,
@@ -3788,34 +3795,34 @@ pub const IWbemPathKeyList = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCount(self: *const IWbemPathKeyList, puKeyCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetCount(self: *const IWbemPathKeyList, puKeyCount: ?*u32) HRESULT {
         return self.vtable.GetCount(self, puKeyCount);
     }
-    pub fn SetKey(self: *const IWbemPathKeyList, wszName: ?[*:0]const u16, uFlags: u32, uCimType: u32, pKeyVal: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn SetKey(self: *const IWbemPathKeyList, wszName: ?[*:0]const u16, uFlags: u32, uCimType: u32, pKeyVal: ?*anyopaque) HRESULT {
         return self.vtable.SetKey(self, wszName, uFlags, uCimType, pKeyVal);
     }
-    pub fn SetKey2(self: *const IWbemPathKeyList, wszName: ?[*:0]const u16, uFlags: u32, uCimType: u32, pKeyVal: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetKey2(self: *const IWbemPathKeyList, wszName: ?[*:0]const u16, uFlags: u32, uCimType: u32, pKeyVal: ?*VARIANT) HRESULT {
         return self.vtable.SetKey2(self, wszName, uFlags, uCimType, pKeyVal);
     }
-    pub fn GetKey(self: *const IWbemPathKeyList, uKeyIx: u32, uFlags: u32, puNameBufSize: ?*u32, pszKeyName: ?[*:0]u16, puKeyValBufSize: ?*u32, pKeyVal: ?*anyopaque, puApparentCimType: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetKey(self: *const IWbemPathKeyList, uKeyIx: u32, uFlags: u32, puNameBufSize: ?*u32, pszKeyName: ?[*:0]u16, puKeyValBufSize: ?*u32, pKeyVal: ?*anyopaque, puApparentCimType: ?*u32) HRESULT {
         return self.vtable.GetKey(self, uKeyIx, uFlags, puNameBufSize, pszKeyName, puKeyValBufSize, pKeyVal, puApparentCimType);
     }
-    pub fn GetKey2(self: *const IWbemPathKeyList, uKeyIx: u32, uFlags: u32, puNameBufSize: ?*u32, pszKeyName: ?[*:0]u16, pKeyValue: ?*VARIANT, puApparentCimType: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetKey2(self: *const IWbemPathKeyList, uKeyIx: u32, uFlags: u32, puNameBufSize: ?*u32, pszKeyName: ?[*:0]u16, pKeyValue: ?*VARIANT, puApparentCimType: ?*u32) HRESULT {
         return self.vtable.GetKey2(self, uKeyIx, uFlags, puNameBufSize, pszKeyName, pKeyValue, puApparentCimType);
     }
-    pub fn RemoveKey(self: *const IWbemPathKeyList, wszName: ?[*:0]const u16, uFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveKey(self: *const IWbemPathKeyList, wszName: ?[*:0]const u16, uFlags: u32) HRESULT {
         return self.vtable.RemoveKey(self, wszName, uFlags);
     }
-    pub fn RemoveAllKeys(self: *const IWbemPathKeyList, uFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveAllKeys(self: *const IWbemPathKeyList, uFlags: u32) HRESULT {
         return self.vtable.RemoveAllKeys(self, uFlags);
     }
-    pub fn MakeSingleton(self: *const IWbemPathKeyList, bSet: u8) callconv(.@"inline") HRESULT {
+    pub inline fn MakeSingleton(self: *const IWbemPathKeyList, bSet: u8) HRESULT {
         return self.vtable.MakeSingleton(self, bSet);
     }
-    pub fn GetInfo(self: *const IWbemPathKeyList, uRequestedInfo: u32, puResponse: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetInfo(self: *const IWbemPathKeyList, uRequestedInfo: u32, puResponse: ?*u64) HRESULT {
         return self.vtable.GetInfo(self, uRequestedInfo, puResponse);
     }
-    pub fn GetText(self: *const IWbemPathKeyList, lFlags: i32, puBuffLength: ?*u32, pszText: [*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetText(self: *const IWbemPathKeyList, lFlags: i32, puBuffLength: ?*u32, pszText: [*:0]u16) HRESULT {
         return self.vtable.GetText(self, lFlags, puBuffLength, pszText);
     }
 };
@@ -3826,7 +3833,7 @@ pub const IID_IWbemPropertyProvider = &IID_IWbemPropertyProvider_Value;
 pub const IWbemPropertyProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IWbemPropertyProvider,
             lFlags: i32,
             strLocale: ?BSTR,
@@ -3835,7 +3842,7 @@ pub const IWbemPropertyProvider = extern union {
             strPropMapping: ?BSTR,
             pvValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        PutProperty: *const fn(
+        PutProperty: *const fn (
             self: *const IWbemPropertyProvider,
             lFlags: i32,
             strLocale: ?BSTR,
@@ -3847,10 +3854,10 @@ pub const IWbemPropertyProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetProperty(self: *const IWbemPropertyProvider, lFlags: i32, strLocale: ?BSTR, strClassMapping: ?BSTR, strInstMapping: ?BSTR, strPropMapping: ?BSTR, pvValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IWbemPropertyProvider, lFlags: i32, strLocale: ?BSTR, strClassMapping: ?BSTR, strInstMapping: ?BSTR, strPropMapping: ?BSTR, pvValue: ?*VARIANT) HRESULT {
         return self.vtable.GetProperty(self, lFlags, strLocale, strClassMapping, strInstMapping, strPropMapping, pvValue);
     }
-    pub fn PutProperty(self: *const IWbemPropertyProvider, lFlags: i32, strLocale: ?BSTR, strClassMapping: ?BSTR, strInstMapping: ?BSTR, strPropMapping: ?BSTR, pvValue: ?*const VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn PutProperty(self: *const IWbemPropertyProvider, lFlags: i32, strLocale: ?BSTR, strClassMapping: ?BSTR, strInstMapping: ?BSTR, strPropMapping: ?BSTR, pvValue: ?*const VARIANT) HRESULT {
         return self.vtable.PutProperty(self, lFlags, strLocale, strClassMapping, strInstMapping, strPropMapping, pvValue);
     }
 };
@@ -3861,7 +3868,7 @@ pub const IID_IWbemProviderIdentity = &IID_IWbemProviderIdentity_Value;
 pub const IWbemProviderIdentity = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetRegistrationObject: *const fn(
+        SetRegistrationObject: *const fn (
             self: *const IWbemProviderIdentity,
             lFlags: i32,
             pProvReg: ?*IWbemClassObject,
@@ -3869,7 +3876,7 @@ pub const IWbemProviderIdentity = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetRegistrationObject(self: *const IWbemProviderIdentity, lFlags: i32, pProvReg: ?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn SetRegistrationObject(self: *const IWbemProviderIdentity, lFlags: i32, pProvReg: ?*IWbemClassObject) HRESULT {
         return self.vtable.SetRegistrationObject(self, lFlags, pProvReg);
     }
 };
@@ -3880,7 +3887,7 @@ pub const IID_IWbemProviderInit = &IID_IWbemProviderInit_Value;
 pub const IWbemProviderInit = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IWbemProviderInit,
             wszUser: ?[*:0]u16,
             lFlags: i32,
@@ -3893,7 +3900,7 @@ pub const IWbemProviderInit = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IWbemProviderInit, wszUser: ?[*:0]u16, lFlags: i32, wszNamespace: ?[*:0]u16, wszLocale: ?[*:0]u16, pNamespace: ?*IWbemServices, pCtx: ?*IWbemContext, pInitSink: ?*IWbemProviderInitSink) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IWbemProviderInit, wszUser: ?[*:0]u16, lFlags: i32, wszNamespace: ?[*:0]u16, wszLocale: ?[*:0]u16, pNamespace: ?*IWbemServices, pCtx: ?*IWbemContext, pInitSink: ?*IWbemProviderInitSink) HRESULT {
         return self.vtable.Initialize(self, wszUser, lFlags, wszNamespace, wszLocale, pNamespace, pCtx, pInitSink);
     }
 };
@@ -3904,7 +3911,7 @@ pub const IID_IWbemProviderInitSink = &IID_IWbemProviderInitSink_Value;
 pub const IWbemProviderInitSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetStatus: *const fn(
+        SetStatus: *const fn (
             self: *const IWbemProviderInitSink,
             lStatus: i32,
             lFlags: i32,
@@ -3912,7 +3919,7 @@ pub const IWbemProviderInitSink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetStatus(self: *const IWbemProviderInitSink, lStatus: i32, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn SetStatus(self: *const IWbemProviderInitSink, lStatus: i32, lFlags: i32) HRESULT {
         return self.vtable.SetStatus(self, lStatus, lFlags);
     }
 };
@@ -3923,64 +3930,64 @@ pub const IID_IWbemQualifierSet = &IID_IWbemQualifierSet_Value;
 pub const IWbemQualifierSet = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Get: *const fn(
+        Get: *const fn (
             self: *const IWbemQualifierSet,
             wszName: ?[*:0]const u16,
             lFlags: i32,
             pVal: ?*VARIANT,
             plFlavor: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Put: *const fn(
+        Put: *const fn (
             self: *const IWbemQualifierSet,
             wszName: ?[*:0]const u16,
             pVal: ?*VARIANT,
             lFlavor: i32,
         ) callconv(.winapi) HRESULT,
-        Delete: *const fn(
+        Delete: *const fn (
             self: *const IWbemQualifierSet,
             wszName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetNames: *const fn(
+        GetNames: *const fn (
             self: *const IWbemQualifierSet,
             lFlags: i32,
             pNames: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        BeginEnumeration: *const fn(
+        BeginEnumeration: *const fn (
             self: *const IWbemQualifierSet,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IWbemQualifierSet,
             lFlags: i32,
             pstrName: ?*?BSTR,
             pVal: ?*VARIANT,
             plFlavor: ?*i32,
         ) callconv(.winapi) HRESULT,
-        EndEnumeration: *const fn(
+        EndEnumeration: *const fn (
             self: *const IWbemQualifierSet,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Get(self: *const IWbemQualifierSet, wszName: ?[*:0]const u16, lFlags: i32, pVal: ?*VARIANT, plFlavor: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Get(self: *const IWbemQualifierSet, wszName: ?[*:0]const u16, lFlags: i32, pVal: ?*VARIANT, plFlavor: ?*i32) HRESULT {
         return self.vtable.Get(self, wszName, lFlags, pVal, plFlavor);
     }
-    pub fn Put(self: *const IWbemQualifierSet, wszName: ?[*:0]const u16, pVal: ?*VARIANT, lFlavor: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Put(self: *const IWbemQualifierSet, wszName: ?[*:0]const u16, pVal: ?*VARIANT, lFlavor: i32) HRESULT {
         return self.vtable.Put(self, wszName, pVal, lFlavor);
     }
-    pub fn Delete(self: *const IWbemQualifierSet, wszName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Delete(self: *const IWbemQualifierSet, wszName: ?[*:0]const u16) HRESULT {
         return self.vtable.Delete(self, wszName);
     }
-    pub fn GetNames(self: *const IWbemQualifierSet, lFlags: i32, pNames: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn GetNames(self: *const IWbemQualifierSet, lFlags: i32, pNames: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.GetNames(self, lFlags, pNames);
     }
-    pub fn BeginEnumeration(self: *const IWbemQualifierSet, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginEnumeration(self: *const IWbemQualifierSet, lFlags: i32) HRESULT {
         return self.vtable.BeginEnumeration(self, lFlags);
     }
-    pub fn Next(self: *const IWbemQualifierSet, lFlags: i32, pstrName: ?*?BSTR, pVal: ?*VARIANT, plFlavor: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IWbemQualifierSet, lFlags: i32, pstrName: ?*?BSTR, pVal: ?*VARIANT, plFlavor: ?*i32) HRESULT {
         return self.vtable.Next(self, lFlags, pstrName, pVal, plFlavor);
     }
-    pub fn EndEnumeration(self: *const IWbemQualifierSet) callconv(.@"inline") HRESULT {
+    pub inline fn EndEnumeration(self: *const IWbemQualifierSet) HRESULT {
         return self.vtable.EndEnumeration(self);
     }
 };
@@ -3991,38 +3998,38 @@ pub const IID_IWbemQuery = &IID_IWbemQuery_Value;
 pub const IWbemQuery = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Empty: *const fn(
+        Empty: *const fn (
             self: *const IWbemQuery,
         ) callconv(.winapi) HRESULT,
-        SetLanguageFeatures: *const fn(
+        SetLanguageFeatures: *const fn (
             self: *const IWbemQuery,
             uFlags: u32,
             uArraySize: u32,
             puFeatures: ?*u32,
         ) callconv(.winapi) HRESULT,
-        TestLanguageFeatures: *const fn(
+        TestLanguageFeatures: *const fn (
             self: *const IWbemQuery,
             uFlags: u32,
             uArraySize: ?*u32,
             puFeatures: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Parse: *const fn(
+        Parse: *const fn (
             self: *const IWbemQuery,
             pszLang: ?[*:0]const u16,
             pszQuery: ?[*:0]const u16,
             uFlags: u32,
         ) callconv(.winapi) HRESULT,
-        GetAnalysis: *const fn(
+        GetAnalysis: *const fn (
             self: *const IWbemQuery,
             uAnalysisType: u32,
             uFlags: u32,
             pAnalysis: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        FreeMemory: *const fn(
+        FreeMemory: *const fn (
             self: *const IWbemQuery,
             pMem: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetQueryInfo: *const fn(
+        GetQueryInfo: *const fn (
             self: *const IWbemQuery,
             uAnalysisType: u32,
             uInfoId: u32,
@@ -4032,25 +4039,25 @@ pub const IWbemQuery = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Empty(self: *const IWbemQuery) callconv(.@"inline") HRESULT {
+    pub inline fn Empty(self: *const IWbemQuery) HRESULT {
         return self.vtable.Empty(self);
     }
-    pub fn SetLanguageFeatures(self: *const IWbemQuery, uFlags: u32, uArraySize: u32, puFeatures: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetLanguageFeatures(self: *const IWbemQuery, uFlags: u32, uArraySize: u32, puFeatures: ?*u32) HRESULT {
         return self.vtable.SetLanguageFeatures(self, uFlags, uArraySize, puFeatures);
     }
-    pub fn TestLanguageFeatures(self: *const IWbemQuery, uFlags: u32, uArraySize: ?*u32, puFeatures: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn TestLanguageFeatures(self: *const IWbemQuery, uFlags: u32, uArraySize: ?*u32, puFeatures: ?*u32) HRESULT {
         return self.vtable.TestLanguageFeatures(self, uFlags, uArraySize, puFeatures);
     }
-    pub fn Parse(self: *const IWbemQuery, pszLang: ?[*:0]const u16, pszQuery: ?[*:0]const u16, uFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Parse(self: *const IWbemQuery, pszLang: ?[*:0]const u16, pszQuery: ?[*:0]const u16, uFlags: u32) HRESULT {
         return self.vtable.Parse(self, pszLang, pszQuery, uFlags);
     }
-    pub fn GetAnalysis(self: *const IWbemQuery, uAnalysisType: u32, uFlags: u32, pAnalysis: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAnalysis(self: *const IWbemQuery, uAnalysisType: u32, uFlags: u32, pAnalysis: ?*?*anyopaque) HRESULT {
         return self.vtable.GetAnalysis(self, uAnalysisType, uFlags, pAnalysis);
     }
-    pub fn FreeMemory(self: *const IWbemQuery, pMem: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn FreeMemory(self: *const IWbemQuery, pMem: ?*anyopaque) HRESULT {
         return self.vtable.FreeMemory(self, pMem);
     }
-    pub fn GetQueryInfo(self: *const IWbemQuery, uAnalysisType: u32, uInfoId: u32, uBufSize: u32, pDestBuf: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetQueryInfo(self: *const IWbemQuery, uAnalysisType: u32, uInfoId: u32, uBufSize: u32, pDestBuf: ?*anyopaque) HRESULT {
         return self.vtable.GetQueryInfo(self, uAnalysisType, uInfoId, uBufSize, pDestBuf);
     }
 };
@@ -4061,14 +4068,14 @@ pub const IID_IWbemRefresher = &IID_IWbemRefresher_Value;
 pub const IWbemRefresher = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Refresh: *const fn(
+        Refresh: *const fn (
             self: *const IWbemRefresher,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Refresh(self: *const IWbemRefresher, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn Refresh(self: *const IWbemRefresher, lFlags: i32) HRESULT {
         return self.vtable.Refresh(self, lFlags);
     }
 };
@@ -4079,7 +4086,7 @@ pub const IID_IWbemServices = &IID_IWbemServices_Value;
 pub const IWbemServices = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OpenNamespace: *const fn(
+        OpenNamespace: *const fn (
             self: *const IWbemServices,
             strNamespace: ?BSTR,
             lFlags: i32,
@@ -4087,16 +4094,16 @@ pub const IWbemServices = extern union {
             ppWorkingNamespace: ?*?*IWbemServices,
             ppResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        CancelAsyncCall: *const fn(
+        CancelAsyncCall: *const fn (
             self: *const IWbemServices,
             pSink: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        QueryObjectSink: *const fn(
+        QueryObjectSink: *const fn (
             self: *const IWbemServices,
             lFlags: i32,
             ppResponseHandler: ?*?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        GetObject: *const fn(
+        GetObject: *const fn (
             self: *const IWbemServices,
             strObjectPath: ?BSTR,
             lFlags: i32,
@@ -4104,98 +4111,98 @@ pub const IWbemServices = extern union {
             ppObject: ?*?*IWbemClassObject,
             ppCallResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        GetObjectAsync: *const fn(
+        GetObjectAsync: *const fn (
             self: *const IWbemServices,
             strObjectPath: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        PutClass: *const fn(
+        PutClass: *const fn (
             self: *const IWbemServices,
             pObject: ?*IWbemClassObject,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             ppCallResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        PutClassAsync: *const fn(
+        PutClassAsync: *const fn (
             self: *const IWbemServices,
             pObject: ?*IWbemClassObject,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        DeleteClass: *const fn(
+        DeleteClass: *const fn (
             self: *const IWbemServices,
             strClass: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             ppCallResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        DeleteClassAsync: *const fn(
+        DeleteClassAsync: *const fn (
             self: *const IWbemServices,
             strClass: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        CreateClassEnum: *const fn(
+        CreateClassEnum: *const fn (
             self: *const IWbemServices,
             strSuperclass: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             ppEnum: ?*?*IEnumWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        CreateClassEnumAsync: *const fn(
+        CreateClassEnumAsync: *const fn (
             self: *const IWbemServices,
             strSuperclass: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        PutInstance: *const fn(
+        PutInstance: *const fn (
             self: *const IWbemServices,
             pInst: ?*IWbemClassObject,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             ppCallResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        PutInstanceAsync: *const fn(
+        PutInstanceAsync: *const fn (
             self: *const IWbemServices,
             pInst: ?*IWbemClassObject,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        DeleteInstance: *const fn(
+        DeleteInstance: *const fn (
             self: *const IWbemServices,
             strObjectPath: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             ppCallResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        DeleteInstanceAsync: *const fn(
+        DeleteInstanceAsync: *const fn (
             self: *const IWbemServices,
             strObjectPath: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        CreateInstanceEnum: *const fn(
+        CreateInstanceEnum: *const fn (
             self: *const IWbemServices,
             strFilter: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             ppEnum: **IEnumWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        CreateInstanceEnumAsync: *const fn(
+        CreateInstanceEnumAsync: *const fn (
             self: *const IWbemServices,
             strFilter: ?BSTR,
             lFlags: i32,
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        ExecQuery: *const fn(
+        ExecQuery: *const fn (
             self: *const IWbemServices,
             strQueryLanguage: ?BSTR,
             strQuery: ?BSTR,
@@ -4203,7 +4210,7 @@ pub const IWbemServices = extern union {
             pCtx: ?*IWbemContext,
             ppEnum: ?*?*IEnumWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        ExecQueryAsync: *const fn(
+        ExecQueryAsync: *const fn (
             self: *const IWbemServices,
             strQueryLanguage: ?BSTR,
             strQuery: ?BSTR,
@@ -4211,7 +4218,7 @@ pub const IWbemServices = extern union {
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        ExecNotificationQuery: *const fn(
+        ExecNotificationQuery: *const fn (
             self: *const IWbemServices,
             strQueryLanguage: ?BSTR,
             strQuery: ?BSTR,
@@ -4219,7 +4226,7 @@ pub const IWbemServices = extern union {
             pCtx: ?*IWbemContext,
             ppEnum: ?*?*IEnumWbemClassObject,
         ) callconv(.winapi) HRESULT,
-        ExecNotificationQueryAsync: *const fn(
+        ExecNotificationQueryAsync: *const fn (
             self: *const IWbemServices,
             strQueryLanguage: ?BSTR,
             strQuery: ?BSTR,
@@ -4227,7 +4234,7 @@ pub const IWbemServices = extern union {
             pCtx: ?*IWbemContext,
             pResponseHandler: ?*IWbemObjectSink,
         ) callconv(.winapi) HRESULT,
-        ExecMethod: *const fn(
+        ExecMethod: *const fn (
             self: *const IWbemServices,
             strObjectPath: ?BSTR,
             strMethodName: ?BSTR,
@@ -4237,7 +4244,7 @@ pub const IWbemServices = extern union {
             ppOutParams: ?*?*IWbemClassObject,
             ppCallResult: ?*?*IWbemCallResult,
         ) callconv(.winapi) HRESULT,
-        ExecMethodAsync: *const fn(
+        ExecMethodAsync: *const fn (
             self: *const IWbemServices,
             strObjectPath: ?BSTR,
             strMethodName: ?BSTR,
@@ -4249,73 +4256,73 @@ pub const IWbemServices = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OpenNamespace(self: *const IWbemServices, strNamespace: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppWorkingNamespace: ?*?*IWbemServices, ppResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn OpenNamespace(self: *const IWbemServices, strNamespace: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppWorkingNamespace: ?*?*IWbemServices, ppResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.OpenNamespace(self, strNamespace, lFlags, pCtx, ppWorkingNamespace, ppResult);
     }
-    pub fn CancelAsyncCall(self: *const IWbemServices, pSink: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn CancelAsyncCall(self: *const IWbemServices, pSink: ?*IWbemObjectSink) HRESULT {
         return self.vtable.CancelAsyncCall(self, pSink);
     }
-    pub fn QueryObjectSink(self: *const IWbemServices, lFlags: i32, ppResponseHandler: ?*?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn QueryObjectSink(self: *const IWbemServices, lFlags: i32, ppResponseHandler: ?*?*IWbemObjectSink) HRESULT {
         return self.vtable.QueryObjectSink(self, lFlags, ppResponseHandler);
     }
-    pub fn GetObject(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppObject: ?*?*IWbemClassObject, ppCallResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn GetObject(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppObject: ?*?*IWbemClassObject, ppCallResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.GetObject(self, strObjectPath, lFlags, pCtx, ppObject, ppCallResult);
     }
-    pub fn GetObjectAsync(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn GetObjectAsync(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.GetObjectAsync(self, strObjectPath, lFlags, pCtx, pResponseHandler);
     }
-    pub fn PutClass(self: *const IWbemServices, pObject: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn PutClass(self: *const IWbemServices, pObject: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.PutClass(self, pObject, lFlags, pCtx, ppCallResult);
     }
-    pub fn PutClassAsync(self: *const IWbemServices, pObject: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn PutClassAsync(self: *const IWbemServices, pObject: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.PutClassAsync(self, pObject, lFlags, pCtx, pResponseHandler);
     }
-    pub fn DeleteClass(self: *const IWbemServices, strClass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteClass(self: *const IWbemServices, strClass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.DeleteClass(self, strClass, lFlags, pCtx, ppCallResult);
     }
-    pub fn DeleteClassAsync(self: *const IWbemServices, strClass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteClassAsync(self: *const IWbemServices, strClass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.DeleteClassAsync(self, strClass, lFlags, pCtx, pResponseHandler);
     }
-    pub fn CreateClassEnum(self: *const IWbemServices, strSuperclass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppEnum: ?*?*IEnumWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn CreateClassEnum(self: *const IWbemServices, strSuperclass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppEnum: ?*?*IEnumWbemClassObject) HRESULT {
         return self.vtable.CreateClassEnum(self, strSuperclass, lFlags, pCtx, ppEnum);
     }
-    pub fn CreateClassEnumAsync(self: *const IWbemServices, strSuperclass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn CreateClassEnumAsync(self: *const IWbemServices, strSuperclass: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.CreateClassEnumAsync(self, strSuperclass, lFlags, pCtx, pResponseHandler);
     }
-    pub fn PutInstance(self: *const IWbemServices, pInst: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn PutInstance(self: *const IWbemServices, pInst: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.PutInstance(self, pInst, lFlags, pCtx, ppCallResult);
     }
-    pub fn PutInstanceAsync(self: *const IWbemServices, pInst: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn PutInstanceAsync(self: *const IWbemServices, pInst: ?*IWbemClassObject, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.PutInstanceAsync(self, pInst, lFlags, pCtx, pResponseHandler);
     }
-    pub fn DeleteInstance(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteInstance(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppCallResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.DeleteInstance(self, strObjectPath, lFlags, pCtx, ppCallResult);
     }
-    pub fn DeleteInstanceAsync(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteInstanceAsync(self: *const IWbemServices, strObjectPath: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.DeleteInstanceAsync(self, strObjectPath, lFlags, pCtx, pResponseHandler);
     }
-    pub fn CreateInstanceEnum(self: *const IWbemServices, strFilter: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppEnum: **IEnumWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn CreateInstanceEnum(self: *const IWbemServices, strFilter: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppEnum: **IEnumWbemClassObject) HRESULT {
         return self.vtable.CreateInstanceEnum(self, strFilter, lFlags, pCtx, ppEnum);
     }
-    pub fn CreateInstanceEnumAsync(self: *const IWbemServices, strFilter: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn CreateInstanceEnumAsync(self: *const IWbemServices, strFilter: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.CreateInstanceEnumAsync(self, strFilter, lFlags, pCtx, pResponseHandler);
     }
-    pub fn ExecQuery(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: WBEM_GENERIC_FLAG_TYPE, pCtx: ?*IWbemContext, ppEnum: ?*?*IEnumWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn ExecQuery(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: WBEM_GENERIC_FLAG_TYPE, pCtx: ?*IWbemContext, ppEnum: ?*?*IEnumWbemClassObject) HRESULT {
         return self.vtable.ExecQuery(self, strQueryLanguage, strQuery, lFlags, pCtx, ppEnum);
     }
-    pub fn ExecQueryAsync(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn ExecQueryAsync(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.ExecQueryAsync(self, strQueryLanguage, strQuery, lFlags, pCtx, pResponseHandler);
     }
-    pub fn ExecNotificationQuery(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppEnum: ?*?*IEnumWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn ExecNotificationQuery(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, ppEnum: ?*?*IEnumWbemClassObject) HRESULT {
         return self.vtable.ExecNotificationQuery(self, strQueryLanguage, strQuery, lFlags, pCtx, ppEnum);
     }
-    pub fn ExecNotificationQueryAsync(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn ExecNotificationQueryAsync(self: *const IWbemServices, strQueryLanguage: ?BSTR, strQuery: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.ExecNotificationQueryAsync(self, strQueryLanguage, strQuery, lFlags, pCtx, pResponseHandler);
     }
-    pub fn ExecMethod(self: *const IWbemServices, strObjectPath: ?BSTR, strMethodName: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pInParams: ?*IWbemClassObject, ppOutParams: ?*?*IWbemClassObject, ppCallResult: ?*?*IWbemCallResult) callconv(.@"inline") HRESULT {
+    pub inline fn ExecMethod(self: *const IWbemServices, strObjectPath: ?BSTR, strMethodName: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pInParams: ?*IWbemClassObject, ppOutParams: ?*?*IWbemClassObject, ppCallResult: ?*?*IWbemCallResult) HRESULT {
         return self.vtable.ExecMethod(self, strObjectPath, strMethodName, lFlags, pCtx, pInParams, ppOutParams, ppCallResult);
     }
-    pub fn ExecMethodAsync(self: *const IWbemServices, strObjectPath: ?BSTR, strMethodName: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pInParams: ?*IWbemClassObject, pResponseHandler: ?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn ExecMethodAsync(self: *const IWbemServices, strObjectPath: ?BSTR, strMethodName: ?BSTR, lFlags: i32, pCtx: ?*IWbemContext, pInParams: ?*IWbemClassObject, pResponseHandler: ?*IWbemObjectSink) HRESULT {
         return self.vtable.ExecMethodAsync(self, strObjectPath, strMethodName, lFlags, pCtx, pInParams, pResponseHandler);
     }
 };
@@ -4326,7 +4333,7 @@ pub const IID_IWbemShutdown = &IID_IWbemShutdown_Value;
 pub const IWbemShutdown = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Shutdown: *const fn(
+        Shutdown: *const fn (
             self: *const IWbemShutdown,
             uReason: i32,
             uMaxMilliseconds: u32,
@@ -4335,7 +4342,7 @@ pub const IWbemShutdown = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Shutdown(self: *const IWbemShutdown, uReason: i32, uMaxMilliseconds: u32, pCtx: ?*IWbemContext) callconv(.@"inline") HRESULT {
+    pub inline fn Shutdown(self: *const IWbemShutdown, uReason: i32, uMaxMilliseconds: u32, pCtx: ?*IWbemContext) HRESULT {
         return self.vtable.Shutdown(self, uReason, uMaxMilliseconds, pCtx);
     }
 };
@@ -4346,14 +4353,14 @@ pub const IID_IWbemStatusCodeText = &IID_IWbemStatusCodeText_Value;
 pub const IWbemStatusCodeText = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetErrorCodeText: *const fn(
+        GetErrorCodeText: *const fn (
             self: *const IWbemStatusCodeText,
             hRes: HRESULT,
             LocaleId: u32,
             lFlags: i32,
             MessageText: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetFacilityCodeText: *const fn(
+        GetFacilityCodeText: *const fn (
             self: *const IWbemStatusCodeText,
             hRes: HRESULT,
             LocaleId: u32,
@@ -4363,10 +4370,10 @@ pub const IWbemStatusCodeText = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetErrorCodeText(self: *const IWbemStatusCodeText, hRes: HRESULT, LocaleId: u32, lFlags: i32, MessageText: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetErrorCodeText(self: *const IWbemStatusCodeText, hRes: HRESULT, LocaleId: u32, lFlags: i32, MessageText: ?*?BSTR) HRESULT {
         return self.vtable.GetErrorCodeText(self, hRes, LocaleId, lFlags, MessageText);
     }
-    pub fn GetFacilityCodeText(self: *const IWbemStatusCodeText, hRes: HRESULT, LocaleId: u32, lFlags: i32, MessageText: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetFacilityCodeText(self: *const IWbemStatusCodeText, hRes: HRESULT, LocaleId: u32, lFlags: i32, MessageText: ?*?BSTR) HRESULT {
         return self.vtable.GetFacilityCodeText(self, hRes, LocaleId, lFlags, MessageText);
     }
 };
@@ -4376,13 +4383,13 @@ pub const IID_IWbemTransport = &IID_IWbemTransport_Value;
 pub const IWbemTransport = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IWbemTransport,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IWbemTransport) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IWbemTransport) HRESULT {
         return self.vtable.Initialize(self);
     }
 };
@@ -4393,7 +4400,7 @@ pub const IID_IWbemUnboundObjectSink = &IID_IWbemUnboundObjectSink_Value;
 pub const IWbemUnboundObjectSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        IndicateToConsumer: *const fn(
+        IndicateToConsumer: *const fn (
             self: *const IWbemUnboundObjectSink,
             pLogicalConsumer: ?*IWbemClassObject,
             lNumObjects: i32,
@@ -4402,7 +4409,7 @@ pub const IWbemUnboundObjectSink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn IndicateToConsumer(self: *const IWbemUnboundObjectSink, pLogicalConsumer: ?*IWbemClassObject, lNumObjects: i32, apObjects: [*]?*IWbemClassObject) callconv(.@"inline") HRESULT {
+    pub inline fn IndicateToConsumer(self: *const IWbemUnboundObjectSink, pLogicalConsumer: ?*IWbemClassObject, lNumObjects: i32, apObjects: [*]?*IWbemClassObject) HRESULT {
         return self.vtable.IndicateToConsumer(self, pLogicalConsumer, lNumObjects, apObjects);
     }
 };
@@ -4413,7 +4420,7 @@ pub const IID_IWbemUnsecuredApartment = &IID_IWbemUnsecuredApartment_Value;
 pub const IWbemUnsecuredApartment = extern union {
     pub const VTable = extern struct {
         base: IUnsecuredApartment.VTable,
-        CreateSinkStub: *const fn(
+        CreateSinkStub: *const fn (
             self: *const IWbemUnsecuredApartment,
             pSink: ?*IWbemObjectSink,
             dwFlags: u32,
@@ -4424,7 +4431,7 @@ pub const IWbemUnsecuredApartment = extern union {
     vtable: *const VTable,
     IUnsecuredApartment: IUnsecuredApartment,
     IUnknown: IUnknown,
-    pub fn CreateSinkStub(self: *const IWbemUnsecuredApartment, pSink: ?*IWbemObjectSink, dwFlags: u32, wszReserved: ?[*:0]const u16, ppStub: ?*?*IWbemObjectSink) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSinkStub(self: *const IWbemUnsecuredApartment, pSink: ?*IWbemObjectSink, dwFlags: u32, wszReserved: ?[*:0]const u16, ppStub: ?*?*IWbemObjectSink) HRESULT {
         return self.vtable.CreateSinkStub(self, pSink, dwFlags, wszReserved, ppStub);
     }
 };
@@ -4435,15 +4442,15 @@ pub const IWMIExtension = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_WMIObjectPath: *const fn(
+        get_WMIObjectPath: *const fn (
             self: *const IWMIExtension,
             strWMIObjectPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetWMIObject: *const fn(
+        GetWMIObject: *const fn (
             self: *const IWMIExtension,
             objWMIObject: ?*?*ISWbemObject,
         ) callconv(.winapi) HRESULT,
-        GetWMIServices: *const fn(
+        GetWMIServices: *const fn (
             self: *const IWMIExtension,
             objWMIServices: ?*?*ISWbemServices,
         ) callconv(.winapi) HRESULT,
@@ -4451,13 +4458,13 @@ pub const IWMIExtension = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_WMIObjectPath(self: *const IWMIExtension, strWMIObjectPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_WMIObjectPath(self: *const IWMIExtension, strWMIObjectPath: ?*?BSTR) HRESULT {
         return self.vtable.get_WMIObjectPath(self, strWMIObjectPath);
     }
-    pub fn GetWMIObject(self: *const IWMIExtension, objWMIObject: ?*?*ISWbemObject) callconv(.@"inline") HRESULT {
+    pub inline fn GetWMIObject(self: *const IWMIExtension, objWMIObject: ?*?*ISWbemObject) HRESULT {
         return self.vtable.GetWMIObject(self, objWMIObject);
     }
-    pub fn GetWMIServices(self: *const IWMIExtension, objWMIServices: ?*?*ISWbemServices) callconv(.@"inline") HRESULT {
+    pub inline fn GetWMIServices(self: *const IWMIExtension, objWMIServices: ?*?*ISWbemServices) HRESULT {
         return self.vtable.GetWMIServices(self, objWMIServices);
     }
 };
@@ -4519,7 +4526,7 @@ pub const MI_CALLBACKMODE_REPORT = MI_CallbackMode.REPORT;
 pub const MI_CALLBACKMODE_INQUIRE = MI_CallbackMode.INQUIRE;
 pub const MI_CALLBACKMODE_IGNORE = MI_CallbackMode.IGNORE;
 
-pub const MI_CancelCallback = *const fn(
+pub const MI_CancelCallback = *const fn (
     reason: MI_CancellationReason,
     callbackData: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -4948,7 +4955,7 @@ pub const MI_Deserializer = extern struct {
     reserved2: isize,
 };
 
-pub const MI_Deserializer_ClassObjectNeeded = *const fn(
+pub const MI_Deserializer_ClassObjectNeeded = *const fn (
     context: ?*anyopaque,
     serverName: ?*const u16,
     namespaceName: ?*const u16,
@@ -5171,7 +5178,7 @@ pub const MI_LOCALE_TYPE_REQUESTED_DATA = MI_LocaleType.REQUESTED_DATA;
 pub const MI_LOCALE_TYPE_CLOSEST_UI = MI_LocaleType.CLOSEST_UI;
 pub const MI_LOCALE_TYPE_CLOSEST_DATA = MI_LocaleType.CLOSEST_DATA;
 
-pub const MI_MainFunction = *const fn(
+pub const MI_MainFunction = *const fn (
     server: ?*MI_Server,
 ) callconv(.winapi) ?*MI_Module;
 
@@ -5192,7 +5199,7 @@ pub const MI_MethodDecl = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_MethodDecl_Invoke = *const fn() callconv(.winapi) void;
+pub const MI_MethodDecl_Invoke = *const fn () callconv(.winapi) void;
 
 pub const MI_Module = extern struct {
     version: u32,
@@ -5205,7 +5212,7 @@ pub const MI_Module = extern struct {
     dynamicProviderFT: ?*const MI_ProviderFT,
 };
 
-pub const MI_Module_Load = *const fn(
+pub const MI_Module_Load = *const fn (
     self: ?*?*MI_Module_Self,
     context: ?*MI_Context,
 ) callconv(.winapi) void;
@@ -5214,7 +5221,7 @@ pub const MI_Module_Self = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const MI_Module_Unload = *const fn(
+pub const MI_Module_Unload = *const fn (
     self: ?*MI_Module_Self,
     context: ?*MI_Context,
 ) callconv(.winapi) void;
@@ -5236,7 +5243,7 @@ pub const MI_Operation = extern struct {
     ft: ?*const MI_OperationFT,
 };
 
-pub const MI_OperationCallback_Class = *const fn(
+pub const MI_OperationCallback_Class = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     classResult: ?*const MI_Class,
@@ -5247,7 +5254,7 @@ pub const MI_OperationCallback_Class = *const fn(
     resultAcknowledgement: isize,
 ) callconv(.winapi) void;
 
-pub const MI_OperationCallback_Indication = *const fn(
+pub const MI_OperationCallback_Indication = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     instance: ?*const MI_Instance,
@@ -5260,7 +5267,7 @@ pub const MI_OperationCallback_Indication = *const fn(
     resultAcknowledgement: isize,
 ) callconv(.winapi) void;
 
-pub const MI_OperationCallback_Instance = *const fn(
+pub const MI_OperationCallback_Instance = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     instance: ?*const MI_Instance,
@@ -5271,7 +5278,7 @@ pub const MI_OperationCallback_Instance = *const fn(
     resultAcknowledgement: isize,
 ) callconv(.winapi) void;
 
-pub const MI_OperationCallback_PromptUser = *const fn(
+pub const MI_OperationCallback_PromptUser = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     message: ?*const u16,
@@ -5290,7 +5297,7 @@ pub const MI_OperationCallback_ResponseType_Yes = MI_OperationCallback_ResponseT
 pub const MI_OperationCallback_ResponseType_NoToAll = MI_OperationCallback_ResponseType.NoToAll;
 pub const MI_OperationCallback_ResponseType_YesToAll = MI_OperationCallback_ResponseType.YesToAll;
 
-pub const MI_OperationCallback_StreamedParameter = *const fn(
+pub const MI_OperationCallback_StreamedParameter = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     parameterName: ?*const u16,
@@ -5299,21 +5306,21 @@ pub const MI_OperationCallback_StreamedParameter = *const fn(
     resultAcknowledgement: isize,
 ) callconv(.winapi) void;
 
-pub const MI_OperationCallback_WriteError = *const fn(
+pub const MI_OperationCallback_WriteError = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     instance: ?*MI_Instance,
     writeErrorResult: isize,
 ) callconv(.winapi) void;
 
-pub const MI_OperationCallback_WriteMessage = *const fn(
+pub const MI_OperationCallback_WriteMessage = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     channel: u32,
     message: ?*const u16,
 ) callconv(.winapi) void;
 
-pub const MI_OperationCallback_WriteProgress = *const fn(
+pub const MI_OperationCallback_WriteProgress = *const fn (
     operation: ?*MI_Operation,
     callbackContext: ?*anyopaque,
     activity: ?*const u16,
@@ -5454,29 +5461,29 @@ pub const MI_ProviderFT = extern struct {
 };
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_AssociatorInstances = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_AssociatorInstances = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_CreateInstance = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_CreateInstance = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_DeleteInstance = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_DeleteInstance = *const fn () callconv(.winapi) void;
 
-pub const MI_ProviderFT_DisableIndications = *const fn(
+pub const MI_ProviderFT_DisableIndications = *const fn (
     self: ?*anyopaque,
     indicationsContext: ?*MI_Context,
     nameSpace: ?*const u16,
     className: ?*const u16,
 ) callconv(.winapi) void;
 
-pub const MI_ProviderFT_EnableIndications = *const fn(
+pub const MI_ProviderFT_EnableIndications = *const fn (
     self: ?*anyopaque,
     indicationsContext: ?*MI_Context,
     nameSpace: ?*const u16,
     className: ?*const u16,
 ) callconv(.winapi) void;
 
-pub const MI_ProviderFT_EnumerateInstances = *const fn(
+pub const MI_ProviderFT_EnumerateInstances = *const fn (
     self: ?*anyopaque,
     context: ?*MI_Context,
     nameSpace: ?*const u16,
@@ -5487,24 +5494,24 @@ pub const MI_ProviderFT_EnumerateInstances = *const fn(
 ) callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_GetInstance = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_GetInstance = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_Invoke = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_Invoke = *const fn () callconv(.winapi) void;
 
-pub const MI_ProviderFT_Load = *const fn(
+pub const MI_ProviderFT_Load = *const fn (
     self: ?*?*anyopaque,
     selfModule: ?*MI_Module_Self,
     context: ?*MI_Context,
 ) callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_ModifyInstance = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_ModifyInstance = *const fn () callconv(.winapi) void;
 
 // TODO: this function pointer causes dependency loop problems, so it's stubbed out
-pub const MI_ProviderFT_ReferenceInstances = *const fn() callconv(.winapi) void;
+pub const MI_ProviderFT_ReferenceInstances = *const fn () callconv(.winapi) void;
 
-pub const MI_ProviderFT_Subscribe = *const fn(
+pub const MI_ProviderFT_Subscribe = *const fn (
     self: ?*anyopaque,
     context: ?*MI_Context,
     nameSpace: ?*const u16,
@@ -5515,12 +5522,12 @@ pub const MI_ProviderFT_Subscribe = *const fn(
     subscriptionSelf: ?*?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const MI_ProviderFT_Unload = *const fn(
+pub const MI_ProviderFT_Unload = *const fn (
     self: ?*anyopaque,
     context: ?*MI_Context,
 ) callconv(.winapi) void;
 
-pub const MI_ProviderFT_Unsubscribe = *const fn(
+pub const MI_ProviderFT_Unsubscribe = *const fn (
     self: ?*anyopaque,
     context: ?*MI_Context,
     nameSpace: ?*const u16,
@@ -6385,7 +6392,7 @@ pub const WBEM_FLAVOR_NOT_AMENDED = WBEM_FLAVOR_TYPE.DONT_PROPAGATE;
 pub const WBEM_FLAVOR_AMENDED = WBEM_FLAVOR_TYPE.AMENDED;
 pub const WBEM_FLAVOR_MASK_AMENDED = WBEM_FLAVOR_TYPE.AMENDED;
 
-pub const WBEM_GENERIC_FLAG_TYPE = packed struct(u32) {
+pub const WBEM_GENERIC_FLAG_TYPE = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -6421,17 +6428,17 @@ pub const WBEM_GENERIC_FLAG_TYPE = packed struct(u32) {
     // RETURN_IMMEDIATELY (bit index 4) conflicts with FLAG_RETURN_IMMEDIATELY
 };
 pub const WBEM_FLAG_RETURN_IMMEDIATELY = WBEM_GENERIC_FLAG_TYPE{ .FLAG_RETURN_IMMEDIATELY = 1 };
-pub const WBEM_FLAG_RETURN_WBEM_COMPLETE = WBEM_GENERIC_FLAG_TYPE{ };
-pub const WBEM_FLAG_BIDIRECTIONAL = WBEM_GENERIC_FLAG_TYPE{ };
+pub const WBEM_FLAG_RETURN_WBEM_COMPLETE = WBEM_GENERIC_FLAG_TYPE{};
+pub const WBEM_FLAG_BIDIRECTIONAL = WBEM_GENERIC_FLAG_TYPE{};
 pub const WBEM_FLAG_FORWARD_ONLY = WBEM_GENERIC_FLAG_TYPE{ .FLAG_FORWARD_ONLY = 1 };
 pub const WBEM_FLAG_NO_ERROR_OBJECT = WBEM_GENERIC_FLAG_TYPE{ .FLAG_NO_ERROR_OBJECT = 1 };
-pub const WBEM_FLAG_RETURN_ERROR_OBJECT = WBEM_GENERIC_FLAG_TYPE{ };
+pub const WBEM_FLAG_RETURN_ERROR_OBJECT = WBEM_GENERIC_FLAG_TYPE{};
 pub const WBEM_FLAG_SEND_STATUS = WBEM_GENERIC_FLAG_TYPE{ .FLAG_SEND_STATUS = 1 };
-pub const WBEM_FLAG_DONT_SEND_STATUS = WBEM_GENERIC_FLAG_TYPE{ };
+pub const WBEM_FLAG_DONT_SEND_STATUS = WBEM_GENERIC_FLAG_TYPE{};
 pub const WBEM_FLAG_ENSURE_LOCATABLE = WBEM_GENERIC_FLAG_TYPE{ .FLAG_ENSURE_LOCATABLE = 1 };
 pub const WBEM_FLAG_DIRECT_READ = WBEM_GENERIC_FLAG_TYPE{ .FLAG_DIRECT_READ = 1 };
-pub const WBEM_FLAG_SEND_ONLY_SELECTED = WBEM_GENERIC_FLAG_TYPE{ };
-pub const WBEM_RETURN_WHEN_COMPLETE = WBEM_GENERIC_FLAG_TYPE{ };
+pub const WBEM_FLAG_SEND_ONLY_SELECTED = WBEM_GENERIC_FLAG_TYPE{};
+pub const WBEM_RETURN_WHEN_COMPLETE = WBEM_GENERIC_FLAG_TYPE{};
 pub const WBEM_RETURN_IMMEDIATELY = WBEM_GENERIC_FLAG_TYPE{ .FLAG_RETURN_IMMEDIATELY = 1 };
 pub const WBEM_MASK_RESERVED_FLAGS = WBEM_GENERIC_FLAG_TYPE{
     ._12 = 1,
@@ -7844,46 +7851,79 @@ pub const WMIQ_RPNF_ISA_USED = WMIQ_RPNF_FEATURE.ISA_USED;
 pub const WMIQ_RPNF_GROUP_BY_HAVING = WMIQ_RPNF_FEATURE.GROUP_BY_HAVING;
 pub const WMIQ_RPNF_ARRAY_ACCESS_USED = WMIQ_RPNF_FEATURE.ARRAY_ACCESS_USED;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (9)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
 const BSTR = *u16;
-const HRESULT = @import("../zig.zig").HRESULT;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const SAFEARRAY = @import("../system/com.zig").SAFEARRAY;
-const VARIANT = @import("../system/com.zig").VARIANT;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "MI_CancelCallback")) { _ = MI_CancelCallback; }
-    if (@hasDecl(@This(), "MI_Deserializer_ClassObjectNeeded")) { _ = MI_Deserializer_ClassObjectNeeded; }
-    if (@hasDecl(@This(), "MI_MainFunction")) { _ = MI_MainFunction; }
-    if (@hasDecl(@This(), "MI_Module_Load")) { _ = MI_Module_Load; }
-    if (@hasDecl(@This(), "MI_Module_Unload")) { _ = MI_Module_Unload; }
-    if (@hasDecl(@This(), "MI_OperationCallback_Class")) { _ = MI_OperationCallback_Class; }
-    if (@hasDecl(@This(), "MI_OperationCallback_Indication")) { _ = MI_OperationCallback_Indication; }
-    if (@hasDecl(@This(), "MI_OperationCallback_Instance")) { _ = MI_OperationCallback_Instance; }
-    if (@hasDecl(@This(), "MI_OperationCallback_PromptUser")) { _ = MI_OperationCallback_PromptUser; }
-    if (@hasDecl(@This(), "MI_OperationCallback_StreamedParameter")) { _ = MI_OperationCallback_StreamedParameter; }
-    if (@hasDecl(@This(), "MI_OperationCallback_WriteError")) { _ = MI_OperationCallback_WriteError; }
-    if (@hasDecl(@This(), "MI_OperationCallback_WriteMessage")) { _ = MI_OperationCallback_WriteMessage; }
-    if (@hasDecl(@This(), "MI_OperationCallback_WriteProgress")) { _ = MI_OperationCallback_WriteProgress; }
-    if (@hasDecl(@This(), "MI_ProviderFT_DisableIndications")) { _ = MI_ProviderFT_DisableIndications; }
-    if (@hasDecl(@This(), "MI_ProviderFT_EnableIndications")) { _ = MI_ProviderFT_EnableIndications; }
-    if (@hasDecl(@This(), "MI_ProviderFT_EnumerateInstances")) { _ = MI_ProviderFT_EnumerateInstances; }
-    if (@hasDecl(@This(), "MI_ProviderFT_Load")) { _ = MI_ProviderFT_Load; }
-    if (@hasDecl(@This(), "MI_ProviderFT_Subscribe")) { _ = MI_ProviderFT_Subscribe; }
-    if (@hasDecl(@This(), "MI_ProviderFT_Unload")) { _ = MI_ProviderFT_Unload; }
-    if (@hasDecl(@This(), "MI_ProviderFT_Unsubscribe")) { _ = MI_ProviderFT_Unsubscribe; }
+    if (@hasDecl(@This(), "MI_CancelCallback")) {
+        _ = MI_CancelCallback;
+    }
+    if (@hasDecl(@This(), "MI_Deserializer_ClassObjectNeeded")) {
+        _ = MI_Deserializer_ClassObjectNeeded;
+    }
+    if (@hasDecl(@This(), "MI_MainFunction")) {
+        _ = MI_MainFunction;
+    }
+    if (@hasDecl(@This(), "MI_Module_Load")) {
+        _ = MI_Module_Load;
+    }
+    if (@hasDecl(@This(), "MI_Module_Unload")) {
+        _ = MI_Module_Unload;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_Class")) {
+        _ = MI_OperationCallback_Class;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_Indication")) {
+        _ = MI_OperationCallback_Indication;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_Instance")) {
+        _ = MI_OperationCallback_Instance;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_PromptUser")) {
+        _ = MI_OperationCallback_PromptUser;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_StreamedParameter")) {
+        _ = MI_OperationCallback_StreamedParameter;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_WriteError")) {
+        _ = MI_OperationCallback_WriteError;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_WriteMessage")) {
+        _ = MI_OperationCallback_WriteMessage;
+    }
+    if (@hasDecl(@This(), "MI_OperationCallback_WriteProgress")) {
+        _ = MI_OperationCallback_WriteProgress;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_DisableIndications")) {
+        _ = MI_ProviderFT_DisableIndications;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_EnableIndications")) {
+        _ = MI_ProviderFT_EnableIndications;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_EnumerateInstances")) {
+        _ = MI_ProviderFT_EnumerateInstances;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_Load")) {
+        _ = MI_ProviderFT_Load;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_Subscribe")) {
+        _ = MI_ProviderFT_Subscribe;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_Unload")) {
+        _ = MI_ProviderFT_Unload;
+    }
+    if (@hasDecl(@This(), "MI_ProviderFT_Unsubscribe")) {
+        _ = MI_ProviderFT_Unsubscribe;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

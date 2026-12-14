@@ -6,6 +6,10 @@
 //--------------------------------------------------------------------------------
 // Section: Types (15)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const SECURITY_DESCRIPTOR = @import("../security.zig").SECURITY_DESCRIPTOR;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const HCS_CREATE_OPTIONS = enum(i32) {
     @"1" = 65536,
 };
@@ -26,12 +30,12 @@ pub const HCS_EVENT = extern struct {
     Operation: HCS_OPERATION,
 };
 
-pub const HCS_EVENT_CALLBACK = *const fn(
+pub const HCS_EVENT_CALLBACK = *const fn (
     event: ?*HCS_EVENT,
     context: ?*anyopaque,
 ) callconv(.winapi) void;
 
-pub const HCS_EVENT_OPTIONS = packed struct(u32) {
+pub const HCS_EVENT_OPTIONS = bitpack struct(u32) {
     EnableOperationCallbacks: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -65,7 +69,7 @@ pub const HCS_EVENT_OPTIONS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const HcsEventOptionNone = HCS_EVENT_OPTIONS{ };
+pub const HcsEventOptionNone = HCS_EVENT_OPTIONS{};
 pub const HcsEventOptionEnableOperationCallbacks = HCS_EVENT_OPTIONS{ .EnableOperationCallbacks = 1 };
 
 pub const HCS_EVENT_TYPE = enum(i32) {
@@ -91,7 +95,7 @@ pub const HcsEventProcessExited = HCS_EVENT_TYPE.ProcessExited;
 pub const HcsEventOperationCallback = HCS_EVENT_TYPE.OperationCallback;
 pub const HcsEventServiceDisconnect = HCS_EVENT_TYPE.ServiceDisconnect;
 
-pub const HCS_NOTIFICATION_CALLBACK = *const fn(
+pub const HCS_NOTIFICATION_CALLBACK = *const fn (
     notificationType: u32,
     context: ?*anyopaque,
     notificationStatus: HRESULT,
@@ -154,7 +158,7 @@ pub const HcsNotificationFlagsReserved = HCS_NOTIFICATIONS.FlagsReserved;
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const HCS_OPERATION = isize;
 
-pub const HCS_OPERATION_COMPLETION = *const fn(
+pub const HCS_OPERATION_COMPLETION = *const fn (
     operation: HCS_OPERATION,
     context: ?*anyopaque,
 ) callconv(.winapi) void;
@@ -212,23 +216,23 @@ pub const HCS_PROCESS_INFORMATION = extern struct {
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
 pub const HCS_SYSTEM = isize;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (3)
 //--------------------------------------------------------------------------------
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const SECURITY_DESCRIPTOR = @import("../security.zig").SECURITY_DESCRIPTOR;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "HCS_EVENT_CALLBACK")) { _ = HCS_EVENT_CALLBACK; }
-    if (@hasDecl(@This(), "HCS_NOTIFICATION_CALLBACK")) { _ = HCS_NOTIFICATION_CALLBACK; }
-    if (@hasDecl(@This(), "HCS_OPERATION_COMPLETION")) { _ = HCS_OPERATION_COMPLETION; }
+    if (@hasDecl(@This(), "HCS_EVENT_CALLBACK")) {
+        _ = HCS_EVENT_CALLBACK;
+    }
+    if (@hasDecl(@This(), "HCS_NOTIFICATION_CALLBACK")) {
+        _ = HCS_NOTIFICATION_CALLBACK;
+    }
+    if (@hasDecl(@This(), "HCS_OPERATION_COMPLETION")) {
+        _ = HCS_OPERATION_COMPLETION;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

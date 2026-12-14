@@ -928,9 +928,9 @@ pub const DSKTLSYSTEMTIME = extern struct {
 
 // TODO: this type has a FreeFunc 'RegCloseKey', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HKEY = *opaque{};
+pub const HKEY = *opaque {};
 
-pub const PQUERYHANDLER = *const fn(
+pub const PQUERYHANDLER = *const fn (
     keycontext: ?*anyopaque,
     val_list: ?*val_context,
     num_vals: u32,
@@ -960,7 +960,7 @@ pub const REG_CREATE_KEY_DISPOSITION = enum(u32) {
 pub const REG_CREATED_NEW_KEY = REG_CREATE_KEY_DISPOSITION.CREATED_NEW_KEY;
 pub const REG_OPENED_EXISTING_KEY = REG_CREATE_KEY_DISPOSITION.OPENED_EXISTING_KEY;
 
-pub const REG_NOTIFY_FILTER = packed struct(u32) {
+pub const REG_NOTIFY_FILTER = bitpack struct(u32) {
     CHANGE_NAME: u1 = 0,
     CHANGE_ATTRIBUTES: u1 = 0,
     CHANGE_LAST_SET: u1 = 0,
@@ -1000,7 +1000,7 @@ pub const REG_NOTIFY_CHANGE_LAST_SET = REG_NOTIFY_FILTER{ .CHANGE_LAST_SET = 1 }
 pub const REG_NOTIFY_CHANGE_SECURITY = REG_NOTIFY_FILTER{ .CHANGE_SECURITY = 1 };
 pub const REG_NOTIFY_THREAD_AGNOSTIC = REG_NOTIFY_FILTER{ .THREAD_AGNOSTIC = 1 };
 
-pub const REG_OPEN_CREATE_OPTIONS = packed struct(u32) {
+pub const REG_OPEN_CREATE_OPTIONS = bitpack struct(u32) {
     VOLATILE: u1 = 0,
     CREATE_LINK: u1 = 0,
     BACKUP_RESTORE: u1 = 0,
@@ -1052,7 +1052,7 @@ pub const REG_RESTORE_KEY_FLAGS = enum(i32) {
 pub const REG_FORCE_RESTORE = REG_RESTORE_KEY_FLAGS.FORCE_RESTORE;
 pub const REG_WHOLE_HIVE_VOLATILE = REG_RESTORE_KEY_FLAGS.WHOLE_HIVE_VOLATILE;
 
-pub const REG_ROUTINE_FLAGS = packed struct(u32) {
+pub const REG_ROUTINE_FLAGS = bitpack struct(u32) {
     RT_REG_NONE: u1 = 0,
     RT_REG_SZ: u1 = 0,
     RT_REG_EXPAND_SZ: u1 = 0,
@@ -1128,7 +1128,7 @@ pub const RRF_WOW64_MASK = REG_ROUTINE_FLAGS{
 pub const RRF_NOEXPAND = REG_ROUTINE_FLAGS{ .NOEXPAND = 1 };
 pub const RRF_ZEROONFAILURE = REG_ROUTINE_FLAGS{ .ZEROONFAILURE = 1 };
 
-pub const REG_SAM_FLAGS = packed struct(u32) {
+pub const REG_SAM_FLAGS = bitpack struct(u32) {
     QUERY_VALUE: u1 = 0,
     SET_VALUE: u1 = 0,
     CREATE_SUB_KEY: u1 = 0,
@@ -1264,18 +1264,17 @@ pub const VALENTW = extern struct {
     ve_type: REG_VALUE_TYPE,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PQUERYHANDLER")) { _ = PQUERYHANDLER; }
+    if (@hasDecl(@This(), "PQUERYHANDLER")) {
+        _ = PQUERYHANDLER;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

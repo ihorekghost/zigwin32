@@ -2,6 +2,21 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (3097)
 //--------------------------------------------------------------------------------
+const NTSTATUS = @import("std").os.windows.NTSTATUS;
+
+const HANDLE = @import("../foundation.zig").HANDLE;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const PSID = @import("../foundation.zig").PSID;
+const LOGPALETTE = @import("../graphics/gdi.zig").LOGPALETTE;
+const SID = @import("../security.zig").SID;
+const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
+const TOKEN_USER = @import("../security.zig").TOKEN_USER;
+const BYTE_BLOB = @import("../system/com.zig").BYTE_BLOB;
+const DWORD_BLOB = @import("../system/com.zig").DWORD_BLOB;
+const FLAGGED_BYTE_BLOB = @import("../system/com.zig").FLAGGED_BYTE_BLOB;
+const JOB_OBJECT_IO_RATE_CONTROL_FLAGS = @import("../system/job_objects.zig").JOB_OBJECT_IO_RATE_CONTROL_FLAGS;
+const Guid = @import("../zig.zig").Guid;
+
 pub const _MM_HINT_NTA = @as(u32, 0);
 pub const _MM_HINT_T0 = @as(u32, 1);
 pub const _MM_HINT_T1 = @as(u32, 2);
@@ -3228,7 +3243,7 @@ pub const ANON_OBJECT_HEADER_V2 = extern struct {
     MetaDataOffset: u32,
 };
 
-pub const APC_CALLBACK_FUNCTION = *const fn(
+pub const APC_CALLBACK_FUNCTION = *const fn (
     param0: u32,
     param1: ?*anyopaque,
     param2: ?*anyopaque,
@@ -3371,7 +3386,7 @@ pub const PdataRefToFullXdata = ARM64_FNPDATA_FLAGS.RefToFullXdata;
 pub const PdataPackedUnwindFunction = ARM64_FNPDATA_FLAGS.PackedUnwindFunction;
 pub const PdataPackedUnwindFragment = ARM64_FNPDATA_FLAGS.PackedUnwindFragment;
 
-pub const ATF_FLAGS = packed struct(u32) {
+pub const ATF_FLAGS = bitpack struct(u32) {
     TIMEOUTON: u1 = 0,
     ONOFFFEEDBACK: u1 = 0,
     _2: u1 = 0,
@@ -3412,7 +3427,7 @@ pub const AtlThunkData_t = extern struct {
     placeholder: usize, // TODO: why is this type empty?
 };
 
-pub const CFE_UNDERLINE = packed struct(u32) {
+pub const CFE_UNDERLINE = bitpack struct(u32) {
     UNDERLINE: u1 = 0,
     UNDERLINEWORD: u1 = 0,
     UNDERLINEDOTTED: u1 = 0,
@@ -3528,7 +3543,7 @@ pub const CFU_UNDERLINEDOUBLE = CFE_UNDERLINE{
 };
 pub const CFU_UNDERLINEWORD = CFE_UNDERLINE{ .UNDERLINEWORD = 1 };
 pub const CFU_UNDERLINE = CFE_UNDERLINE{ .UNDERLINE = 1 };
-pub const CFU_UNDERLINENONE = CFE_UNDERLINE{ };
+pub const CFU_UNDERLINENONE = CFE_UNDERLINE{};
 
 pub const COMPONENT_FILTER = extern struct {
     ComponentFlags: u32,
@@ -3729,7 +3744,7 @@ pub const GDI_NONREMOTE = extern struct {
     },
 };
 
-pub const GESTURECONFIG_FLAGS = packed struct(u32) {
+pub const GESTURECONFIG_FLAGS = bitpack struct(u32) {
     ALLGESTURES: u1 = 0,
     PAN_WITH_SINGLE_FINGER_VERTICALLY: u1 = 0,
     PAN_WITH_SINGLE_FINGER_HORIZONTALLY: u1 = 0,
@@ -4561,7 +4576,7 @@ pub const MEMORY_PARTITION_DEDICATED_MEMORY_INFORMATION = extern struct {
     TypeId: u64,
 };
 
-pub const MODIFIERKEYS_FLAGS = packed struct(u32) {
+pub const MODIFIERKEYS_FLAGS = bitpack struct(u32) {
     LBUTTON: u1 = 0,
     RBUTTON: u1 = 0,
     SHIFT: u1 = 0,
@@ -4665,14 +4680,11 @@ pub const PACKEDEVENTINFO = extern struct {
     ulOffsets: [1]u32,
 };
 
-
-pub const PIMAGE_TLS_CALLBACK = *const fn(
+pub const PIMAGE_TLS_CALLBACK = *const fn (
     DllHandle: ?*anyopaque,
     Reason: u32,
     Reserved: ?*anyopaque,
 ) callconv(.winapi) void;
-
-
 
 pub const POWER_IDLE_RESILIENCY = extern struct {
     CoalescingTimeout: u32,
@@ -5229,9 +5241,7 @@ pub const PROCESSOR_PERFSTATE_POLICY = extern struct {
     DecreasePercent: u32,
 };
 
-
-
-pub const PUMS_SCHEDULER_ENTRY_POINT = *const fn(
+pub const PUMS_SCHEDULER_ENTRY_POINT = *const fn (
     Reason: RTL_UMS_SCHEDULER_REASON,
     ActivationPayload: usize,
     SchedulerParam: ?*anyopaque,
@@ -5267,8 +5277,7 @@ pub const REARRANGE_FILE_DATA = extern struct {
     Flags: u32,
 };
 
-
-pub const RECO_FLAGS = packed struct(u32) {
+pub const RECO_FLAGS = bitpack struct(u32) {
     DROP: u1 = 0,
     COPY: u1 = 0,
     DRAG: u1 = 0,
@@ -5302,7 +5311,7 @@ pub const RECO_FLAGS = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const RECO_PASTE = RECO_FLAGS{ };
+pub const RECO_PASTE = RECO_FLAGS{};
 pub const RECO_DROP = RECO_FLAGS{ .DROP = 1 };
 pub const RECO_COPY = RECO_FLAGS{ .COPY = 1 };
 pub const RECO_CUT = RECO_FLAGS{
@@ -5571,7 +5580,7 @@ pub const SE_TOKEN_USER = extern struct {
     },
 };
 
-pub const SECTION_FLAGS = packed struct(u32) {
+pub const SECTION_FLAGS = bitpack struct(u32) {
     QUERY: u1 = 0,
     MAP_WRITE: u1 = 0,
     MAP_READ: u1 = 0,
@@ -5689,7 +5698,7 @@ pub const Win32ServiceShareProcess = SERVICE_NODE_TYPE.Win32ServiceShareProcess;
 pub const AdapterType = SERVICE_NODE_TYPE.AdapterType;
 pub const RecognizerType = SERVICE_NODE_TYPE.RecognizerType;
 
-pub const SFGAO_FLAGS = packed struct(u32) {
+pub const SFGAO_FLAGS = bitpack struct(u32) {
     CANCOPY: u1 = 0,
     CANMOVE: u1 = 0,
     CANLINK: u1 = 0,
@@ -5954,7 +5963,7 @@ pub const TAPE_GET_DRIVE_PARAMETERS = extern struct {
     EOTWarningZoneSize: u32,
 };
 
-pub const TAPE_GET_DRIVE_PARAMETERS_FEATURES_HIGH = packed struct(u32) {
+pub const TAPE_GET_DRIVE_PARAMETERS_FEATURES_HIGH = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -6356,7 +6365,7 @@ pub const VolLockBroadcast = extern struct {
     vlb_flags: u8,
 };
 
-pub const WORKERCALLBACKFUNC = *const fn(
+pub const WORKERCALLBACKFUNC = *const fn (
     param0: ?*anyopaque,
 ) callconv(.winapi) void;
 
@@ -6365,21 +6374,21 @@ pub const XSAVE_CET_U_FORMAT = extern struct {
     Ia32Pl3SspMsr: u64,
 };
 
-pub const PEXCEPTION_FILTER = switch(@import("../zig.zig").arch) {
-    .X64, .Arm64 => *const fn(
+pub const PEXCEPTION_FILTER = switch (@import("../zig.zig").arch) {
+    .X64, .Arm64 => *const fn (
         ExceptionPointers: ?*EXCEPTION_POINTERS,
         EstablisherFrame: ?*anyopaque,
     ) callconv(.winapi) i32,
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK = switch(@import("../zig.zig").arch) {
-    .Arm64 => *const fn(
+pub const POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK = switch (@import("../zig.zig").arch) {
+    .Arm64 => *const fn (
         Process: ?HANDLE,
         TableAddress: ?*anyopaque,
         Entries: ?*u32,
         Functions: ?*?*IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY,
     ) callconv(.winapi) u32,
-    .X64 => *const fn(
+    .X64 => *const fn (
         Process: ?HANDLE,
         TableAddress: ?*anyopaque,
         Entries: ?*u32,
@@ -6387,18 +6396,18 @@ pub const POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK = switch(@import("../zig.zig")
     ) callconv(.winapi) u32,
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const PTERMINATION_HANDLER = switch(@import("../zig.zig").arch) {
-    .Arm64 => *const fn(
+pub const PTERMINATION_HANDLER = switch (@import("../zig.zig").arch) {
+    .Arm64 => *const fn (
         _abnormal_termination: BOOLEAN,
         EstablisherFrame: u64,
     ) callconv(.winapi) void,
-    .X64 => *const fn(
+    .X64 => *const fn (
         _abnormal_termination: BOOLEAN,
         EstablisherFrame: ?*anyopaque,
     ) callconv(.winapi) void,
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-pub const REARRANGE_FILE_DATA32 = switch(@import("../zig.zig").arch) {
+pub const REARRANGE_FILE_DATA32 = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern struct {
         SourceStartingOffset: u64,
         TargetOffset: u64,
@@ -6412,49 +6421,54 @@ pub const REARRANGE_FILE_DATA32 = switch(@import("../zig.zig").arch) {
 //--------------------------------------------------------------------------------
 // Section: Imports (17)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOLEAN = u8;
-const BYTE_BLOB = @import("../system/com.zig").BYTE_BLOB;
-const DWORD_BLOB = @import("../system/com.zig").DWORD_BLOB;
-const FLAGGED_BYTE_BLOB = @import("../system/com.zig").FLAGGED_BYTE_BLOB;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const JOB_OBJECT_IO_RATE_CONTROL_FLAGS = @import("../system/job_objects.zig").JOB_OBJECT_IO_RATE_CONTROL_FLAGS;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const LOGPALETTE = @import("../graphics/gdi.zig").LOGPALETTE;
-const NTSTATUS = @import("std").os.windows.NTSTATUS;
-const PSID = @import("../foundation.zig").PSID;
-const SID = @import("../security.zig").SID;
-const SID_AND_ATTRIBUTES = @import("../security.zig").SID_AND_ATTRIBUTES;
-const TOKEN_USER = @import("../security.zig").TOKEN_USER;
+
 // 3 arch-specific imports
-const EXCEPTION_POINTERS = switch(@import("../zig.zig").arch) {
+const EXCEPTION_POINTERS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => @import("../system/diagnostics/debug.zig").EXCEPTION_POINTERS,
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-const IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY = switch(@import("../zig.zig").arch) {
+const IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY = switch (@import("../zig.zig").arch) {
     .Arm64 => @import("../system/diagnostics/debug.zig").IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY,
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
-const IMAGE_RUNTIME_FUNCTION_ENTRY = switch(@import("../zig.zig").arch) {
+const IMAGE_RUNTIME_FUNCTION_ENTRY = switch (@import("../zig.zig").arch) {
     .X64 => @import("../system/diagnostics/debug.zig").IMAGE_RUNTIME_FUNCTION_ENTRY,
     else => usize, // NOTE: this should be a @compileError but can't because of https://github.com/ziglang/zig/issues/9682
 };
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "APC_CALLBACK_FUNCTION")) { _ = APC_CALLBACK_FUNCTION; }
-    if (@hasDecl(@This(), "PIMAGE_TLS_CALLBACK")) { _ = PIMAGE_TLS_CALLBACK; }
-    if (@hasDecl(@This(), "PUMS_SCHEDULER_ENTRY_POINT")) { _ = PUMS_SCHEDULER_ENTRY_POINT; }
-    if (@hasDecl(@This(), "WORKERCALLBACKFUNC")) { _ = WORKERCALLBACKFUNC; }
-    if (@hasDecl(@This(), "PEXCEPTION_FILTER")) { _ = PEXCEPTION_FILTER; }
-    if (@hasDecl(@This(), "POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK")) { _ = POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK; }
-    if (@hasDecl(@This(), "POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK")) { _ = POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK; }
-    if (@hasDecl(@This(), "PTERMINATION_HANDLER")) { _ = PTERMINATION_HANDLER; }
-    if (@hasDecl(@This(), "PTERMINATION_HANDLER")) { _ = PTERMINATION_HANDLER; }
+    if (@hasDecl(@This(), "APC_CALLBACK_FUNCTION")) {
+        _ = APC_CALLBACK_FUNCTION;
+    }
+    if (@hasDecl(@This(), "PIMAGE_TLS_CALLBACK")) {
+        _ = PIMAGE_TLS_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PUMS_SCHEDULER_ENTRY_POINT")) {
+        _ = PUMS_SCHEDULER_ENTRY_POINT;
+    }
+    if (@hasDecl(@This(), "WORKERCALLBACKFUNC")) {
+        _ = WORKERCALLBACKFUNC;
+    }
+    if (@hasDecl(@This(), "PEXCEPTION_FILTER")) {
+        _ = PEXCEPTION_FILTER;
+    }
+    if (@hasDecl(@This(), "POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK")) {
+        _ = POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK")) {
+        _ = POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PTERMINATION_HANDLER")) {
+        _ = PTERMINATION_HANDLER;
+    }
+    if (@hasDecl(@This(), "PTERMINATION_HANDLER")) {
+        _ = PTERMINATION_HANDLER;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

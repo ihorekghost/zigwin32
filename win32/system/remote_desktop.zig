@@ -2,6 +2,23 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (252)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HANDLE_PTR = @import("../foundation.zig").HANDLE_PTR;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const PSID = @import("../foundation.zig").PSID;
+const RECT = @import("../foundation.zig").RECT;
+const WAVEFORMATEX = @import("../media/audio.zig").WAVEFORMATEX;
+const APO_CONNECTION_PROPERTY = @import("../media/audio/apo.zig").APO_CONNECTION_PROPERTY;
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const SAFEARRAY = @import("../system/com.zig").SAFEARRAY;
+const VARIANT = @import("../system/com.zig").VARIANT;
+const IPropertyBag = @import("../system/com/structured_storage.zig").IPropertyBag;
+const HSTRING = @import("../system/win_rt.zig").HSTRING;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const ACQUIRE_TARGET_LOCK_TIMEOUT = @as(u32, 300000);
 pub const CHANNEL_BUFFER_SIZE = @as(u32, 65535);
 pub const CHANNEL_CHUNK_LENGTH = @as(u32, 1600);
@@ -426,152 +443,152 @@ pub const IADsTSUserEx = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TerminalServicesProfilePath: *const fn(
+        get_TerminalServicesProfilePath: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TerminalServicesProfilePath: *const fn(
+        put_TerminalServicesProfilePath: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TerminalServicesHomeDirectory: *const fn(
+        get_TerminalServicesHomeDirectory: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TerminalServicesHomeDirectory: *const fn(
+        put_TerminalServicesHomeDirectory: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TerminalServicesHomeDrive: *const fn(
+        get_TerminalServicesHomeDrive: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TerminalServicesHomeDrive: *const fn(
+        put_TerminalServicesHomeDrive: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllowLogon: *const fn(
+        get_AllowLogon: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_AllowLogon: *const fn(
+        put_AllowLogon: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EnableRemoteControl: *const fn(
+        get_EnableRemoteControl: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_EnableRemoteControl: *const fn(
+        put_EnableRemoteControl: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MaxDisconnectionTime: *const fn(
+        get_MaxDisconnectionTime: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MaxDisconnectionTime: *const fn(
+        put_MaxDisconnectionTime: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MaxConnectionTime: *const fn(
+        get_MaxConnectionTime: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MaxConnectionTime: *const fn(
+        put_MaxConnectionTime: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MaxIdleTime: *const fn(
+        get_MaxIdleTime: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_MaxIdleTime: *const fn(
+        put_MaxIdleTime: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ReconnectionAction: *const fn(
+        get_ReconnectionAction: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ReconnectionAction: *const fn(
+        put_ReconnectionAction: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BrokenConnectionAction: *const fn(
+        get_BrokenConnectionAction: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_BrokenConnectionAction: *const fn(
+        put_BrokenConnectionAction: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ConnectClientDrivesAtLogon: *const fn(
+        get_ConnectClientDrivesAtLogon: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ConnectClientDrivesAtLogon: *const fn(
+        put_ConnectClientDrivesAtLogon: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ConnectClientPrintersAtLogon: *const fn(
+        get_ConnectClientPrintersAtLogon: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ConnectClientPrintersAtLogon: *const fn(
+        put_ConnectClientPrintersAtLogon: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DefaultToMainPrinter: *const fn(
+        get_DefaultToMainPrinter: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_DefaultToMainPrinter: *const fn(
+        put_DefaultToMainPrinter: *const fn (
             self: *const IADsTSUserEx,
             NewVal: i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TerminalServicesWorkDirectory: *const fn(
+        get_TerminalServicesWorkDirectory: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TerminalServicesWorkDirectory: *const fn(
+        put_TerminalServicesWorkDirectory: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TerminalServicesInitialProgram: *const fn(
+        get_TerminalServicesInitialProgram: *const fn (
             self: *const IADsTSUserEx,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TerminalServicesInitialProgram: *const fn(
+        put_TerminalServicesInitialProgram: *const fn (
             self: *const IADsTSUserEx,
             pNewVal: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -579,94 +596,94 @@ pub const IADsTSUserEx = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_TerminalServicesProfilePath(self: *const IADsTSUserEx, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TerminalServicesProfilePath(self: *const IADsTSUserEx, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TerminalServicesProfilePath(self, pVal);
     }
-    pub fn put_TerminalServicesProfilePath(self: *const IADsTSUserEx, pNewVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TerminalServicesProfilePath(self: *const IADsTSUserEx, pNewVal: ?BSTR) HRESULT {
         return self.vtable.put_TerminalServicesProfilePath(self, pNewVal);
     }
-    pub fn get_TerminalServicesHomeDirectory(self: *const IADsTSUserEx, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TerminalServicesHomeDirectory(self: *const IADsTSUserEx, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TerminalServicesHomeDirectory(self, pVal);
     }
-    pub fn put_TerminalServicesHomeDirectory(self: *const IADsTSUserEx, pNewVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TerminalServicesHomeDirectory(self: *const IADsTSUserEx, pNewVal: ?BSTR) HRESULT {
         return self.vtable.put_TerminalServicesHomeDirectory(self, pNewVal);
     }
-    pub fn get_TerminalServicesHomeDrive(self: *const IADsTSUserEx, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TerminalServicesHomeDrive(self: *const IADsTSUserEx, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TerminalServicesHomeDrive(self, pVal);
     }
-    pub fn put_TerminalServicesHomeDrive(self: *const IADsTSUserEx, pNewVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TerminalServicesHomeDrive(self: *const IADsTSUserEx, pNewVal: ?BSTR) HRESULT {
         return self.vtable.put_TerminalServicesHomeDrive(self, pNewVal);
     }
-    pub fn get_AllowLogon(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllowLogon(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_AllowLogon(self, pVal);
     }
-    pub fn put_AllowLogon(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_AllowLogon(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_AllowLogon(self, NewVal);
     }
-    pub fn get_EnableRemoteControl(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnableRemoteControl(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_EnableRemoteControl(self, pVal);
     }
-    pub fn put_EnableRemoteControl(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_EnableRemoteControl(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_EnableRemoteControl(self, NewVal);
     }
-    pub fn get_MaxDisconnectionTime(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MaxDisconnectionTime(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_MaxDisconnectionTime(self, pVal);
     }
-    pub fn put_MaxDisconnectionTime(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_MaxDisconnectionTime(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_MaxDisconnectionTime(self, NewVal);
     }
-    pub fn get_MaxConnectionTime(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MaxConnectionTime(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_MaxConnectionTime(self, pVal);
     }
-    pub fn put_MaxConnectionTime(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_MaxConnectionTime(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_MaxConnectionTime(self, NewVal);
     }
-    pub fn get_MaxIdleTime(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MaxIdleTime(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_MaxIdleTime(self, pVal);
     }
-    pub fn put_MaxIdleTime(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_MaxIdleTime(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_MaxIdleTime(self, NewVal);
     }
-    pub fn get_ReconnectionAction(self: *const IADsTSUserEx, pNewVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ReconnectionAction(self: *const IADsTSUserEx, pNewVal: ?*i32) HRESULT {
         return self.vtable.get_ReconnectionAction(self, pNewVal);
     }
-    pub fn put_ReconnectionAction(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_ReconnectionAction(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_ReconnectionAction(self, NewVal);
     }
-    pub fn get_BrokenConnectionAction(self: *const IADsTSUserEx, pNewVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_BrokenConnectionAction(self: *const IADsTSUserEx, pNewVal: ?*i32) HRESULT {
         return self.vtable.get_BrokenConnectionAction(self, pNewVal);
     }
-    pub fn put_BrokenConnectionAction(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_BrokenConnectionAction(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_BrokenConnectionAction(self, NewVal);
     }
-    pub fn get_ConnectClientDrivesAtLogon(self: *const IADsTSUserEx, pNewVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ConnectClientDrivesAtLogon(self: *const IADsTSUserEx, pNewVal: ?*i32) HRESULT {
         return self.vtable.get_ConnectClientDrivesAtLogon(self, pNewVal);
     }
-    pub fn put_ConnectClientDrivesAtLogon(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_ConnectClientDrivesAtLogon(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_ConnectClientDrivesAtLogon(self, NewVal);
     }
-    pub fn get_ConnectClientPrintersAtLogon(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ConnectClientPrintersAtLogon(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_ConnectClientPrintersAtLogon(self, pVal);
     }
-    pub fn put_ConnectClientPrintersAtLogon(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_ConnectClientPrintersAtLogon(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_ConnectClientPrintersAtLogon(self, NewVal);
     }
-    pub fn get_DefaultToMainPrinter(self: *const IADsTSUserEx, pVal: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_DefaultToMainPrinter(self: *const IADsTSUserEx, pVal: ?*i32) HRESULT {
         return self.vtable.get_DefaultToMainPrinter(self, pVal);
     }
-    pub fn put_DefaultToMainPrinter(self: *const IADsTSUserEx, NewVal: i32) callconv(.@"inline") HRESULT {
+    pub inline fn put_DefaultToMainPrinter(self: *const IADsTSUserEx, NewVal: i32) HRESULT {
         return self.vtable.put_DefaultToMainPrinter(self, NewVal);
     }
-    pub fn get_TerminalServicesWorkDirectory(self: *const IADsTSUserEx, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TerminalServicesWorkDirectory(self: *const IADsTSUserEx, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TerminalServicesWorkDirectory(self, pVal);
     }
-    pub fn put_TerminalServicesWorkDirectory(self: *const IADsTSUserEx, pNewVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TerminalServicesWorkDirectory(self: *const IADsTSUserEx, pNewVal: ?BSTR) HRESULT {
         return self.vtable.put_TerminalServicesWorkDirectory(self, pNewVal);
     }
-    pub fn get_TerminalServicesInitialProgram(self: *const IADsTSUserEx, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TerminalServicesInitialProgram(self: *const IADsTSUserEx, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TerminalServicesInitialProgram(self, pVal);
     }
-    pub fn put_TerminalServicesInitialProgram(self: *const IADsTSUserEx, pNewVal: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TerminalServicesInitialProgram(self: *const IADsTSUserEx, pNewVal: ?BSTR) HRESULT {
         return self.vtable.put_TerminalServicesInitialProgram(self, pNewVal);
     }
 };
@@ -677,20 +694,20 @@ pub const IID_IAudioDeviceEndpoint = &IID_IAudioDeviceEndpoint_Value;
 pub const IAudioDeviceEndpoint = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetBuffer: *const fn(
+        SetBuffer: *const fn (
             self: *const IAudioDeviceEndpoint,
             MaxPeriod: i64,
             u32LatencyCoefficient: u32,
         ) callconv(.winapi) HRESULT,
-        GetRTCaps: *const fn(
+        GetRTCaps: *const fn (
             self: *const IAudioDeviceEndpoint,
             pbIsRTCapable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        GetEventDrivenCapable: *const fn(
+        GetEventDrivenCapable: *const fn (
             self: *const IAudioDeviceEndpoint,
             pbisEventCapable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        WriteExclusiveModeParametersToSharedMemory: *const fn(
+        WriteExclusiveModeParametersToSharedMemory: *const fn (
             self: *const IAudioDeviceEndpoint,
             hTargetProcess: usize,
             hnsPeriod: i64,
@@ -702,16 +719,16 @@ pub const IAudioDeviceEndpoint = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetBuffer(self: *const IAudioDeviceEndpoint, MaxPeriod: i64, u32LatencyCoefficient: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetBuffer(self: *const IAudioDeviceEndpoint, MaxPeriod: i64, u32LatencyCoefficient: u32) HRESULT {
         return self.vtable.SetBuffer(self, MaxPeriod, u32LatencyCoefficient);
     }
-    pub fn GetRTCaps(self: *const IAudioDeviceEndpoint, pbIsRTCapable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetRTCaps(self: *const IAudioDeviceEndpoint, pbIsRTCapable: ?*BOOL) HRESULT {
         return self.vtable.GetRTCaps(self, pbIsRTCapable);
     }
-    pub fn GetEventDrivenCapable(self: *const IAudioDeviceEndpoint, pbisEventCapable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn GetEventDrivenCapable(self: *const IAudioDeviceEndpoint, pbisEventCapable: ?*BOOL) HRESULT {
         return self.vtable.GetEventDrivenCapable(self, pbisEventCapable);
     }
-    pub fn WriteExclusiveModeParametersToSharedMemory(self: *const IAudioDeviceEndpoint, hTargetProcess: usize, hnsPeriod: i64, hnsBufferDuration: i64, u32LatencyCoefficient: u32, pu32SharedMemorySize: ?*u32, phSharedMemory: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn WriteExclusiveModeParametersToSharedMemory(self: *const IAudioDeviceEndpoint, hTargetProcess: usize, hnsPeriod: i64, hnsBufferDuration: i64, u32LatencyCoefficient: u32, pu32SharedMemorySize: ?*u32, phSharedMemory: ?*usize) HRESULT {
         return self.vtable.WriteExclusiveModeParametersToSharedMemory(self, hTargetProcess, hnsPeriod, hnsBufferDuration, u32LatencyCoefficient, pu32SharedMemorySize, phSharedMemory);
     }
 };
@@ -722,42 +739,42 @@ pub const IID_IAudioEndpoint = &IID_IAudioEndpoint_Value;
 pub const IAudioEndpoint = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetFrameFormat: *const fn(
+        GetFrameFormat: *const fn (
             self: *const IAudioEndpoint,
             ppFormat: ?*?*WAVEFORMATEX,
         ) callconv(.winapi) HRESULT,
-        GetFramesPerPacket: *const fn(
+        GetFramesPerPacket: *const fn (
             self: *const IAudioEndpoint,
             pFramesPerPacket: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetLatency: *const fn(
+        GetLatency: *const fn (
             self: *const IAudioEndpoint,
             pLatency: ?*i64,
         ) callconv(.winapi) HRESULT,
-        SetStreamFlags: *const fn(
+        SetStreamFlags: *const fn (
             self: *const IAudioEndpoint,
             streamFlags: u32,
         ) callconv(.winapi) HRESULT,
-        SetEventHandle: *const fn(
+        SetEventHandle: *const fn (
             self: *const IAudioEndpoint,
             eventHandle: ?HANDLE,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetFrameFormat(self: *const IAudioEndpoint, ppFormat: ?*?*WAVEFORMATEX) callconv(.@"inline") HRESULT {
+    pub inline fn GetFrameFormat(self: *const IAudioEndpoint, ppFormat: ?*?*WAVEFORMATEX) HRESULT {
         return self.vtable.GetFrameFormat(self, ppFormat);
     }
-    pub fn GetFramesPerPacket(self: *const IAudioEndpoint, pFramesPerPacket: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetFramesPerPacket(self: *const IAudioEndpoint, pFramesPerPacket: ?*u32) HRESULT {
         return self.vtable.GetFramesPerPacket(self, pFramesPerPacket);
     }
-    pub fn GetLatency(self: *const IAudioEndpoint, pLatency: ?*i64) callconv(.@"inline") HRESULT {
+    pub inline fn GetLatency(self: *const IAudioEndpoint, pLatency: ?*i64) HRESULT {
         return self.vtable.GetLatency(self, pLatency);
     }
-    pub fn SetStreamFlags(self: *const IAudioEndpoint, streamFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetStreamFlags(self: *const IAudioEndpoint, streamFlags: u32) HRESULT {
         return self.vtable.SetStreamFlags(self, streamFlags);
     }
-    pub fn SetEventHandle(self: *const IAudioEndpoint, eventHandle: ?HANDLE) callconv(.@"inline") HRESULT {
+    pub inline fn SetEventHandle(self: *const IAudioEndpoint, eventHandle: ?HANDLE) HRESULT {
         return self.vtable.SetEventHandle(self, eventHandle);
     }
 };
@@ -768,25 +785,25 @@ pub const IID_IAudioEndpointControl = &IID_IAudioEndpointControl_Value;
 pub const IAudioEndpointControl = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Start: *const fn(
+        Start: *const fn (
             self: *const IAudioEndpointControl,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IAudioEndpointControl,
         ) callconv(.winapi) HRESULT,
-        Stop: *const fn(
+        Stop: *const fn (
             self: *const IAudioEndpointControl,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Start(self: *const IAudioEndpointControl) callconv(.@"inline") HRESULT {
+    pub inline fn Start(self: *const IAudioEndpointControl) HRESULT {
         return self.vtable.Start(self);
     }
-    pub fn Reset(self: *const IAudioEndpointControl) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IAudioEndpointControl) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Stop(self: *const IAudioEndpointControl) callconv(.@"inline") HRESULT {
+    pub inline fn Stop(self: *const IAudioEndpointControl) HRESULT {
         return self.vtable.Stop(self);
     }
 };
@@ -797,33 +814,33 @@ pub const IID_IAudioEndpointRT = &IID_IAudioEndpointRT_Value;
 pub const IAudioEndpointRT = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCurrentPadding: *const fn(
+        GetCurrentPadding: *const fn (
             self: *const IAudioEndpointRT,
             pPadding: ?*i64,
             pAeCurrentPosition: ?*AE_CURRENT_POSITION,
         ) callconv(.winapi) void,
-        ProcessingComplete: *const fn(
+        ProcessingComplete: *const fn (
             self: *const IAudioEndpointRT,
         ) callconv(.winapi) void,
-        SetPinInactive: *const fn(
+        SetPinInactive: *const fn (
             self: *const IAudioEndpointRT,
         ) callconv(.winapi) HRESULT,
-        SetPinActive: *const fn(
+        SetPinActive: *const fn (
             self: *const IAudioEndpointRT,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCurrentPadding(self: *const IAudioEndpointRT, pPadding: ?*i64, pAeCurrentPosition: ?*AE_CURRENT_POSITION) callconv(.@"inline") void {
+    pub inline fn GetCurrentPadding(self: *const IAudioEndpointRT, pPadding: ?*i64, pAeCurrentPosition: ?*AE_CURRENT_POSITION) void {
         return self.vtable.GetCurrentPadding(self, pPadding, pAeCurrentPosition);
     }
-    pub fn ProcessingComplete(self: *const IAudioEndpointRT) callconv(.@"inline") void {
+    pub inline fn ProcessingComplete(self: *const IAudioEndpointRT) void {
         return self.vtable.ProcessingComplete(self);
     }
-    pub fn SetPinInactive(self: *const IAudioEndpointRT) callconv(.@"inline") HRESULT {
+    pub inline fn SetPinInactive(self: *const IAudioEndpointRT) HRESULT {
         return self.vtable.SetPinInactive(self);
     }
-    pub fn SetPinActive(self: *const IAudioEndpointRT) callconv(.@"inline") HRESULT {
+    pub inline fn SetPinActive(self: *const IAudioEndpointRT) HRESULT {
         return self.vtable.SetPinActive(self);
     }
 };
@@ -834,29 +851,29 @@ pub const IID_IAudioInputEndpointRT = &IID_IAudioInputEndpointRT_Value;
 pub const IAudioInputEndpointRT = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetInputDataPointer: *const fn(
+        GetInputDataPointer: *const fn (
             self: *const IAudioInputEndpointRT,
             pConnectionProperty: ?*APO_CONNECTION_PROPERTY,
             pAeTimeStamp: ?*AE_CURRENT_POSITION,
         ) callconv(.winapi) void,
-        ReleaseInputDataPointer: *const fn(
+        ReleaseInputDataPointer: *const fn (
             self: *const IAudioInputEndpointRT,
             u32FrameCount: u32,
             pDataPointer: usize,
         ) callconv(.winapi) void,
-        PulseEndpoint: *const fn(
+        PulseEndpoint: *const fn (
             self: *const IAudioInputEndpointRT,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetInputDataPointer(self: *const IAudioInputEndpointRT, pConnectionProperty: ?*APO_CONNECTION_PROPERTY, pAeTimeStamp: ?*AE_CURRENT_POSITION) callconv(.@"inline") void {
+    pub inline fn GetInputDataPointer(self: *const IAudioInputEndpointRT, pConnectionProperty: ?*APO_CONNECTION_PROPERTY, pAeTimeStamp: ?*AE_CURRENT_POSITION) void {
         return self.vtable.GetInputDataPointer(self, pConnectionProperty, pAeTimeStamp);
     }
-    pub fn ReleaseInputDataPointer(self: *const IAudioInputEndpointRT, u32FrameCount: u32, pDataPointer: usize) callconv(.@"inline") void {
+    pub inline fn ReleaseInputDataPointer(self: *const IAudioInputEndpointRT, u32FrameCount: u32, pDataPointer: usize) void {
         return self.vtable.ReleaseInputDataPointer(self, u32FrameCount, pDataPointer);
     }
-    pub fn PulseEndpoint(self: *const IAudioInputEndpointRT) callconv(.@"inline") void {
+    pub inline fn PulseEndpoint(self: *const IAudioInputEndpointRT) void {
         return self.vtable.PulseEndpoint(self);
     }
 };
@@ -867,28 +884,28 @@ pub const IID_IAudioOutputEndpointRT = &IID_IAudioOutputEndpointRT_Value;
 pub const IAudioOutputEndpointRT = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetOutputDataPointer: *const fn(
+        GetOutputDataPointer: *const fn (
             self: *const IAudioOutputEndpointRT,
             u32FrameCount: u32,
             pAeTimeStamp: ?*AE_CURRENT_POSITION,
         ) callconv(.winapi) usize,
-        ReleaseOutputDataPointer: *const fn(
+        ReleaseOutputDataPointer: *const fn (
             self: *const IAudioOutputEndpointRT,
             pConnectionProperty: ?*const APO_CONNECTION_PROPERTY,
         ) callconv(.winapi) void,
-        PulseEndpoint: *const fn(
+        PulseEndpoint: *const fn (
             self: *const IAudioOutputEndpointRT,
         ) callconv(.winapi) void,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetOutputDataPointer(self: *const IAudioOutputEndpointRT, u32FrameCount: u32, pAeTimeStamp: ?*AE_CURRENT_POSITION) callconv(.@"inline") usize {
+    pub inline fn GetOutputDataPointer(self: *const IAudioOutputEndpointRT, u32FrameCount: u32, pAeTimeStamp: ?*AE_CURRENT_POSITION) usize {
         return self.vtable.GetOutputDataPointer(self, u32FrameCount, pAeTimeStamp);
     }
-    pub fn ReleaseOutputDataPointer(self: *const IAudioOutputEndpointRT, pConnectionProperty: ?*const APO_CONNECTION_PROPERTY) callconv(.@"inline") void {
+    pub inline fn ReleaseOutputDataPointer(self: *const IAudioOutputEndpointRT, pConnectionProperty: ?*const APO_CONNECTION_PROPERTY) void {
         return self.vtable.ReleaseOutputDataPointer(self, pConnectionProperty);
     }
-    pub fn PulseEndpoint(self: *const IAudioOutputEndpointRT) callconv(.@"inline") void {
+    pub inline fn PulseEndpoint(self: *const IAudioOutputEndpointRT) void {
         return self.vtable.PulseEndpoint(self);
     }
 };
@@ -899,47 +916,47 @@ pub const IID_IRemoteDesktopClient = &IID_IRemoteDesktopClient_Value;
 pub const IRemoteDesktopClient = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const IRemoteDesktopClient,
         ) callconv(.winapi) HRESULT,
-        Disconnect: *const fn(
+        Disconnect: *const fn (
             self: *const IRemoteDesktopClient,
         ) callconv(.winapi) HRESULT,
-        Reconnect: *const fn(
+        Reconnect: *const fn (
             self: *const IRemoteDesktopClient,
             width: u32,
             height: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Settings: *const fn(
+        get_Settings: *const fn (
             self: *const IRemoteDesktopClient,
             settings: ?*?*IRemoteDesktopClientSettings,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Actions: *const fn(
+        get_Actions: *const fn (
             self: *const IRemoteDesktopClient,
             actions: ?*?*IRemoteDesktopClientActions,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TouchPointer: *const fn(
+        get_TouchPointer: *const fn (
             self: *const IRemoteDesktopClient,
             touchPointer: ?*?*IRemoteDesktopClientTouchPointer,
         ) callconv(.winapi) HRESULT,
-        DeleteSavedCredentials: *const fn(
+        DeleteSavedCredentials: *const fn (
             self: *const IRemoteDesktopClient,
             serverName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        UpdateSessionDisplaySettings: *const fn(
+        UpdateSessionDisplaySettings: *const fn (
             self: *const IRemoteDesktopClient,
             width: u32,
             height: u32,
         ) callconv(.winapi) HRESULT,
-        attachEvent: *const fn(
+        attachEvent: *const fn (
             self: *const IRemoteDesktopClient,
             eventName: ?BSTR,
             callback: ?*IDispatch,
         ) callconv(.winapi) HRESULT,
-        detachEvent: *const fn(
+        detachEvent: *const fn (
             self: *const IRemoteDesktopClient,
             eventName: ?BSTR,
             callback: ?*IDispatch,
@@ -948,34 +965,34 @@ pub const IRemoteDesktopClient = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn Connect(self: *const IRemoteDesktopClient) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const IRemoteDesktopClient) HRESULT {
         return self.vtable.Connect(self);
     }
-    pub fn Disconnect(self: *const IRemoteDesktopClient) callconv(.@"inline") HRESULT {
+    pub inline fn Disconnect(self: *const IRemoteDesktopClient) HRESULT {
         return self.vtable.Disconnect(self);
     }
-    pub fn Reconnect(self: *const IRemoteDesktopClient, width: u32, height: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Reconnect(self: *const IRemoteDesktopClient, width: u32, height: u32) HRESULT {
         return self.vtable.Reconnect(self, width, height);
     }
-    pub fn get_Settings(self: *const IRemoteDesktopClient, settings: ?*?*IRemoteDesktopClientSettings) callconv(.@"inline") HRESULT {
+    pub inline fn get_Settings(self: *const IRemoteDesktopClient, settings: ?*?*IRemoteDesktopClientSettings) HRESULT {
         return self.vtable.get_Settings(self, settings);
     }
-    pub fn get_Actions(self: *const IRemoteDesktopClient, actions: ?*?*IRemoteDesktopClientActions) callconv(.@"inline") HRESULT {
+    pub inline fn get_Actions(self: *const IRemoteDesktopClient, actions: ?*?*IRemoteDesktopClientActions) HRESULT {
         return self.vtable.get_Actions(self, actions);
     }
-    pub fn get_TouchPointer(self: *const IRemoteDesktopClient, touchPointer: ?*?*IRemoteDesktopClientTouchPointer) callconv(.@"inline") HRESULT {
+    pub inline fn get_TouchPointer(self: *const IRemoteDesktopClient, touchPointer: ?*?*IRemoteDesktopClientTouchPointer) HRESULT {
         return self.vtable.get_TouchPointer(self, touchPointer);
     }
-    pub fn DeleteSavedCredentials(self: *const IRemoteDesktopClient, serverName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteSavedCredentials(self: *const IRemoteDesktopClient, serverName: ?BSTR) HRESULT {
         return self.vtable.DeleteSavedCredentials(self, serverName);
     }
-    pub fn UpdateSessionDisplaySettings(self: *const IRemoteDesktopClient, width: u32, height: u32) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateSessionDisplaySettings(self: *const IRemoteDesktopClient, width: u32, height: u32) HRESULT {
         return self.vtable.UpdateSessionDisplaySettings(self, width, height);
     }
-    pub fn attachEvent(self: *const IRemoteDesktopClient, eventName: ?BSTR, callback: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn attachEvent(self: *const IRemoteDesktopClient, eventName: ?BSTR, callback: ?*IDispatch) HRESULT {
         return self.vtable.attachEvent(self, eventName, callback);
     }
-    pub fn detachEvent(self: *const IRemoteDesktopClient, eventName: ?BSTR, callback: ?*IDispatch) callconv(.@"inline") HRESULT {
+    pub inline fn detachEvent(self: *const IRemoteDesktopClient, eventName: ?BSTR, callback: ?*IDispatch) HRESULT {
         return self.vtable.detachEvent(self, eventName, callback);
     }
 };
@@ -986,17 +1003,17 @@ pub const IID_IRemoteDesktopClientActions = &IID_IRemoteDesktopClientActions_Val
 pub const IRemoteDesktopClientActions = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        SuspendScreenUpdates: *const fn(
+        SuspendScreenUpdates: *const fn (
             self: *const IRemoteDesktopClientActions,
         ) callconv(.winapi) HRESULT,
-        ResumeScreenUpdates: *const fn(
+        ResumeScreenUpdates: *const fn (
             self: *const IRemoteDesktopClientActions,
         ) callconv(.winapi) HRESULT,
-        ExecuteRemoteAction: *const fn(
+        ExecuteRemoteAction: *const fn (
             self: *const IRemoteDesktopClientActions,
             remoteAction: RemoteActionType,
         ) callconv(.winapi) HRESULT,
-        GetSnapshot: *const fn(
+        GetSnapshot: *const fn (
             self: *const IRemoteDesktopClientActions,
             snapshotEncoding: SnapshotEncodingType,
             snapshotFormat: SnapshotFormatType,
@@ -1008,16 +1025,16 @@ pub const IRemoteDesktopClientActions = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn SuspendScreenUpdates(self: *const IRemoteDesktopClientActions) callconv(.@"inline") HRESULT {
+    pub inline fn SuspendScreenUpdates(self: *const IRemoteDesktopClientActions) HRESULT {
         return self.vtable.SuspendScreenUpdates(self);
     }
-    pub fn ResumeScreenUpdates(self: *const IRemoteDesktopClientActions) callconv(.@"inline") HRESULT {
+    pub inline fn ResumeScreenUpdates(self: *const IRemoteDesktopClientActions) HRESULT {
         return self.vtable.ResumeScreenUpdates(self);
     }
-    pub fn ExecuteRemoteAction(self: *const IRemoteDesktopClientActions, remoteAction: RemoteActionType) callconv(.@"inline") HRESULT {
+    pub inline fn ExecuteRemoteAction(self: *const IRemoteDesktopClientActions, remoteAction: RemoteActionType) HRESULT {
         return self.vtable.ExecuteRemoteAction(self, remoteAction);
     }
-    pub fn GetSnapshot(self: *const IRemoteDesktopClientActions, snapshotEncoding: SnapshotEncodingType, snapshotFormat: SnapshotFormatType, snapshotWidth: u32, snapshotHeight: u32, snapshotData: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetSnapshot(self: *const IRemoteDesktopClientActions, snapshotEncoding: SnapshotEncodingType, snapshotFormat: SnapshotFormatType, snapshotWidth: u32, snapshotHeight: u32, snapshotData: ?*?BSTR) HRESULT {
         return self.vtable.GetSnapshot(self, snapshotEncoding, snapshotFormat, snapshotWidth, snapshotHeight, snapshotData);
     }
 };
@@ -1028,20 +1045,20 @@ pub const IID_IRemoteDesktopClientSettings = &IID_IRemoteDesktopClientSettings_V
 pub const IRemoteDesktopClientSettings = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        ApplySettings: *const fn(
+        ApplySettings: *const fn (
             self: *const IRemoteDesktopClientSettings,
             rdpFileContents: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        RetrieveSettings: *const fn(
+        RetrieveSettings: *const fn (
             self: *const IRemoteDesktopClientSettings,
             rdpFileContents: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetRdpProperty: *const fn(
+        GetRdpProperty: *const fn (
             self: *const IRemoteDesktopClientSettings,
             propertyName: ?BSTR,
             value: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetRdpProperty: *const fn(
+        SetRdpProperty: *const fn (
             self: *const IRemoteDesktopClientSettings,
             propertyName: ?BSTR,
             value: VARIANT,
@@ -1050,16 +1067,16 @@ pub const IRemoteDesktopClientSettings = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn ApplySettings(self: *const IRemoteDesktopClientSettings, rdpFileContents: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ApplySettings(self: *const IRemoteDesktopClientSettings, rdpFileContents: ?BSTR) HRESULT {
         return self.vtable.ApplySettings(self, rdpFileContents);
     }
-    pub fn RetrieveSettings(self: *const IRemoteDesktopClientSettings, rdpFileContents: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn RetrieveSettings(self: *const IRemoteDesktopClientSettings, rdpFileContents: ?*?BSTR) HRESULT {
         return self.vtable.RetrieveSettings(self, rdpFileContents);
     }
-    pub fn GetRdpProperty(self: *const IRemoteDesktopClientSettings, propertyName: ?BSTR, value: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetRdpProperty(self: *const IRemoteDesktopClientSettings, propertyName: ?BSTR, value: ?*VARIANT) HRESULT {
         return self.vtable.GetRdpProperty(self, propertyName, value);
     }
-    pub fn SetRdpProperty(self: *const IRemoteDesktopClientSettings, propertyName: ?BSTR, value: VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetRdpProperty(self: *const IRemoteDesktopClientSettings, propertyName: ?BSTR, value: VARIANT) HRESULT {
         return self.vtable.SetRdpProperty(self, propertyName, value);
     }
 };
@@ -1071,32 +1088,32 @@ pub const IRemoteDesktopClientTouchPointer = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_Enabled: *const fn(
+        put_Enabled: *const fn (
             self: *const IRemoteDesktopClientTouchPointer,
             enabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Enabled: *const fn(
+        get_Enabled: *const fn (
             self: *const IRemoteDesktopClientTouchPointer,
             enabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_EventsEnabled: *const fn(
+        put_EventsEnabled: *const fn (
             self: *const IRemoteDesktopClientTouchPointer,
             eventsEnabled: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EventsEnabled: *const fn(
+        get_EventsEnabled: *const fn (
             self: *const IRemoteDesktopClientTouchPointer,
             eventsEnabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_PointerSpeed: *const fn(
+        put_PointerSpeed: *const fn (
             self: *const IRemoteDesktopClientTouchPointer,
             pointerSpeed: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PointerSpeed: *const fn(
+        get_PointerSpeed: *const fn (
             self: *const IRemoteDesktopClientTouchPointer,
             pointerSpeed: ?*u32,
         ) callconv(.winapi) HRESULT,
@@ -1104,22 +1121,22 @@ pub const IRemoteDesktopClientTouchPointer = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn put_Enabled(self: *const IRemoteDesktopClientTouchPointer, enabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_Enabled(self: *const IRemoteDesktopClientTouchPointer, enabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_Enabled(self, enabled);
     }
-    pub fn get_Enabled(self: *const IRemoteDesktopClientTouchPointer, enabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_Enabled(self: *const IRemoteDesktopClientTouchPointer, enabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_Enabled(self, enabled);
     }
-    pub fn put_EventsEnabled(self: *const IRemoteDesktopClientTouchPointer, eventsEnabled: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn put_EventsEnabled(self: *const IRemoteDesktopClientTouchPointer, eventsEnabled: VARIANT_BOOL) HRESULT {
         return self.vtable.put_EventsEnabled(self, eventsEnabled);
     }
-    pub fn get_EventsEnabled(self: *const IRemoteDesktopClientTouchPointer, eventsEnabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_EventsEnabled(self: *const IRemoteDesktopClientTouchPointer, eventsEnabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.get_EventsEnabled(self, eventsEnabled);
     }
-    pub fn put_PointerSpeed(self: *const IRemoteDesktopClientTouchPointer, pointerSpeed: u32) callconv(.@"inline") HRESULT {
+    pub inline fn put_PointerSpeed(self: *const IRemoteDesktopClientTouchPointer, pointerSpeed: u32) HRESULT {
         return self.vtable.put_PointerSpeed(self, pointerSpeed);
     }
-    pub fn get_PointerSpeed(self: *const IRemoteDesktopClientTouchPointer, pointerSpeed: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_PointerSpeed(self: *const IRemoteDesktopClientTouchPointer, pointerSpeed: ?*u32) HRESULT {
         return self.vtable.get_PointerSpeed(self, pointerSpeed);
     }
 };
@@ -1129,7 +1146,7 @@ pub const IID_IRemoteSystemAdditionalInfoProvider = &IID_IRemoteSystemAdditional
 pub const IRemoteSystemAdditionalInfoProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetAdditionalInfo: *const fn(
+        GetAdditionalInfo: *const fn (
             self: *const IRemoteSystemAdditionalInfoProvider,
             deduplicationId: ?*?HSTRING,
             riid: ?*const Guid,
@@ -1138,7 +1155,7 @@ pub const IRemoteSystemAdditionalInfoProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetAdditionalInfo(self: *const IRemoteSystemAdditionalInfoProvider, deduplicationId: ?*?HSTRING, riid: ?*const Guid, mapView: **anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn GetAdditionalInfo(self: *const IRemoteSystemAdditionalInfoProvider, deduplicationId: ?*?HSTRING, riid: ?*const Guid, mapView: **anyopaque) HRESULT {
         return self.vtable.GetAdditionalInfo(self, deduplicationId, riid, mapView);
     }
 };
@@ -1149,7 +1166,7 @@ pub const IID_ITSGAccountingEngine = &IID_ITSGAccountingEngine_Value;
 pub const ITSGAccountingEngine = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        DoAccounting: *const fn(
+        DoAccounting: *const fn (
             self: *const ITSGAccountingEngine,
             accountingDataType: AAAccountingDataType,
             accountingData: AAAccountingData,
@@ -1157,7 +1174,7 @@ pub const ITSGAccountingEngine = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn DoAccounting(self: *const ITSGAccountingEngine, accountingDataType: AAAccountingDataType, accountingData: AAAccountingData) callconv(.@"inline") HRESULT {
+    pub inline fn DoAccounting(self: *const ITSGAccountingEngine, accountingDataType: AAAccountingDataType, accountingData: AAAccountingData) HRESULT {
         return self.vtable.DoAccounting(self, accountingDataType, accountingData);
     }
 };
@@ -1168,40 +1185,40 @@ pub const IID_ITSGAuthenticateUserSink = &IID_ITSGAuthenticateUserSink_Value;
 pub const ITSGAuthenticateUserSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnUserAuthenticated: *const fn(
+        OnUserAuthenticated: *const fn (
             self: *const ITSGAuthenticateUserSink,
             userName: ?BSTR,
             userDomain: ?BSTR,
             context: usize,
             userToken: HANDLE_PTR,
         ) callconv(.winapi) HRESULT,
-        OnUserAuthenticationFailed: *const fn(
+        OnUserAuthenticationFailed: *const fn (
             self: *const ITSGAuthenticateUserSink,
             context: usize,
             genericErrorCode: HRESULT,
             specificErrorCode: HRESULT,
         ) callconv(.winapi) HRESULT,
-        ReauthenticateUser: *const fn(
+        ReauthenticateUser: *const fn (
             self: *const ITSGAuthenticateUserSink,
             context: usize,
         ) callconv(.winapi) HRESULT,
-        DisconnectUser: *const fn(
+        DisconnectUser: *const fn (
             self: *const ITSGAuthenticateUserSink,
             context: usize,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnUserAuthenticated(self: *const ITSGAuthenticateUserSink, userName: ?BSTR, userDomain: ?BSTR, context: usize, userToken: HANDLE_PTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnUserAuthenticated(self: *const ITSGAuthenticateUserSink, userName: ?BSTR, userDomain: ?BSTR, context: usize, userToken: HANDLE_PTR) HRESULT {
         return self.vtable.OnUserAuthenticated(self, userName, userDomain, context, userToken);
     }
-    pub fn OnUserAuthenticationFailed(self: *const ITSGAuthenticateUserSink, context: usize, genericErrorCode: HRESULT, specificErrorCode: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn OnUserAuthenticationFailed(self: *const ITSGAuthenticateUserSink, context: usize, genericErrorCode: HRESULT, specificErrorCode: HRESULT) HRESULT {
         return self.vtable.OnUserAuthenticationFailed(self, context, genericErrorCode, specificErrorCode);
     }
-    pub fn ReauthenticateUser(self: *const ITSGAuthenticateUserSink, context: usize) callconv(.@"inline") HRESULT {
+    pub inline fn ReauthenticateUser(self: *const ITSGAuthenticateUserSink, context: usize) HRESULT {
         return self.vtable.ReauthenticateUser(self, context);
     }
-    pub fn DisconnectUser(self: *const ITSGAuthenticateUserSink, context: usize) callconv(.@"inline") HRESULT {
+    pub inline fn DisconnectUser(self: *const ITSGAuthenticateUserSink, context: usize) HRESULT {
         return self.vtable.DisconnectUser(self, context);
     }
 };
@@ -1212,7 +1229,7 @@ pub const IID_ITSGAuthenticationEngine = &IID_ITSGAuthenticationEngine_Value;
 pub const ITSGAuthenticationEngine = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AuthenticateUser: *const fn(
+        AuthenticateUser: *const fn (
             self: *const ITSGAuthenticationEngine,
             mainSessionId: Guid,
             cookieData: ?*u8,
@@ -1220,7 +1237,7 @@ pub const ITSGAuthenticationEngine = extern union {
             context: usize,
             pSink: ?*ITSGAuthenticateUserSink,
         ) callconv(.winapi) HRESULT,
-        CancelAuthentication: *const fn(
+        CancelAuthentication: *const fn (
             self: *const ITSGAuthenticationEngine,
             mainSessionId: Guid,
             context: usize,
@@ -1228,10 +1245,10 @@ pub const ITSGAuthenticationEngine = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AuthenticateUser(self: *const ITSGAuthenticationEngine, mainSessionId: Guid, cookieData: ?*u8, numCookieBytes: u32, context: usize, pSink: ?*ITSGAuthenticateUserSink) callconv(.@"inline") HRESULT {
+    pub inline fn AuthenticateUser(self: *const ITSGAuthenticationEngine, mainSessionId: Guid, cookieData: ?*u8, numCookieBytes: u32, context: usize, pSink: ?*ITSGAuthenticateUserSink) HRESULT {
         return self.vtable.AuthenticateUser(self, mainSessionId, cookieData, numCookieBytes, context, pSink);
     }
-    pub fn CancelAuthentication(self: *const ITSGAuthenticationEngine, mainSessionId: Guid, context: usize) callconv(.@"inline") HRESULT {
+    pub inline fn CancelAuthentication(self: *const ITSGAuthenticationEngine, mainSessionId: Guid, context: usize) HRESULT {
         return self.vtable.CancelAuthentication(self, mainSessionId, context);
     }
 };
@@ -1242,7 +1259,7 @@ pub const IID_ITSGAuthorizeConnectionSink = &IID_ITSGAuthorizeConnectionSink_Val
 pub const ITSGAuthorizeConnectionSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnConnectionAuthorized: *const fn(
+        OnConnectionAuthorized: *const fn (
             self: *const ITSGAuthorizeConnectionSink,
             hrIn: HRESULT,
             mainSessionId: Guid,
@@ -1257,7 +1274,7 @@ pub const ITSGAuthorizeConnectionSink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnConnectionAuthorized(self: *const ITSGAuthorizeConnectionSink, hrIn: HRESULT, mainSessionId: Guid, cbSoHResponse: u32, pbSoHResponse: [*:0]u8, idleTimeout: u32, sessionTimeout: u32, sessionTimeoutAction: SESSION_TIMEOUT_ACTION_TYPE, trustClass: AATrustClassID, policyAttributes: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnConnectionAuthorized(self: *const ITSGAuthorizeConnectionSink, hrIn: HRESULT, mainSessionId: Guid, cbSoHResponse: u32, pbSoHResponse: [*:0]u8, idleTimeout: u32, sessionTimeout: u32, sessionTimeoutAction: SESSION_TIMEOUT_ACTION_TYPE, trustClass: AATrustClassID, policyAttributes: ?*u32) HRESULT {
         return self.vtable.OnConnectionAuthorized(self, hrIn, mainSessionId, cbSoHResponse, pbSoHResponse, idleTimeout, sessionTimeout, sessionTimeoutAction, trustClass, policyAttributes);
     }
 };
@@ -1268,7 +1285,7 @@ pub const IID_ITSGAuthorizeResourceSink = &IID_ITSGAuthorizeResourceSink_Value;
 pub const ITSGAuthorizeResourceSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnChannelAuthorized: *const fn(
+        OnChannelAuthorized: *const fn (
             self: *const ITSGAuthorizeResourceSink,
             hrIn: HRESULT,
             mainSessionId: Guid,
@@ -1281,7 +1298,7 @@ pub const ITSGAuthorizeResourceSink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnChannelAuthorized(self: *const ITSGAuthorizeResourceSink, hrIn: HRESULT, mainSessionId: Guid, subSessionId: i32, allowedResourceNames: [*]?BSTR, numAllowedResourceNames: u32, failedResourceNames: [*]?BSTR, numFailedResourceNames: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnChannelAuthorized(self: *const ITSGAuthorizeResourceSink, hrIn: HRESULT, mainSessionId: Guid, subSessionId: i32, allowedResourceNames: [*]?BSTR, numAllowedResourceNames: u32, failedResourceNames: [*]?BSTR, numFailedResourceNames: u32) HRESULT {
         return self.vtable.OnChannelAuthorized(self, hrIn, mainSessionId, subSessionId, allowedResourceNames, numAllowedResourceNames, failedResourceNames, numFailedResourceNames);
     }
 };
@@ -1292,7 +1309,7 @@ pub const IID_ITSGPolicyEngine = &IID_ITSGPolicyEngine_Value;
 pub const ITSGPolicyEngine = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AuthorizeConnection: *const fn(
+        AuthorizeConnection: *const fn (
             self: *const ITSGPolicyEngine,
             mainSessionId: Guid,
             username: ?BSTR,
@@ -1306,7 +1323,7 @@ pub const ITSGPolicyEngine = extern union {
             userToken: HANDLE_PTR,
             pSink: ?*ITSGAuthorizeConnectionSink,
         ) callconv(.winapi) HRESULT,
-        AuthorizeResource: *const fn(
+        AuthorizeResource: *const fn (
             self: *const ITSGPolicyEngine,
             mainSessionId: Guid,
             subSessionId: i32,
@@ -1321,26 +1338,26 @@ pub const ITSGPolicyEngine = extern union {
             numBytesInCookie: u32,
             pSink: ?*ITSGAuthorizeResourceSink,
         ) callconv(.winapi) HRESULT,
-        Refresh: *const fn(
+        Refresh: *const fn (
             self: *const ITSGPolicyEngine,
         ) callconv(.winapi) HRESULT,
-        IsQuarantineEnabled: *const fn(
+        IsQuarantineEnabled: *const fn (
             self: *const ITSGPolicyEngine,
             quarantineEnabled: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AuthorizeConnection(self: *const ITSGPolicyEngine, mainSessionId: Guid, username: ?BSTR, authType: AAAuthSchemes, clientMachineIP: ?BSTR, clientMachineName: ?BSTR, sohData: [*:0]u8, numSOHBytes: u32, cookieData: [*:0]u8, numCookieBytes: u32, userToken: HANDLE_PTR, pSink: ?*ITSGAuthorizeConnectionSink) callconv(.@"inline") HRESULT {
+    pub inline fn AuthorizeConnection(self: *const ITSGPolicyEngine, mainSessionId: Guid, username: ?BSTR, authType: AAAuthSchemes, clientMachineIP: ?BSTR, clientMachineName: ?BSTR, sohData: [*:0]u8, numSOHBytes: u32, cookieData: [*:0]u8, numCookieBytes: u32, userToken: HANDLE_PTR, pSink: ?*ITSGAuthorizeConnectionSink) HRESULT {
         return self.vtable.AuthorizeConnection(self, mainSessionId, username, authType, clientMachineIP, clientMachineName, sohData, numSOHBytes, cookieData, numCookieBytes, userToken, pSink);
     }
-    pub fn AuthorizeResource(self: *const ITSGPolicyEngine, mainSessionId: Guid, subSessionId: i32, username: ?BSTR, resourceNames: [*]?BSTR, numResources: u32, alternateResourceNames: [*]?BSTR, numAlternateResourceName: u32, portNumber: u32, operation: ?BSTR, cookie: [*:0]u8, numBytesInCookie: u32, pSink: ?*ITSGAuthorizeResourceSink) callconv(.@"inline") HRESULT {
+    pub inline fn AuthorizeResource(self: *const ITSGPolicyEngine, mainSessionId: Guid, subSessionId: i32, username: ?BSTR, resourceNames: [*]?BSTR, numResources: u32, alternateResourceNames: [*]?BSTR, numAlternateResourceName: u32, portNumber: u32, operation: ?BSTR, cookie: [*:0]u8, numBytesInCookie: u32, pSink: ?*ITSGAuthorizeResourceSink) HRESULT {
         return self.vtable.AuthorizeResource(self, mainSessionId, subSessionId, username, resourceNames, numResources, alternateResourceNames, numAlternateResourceName, portNumber, operation, cookie, numBytesInCookie, pSink);
     }
-    pub fn Refresh(self: *const ITSGPolicyEngine) callconv(.@"inline") HRESULT {
+    pub inline fn Refresh(self: *const ITSGPolicyEngine) HRESULT {
         return self.vtable.Refresh(self);
     }
-    pub fn IsQuarantineEnabled(self: *const ITSGPolicyEngine, quarantineEnabled: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsQuarantineEnabled(self: *const ITSGPolicyEngine, quarantineEnabled: ?*BOOL) HRESULT {
         return self.vtable.IsQuarantineEnabled(self, quarantineEnabled);
     }
 };
@@ -1351,33 +1368,33 @@ pub const IID_ItsPubPlugin = &IID_ItsPubPlugin_Value;
 pub const ItsPubPlugin = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetResourceList: *const fn(
+        GetResourceList: *const fn (
             self: *const ItsPubPlugin,
             userID: ?[*:0]const u16,
             pceAppListSize: ?*i32,
             resourceList: ?*?*pluginResource,
         ) callconv(.winapi) HRESULT,
-        GetResource: *const fn(
+        GetResource: *const fn (
             self: *const ItsPubPlugin,
             alias: ?[*:0]const u16,
             flags: i32,
             resource: ?*pluginResource,
         ) callconv(.winapi) HRESULT,
-        GetCacheLastUpdateTime: *const fn(
+        GetCacheLastUpdateTime: *const fn (
             self: *const ItsPubPlugin,
             lastUpdateTime: ?*u64,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_pluginName: *const fn(
+        get_pluginName: *const fn (
             self: *const ItsPubPlugin,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_pluginVersion: *const fn(
+        get_pluginVersion: *const fn (
             self: *const ItsPubPlugin,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        ResolveResource: *const fn(
+        ResolveResource: *const fn (
             self: *const ItsPubPlugin,
             resourceType: ?*u32,
             resourceLocation: ?[*:0]u16,
@@ -1388,22 +1405,22 @@ pub const ItsPubPlugin = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetResourceList(self: *const ItsPubPlugin, userID: ?[*:0]const u16, pceAppListSize: ?*i32, resourceList: ?*?*pluginResource) callconv(.@"inline") HRESULT {
+    pub inline fn GetResourceList(self: *const ItsPubPlugin, userID: ?[*:0]const u16, pceAppListSize: ?*i32, resourceList: ?*?*pluginResource) HRESULT {
         return self.vtable.GetResourceList(self, userID, pceAppListSize, resourceList);
     }
-    pub fn GetResource(self: *const ItsPubPlugin, alias: ?[*:0]const u16, flags: i32, resource: ?*pluginResource) callconv(.@"inline") HRESULT {
+    pub inline fn GetResource(self: *const ItsPubPlugin, alias: ?[*:0]const u16, flags: i32, resource: ?*pluginResource) HRESULT {
         return self.vtable.GetResource(self, alias, flags, resource);
     }
-    pub fn GetCacheLastUpdateTime(self: *const ItsPubPlugin, lastUpdateTime: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetCacheLastUpdateTime(self: *const ItsPubPlugin, lastUpdateTime: ?*u64) HRESULT {
         return self.vtable.GetCacheLastUpdateTime(self, lastUpdateTime);
     }
-    pub fn get_pluginName(self: *const ItsPubPlugin, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_pluginName(self: *const ItsPubPlugin, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_pluginName(self, pVal);
     }
-    pub fn get_pluginVersion(self: *const ItsPubPlugin, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_pluginVersion(self: *const ItsPubPlugin, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_pluginVersion(self, pVal);
     }
-    pub fn ResolveResource(self: *const ItsPubPlugin, resourceType: ?*u32, resourceLocation: ?[*:0]u16, endPointName: ?[*:0]u16, userID: ?[*:0]u16, alias: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn ResolveResource(self: *const ItsPubPlugin, resourceType: ?*u32, resourceLocation: ?[*:0]u16, endPointName: ?[*:0]u16, userID: ?[*:0]u16, alias: ?[*:0]u16) HRESULT {
         return self.vtable.ResolveResource(self, resourceType, resourceLocation, endPointName, userID, alias);
     }
 };
@@ -1414,19 +1431,19 @@ pub const IID_ItsPubPlugin2 = &IID_ItsPubPlugin2_Value;
 pub const ItsPubPlugin2 = extern union {
     pub const VTable = extern struct {
         base: ItsPubPlugin.VTable,
-        GetResource2List: *const fn(
+        GetResource2List: *const fn (
             self: *const ItsPubPlugin2,
             userID: ?[*:0]const u16,
             pceAppListSize: ?*i32,
             resourceList: ?*?*pluginResource2,
         ) callconv(.winapi) HRESULT,
-        GetResource2: *const fn(
+        GetResource2: *const fn (
             self: *const ItsPubPlugin2,
             alias: ?[*:0]const u16,
             flags: i32,
             resource: ?*pluginResource2,
         ) callconv(.winapi) HRESULT,
-        ResolvePersonalDesktop: *const fn(
+        ResolvePersonalDesktop: *const fn (
             self: *const ItsPubPlugin2,
             userId: ?[*:0]const u16,
             poolId: ?[*:0]const u16,
@@ -1434,7 +1451,7 @@ pub const ItsPubPlugin2 = extern union {
             pPdAssignmentType: ?*TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE,
             endPointName: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        DeletePersonalDesktopAssignment: *const fn(
+        DeletePersonalDesktopAssignment: *const fn (
             self: *const ItsPubPlugin2,
             userId: ?[*:0]const u16,
             poolId: ?[*:0]const u16,
@@ -1444,16 +1461,16 @@ pub const ItsPubPlugin2 = extern union {
     vtable: *const VTable,
     ItsPubPlugin: ItsPubPlugin,
     IUnknown: IUnknown,
-    pub fn GetResource2List(self: *const ItsPubPlugin2, userID: ?[*:0]const u16, pceAppListSize: ?*i32, resourceList: ?*?*pluginResource2) callconv(.@"inline") HRESULT {
+    pub inline fn GetResource2List(self: *const ItsPubPlugin2, userID: ?[*:0]const u16, pceAppListSize: ?*i32, resourceList: ?*?*pluginResource2) HRESULT {
         return self.vtable.GetResource2List(self, userID, pceAppListSize, resourceList);
     }
-    pub fn GetResource2(self: *const ItsPubPlugin2, alias: ?[*:0]const u16, flags: i32, resource: ?*pluginResource2) callconv(.@"inline") HRESULT {
+    pub inline fn GetResource2(self: *const ItsPubPlugin2, alias: ?[*:0]const u16, flags: i32, resource: ?*pluginResource2) HRESULT {
         return self.vtable.GetResource2(self, alias, flags, resource);
     }
-    pub fn ResolvePersonalDesktop(self: *const ItsPubPlugin2, userId: ?[*:0]const u16, poolId: ?[*:0]const u16, ePdResolutionType: TSPUB_PLUGIN_PD_RESOLUTION_TYPE, pPdAssignmentType: ?*TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE, endPointName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn ResolvePersonalDesktop(self: *const ItsPubPlugin2, userId: ?[*:0]const u16, poolId: ?[*:0]const u16, ePdResolutionType: TSPUB_PLUGIN_PD_RESOLUTION_TYPE, pPdAssignmentType: ?*TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE, endPointName: ?[*:0]u16) HRESULT {
         return self.vtable.ResolvePersonalDesktop(self, userId, poolId, ePdResolutionType, pPdAssignmentType, endPointName);
     }
-    pub fn DeletePersonalDesktopAssignment(self: *const ItsPubPlugin2, userId: ?[*:0]const u16, poolId: ?[*:0]const u16, endpointName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn DeletePersonalDesktopAssignment(self: *const ItsPubPlugin2, userId: ?[*:0]const u16, poolId: ?[*:0]const u16, endpointName: ?[*:0]const u16) HRESULT {
         return self.vtable.DeletePersonalDesktopAssignment(self, userId, poolId, endpointName);
     }
 };
@@ -1464,11 +1481,11 @@ pub const IID_ITsSbBaseNotifySink = &IID_ITsSbBaseNotifySink_Value;
 pub const ITsSbBaseNotifySink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnError: *const fn(
+        OnError: *const fn (
             self: *const ITsSbBaseNotifySink,
             hrError: HRESULT,
         ) callconv(.winapi) HRESULT,
-        OnReportStatus: *const fn(
+        OnReportStatus: *const fn (
             self: *const ITsSbBaseNotifySink,
             messageType: CLIENT_MESSAGE_TYPE,
             messageID: u32,
@@ -1476,10 +1493,10 @@ pub const ITsSbBaseNotifySink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnError(self: *const ITsSbBaseNotifySink, hrError: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn OnError(self: *const ITsSbBaseNotifySink, hrError: HRESULT) HRESULT {
         return self.vtable.OnError(self, hrError);
     }
-    pub fn OnReportStatus(self: *const ITsSbBaseNotifySink, messageType: CLIENT_MESSAGE_TYPE, messageID: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnReportStatus(self: *const ITsSbBaseNotifySink, messageType: CLIENT_MESSAGE_TYPE, messageID: u32) HRESULT {
         return self.vtable.OnReportStatus(self, messageType, messageID);
     }
 };
@@ -1491,124 +1508,124 @@ pub const ITsSbClientConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserName: *const fn(
+        get_UserName: *const fn (
             self: *const ITsSbClientConnection,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Domain: *const fn(
+        get_Domain: *const fn (
             self: *const ITsSbClientConnection,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InitialProgram: *const fn(
+        get_InitialProgram: *const fn (
             self: *const ITsSbClientConnection,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_LoadBalanceResult: *const fn(
+        get_LoadBalanceResult: *const fn (
             self: *const ITsSbClientConnection,
             ppVal: ?*?*ITsSbLoadBalanceResult,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_FarmName: *const fn(
+        get_FarmName: *const fn (
             self: *const ITsSbClientConnection,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        PutContext: *const fn(
+        PutContext: *const fn (
             self: *const ITsSbClientConnection,
             contextId: ?BSTR,
             context: VARIANT,
             existingContext: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        GetContext: *const fn(
+        GetContext: *const fn (
             self: *const ITsSbClientConnection,
             contextId: ?BSTR,
             context: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Environment: *const fn(
+        get_Environment: *const fn (
             self: *const ITsSbClientConnection,
             ppEnvironment: ?*?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
-        get_ConnectionError: *const fn(
+        get_ConnectionError: *const fn (
             self: *const ITsSbClientConnection,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SamUserAccount: *const fn(
+        get_SamUserAccount: *const fn (
             self: *const ITsSbClientConnection,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ClientConnectionPropertySet: *const fn(
+        get_ClientConnectionPropertySet: *const fn (
             self: *const ITsSbClientConnection,
             ppPropertySet: ?*?*ITsSbClientConnectionPropertySet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsFirstAssignment: *const fn(
+        get_IsFirstAssignment: *const fn (
             self: *const ITsSbClientConnection,
             ppVal: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RdFarmType: *const fn(
+        get_RdFarmType: *const fn (
             self: *const ITsSbClientConnection,
             pRdFarmType: ?*RD_FARM_TYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UserSidString: *const fn(
+        get_UserSidString: *const fn (
             self: *const ITsSbClientConnection,
             pszUserSidString: ?*?*i8,
         ) callconv(.winapi) HRESULT,
-        GetDisconnectedSession: *const fn(
+        GetDisconnectedSession: *const fn (
             self: *const ITsSbClientConnection,
             ppSession: ?*?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_UserName(self: *const ITsSbClientConnection, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserName(self: *const ITsSbClientConnection, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_UserName(self, pVal);
     }
-    pub fn get_Domain(self: *const ITsSbClientConnection, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Domain(self: *const ITsSbClientConnection, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_Domain(self, pVal);
     }
-    pub fn get_InitialProgram(self: *const ITsSbClientConnection, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InitialProgram(self: *const ITsSbClientConnection, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_InitialProgram(self, pVal);
     }
-    pub fn get_LoadBalanceResult(self: *const ITsSbClientConnection, ppVal: ?*?*ITsSbLoadBalanceResult) callconv(.@"inline") HRESULT {
+    pub inline fn get_LoadBalanceResult(self: *const ITsSbClientConnection, ppVal: ?*?*ITsSbLoadBalanceResult) HRESULT {
         return self.vtable.get_LoadBalanceResult(self, ppVal);
     }
-    pub fn get_FarmName(self: *const ITsSbClientConnection, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_FarmName(self: *const ITsSbClientConnection, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_FarmName(self, pVal);
     }
-    pub fn PutContext(self: *const ITsSbClientConnection, contextId: ?BSTR, context: VARIANT, existingContext: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn PutContext(self: *const ITsSbClientConnection, contextId: ?BSTR, context: VARIANT, existingContext: ?*VARIANT) HRESULT {
         return self.vtable.PutContext(self, contextId, context, existingContext);
     }
-    pub fn GetContext(self: *const ITsSbClientConnection, contextId: ?BSTR, context: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetContext(self: *const ITsSbClientConnection, contextId: ?BSTR, context: ?*VARIANT) HRESULT {
         return self.vtable.GetContext(self, contextId, context);
     }
-    pub fn get_Environment(self: *const ITsSbClientConnection, ppEnvironment: ?*?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn get_Environment(self: *const ITsSbClientConnection, ppEnvironment: ?*?*ITsSbEnvironment) HRESULT {
         return self.vtable.get_Environment(self, ppEnvironment);
     }
-    pub fn get_ConnectionError(self: *const ITsSbClientConnection) callconv(.@"inline") HRESULT {
+    pub inline fn get_ConnectionError(self: *const ITsSbClientConnection) HRESULT {
         return self.vtable.get_ConnectionError(self);
     }
-    pub fn get_SamUserAccount(self: *const ITsSbClientConnection, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_SamUserAccount(self: *const ITsSbClientConnection, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_SamUserAccount(self, pVal);
     }
-    pub fn get_ClientConnectionPropertySet(self: *const ITsSbClientConnection, ppPropertySet: ?*?*ITsSbClientConnectionPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn get_ClientConnectionPropertySet(self: *const ITsSbClientConnection, ppPropertySet: ?*?*ITsSbClientConnectionPropertySet) HRESULT {
         return self.vtable.get_ClientConnectionPropertySet(self, ppPropertySet);
     }
-    pub fn get_IsFirstAssignment(self: *const ITsSbClientConnection, ppVal: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsFirstAssignment(self: *const ITsSbClientConnection, ppVal: ?*BOOL) HRESULT {
         return self.vtable.get_IsFirstAssignment(self, ppVal);
     }
-    pub fn get_RdFarmType(self: *const ITsSbClientConnection, pRdFarmType: ?*RD_FARM_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_RdFarmType(self: *const ITsSbClientConnection, pRdFarmType: ?*RD_FARM_TYPE) HRESULT {
         return self.vtable.get_RdFarmType(self, pRdFarmType);
     }
-    pub fn get_UserSidString(self: *const ITsSbClientConnection, pszUserSidString: ?*?*i8) callconv(.@"inline") HRESULT {
+    pub inline fn get_UserSidString(self: *const ITsSbClientConnection, pszUserSidString: ?*?*i8) HRESULT {
         return self.vtable.get_UserSidString(self, pszUserSidString);
     }
-    pub fn GetDisconnectedSession(self: *const ITsSbClientConnection, ppSession: ?*?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisconnectedSession(self: *const ITsSbClientConnection, ppSession: ?*?*ITsSbSession) HRESULT {
         return self.vtable.GetDisconnectedSession(self, ppSession);
     }
 };
@@ -1633,38 +1650,38 @@ pub const ITsSbEnvironment = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const ITsSbEnvironment,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ServerWeight: *const fn(
+        get_ServerWeight: *const fn (
             self: *const ITsSbEnvironment,
             pVal: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EnvironmentPropertySet: *const fn(
+        get_EnvironmentPropertySet: *const fn (
             self: *const ITsSbEnvironment,
             ppPropertySet: ?*?*ITsSbEnvironmentPropertySet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_EnvironmentPropertySet: *const fn(
+        put_EnvironmentPropertySet: *const fn (
             self: *const ITsSbEnvironment,
             pVal: ?*ITsSbEnvironmentPropertySet,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const ITsSbEnvironment, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const ITsSbEnvironment, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pVal);
     }
-    pub fn get_ServerWeight(self: *const ITsSbEnvironment, pVal: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ServerWeight(self: *const ITsSbEnvironment, pVal: ?*u32) HRESULT {
         return self.vtable.get_ServerWeight(self, pVal);
     }
-    pub fn get_EnvironmentPropertySet(self: *const ITsSbEnvironment, ppPropertySet: ?*?*ITsSbEnvironmentPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnvironmentPropertySet(self: *const ITsSbEnvironment, ppPropertySet: ?*?*ITsSbEnvironmentPropertySet) HRESULT {
         return self.vtable.get_EnvironmentPropertySet(self, ppPropertySet);
     }
-    pub fn put_EnvironmentPropertySet(self: *const ITsSbEnvironment, pVal: ?*ITsSbEnvironmentPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn put_EnvironmentPropertySet(self: *const ITsSbEnvironment, pVal: ?*ITsSbEnvironmentPropertySet) HRESULT {
         return self.vtable.put_EnvironmentPropertySet(self, pVal);
     }
 };
@@ -1688,28 +1705,28 @@ pub const IID_ITsSbFilterPluginStore = &IID_ITsSbFilterPluginStore_Value;
 pub const ITsSbFilterPluginStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SaveProperties: *const fn(
+        SaveProperties: *const fn (
             self: *const ITsSbFilterPluginStore,
             pPropertySet: ?*ITsSbPropertySet,
         ) callconv(.winapi) HRESULT,
-        EnumerateProperties: *const fn(
+        EnumerateProperties: *const fn (
             self: *const ITsSbFilterPluginStore,
             ppPropertySet: ?*?*ITsSbPropertySet,
         ) callconv(.winapi) HRESULT,
-        DeleteProperties: *const fn(
+        DeleteProperties: *const fn (
             self: *const ITsSbFilterPluginStore,
             propertyName: ?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SaveProperties(self: *const ITsSbFilterPluginStore, pPropertySet: ?*ITsSbPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn SaveProperties(self: *const ITsSbFilterPluginStore, pPropertySet: ?*ITsSbPropertySet) HRESULT {
         return self.vtable.SaveProperties(self, pPropertySet);
     }
-    pub fn EnumerateProperties(self: *const ITsSbFilterPluginStore, ppPropertySet: ?*?*ITsSbPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateProperties(self: *const ITsSbFilterPluginStore, ppPropertySet: ?*?*ITsSbPropertySet) HRESULT {
         return self.vtable.EnumerateProperties(self, ppPropertySet);
     }
-    pub fn DeleteProperties(self: *const ITsSbFilterPluginStore, propertyName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteProperties(self: *const ITsSbFilterPluginStore, propertyName: ?BSTR) HRESULT {
         return self.vtable.DeleteProperties(self, propertyName);
     }
 };
@@ -1720,21 +1737,21 @@ pub const IID_ITsSbGenericNotifySink = &IID_ITsSbGenericNotifySink_Value;
 pub const ITsSbGenericNotifySink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnCompleted: *const fn(
+        OnCompleted: *const fn (
             self: *const ITsSbGenericNotifySink,
             Status: HRESULT,
         ) callconv(.winapi) HRESULT,
-        GetWaitTimeout: *const fn(
+        GetWaitTimeout: *const fn (
             self: *const ITsSbGenericNotifySink,
             pftTimeout: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnCompleted(self: *const ITsSbGenericNotifySink, Status: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn OnCompleted(self: *const ITsSbGenericNotifySink, Status: HRESULT) HRESULT {
         return self.vtable.OnCompleted(self, Status);
     }
-    pub fn GetWaitTimeout(self: *const ITsSbGenericNotifySink, pftTimeout: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn GetWaitTimeout(self: *const ITsSbGenericNotifySink, pftTimeout: ?*FILETIME) HRESULT {
         return self.vtable.GetWaitTimeout(self, pftTimeout);
     }
 };
@@ -1745,27 +1762,27 @@ pub const IID_ITsSbGlobalStore = &IID_ITsSbGlobalStore_Value;
 pub const ITsSbGlobalStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryTarget: *const fn(
+        QueryTarget: *const fn (
             self: *const ITsSbGlobalStore,
             ProviderName: ?BSTR,
             TargetName: ?BSTR,
             FarmName: ?BSTR,
             ppTarget: ?*?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        QuerySessionBySessionId: *const fn(
+        QuerySessionBySessionId: *const fn (
             self: *const ITsSbGlobalStore,
             ProviderName: ?BSTR,
             dwSessionId: u32,
             TargetName: ?BSTR,
             ppSession: ?*?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        EnumerateFarms: *const fn(
+        EnumerateFarms: *const fn (
             self: *const ITsSbGlobalStore,
             ProviderName: ?BSTR,
             pdwCount: ?*u32,
             pVal: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        EnumerateTargets: *const fn(
+        EnumerateTargets: *const fn (
             self: *const ITsSbGlobalStore,
             ProviderName: ?BSTR,
             FarmName: ?BSTR,
@@ -1773,13 +1790,13 @@ pub const ITsSbGlobalStore = extern union {
             pdwCount: ?*u32,
             pVal: [*]?*?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        EnumerateEnvironmentsByProvider: *const fn(
+        EnumerateEnvironmentsByProvider: *const fn (
             self: *const ITsSbGlobalStore,
             ProviderName: ?BSTR,
             pdwCount: ?*u32,
             ppVal: [*]?*?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
-        EnumerateSessions: *const fn(
+        EnumerateSessions: *const fn (
             self: *const ITsSbGlobalStore,
             ProviderName: ?BSTR,
             targetName: ?BSTR,
@@ -1791,7 +1808,7 @@ pub const ITsSbGlobalStore = extern union {
             pdwCount: ?*u32,
             ppVal: [*]?*?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        GetFarmProperty: *const fn(
+        GetFarmProperty: *const fn (
             self: *const ITsSbGlobalStore,
             farmName: ?BSTR,
             propertyName: ?BSTR,
@@ -1800,25 +1817,25 @@ pub const ITsSbGlobalStore = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryTarget(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, TargetName: ?BSTR, FarmName: ?BSTR, ppTarget: ?*?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn QueryTarget(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, TargetName: ?BSTR, FarmName: ?BSTR, ppTarget: ?*?*ITsSbTarget) HRESULT {
         return self.vtable.QueryTarget(self, ProviderName, TargetName, FarmName, ppTarget);
     }
-    pub fn QuerySessionBySessionId(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, dwSessionId: u32, TargetName: ?BSTR, ppSession: ?*?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn QuerySessionBySessionId(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, dwSessionId: u32, TargetName: ?BSTR, ppSession: ?*?*ITsSbSession) HRESULT {
         return self.vtable.QuerySessionBySessionId(self, ProviderName, dwSessionId, TargetName, ppSession);
     }
-    pub fn EnumerateFarms(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, pdwCount: ?*u32, pVal: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateFarms(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, pdwCount: ?*u32, pVal: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.EnumerateFarms(self, ProviderName, pdwCount, pVal);
     }
-    pub fn EnumerateTargets(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, FarmName: ?BSTR, EnvName: ?BSTR, pdwCount: ?*u32, pVal: [*]?*?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateTargets(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, FarmName: ?BSTR, EnvName: ?BSTR, pdwCount: ?*u32, pVal: [*]?*?*ITsSbTarget) HRESULT {
         return self.vtable.EnumerateTargets(self, ProviderName, FarmName, EnvName, pdwCount, pVal);
     }
-    pub fn EnumerateEnvironmentsByProvider(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, pdwCount: ?*u32, ppVal: [*]?*?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateEnvironmentsByProvider(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, pdwCount: ?*u32, ppVal: [*]?*?*ITsSbEnvironment) HRESULT {
         return self.vtable.EnumerateEnvironmentsByProvider(self, ProviderName, pdwCount, ppVal);
     }
-    pub fn EnumerateSessions(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, targetName: ?BSTR, userName: ?BSTR, userDomain: ?BSTR, poolName: ?BSTR, initialProgram: ?BSTR, pSessionState: ?*TSSESSION_STATE, pdwCount: ?*u32, ppVal: [*]?*?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateSessions(self: *const ITsSbGlobalStore, ProviderName: ?BSTR, targetName: ?BSTR, userName: ?BSTR, userDomain: ?BSTR, poolName: ?BSTR, initialProgram: ?BSTR, pSessionState: ?*TSSESSION_STATE, pdwCount: ?*u32, ppVal: [*]?*?*ITsSbSession) HRESULT {
         return self.vtable.EnumerateSessions(self, ProviderName, targetName, userName, userDomain, poolName, initialProgram, pSessionState, pdwCount, ppVal);
     }
-    pub fn GetFarmProperty(self: *const ITsSbGlobalStore, farmName: ?BSTR, propertyName: ?BSTR, pVarValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetFarmProperty(self: *const ITsSbGlobalStore, farmName: ?BSTR, propertyName: ?BSTR, pVarValue: ?*VARIANT) HRESULT {
         return self.vtable.GetFarmProperty(self, farmName, propertyName, pVarValue);
     }
 };
@@ -1830,14 +1847,14 @@ pub const ITsSbLoadBalanceResult = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetName: *const fn(
+        get_TargetName: *const fn (
             self: *const ITsSbLoadBalanceResult,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_TargetName(self: *const ITsSbLoadBalanceResult, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetName(self: *const ITsSbLoadBalanceResult, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetName(self, pVal);
     }
 };
@@ -1848,7 +1865,7 @@ pub const IID_ITsSbLoadBalancing = &IID_ITsSbLoadBalancing_Value;
 pub const ITsSbLoadBalancing = extern union {
     pub const VTable = extern struct {
         base: ITsSbPlugin.VTable,
-        GetMostSuitableTarget: *const fn(
+        GetMostSuitableTarget: *const fn (
             self: *const ITsSbLoadBalancing,
             pConnection: ?*ITsSbClientConnection,
             pLBSink: ?*ITsSbLoadBalancingNotifySink,
@@ -1857,7 +1874,7 @@ pub const ITsSbLoadBalancing = extern union {
     vtable: *const VTable,
     ITsSbPlugin: ITsSbPlugin,
     IUnknown: IUnknown,
-    pub fn GetMostSuitableTarget(self: *const ITsSbLoadBalancing, pConnection: ?*ITsSbClientConnection, pLBSink: ?*ITsSbLoadBalancingNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn GetMostSuitableTarget(self: *const ITsSbLoadBalancing, pConnection: ?*ITsSbClientConnection, pLBSink: ?*ITsSbLoadBalancingNotifySink) HRESULT {
         return self.vtable.GetMostSuitableTarget(self, pConnection, pLBSink);
     }
 };
@@ -1868,7 +1885,7 @@ pub const IID_ITsSbLoadBalancingNotifySink = &IID_ITsSbLoadBalancingNotifySink_V
 pub const ITsSbLoadBalancingNotifySink = extern union {
     pub const VTable = extern struct {
         base: ITsSbBaseNotifySink.VTable,
-        OnGetMostSuitableTarget: *const fn(
+        OnGetMostSuitableTarget: *const fn (
             self: *const ITsSbLoadBalancingNotifySink,
             pLBResult: ?*ITsSbLoadBalanceResult,
             fIsNewConnection: BOOL,
@@ -1877,7 +1894,7 @@ pub const ITsSbLoadBalancingNotifySink = extern union {
     vtable: *const VTable,
     ITsSbBaseNotifySink: ITsSbBaseNotifySink,
     IUnknown: IUnknown,
-    pub fn OnGetMostSuitableTarget(self: *const ITsSbLoadBalancingNotifySink, pLBResult: ?*ITsSbLoadBalanceResult, fIsNewConnection: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn OnGetMostSuitableTarget(self: *const ITsSbLoadBalancingNotifySink, pLBResult: ?*ITsSbLoadBalanceResult, fIsNewConnection: BOOL) HRESULT {
         return self.vtable.OnGetMostSuitableTarget(self, pLBResult, fIsNewConnection);
     }
 };
@@ -1888,7 +1905,7 @@ pub const IID_ITsSbOrchestration = &IID_ITsSbOrchestration_Value;
 pub const ITsSbOrchestration = extern union {
     pub const VTable = extern struct {
         base: ITsSbPlugin.VTable,
-        PrepareTargetForConnect: *const fn(
+        PrepareTargetForConnect: *const fn (
             self: *const ITsSbOrchestration,
             pConnection: ?*ITsSbClientConnection,
             pOrchestrationNotifySink: ?*ITsSbOrchestrationNotifySink,
@@ -1897,7 +1914,7 @@ pub const ITsSbOrchestration = extern union {
     vtable: *const VTable,
     ITsSbPlugin: ITsSbPlugin,
     IUnknown: IUnknown,
-    pub fn PrepareTargetForConnect(self: *const ITsSbOrchestration, pConnection: ?*ITsSbClientConnection, pOrchestrationNotifySink: ?*ITsSbOrchestrationNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn PrepareTargetForConnect(self: *const ITsSbOrchestration, pConnection: ?*ITsSbClientConnection, pOrchestrationNotifySink: ?*ITsSbOrchestrationNotifySink) HRESULT {
         return self.vtable.PrepareTargetForConnect(self, pConnection, pOrchestrationNotifySink);
     }
 };
@@ -1908,7 +1925,7 @@ pub const IID_ITsSbOrchestrationNotifySink = &IID_ITsSbOrchestrationNotifySink_V
 pub const ITsSbOrchestrationNotifySink = extern union {
     pub const VTable = extern struct {
         base: ITsSbBaseNotifySink.VTable,
-        OnReadyToConnect: *const fn(
+        OnReadyToConnect: *const fn (
             self: *const ITsSbOrchestrationNotifySink,
             pTarget: ?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
@@ -1916,7 +1933,7 @@ pub const ITsSbOrchestrationNotifySink = extern union {
     vtable: *const VTable,
     ITsSbBaseNotifySink: ITsSbBaseNotifySink,
     IUnknown: IUnknown,
-    pub fn OnReadyToConnect(self: *const ITsSbOrchestrationNotifySink, pTarget: ?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn OnReadyToConnect(self: *const ITsSbOrchestrationNotifySink, pTarget: ?*ITsSbTarget) HRESULT {
         return self.vtable.OnReadyToConnect(self, pTarget);
     }
 };
@@ -1927,7 +1944,7 @@ pub const IID_ITsSbPlacement = &IID_ITsSbPlacement_Value;
 pub const ITsSbPlacement = extern union {
     pub const VTable = extern struct {
         base: ITsSbPlugin.VTable,
-        QueryEnvironmentForTarget: *const fn(
+        QueryEnvironmentForTarget: *const fn (
             self: *const ITsSbPlacement,
             pConnection: ?*ITsSbClientConnection,
             pPlacementSink: ?*ITsSbPlacementNotifySink,
@@ -1936,7 +1953,7 @@ pub const ITsSbPlacement = extern union {
     vtable: *const VTable,
     ITsSbPlugin: ITsSbPlugin,
     IUnknown: IUnknown,
-    pub fn QueryEnvironmentForTarget(self: *const ITsSbPlacement, pConnection: ?*ITsSbClientConnection, pPlacementSink: ?*ITsSbPlacementNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn QueryEnvironmentForTarget(self: *const ITsSbPlacement, pConnection: ?*ITsSbClientConnection, pPlacementSink: ?*ITsSbPlacementNotifySink) HRESULT {
         return self.vtable.QueryEnvironmentForTarget(self, pConnection, pPlacementSink);
     }
 };
@@ -1947,7 +1964,7 @@ pub const IID_ITsSbPlacementNotifySink = &IID_ITsSbPlacementNotifySink_Value;
 pub const ITsSbPlacementNotifySink = extern union {
     pub const VTable = extern struct {
         base: ITsSbBaseNotifySink.VTable,
-        OnQueryEnvironmentCompleted: *const fn(
+        OnQueryEnvironmentCompleted: *const fn (
             self: *const ITsSbPlacementNotifySink,
             pEnvironment: ?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
@@ -1955,7 +1972,7 @@ pub const ITsSbPlacementNotifySink = extern union {
     vtable: *const VTable,
     ITsSbBaseNotifySink: ITsSbBaseNotifySink,
     IUnknown: IUnknown,
-    pub fn OnQueryEnvironmentCompleted(self: *const ITsSbPlacementNotifySink, pEnvironment: ?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn OnQueryEnvironmentCompleted(self: *const ITsSbPlacementNotifySink, pEnvironment: ?*ITsSbEnvironment) HRESULT {
         return self.vtable.OnQueryEnvironmentCompleted(self, pEnvironment);
     }
 };
@@ -1966,23 +1983,23 @@ pub const IID_ITsSbPlugin = &IID_ITsSbPlugin_Value;
 pub const ITsSbPlugin = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const ITsSbPlugin,
             pProvider: ?*ITsSbProvider,
             pNotifySink: ?*ITsSbPluginNotifySink,
             pPropertySet: ?*ITsSbPluginPropertySet,
         ) callconv(.winapi) HRESULT,
-        Terminate: *const fn(
+        Terminate: *const fn (
             self: *const ITsSbPlugin,
             hr: HRESULT,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const ITsSbPlugin, pProvider: ?*ITsSbProvider, pNotifySink: ?*ITsSbPluginNotifySink, pPropertySet: ?*ITsSbPluginPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const ITsSbPlugin, pProvider: ?*ITsSbProvider, pNotifySink: ?*ITsSbPluginNotifySink, pPropertySet: ?*ITsSbPluginPropertySet) HRESULT {
         return self.vtable.Initialize(self, pProvider, pNotifySink, pPropertySet);
     }
-    pub fn Terminate(self: *const ITsSbPlugin, hr: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn Terminate(self: *const ITsSbPlugin, hr: HRESULT) HRESULT {
         return self.vtable.Terminate(self, hr);
     }
 };
@@ -1993,21 +2010,21 @@ pub const IID_ITsSbPluginNotifySink = &IID_ITsSbPluginNotifySink_Value;
 pub const ITsSbPluginNotifySink = extern union {
     pub const VTable = extern struct {
         base: ITsSbBaseNotifySink.VTable,
-        OnInitialized: *const fn(
+        OnInitialized: *const fn (
             self: *const ITsSbPluginNotifySink,
             hr: HRESULT,
         ) callconv(.winapi) HRESULT,
-        OnTerminated: *const fn(
+        OnTerminated: *const fn (
             self: *const ITsSbPluginNotifySink,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     ITsSbBaseNotifySink: ITsSbBaseNotifySink,
     IUnknown: IUnknown,
-    pub fn OnInitialized(self: *const ITsSbPluginNotifySink, hr: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn OnInitialized(self: *const ITsSbPluginNotifySink, hr: HRESULT) HRESULT {
         return self.vtable.OnInitialized(self, hr);
     }
-    pub fn OnTerminated(self: *const ITsSbPluginNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn OnTerminated(self: *const ITsSbPluginNotifySink) HRESULT {
         return self.vtable.OnTerminated(self);
     }
 };
@@ -2043,18 +2060,18 @@ pub const IID_ITsSbProvider = &IID_ITsSbProvider_Value;
 pub const ITsSbProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateTargetObject: *const fn(
+        CreateTargetObject: *const fn (
             self: *const ITsSbProvider,
             TargetName: ?BSTR,
             EnvironmentName: ?BSTR,
             ppTarget: ?*?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        CreateLoadBalanceResultObject: *const fn(
+        CreateLoadBalanceResultObject: *const fn (
             self: *const ITsSbProvider,
             TargetName: ?BSTR,
             ppLBResult: ?*?*ITsSbLoadBalanceResult,
         ) callconv(.winapi) HRESULT,
-        CreateSessionObject: *const fn(
+        CreateSessionObject: *const fn (
             self: *const ITsSbProvider,
             TargetName: ?BSTR,
             UserName: ?BSTR,
@@ -2062,84 +2079,84 @@ pub const ITsSbProvider = extern union {
             SessionId: u32,
             ppSession: ?*?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        CreatePluginPropertySet: *const fn(
+        CreatePluginPropertySet: *const fn (
             self: *const ITsSbProvider,
             ppPropertySet: ?*?*ITsSbPluginPropertySet,
         ) callconv(.winapi) HRESULT,
-        CreateTargetPropertySetObject: *const fn(
+        CreateTargetPropertySetObject: *const fn (
             self: *const ITsSbProvider,
             ppPropertySet: ?*?*ITsSbTargetPropertySet,
         ) callconv(.winapi) HRESULT,
-        CreateEnvironmentObject: *const fn(
+        CreateEnvironmentObject: *const fn (
             self: *const ITsSbProvider,
             Name: ?BSTR,
             ServerWeight: u32,
             ppEnvironment: ?*?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
-        GetResourcePluginStore: *const fn(
+        GetResourcePluginStore: *const fn (
             self: *const ITsSbProvider,
             ppStore: ?*?*ITsSbResourcePluginStore,
         ) callconv(.winapi) HRESULT,
-        GetFilterPluginStore: *const fn(
+        GetFilterPluginStore: *const fn (
             self: *const ITsSbProvider,
             ppStore: ?*?*ITsSbFilterPluginStore,
         ) callconv(.winapi) HRESULT,
-        RegisterForNotification: *const fn(
+        RegisterForNotification: *const fn (
             self: *const ITsSbProvider,
             notificationType: u32,
             ResourceToMonitor: ?BSTR,
             pPluginNotification: ?*ITsSbResourceNotification,
         ) callconv(.winapi) HRESULT,
-        UnRegisterForNotification: *const fn(
+        UnRegisterForNotification: *const fn (
             self: *const ITsSbProvider,
             notificationType: u32,
             ResourceToMonitor: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetInstanceOfGlobalStore: *const fn(
+        GetInstanceOfGlobalStore: *const fn (
             self: *const ITsSbProvider,
             ppGlobalStore: ?*?*ITsSbGlobalStore,
         ) callconv(.winapi) HRESULT,
-        CreateEnvironmentPropertySetObject: *const fn(
+        CreateEnvironmentPropertySetObject: *const fn (
             self: *const ITsSbProvider,
             ppPropertySet: ?*?*ITsSbEnvironmentPropertySet,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateTargetObject(self: *const ITsSbProvider, TargetName: ?BSTR, EnvironmentName: ?BSTR, ppTarget: ?*?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn CreateTargetObject(self: *const ITsSbProvider, TargetName: ?BSTR, EnvironmentName: ?BSTR, ppTarget: ?*?*ITsSbTarget) HRESULT {
         return self.vtable.CreateTargetObject(self, TargetName, EnvironmentName, ppTarget);
     }
-    pub fn CreateLoadBalanceResultObject(self: *const ITsSbProvider, TargetName: ?BSTR, ppLBResult: ?*?*ITsSbLoadBalanceResult) callconv(.@"inline") HRESULT {
+    pub inline fn CreateLoadBalanceResultObject(self: *const ITsSbProvider, TargetName: ?BSTR, ppLBResult: ?*?*ITsSbLoadBalanceResult) HRESULT {
         return self.vtable.CreateLoadBalanceResultObject(self, TargetName, ppLBResult);
     }
-    pub fn CreateSessionObject(self: *const ITsSbProvider, TargetName: ?BSTR, UserName: ?BSTR, Domain: ?BSTR, SessionId: u32, ppSession: ?*?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn CreateSessionObject(self: *const ITsSbProvider, TargetName: ?BSTR, UserName: ?BSTR, Domain: ?BSTR, SessionId: u32, ppSession: ?*?*ITsSbSession) HRESULT {
         return self.vtable.CreateSessionObject(self, TargetName, UserName, Domain, SessionId, ppSession);
     }
-    pub fn CreatePluginPropertySet(self: *const ITsSbProvider, ppPropertySet: ?*?*ITsSbPluginPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn CreatePluginPropertySet(self: *const ITsSbProvider, ppPropertySet: ?*?*ITsSbPluginPropertySet) HRESULT {
         return self.vtable.CreatePluginPropertySet(self, ppPropertySet);
     }
-    pub fn CreateTargetPropertySetObject(self: *const ITsSbProvider, ppPropertySet: ?*?*ITsSbTargetPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn CreateTargetPropertySetObject(self: *const ITsSbProvider, ppPropertySet: ?*?*ITsSbTargetPropertySet) HRESULT {
         return self.vtable.CreateTargetPropertySetObject(self, ppPropertySet);
     }
-    pub fn CreateEnvironmentObject(self: *const ITsSbProvider, Name: ?BSTR, ServerWeight: u32, ppEnvironment: ?*?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEnvironmentObject(self: *const ITsSbProvider, Name: ?BSTR, ServerWeight: u32, ppEnvironment: ?*?*ITsSbEnvironment) HRESULT {
         return self.vtable.CreateEnvironmentObject(self, Name, ServerWeight, ppEnvironment);
     }
-    pub fn GetResourcePluginStore(self: *const ITsSbProvider, ppStore: ?*?*ITsSbResourcePluginStore) callconv(.@"inline") HRESULT {
+    pub inline fn GetResourcePluginStore(self: *const ITsSbProvider, ppStore: ?*?*ITsSbResourcePluginStore) HRESULT {
         return self.vtable.GetResourcePluginStore(self, ppStore);
     }
-    pub fn GetFilterPluginStore(self: *const ITsSbProvider, ppStore: ?*?*ITsSbFilterPluginStore) callconv(.@"inline") HRESULT {
+    pub inline fn GetFilterPluginStore(self: *const ITsSbProvider, ppStore: ?*?*ITsSbFilterPluginStore) HRESULT {
         return self.vtable.GetFilterPluginStore(self, ppStore);
     }
-    pub fn RegisterForNotification(self: *const ITsSbProvider, notificationType: u32, ResourceToMonitor: ?BSTR, pPluginNotification: ?*ITsSbResourceNotification) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterForNotification(self: *const ITsSbProvider, notificationType: u32, ResourceToMonitor: ?BSTR, pPluginNotification: ?*ITsSbResourceNotification) HRESULT {
         return self.vtable.RegisterForNotification(self, notificationType, ResourceToMonitor, pPluginNotification);
     }
-    pub fn UnRegisterForNotification(self: *const ITsSbProvider, notificationType: u32, ResourceToMonitor: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn UnRegisterForNotification(self: *const ITsSbProvider, notificationType: u32, ResourceToMonitor: ?BSTR) HRESULT {
         return self.vtable.UnRegisterForNotification(self, notificationType, ResourceToMonitor);
     }
-    pub fn GetInstanceOfGlobalStore(self: *const ITsSbProvider, ppGlobalStore: ?*?*ITsSbGlobalStore) callconv(.@"inline") HRESULT {
+    pub inline fn GetInstanceOfGlobalStore(self: *const ITsSbProvider, ppGlobalStore: ?*?*ITsSbGlobalStore) HRESULT {
         return self.vtable.GetInstanceOfGlobalStore(self, ppGlobalStore);
     }
-    pub fn CreateEnvironmentPropertySetObject(self: *const ITsSbProvider, ppPropertySet: ?*?*ITsSbEnvironmentPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn CreateEnvironmentPropertySetObject(self: *const ITsSbProvider, ppPropertySet: ?*?*ITsSbEnvironmentPropertySet) HRESULT {
         return self.vtable.CreateEnvironmentPropertySetObject(self, ppPropertySet);
     }
 };
@@ -2150,26 +2167,26 @@ pub const IID_ITsSbProvisioning = &IID_ITsSbProvisioning_Value;
 pub const ITsSbProvisioning = extern union {
     pub const VTable = extern struct {
         base: ITsSbPlugin.VTable,
-        CreateVirtualMachines: *const fn(
+        CreateVirtualMachines: *const fn (
             self: *const ITsSbProvisioning,
             JobXmlString: ?BSTR,
             JobGuid: ?BSTR,
             pSink: ?*ITsSbProvisioningPluginNotifySink,
         ) callconv(.winapi) HRESULT,
-        PatchVirtualMachines: *const fn(
+        PatchVirtualMachines: *const fn (
             self: *const ITsSbProvisioning,
             JobXmlString: ?BSTR,
             JobGuid: ?BSTR,
             pSink: ?*ITsSbProvisioningPluginNotifySink,
             pVMPatchInfo: ?*VM_PATCH_INFO,
         ) callconv(.winapi) HRESULT,
-        DeleteVirtualMachines: *const fn(
+        DeleteVirtualMachines: *const fn (
             self: *const ITsSbProvisioning,
             JobXmlString: ?BSTR,
             JobGuid: ?BSTR,
             pSink: ?*ITsSbProvisioningPluginNotifySink,
         ) callconv(.winapi) HRESULT,
-        CancelJob: *const fn(
+        CancelJob: *const fn (
             self: *const ITsSbProvisioning,
             JobGuid: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -2177,16 +2194,16 @@ pub const ITsSbProvisioning = extern union {
     vtable: *const VTable,
     ITsSbPlugin: ITsSbPlugin,
     IUnknown: IUnknown,
-    pub fn CreateVirtualMachines(self: *const ITsSbProvisioning, JobXmlString: ?BSTR, JobGuid: ?BSTR, pSink: ?*ITsSbProvisioningPluginNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn CreateVirtualMachines(self: *const ITsSbProvisioning, JobXmlString: ?BSTR, JobGuid: ?BSTR, pSink: ?*ITsSbProvisioningPluginNotifySink) HRESULT {
         return self.vtable.CreateVirtualMachines(self, JobXmlString, JobGuid, pSink);
     }
-    pub fn PatchVirtualMachines(self: *const ITsSbProvisioning, JobXmlString: ?BSTR, JobGuid: ?BSTR, pSink: ?*ITsSbProvisioningPluginNotifySink, pVMPatchInfo: ?*VM_PATCH_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn PatchVirtualMachines(self: *const ITsSbProvisioning, JobXmlString: ?BSTR, JobGuid: ?BSTR, pSink: ?*ITsSbProvisioningPluginNotifySink, pVMPatchInfo: ?*VM_PATCH_INFO) HRESULT {
         return self.vtable.PatchVirtualMachines(self, JobXmlString, JobGuid, pSink, pVMPatchInfo);
     }
-    pub fn DeleteVirtualMachines(self: *const ITsSbProvisioning, JobXmlString: ?BSTR, JobGuid: ?BSTR, pSink: ?*ITsSbProvisioningPluginNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteVirtualMachines(self: *const ITsSbProvisioning, JobXmlString: ?BSTR, JobGuid: ?BSTR, pSink: ?*ITsSbProvisioningPluginNotifySink) HRESULT {
         return self.vtable.DeleteVirtualMachines(self, JobXmlString, JobGuid, pSink);
     }
-    pub fn CancelJob(self: *const ITsSbProvisioning, JobGuid: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn CancelJob(self: *const ITsSbProvisioning, JobGuid: ?BSTR) HRESULT {
         return self.vtable.CancelJob(self, JobGuid);
     }
 };
@@ -2197,30 +2214,30 @@ pub const IID_ITsSbProvisioningPluginNotifySink = &IID_ITsSbProvisioningPluginNo
 pub const ITsSbProvisioningPluginNotifySink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnJobCreated: *const fn(
+        OnJobCreated: *const fn (
             self: *const ITsSbProvisioningPluginNotifySink,
             pVmNotifyInfo: ?*VM_NOTIFY_INFO,
         ) callconv(.winapi) HRESULT,
-        OnVirtualMachineStatusChanged: *const fn(
+        OnVirtualMachineStatusChanged: *const fn (
             self: *const ITsSbProvisioningPluginNotifySink,
             pVmNotifyEntry: ?*VM_NOTIFY_ENTRY,
             VmNotifyStatus: VM_NOTIFY_STATUS,
             ErrorCode: HRESULT,
             ErrorDescr: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        OnJobCompleted: *const fn(
+        OnJobCompleted: *const fn (
             self: *const ITsSbProvisioningPluginNotifySink,
             ResultCode: HRESULT,
             ResultDescription: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        OnJobCancelled: *const fn(
+        OnJobCancelled: *const fn (
             self: *const ITsSbProvisioningPluginNotifySink,
         ) callconv(.winapi) HRESULT,
-        LockVirtualMachine: *const fn(
+        LockVirtualMachine: *const fn (
             self: *const ITsSbProvisioningPluginNotifySink,
             pVmNotifyEntry: ?*VM_NOTIFY_ENTRY,
         ) callconv(.winapi) HRESULT,
-        OnVirtualMachineHostStatusChanged: *const fn(
+        OnVirtualMachineHostStatusChanged: *const fn (
             self: *const ITsSbProvisioningPluginNotifySink,
             VmHost: ?BSTR,
             VmHostNotifyStatus: VM_HOST_NOTIFY_STATUS,
@@ -2230,22 +2247,22 @@ pub const ITsSbProvisioningPluginNotifySink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnJobCreated(self: *const ITsSbProvisioningPluginNotifySink, pVmNotifyInfo: ?*VM_NOTIFY_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn OnJobCreated(self: *const ITsSbProvisioningPluginNotifySink, pVmNotifyInfo: ?*VM_NOTIFY_INFO) HRESULT {
         return self.vtable.OnJobCreated(self, pVmNotifyInfo);
     }
-    pub fn OnVirtualMachineStatusChanged(self: *const ITsSbProvisioningPluginNotifySink, pVmNotifyEntry: ?*VM_NOTIFY_ENTRY, VmNotifyStatus: VM_NOTIFY_STATUS, ErrorCode: HRESULT, ErrorDescr: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnVirtualMachineStatusChanged(self: *const ITsSbProvisioningPluginNotifySink, pVmNotifyEntry: ?*VM_NOTIFY_ENTRY, VmNotifyStatus: VM_NOTIFY_STATUS, ErrorCode: HRESULT, ErrorDescr: ?BSTR) HRESULT {
         return self.vtable.OnVirtualMachineStatusChanged(self, pVmNotifyEntry, VmNotifyStatus, ErrorCode, ErrorDescr);
     }
-    pub fn OnJobCompleted(self: *const ITsSbProvisioningPluginNotifySink, ResultCode: HRESULT, ResultDescription: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnJobCompleted(self: *const ITsSbProvisioningPluginNotifySink, ResultCode: HRESULT, ResultDescription: ?BSTR) HRESULT {
         return self.vtable.OnJobCompleted(self, ResultCode, ResultDescription);
     }
-    pub fn OnJobCancelled(self: *const ITsSbProvisioningPluginNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn OnJobCancelled(self: *const ITsSbProvisioningPluginNotifySink) HRESULT {
         return self.vtable.OnJobCancelled(self);
     }
-    pub fn LockVirtualMachine(self: *const ITsSbProvisioningPluginNotifySink, pVmNotifyEntry: ?*VM_NOTIFY_ENTRY) callconv(.@"inline") HRESULT {
+    pub inline fn LockVirtualMachine(self: *const ITsSbProvisioningPluginNotifySink, pVmNotifyEntry: ?*VM_NOTIFY_ENTRY) HRESULT {
         return self.vtable.LockVirtualMachine(self, pVmNotifyEntry);
     }
-    pub fn OnVirtualMachineHostStatusChanged(self: *const ITsSbProvisioningPluginNotifySink, VmHost: ?BSTR, VmHostNotifyStatus: VM_HOST_NOTIFY_STATUS, ErrorCode: HRESULT, ErrorDescr: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnVirtualMachineHostStatusChanged(self: *const ITsSbProvisioningPluginNotifySink, VmHost: ?BSTR, VmHostNotifyStatus: VM_HOST_NOTIFY_STATUS, ErrorCode: HRESULT, ErrorDescr: ?BSTR) HRESULT {
         return self.vtable.OnVirtualMachineHostStatusChanged(self, VmHost, VmHostNotifyStatus, ErrorCode, ErrorDescr);
     }
 };
@@ -2256,17 +2273,17 @@ pub const IID_ITsSbResourceNotification = &IID_ITsSbResourceNotification_Value;
 pub const ITsSbResourceNotification = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NotifySessionChange: *const fn(
+        NotifySessionChange: *const fn (
             self: *const ITsSbResourceNotification,
             changeType: TSSESSION_STATE,
             pSession: ?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        NotifyTargetChange: *const fn(
+        NotifyTargetChange: *const fn (
             self: *const ITsSbResourceNotification,
             TargetChangeType: u32,
             pTarget: ?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        NotifyClientConnectionStateChange: *const fn(
+        NotifyClientConnectionStateChange: *const fn (
             self: *const ITsSbResourceNotification,
             ChangeType: CONNECTION_CHANGE_NOTIFICATION,
             pConnection: ?*ITsSbClientConnection,
@@ -2274,13 +2291,13 @@ pub const ITsSbResourceNotification = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NotifySessionChange(self: *const ITsSbResourceNotification, changeType: TSSESSION_STATE, pSession: ?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionChange(self: *const ITsSbResourceNotification, changeType: TSSESSION_STATE, pSession: ?*ITsSbSession) HRESULT {
         return self.vtable.NotifySessionChange(self, changeType, pSession);
     }
-    pub fn NotifyTargetChange(self: *const ITsSbResourceNotification, TargetChangeType: u32, pTarget: ?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyTargetChange(self: *const ITsSbResourceNotification, TargetChangeType: u32, pTarget: ?*ITsSbTarget) HRESULT {
         return self.vtable.NotifyTargetChange(self, TargetChangeType, pTarget);
     }
-    pub fn NotifyClientConnectionStateChange(self: *const ITsSbResourceNotification, ChangeType: CONNECTION_CHANGE_NOTIFICATION, pConnection: ?*ITsSbClientConnection) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyClientConnectionStateChange(self: *const ITsSbResourceNotification, ChangeType: CONNECTION_CHANGE_NOTIFICATION, pConnection: ?*ITsSbClientConnection) HRESULT {
         return self.vtable.NotifyClientConnectionStateChange(self, ChangeType, pConnection);
     }
 };
@@ -2291,7 +2308,7 @@ pub const IID_ITsSbResourceNotificationEx = &IID_ITsSbResourceNotificationEx_Val
 pub const ITsSbResourceNotificationEx = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NotifySessionChangeEx: *const fn(
+        NotifySessionChangeEx: *const fn (
             self: *const ITsSbResourceNotificationEx,
             targetName: ?BSTR,
             userName: ?BSTR,
@@ -2299,12 +2316,12 @@ pub const ITsSbResourceNotificationEx = extern union {
             sessionId: u32,
             sessionState: TSSESSION_STATE,
         ) callconv(.winapi) HRESULT,
-        NotifyTargetChangeEx: *const fn(
+        NotifyTargetChangeEx: *const fn (
             self: *const ITsSbResourceNotificationEx,
             targetName: ?BSTR,
             targetChangeType: u32,
         ) callconv(.winapi) HRESULT,
-        NotifyClientConnectionStateChangeEx: *const fn(
+        NotifyClientConnectionStateChangeEx: *const fn (
             self: *const ITsSbResourceNotificationEx,
             userName: ?BSTR,
             domain: ?BSTR,
@@ -2316,13 +2333,13 @@ pub const ITsSbResourceNotificationEx = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NotifySessionChangeEx(self: *const ITsSbResourceNotificationEx, targetName: ?BSTR, userName: ?BSTR, domain: ?BSTR, sessionId: u32, sessionState: TSSESSION_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionChangeEx(self: *const ITsSbResourceNotificationEx, targetName: ?BSTR, userName: ?BSTR, domain: ?BSTR, sessionId: u32, sessionState: TSSESSION_STATE) HRESULT {
         return self.vtable.NotifySessionChangeEx(self, targetName, userName, domain, sessionId, sessionState);
     }
-    pub fn NotifyTargetChangeEx(self: *const ITsSbResourceNotificationEx, targetName: ?BSTR, targetChangeType: u32) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyTargetChangeEx(self: *const ITsSbResourceNotificationEx, targetName: ?BSTR, targetChangeType: u32) HRESULT {
         return self.vtable.NotifyTargetChangeEx(self, targetName, targetChangeType);
     }
-    pub fn NotifyClientConnectionStateChangeEx(self: *const ITsSbResourceNotificationEx, userName: ?BSTR, domain: ?BSTR, initialProgram: ?BSTR, poolName: ?BSTR, targetName: ?BSTR, connectionChangeType: CONNECTION_CHANGE_NOTIFICATION) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyClientConnectionStateChangeEx(self: *const ITsSbResourceNotificationEx, userName: ?BSTR, domain: ?BSTR, initialProgram: ?BSTR, poolName: ?BSTR, targetName: ?BSTR, connectionChangeType: CONNECTION_CHANGE_NOTIFICATION) HRESULT {
         return self.vtable.NotifyClientConnectionStateChangeEx(self, userName, domain, initialProgram, poolName, targetName, connectionChangeType);
     }
 };
@@ -2345,87 +2362,87 @@ pub const IID_ITsSbResourcePluginStore = &IID_ITsSbResourcePluginStore_Value;
 pub const ITsSbResourcePluginStore = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        QueryTarget: *const fn(
+        QueryTarget: *const fn (
             self: *const ITsSbResourcePluginStore,
             TargetName: ?BSTR,
             FarmName: ?BSTR,
             ppTarget: ?*?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        QuerySessionBySessionId: *const fn(
+        QuerySessionBySessionId: *const fn (
             self: *const ITsSbResourcePluginStore,
             dwSessionId: u32,
             TargetName: ?BSTR,
             ppSession: ?*?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        AddTargetToStore: *const fn(
+        AddTargetToStore: *const fn (
             self: *const ITsSbResourcePluginStore,
             pTarget: ?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        AddSessionToStore: *const fn(
+        AddSessionToStore: *const fn (
             self: *const ITsSbResourcePluginStore,
             pSession: ?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        AddEnvironmentToStore: *const fn(
+        AddEnvironmentToStore: *const fn (
             self: *const ITsSbResourcePluginStore,
             pEnvironment: ?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
-        RemoveEnvironmentFromStore: *const fn(
+        RemoveEnvironmentFromStore: *const fn (
             self: *const ITsSbResourcePluginStore,
             EnvironmentName: ?BSTR,
             bIgnoreOwner: BOOL,
         ) callconv(.winapi) HRESULT,
-        EnumerateFarms: *const fn(
+        EnumerateFarms: *const fn (
             self: *const ITsSbResourcePluginStore,
             pdwCount: ?*u32,
             pVal: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        QueryEnvironment: *const fn(
+        QueryEnvironment: *const fn (
             self: *const ITsSbResourcePluginStore,
             EnvironmentName: ?BSTR,
             ppEnvironment: ?*?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
-        EnumerateEnvironments: *const fn(
+        EnumerateEnvironments: *const fn (
             self: *const ITsSbResourcePluginStore,
             pdwCount: ?*u32,
             pVal: [*]?*?*ITsSbEnvironment,
         ) callconv(.winapi) HRESULT,
-        SaveTarget: *const fn(
+        SaveTarget: *const fn (
             self: *const ITsSbResourcePluginStore,
             pTarget: ?*ITsSbTarget,
             bForceWrite: BOOL,
         ) callconv(.winapi) HRESULT,
-        SaveEnvironment: *const fn(
+        SaveEnvironment: *const fn (
             self: *const ITsSbResourcePluginStore,
             pEnvironment: ?*ITsSbEnvironment,
             bForceWrite: BOOL,
         ) callconv(.winapi) HRESULT,
-        SaveSession: *const fn(
+        SaveSession: *const fn (
             self: *const ITsSbResourcePluginStore,
             pSession: ?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        SetTargetProperty: *const fn(
+        SetTargetProperty: *const fn (
             self: *const ITsSbResourcePluginStore,
             TargetName: ?BSTR,
             PropertyName: ?BSTR,
             pProperty: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetEnvironmentProperty: *const fn(
+        SetEnvironmentProperty: *const fn (
             self: *const ITsSbResourcePluginStore,
             EnvironmentName: ?BSTR,
             PropertyName: ?BSTR,
             pProperty: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetTargetState: *const fn(
+        SetTargetState: *const fn (
             self: *const ITsSbResourcePluginStore,
             targetName: ?BSTR,
             newState: TARGET_STATE,
             pOldState: ?*TARGET_STATE,
         ) callconv(.winapi) HRESULT,
-        SetSessionState: *const fn(
+        SetSessionState: *const fn (
             self: *const ITsSbResourcePluginStore,
             sbSession: ?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        EnumerateTargets: *const fn(
+        EnumerateTargets: *const fn (
             self: *const ITsSbResourcePluginStore,
             FarmName: ?BSTR,
             EnvName: ?BSTR,
@@ -2434,7 +2451,7 @@ pub const ITsSbResourcePluginStore = extern union {
             pdwCount: ?*u32,
             pVal: [*]?*?*ITsSbTarget,
         ) callconv(.winapi) HRESULT,
-        EnumerateSessions: *const fn(
+        EnumerateSessions: *const fn (
             self: *const ITsSbResourcePluginStore,
             targetName: ?BSTR,
             userName: ?BSTR,
@@ -2445,40 +2462,40 @@ pub const ITsSbResourcePluginStore = extern union {
             pdwCount: ?*u32,
             ppVal: [*]?*?*ITsSbSession,
         ) callconv(.winapi) HRESULT,
-        GetFarmProperty: *const fn(
+        GetFarmProperty: *const fn (
             self: *const ITsSbResourcePluginStore,
             farmName: ?BSTR,
             propertyName: ?BSTR,
             pVarValue: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        DeleteTarget: *const fn(
+        DeleteTarget: *const fn (
             self: *const ITsSbResourcePluginStore,
             targetName: ?BSTR,
             hostName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetTargetPropertyWithVersionCheck: *const fn(
+        SetTargetPropertyWithVersionCheck: *const fn (
             self: *const ITsSbResourcePluginStore,
             pTarget: ?*ITsSbTarget,
             PropertyName: ?BSTR,
             pProperty: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        SetEnvironmentPropertyWithVersionCheck: *const fn(
+        SetEnvironmentPropertyWithVersionCheck: *const fn (
             self: *const ITsSbResourcePluginStore,
             pEnvironment: ?*ITsSbEnvironment,
             PropertyName: ?BSTR,
             pProperty: ?*VARIANT,
         ) callconv(.winapi) HRESULT,
-        AcquireTargetLock: *const fn(
+        AcquireTargetLock: *const fn (
             self: *const ITsSbResourcePluginStore,
             targetName: ?BSTR,
             dwTimeout: u32,
             ppContext: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        ReleaseTargetLock: *const fn(
+        ReleaseTargetLock: *const fn (
             self: *const ITsSbResourcePluginStore,
             pContext: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        TestAndSetServerState: *const fn(
+        TestAndSetServerState: *const fn (
             self: *const ITsSbResourcePluginStore,
             PoolName: ?BSTR,
             ServerFQDN: ?BSTR,
@@ -2486,18 +2503,18 @@ pub const ITsSbResourcePluginStore = extern union {
             TestState: TARGET_STATE,
             pInitState: ?*TARGET_STATE,
         ) callconv(.winapi) HRESULT,
-        SetServerWaitingToStart: *const fn(
+        SetServerWaitingToStart: *const fn (
             self: *const ITsSbResourcePluginStore,
             PoolName: ?BSTR,
             serverName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetServerState: *const fn(
+        GetServerState: *const fn (
             self: *const ITsSbResourcePluginStore,
             PoolName: ?BSTR,
             ServerFQDN: ?BSTR,
             pState: ?*TARGET_STATE,
         ) callconv(.winapi) HRESULT,
-        SetServerDrainMode: *const fn(
+        SetServerDrainMode: *const fn (
             self: *const ITsSbResourcePluginStore,
             ServerFQDN: ?BSTR,
             DrainMode: u32,
@@ -2505,88 +2522,88 @@ pub const ITsSbResourcePluginStore = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn QueryTarget(self: *const ITsSbResourcePluginStore, TargetName: ?BSTR, FarmName: ?BSTR, ppTarget: ?*?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn QueryTarget(self: *const ITsSbResourcePluginStore, TargetName: ?BSTR, FarmName: ?BSTR, ppTarget: ?*?*ITsSbTarget) HRESULT {
         return self.vtable.QueryTarget(self, TargetName, FarmName, ppTarget);
     }
-    pub fn QuerySessionBySessionId(self: *const ITsSbResourcePluginStore, dwSessionId: u32, TargetName: ?BSTR, ppSession: ?*?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn QuerySessionBySessionId(self: *const ITsSbResourcePluginStore, dwSessionId: u32, TargetName: ?BSTR, ppSession: ?*?*ITsSbSession) HRESULT {
         return self.vtable.QuerySessionBySessionId(self, dwSessionId, TargetName, ppSession);
     }
-    pub fn AddTargetToStore(self: *const ITsSbResourcePluginStore, pTarget: ?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn AddTargetToStore(self: *const ITsSbResourcePluginStore, pTarget: ?*ITsSbTarget) HRESULT {
         return self.vtable.AddTargetToStore(self, pTarget);
     }
-    pub fn AddSessionToStore(self: *const ITsSbResourcePluginStore, pSession: ?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn AddSessionToStore(self: *const ITsSbResourcePluginStore, pSession: ?*ITsSbSession) HRESULT {
         return self.vtable.AddSessionToStore(self, pSession);
     }
-    pub fn AddEnvironmentToStore(self: *const ITsSbResourcePluginStore, pEnvironment: ?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn AddEnvironmentToStore(self: *const ITsSbResourcePluginStore, pEnvironment: ?*ITsSbEnvironment) HRESULT {
         return self.vtable.AddEnvironmentToStore(self, pEnvironment);
     }
-    pub fn RemoveEnvironmentFromStore(self: *const ITsSbResourcePluginStore, EnvironmentName: ?BSTR, bIgnoreOwner: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveEnvironmentFromStore(self: *const ITsSbResourcePluginStore, EnvironmentName: ?BSTR, bIgnoreOwner: BOOL) HRESULT {
         return self.vtable.RemoveEnvironmentFromStore(self, EnvironmentName, bIgnoreOwner);
     }
-    pub fn EnumerateFarms(self: *const ITsSbResourcePluginStore, pdwCount: ?*u32, pVal: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateFarms(self: *const ITsSbResourcePluginStore, pdwCount: ?*u32, pVal: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.EnumerateFarms(self, pdwCount, pVal);
     }
-    pub fn QueryEnvironment(self: *const ITsSbResourcePluginStore, EnvironmentName: ?BSTR, ppEnvironment: ?*?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn QueryEnvironment(self: *const ITsSbResourcePluginStore, EnvironmentName: ?BSTR, ppEnvironment: ?*?*ITsSbEnvironment) HRESULT {
         return self.vtable.QueryEnvironment(self, EnvironmentName, ppEnvironment);
     }
-    pub fn EnumerateEnvironments(self: *const ITsSbResourcePluginStore, pdwCount: ?*u32, pVal: [*]?*?*ITsSbEnvironment) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateEnvironments(self: *const ITsSbResourcePluginStore, pdwCount: ?*u32, pVal: [*]?*?*ITsSbEnvironment) HRESULT {
         return self.vtable.EnumerateEnvironments(self, pdwCount, pVal);
     }
-    pub fn SaveTarget(self: *const ITsSbResourcePluginStore, pTarget: ?*ITsSbTarget, bForceWrite: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SaveTarget(self: *const ITsSbResourcePluginStore, pTarget: ?*ITsSbTarget, bForceWrite: BOOL) HRESULT {
         return self.vtable.SaveTarget(self, pTarget, bForceWrite);
     }
-    pub fn SaveEnvironment(self: *const ITsSbResourcePluginStore, pEnvironment: ?*ITsSbEnvironment, bForceWrite: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn SaveEnvironment(self: *const ITsSbResourcePluginStore, pEnvironment: ?*ITsSbEnvironment, bForceWrite: BOOL) HRESULT {
         return self.vtable.SaveEnvironment(self, pEnvironment, bForceWrite);
     }
-    pub fn SaveSession(self: *const ITsSbResourcePluginStore, pSession: ?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn SaveSession(self: *const ITsSbResourcePluginStore, pSession: ?*ITsSbSession) HRESULT {
         return self.vtable.SaveSession(self, pSession);
     }
-    pub fn SetTargetProperty(self: *const ITsSbResourcePluginStore, TargetName: ?BSTR, PropertyName: ?BSTR, pProperty: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetTargetProperty(self: *const ITsSbResourcePluginStore, TargetName: ?BSTR, PropertyName: ?BSTR, pProperty: ?*VARIANT) HRESULT {
         return self.vtable.SetTargetProperty(self, TargetName, PropertyName, pProperty);
     }
-    pub fn SetEnvironmentProperty(self: *const ITsSbResourcePluginStore, EnvironmentName: ?BSTR, PropertyName: ?BSTR, pProperty: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetEnvironmentProperty(self: *const ITsSbResourcePluginStore, EnvironmentName: ?BSTR, PropertyName: ?BSTR, pProperty: ?*VARIANT) HRESULT {
         return self.vtable.SetEnvironmentProperty(self, EnvironmentName, PropertyName, pProperty);
     }
-    pub fn SetTargetState(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, newState: TARGET_STATE, pOldState: ?*TARGET_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn SetTargetState(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, newState: TARGET_STATE, pOldState: ?*TARGET_STATE) HRESULT {
         return self.vtable.SetTargetState(self, targetName, newState, pOldState);
     }
-    pub fn SetSessionState(self: *const ITsSbResourcePluginStore, sbSession: ?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn SetSessionState(self: *const ITsSbResourcePluginStore, sbSession: ?*ITsSbSession) HRESULT {
         return self.vtable.SetSessionState(self, sbSession);
     }
-    pub fn EnumerateTargets(self: *const ITsSbResourcePluginStore, FarmName: ?BSTR, EnvName: ?BSTR, sortByFieldId: TS_SB_SORT_BY, sortyByPropName: ?BSTR, pdwCount: ?*u32, pVal: [*]?*?*ITsSbTarget) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateTargets(self: *const ITsSbResourcePluginStore, FarmName: ?BSTR, EnvName: ?BSTR, sortByFieldId: TS_SB_SORT_BY, sortyByPropName: ?BSTR, pdwCount: ?*u32, pVal: [*]?*?*ITsSbTarget) HRESULT {
         return self.vtable.EnumerateTargets(self, FarmName, EnvName, sortByFieldId, sortyByPropName, pdwCount, pVal);
     }
-    pub fn EnumerateSessions(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, userName: ?BSTR, userDomain: ?BSTR, poolName: ?BSTR, initialProgram: ?BSTR, pSessionState: ?*TSSESSION_STATE, pdwCount: ?*u32, ppVal: [*]?*?*ITsSbSession) callconv(.@"inline") HRESULT {
+    pub inline fn EnumerateSessions(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, userName: ?BSTR, userDomain: ?BSTR, poolName: ?BSTR, initialProgram: ?BSTR, pSessionState: ?*TSSESSION_STATE, pdwCount: ?*u32, ppVal: [*]?*?*ITsSbSession) HRESULT {
         return self.vtable.EnumerateSessions(self, targetName, userName, userDomain, poolName, initialProgram, pSessionState, pdwCount, ppVal);
     }
-    pub fn GetFarmProperty(self: *const ITsSbResourcePluginStore, farmName: ?BSTR, propertyName: ?BSTR, pVarValue: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn GetFarmProperty(self: *const ITsSbResourcePluginStore, farmName: ?BSTR, propertyName: ?BSTR, pVarValue: ?*VARIANT) HRESULT {
         return self.vtable.GetFarmProperty(self, farmName, propertyName, pVarValue);
     }
-    pub fn DeleteTarget(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, hostName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteTarget(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, hostName: ?BSTR) HRESULT {
         return self.vtable.DeleteTarget(self, targetName, hostName);
     }
-    pub fn SetTargetPropertyWithVersionCheck(self: *const ITsSbResourcePluginStore, pTarget: ?*ITsSbTarget, PropertyName: ?BSTR, pProperty: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetTargetPropertyWithVersionCheck(self: *const ITsSbResourcePluginStore, pTarget: ?*ITsSbTarget, PropertyName: ?BSTR, pProperty: ?*VARIANT) HRESULT {
         return self.vtable.SetTargetPropertyWithVersionCheck(self, pTarget, PropertyName, pProperty);
     }
-    pub fn SetEnvironmentPropertyWithVersionCheck(self: *const ITsSbResourcePluginStore, pEnvironment: ?*ITsSbEnvironment, PropertyName: ?BSTR, pProperty: ?*VARIANT) callconv(.@"inline") HRESULT {
+    pub inline fn SetEnvironmentPropertyWithVersionCheck(self: *const ITsSbResourcePluginStore, pEnvironment: ?*ITsSbEnvironment, PropertyName: ?BSTR, pProperty: ?*VARIANT) HRESULT {
         return self.vtable.SetEnvironmentPropertyWithVersionCheck(self, pEnvironment, PropertyName, pProperty);
     }
-    pub fn AcquireTargetLock(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, dwTimeout: u32, ppContext: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn AcquireTargetLock(self: *const ITsSbResourcePluginStore, targetName: ?BSTR, dwTimeout: u32, ppContext: ?*?*IUnknown) HRESULT {
         return self.vtable.AcquireTargetLock(self, targetName, dwTimeout, ppContext);
     }
-    pub fn ReleaseTargetLock(self: *const ITsSbResourcePluginStore, pContext: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn ReleaseTargetLock(self: *const ITsSbResourcePluginStore, pContext: ?*IUnknown) HRESULT {
         return self.vtable.ReleaseTargetLock(self, pContext);
     }
-    pub fn TestAndSetServerState(self: *const ITsSbResourcePluginStore, PoolName: ?BSTR, ServerFQDN: ?BSTR, NewState: TARGET_STATE, TestState: TARGET_STATE, pInitState: ?*TARGET_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn TestAndSetServerState(self: *const ITsSbResourcePluginStore, PoolName: ?BSTR, ServerFQDN: ?BSTR, NewState: TARGET_STATE, TestState: TARGET_STATE, pInitState: ?*TARGET_STATE) HRESULT {
         return self.vtable.TestAndSetServerState(self, PoolName, ServerFQDN, NewState, TestState, pInitState);
     }
-    pub fn SetServerWaitingToStart(self: *const ITsSbResourcePluginStore, PoolName: ?BSTR, serverName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetServerWaitingToStart(self: *const ITsSbResourcePluginStore, PoolName: ?BSTR, serverName: ?BSTR) HRESULT {
         return self.vtable.SetServerWaitingToStart(self, PoolName, serverName);
     }
-    pub fn GetServerState(self: *const ITsSbResourcePluginStore, PoolName: ?BSTR, ServerFQDN: ?BSTR, pState: ?*TARGET_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn GetServerState(self: *const ITsSbResourcePluginStore, PoolName: ?BSTR, ServerFQDN: ?BSTR, pState: ?*TARGET_STATE) HRESULT {
         return self.vtable.GetServerState(self, PoolName, ServerFQDN, pState);
     }
-    pub fn SetServerDrainMode(self: *const ITsSbResourcePluginStore, ServerFQDN: ?BSTR, DrainMode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetServerDrainMode(self: *const ITsSbResourcePluginStore, ServerFQDN: ?BSTR, DrainMode: u32) HRESULT {
         return self.vtable.SetServerDrainMode(self, ServerFQDN, DrainMode);
     }
 };
@@ -2597,19 +2614,19 @@ pub const IID_ITsSbServiceNotification = &IID_ITsSbServiceNotification_Value;
 pub const ITsSbServiceNotification = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        NotifyServiceFailure: *const fn(
+        NotifyServiceFailure: *const fn (
             self: *const ITsSbServiceNotification,
         ) callconv(.winapi) HRESULT,
-        NotifyServiceSuccess: *const fn(
+        NotifyServiceSuccess: *const fn (
             self: *const ITsSbServiceNotification,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn NotifyServiceFailure(self: *const ITsSbServiceNotification) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyServiceFailure(self: *const ITsSbServiceNotification) HRESULT {
         return self.vtable.NotifyServiceFailure(self);
     }
-    pub fn NotifyServiceSuccess(self: *const ITsSbServiceNotification) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyServiceSuccess(self: *const ITsSbServiceNotification) HRESULT {
         return self.vtable.NotifyServiceSuccess(self);
     }
 };
@@ -2621,142 +2638,142 @@ pub const ITsSbSession = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SessionId: *const fn(
+        get_SessionId: *const fn (
             self: *const ITsSbSession,
             pVal: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetName: *const fn(
+        get_TargetName: *const fn (
             self: *const ITsSbSession,
             targetName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TargetName: *const fn(
+        put_TargetName: *const fn (
             self: *const ITsSbSession,
             targetName: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Username: *const fn(
+        get_Username: *const fn (
             self: *const ITsSbSession,
             userName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Domain: *const fn(
+        get_Domain: *const fn (
             self: *const ITsSbSession,
             domain: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_State: *const fn(
+        get_State: *const fn (
             self: *const ITsSbSession,
             pState: ?*TSSESSION_STATE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_State: *const fn(
+        put_State: *const fn (
             self: *const ITsSbSession,
             State: TSSESSION_STATE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_CreateTime: *const fn(
+        get_CreateTime: *const fn (
             self: *const ITsSbSession,
             pTime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_CreateTime: *const fn(
+        put_CreateTime: *const fn (
             self: *const ITsSbSession,
             Time: FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisconnectTime: *const fn(
+        get_DisconnectTime: *const fn (
             self: *const ITsSbSession,
             pTime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_DisconnectTime: *const fn(
+        put_DisconnectTime: *const fn (
             self: *const ITsSbSession,
             Time: FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InitialProgram: *const fn(
+        get_InitialProgram: *const fn (
             self: *const ITsSbSession,
             app: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_InitialProgram: *const fn(
+        put_InitialProgram: *const fn (
             self: *const ITsSbSession,
             Application: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ClientDisplay: *const fn(
+        get_ClientDisplay: *const fn (
             self: *const ITsSbSession,
             pClientDisplay: ?*CLIENT_DISPLAY,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ClientDisplay: *const fn(
+        put_ClientDisplay: *const fn (
             self: *const ITsSbSession,
             pClientDisplay: CLIENT_DISPLAY,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProtocolType: *const fn(
+        get_ProtocolType: *const fn (
             self: *const ITsSbSession,
             pVal: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_ProtocolType: *const fn(
+        put_ProtocolType: *const fn (
             self: *const ITsSbSession,
             Val: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_SessionId(self: *const ITsSbSession, pVal: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_SessionId(self: *const ITsSbSession, pVal: ?*u32) HRESULT {
         return self.vtable.get_SessionId(self, pVal);
     }
-    pub fn get_TargetName(self: *const ITsSbSession, targetName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetName(self: *const ITsSbSession, targetName: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetName(self, targetName);
     }
-    pub fn put_TargetName(self: *const ITsSbSession, targetName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TargetName(self: *const ITsSbSession, targetName: ?BSTR) HRESULT {
         return self.vtable.put_TargetName(self, targetName);
     }
-    pub fn get_Username(self: *const ITsSbSession, userName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Username(self: *const ITsSbSession, userName: ?*?BSTR) HRESULT {
         return self.vtable.get_Username(self, userName);
     }
-    pub fn get_Domain(self: *const ITsSbSession, domain: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Domain(self: *const ITsSbSession, domain: ?*?BSTR) HRESULT {
         return self.vtable.get_Domain(self, domain);
     }
-    pub fn get_State(self: *const ITsSbSession, pState: ?*TSSESSION_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn get_State(self: *const ITsSbSession, pState: ?*TSSESSION_STATE) HRESULT {
         return self.vtable.get_State(self, pState);
     }
-    pub fn put_State(self: *const ITsSbSession, State: TSSESSION_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn put_State(self: *const ITsSbSession, State: TSSESSION_STATE) HRESULT {
         return self.vtable.put_State(self, State);
     }
-    pub fn get_CreateTime(self: *const ITsSbSession, pTime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_CreateTime(self: *const ITsSbSession, pTime: ?*FILETIME) HRESULT {
         return self.vtable.get_CreateTime(self, pTime);
     }
-    pub fn put_CreateTime(self: *const ITsSbSession, Time: FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn put_CreateTime(self: *const ITsSbSession, Time: FILETIME) HRESULT {
         return self.vtable.put_CreateTime(self, Time);
     }
-    pub fn get_DisconnectTime(self: *const ITsSbSession, pTime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisconnectTime(self: *const ITsSbSession, pTime: ?*FILETIME) HRESULT {
         return self.vtable.get_DisconnectTime(self, pTime);
     }
-    pub fn put_DisconnectTime(self: *const ITsSbSession, Time: FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn put_DisconnectTime(self: *const ITsSbSession, Time: FILETIME) HRESULT {
         return self.vtable.put_DisconnectTime(self, Time);
     }
-    pub fn get_InitialProgram(self: *const ITsSbSession, app: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InitialProgram(self: *const ITsSbSession, app: ?*?BSTR) HRESULT {
         return self.vtable.get_InitialProgram(self, app);
     }
-    pub fn put_InitialProgram(self: *const ITsSbSession, Application: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_InitialProgram(self: *const ITsSbSession, Application: ?BSTR) HRESULT {
         return self.vtable.put_InitialProgram(self, Application);
     }
-    pub fn get_ClientDisplay(self: *const ITsSbSession, pClientDisplay: ?*CLIENT_DISPLAY) callconv(.@"inline") HRESULT {
+    pub inline fn get_ClientDisplay(self: *const ITsSbSession, pClientDisplay: ?*CLIENT_DISPLAY) HRESULT {
         return self.vtable.get_ClientDisplay(self, pClientDisplay);
     }
-    pub fn put_ClientDisplay(self: *const ITsSbSession, pClientDisplay: CLIENT_DISPLAY) callconv(.@"inline") HRESULT {
+    pub inline fn put_ClientDisplay(self: *const ITsSbSession, pClientDisplay: CLIENT_DISPLAY) HRESULT {
         return self.vtable.put_ClientDisplay(self, pClientDisplay);
     }
-    pub fn get_ProtocolType(self: *const ITsSbSession, pVal: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProtocolType(self: *const ITsSbSession, pVal: ?*u32) HRESULT {
         return self.vtable.get_ProtocolType(self, pVal);
     }
-    pub fn put_ProtocolType(self: *const ITsSbSession, Val: u32) callconv(.@"inline") HRESULT {
+    pub inline fn put_ProtocolType(self: *const ITsSbSession, Val: u32) HRESULT {
         return self.vtable.put_ProtocolType(self, Val);
     }
 };
@@ -2768,158 +2785,158 @@ pub const ITsSbTarget = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetName: *const fn(
+        get_TargetName: *const fn (
             self: *const ITsSbTarget,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TargetName: *const fn(
+        put_TargetName: *const fn (
             self: *const ITsSbTarget,
             Val: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_FarmName: *const fn(
+        get_FarmName: *const fn (
             self: *const ITsSbTarget,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_FarmName: *const fn(
+        put_FarmName: *const fn (
             self: *const ITsSbTarget,
             Val: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetFQDN: *const fn(
+        get_TargetFQDN: *const fn (
             self: *const ITsSbTarget,
             TargetFqdnName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TargetFQDN: *const fn(
+        put_TargetFQDN: *const fn (
             self: *const ITsSbTarget,
             Val: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetNetbios: *const fn(
+        get_TargetNetbios: *const fn (
             self: *const ITsSbTarget,
             TargetNetbiosName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TargetNetbios: *const fn(
+        put_TargetNetbios: *const fn (
             self: *const ITsSbTarget,
             Val: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_IpAddresses: *const fn(
+        get_IpAddresses: *const fn (
             self: *const ITsSbTarget,
             SOCKADDR: [*]TSSD_ConnectionPoint,
             numAddresses: ?*u32,
         ) callconv(.winapi) HRESULT,
-        put_IpAddresses: *const fn(
+        put_IpAddresses: *const fn (
             self: *const ITsSbTarget,
             SOCKADDR: [*]TSSD_ConnectionPoint,
             numAddresses: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetState: *const fn(
+        get_TargetState: *const fn (
             self: *const ITsSbTarget,
             pState: ?*TARGET_STATE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TargetState: *const fn(
+        put_TargetState: *const fn (
             self: *const ITsSbTarget,
             State: TARGET_STATE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetPropertySet: *const fn(
+        get_TargetPropertySet: *const fn (
             self: *const ITsSbTarget,
             ppPropertySet: ?*?*ITsSbTargetPropertySet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_TargetPropertySet: *const fn(
+        put_TargetPropertySet: *const fn (
             self: *const ITsSbTarget,
             pVal: ?*ITsSbTargetPropertySet,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EnvironmentName: *const fn(
+        get_EnvironmentName: *const fn (
             self: *const ITsSbTarget,
             pVal: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        put_EnvironmentName: *const fn(
+        put_EnvironmentName: *const fn (
             self: *const ITsSbTarget,
             Val: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NumSessions: *const fn(
+        get_NumSessions: *const fn (
             self: *const ITsSbTarget,
             pNumSessions: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NumPendingConnections: *const fn(
+        get_NumPendingConnections: *const fn (
             self: *const ITsSbTarget,
             pNumPendingConnections: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetLoad: *const fn(
+        get_TargetLoad: *const fn (
             self: *const ITsSbTarget,
             pTargetLoad: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_TargetName(self: *const ITsSbTarget, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetName(self: *const ITsSbTarget, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetName(self, pVal);
     }
-    pub fn put_TargetName(self: *const ITsSbTarget, Val: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TargetName(self: *const ITsSbTarget, Val: ?BSTR) HRESULT {
         return self.vtable.put_TargetName(self, Val);
     }
-    pub fn get_FarmName(self: *const ITsSbTarget, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_FarmName(self: *const ITsSbTarget, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_FarmName(self, pVal);
     }
-    pub fn put_FarmName(self: *const ITsSbTarget, Val: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_FarmName(self: *const ITsSbTarget, Val: ?BSTR) HRESULT {
         return self.vtable.put_FarmName(self, Val);
     }
-    pub fn get_TargetFQDN(self: *const ITsSbTarget, TargetFqdnName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetFQDN(self: *const ITsSbTarget, TargetFqdnName: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetFQDN(self, TargetFqdnName);
     }
-    pub fn put_TargetFQDN(self: *const ITsSbTarget, Val: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TargetFQDN(self: *const ITsSbTarget, Val: ?BSTR) HRESULT {
         return self.vtable.put_TargetFQDN(self, Val);
     }
-    pub fn get_TargetNetbios(self: *const ITsSbTarget, TargetNetbiosName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetNetbios(self: *const ITsSbTarget, TargetNetbiosName: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetNetbios(self, TargetNetbiosName);
     }
-    pub fn put_TargetNetbios(self: *const ITsSbTarget, Val: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_TargetNetbios(self: *const ITsSbTarget, Val: ?BSTR) HRESULT {
         return self.vtable.put_TargetNetbios(self, Val);
     }
-    pub fn get_IpAddresses(self: *const ITsSbTarget, SOCKADDR: [*]TSSD_ConnectionPoint, numAddresses: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_IpAddresses(self: *const ITsSbTarget, SOCKADDR: [*]TSSD_ConnectionPoint, numAddresses: ?*u32) HRESULT {
         return self.vtable.get_IpAddresses(self, SOCKADDR, numAddresses);
     }
-    pub fn put_IpAddresses(self: *const ITsSbTarget, SOCKADDR: [*]TSSD_ConnectionPoint, numAddresses: u32) callconv(.@"inline") HRESULT {
+    pub inline fn put_IpAddresses(self: *const ITsSbTarget, SOCKADDR: [*]TSSD_ConnectionPoint, numAddresses: u32) HRESULT {
         return self.vtable.put_IpAddresses(self, SOCKADDR, numAddresses);
     }
-    pub fn get_TargetState(self: *const ITsSbTarget, pState: ?*TARGET_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetState(self: *const ITsSbTarget, pState: ?*TARGET_STATE) HRESULT {
         return self.vtable.get_TargetState(self, pState);
     }
-    pub fn put_TargetState(self: *const ITsSbTarget, State: TARGET_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn put_TargetState(self: *const ITsSbTarget, State: TARGET_STATE) HRESULT {
         return self.vtable.put_TargetState(self, State);
     }
-    pub fn get_TargetPropertySet(self: *const ITsSbTarget, ppPropertySet: ?*?*ITsSbTargetPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetPropertySet(self: *const ITsSbTarget, ppPropertySet: ?*?*ITsSbTargetPropertySet) HRESULT {
         return self.vtable.get_TargetPropertySet(self, ppPropertySet);
     }
-    pub fn put_TargetPropertySet(self: *const ITsSbTarget, pVal: ?*ITsSbTargetPropertySet) callconv(.@"inline") HRESULT {
+    pub inline fn put_TargetPropertySet(self: *const ITsSbTarget, pVal: ?*ITsSbTargetPropertySet) HRESULT {
         return self.vtable.put_TargetPropertySet(self, pVal);
     }
-    pub fn get_EnvironmentName(self: *const ITsSbTarget, pVal: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnvironmentName(self: *const ITsSbTarget, pVal: ?*?BSTR) HRESULT {
         return self.vtable.get_EnvironmentName(self, pVal);
     }
-    pub fn put_EnvironmentName(self: *const ITsSbTarget, Val: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn put_EnvironmentName(self: *const ITsSbTarget, Val: ?BSTR) HRESULT {
         return self.vtable.put_EnvironmentName(self, Val);
     }
-    pub fn get_NumSessions(self: *const ITsSbTarget, pNumSessions: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_NumSessions(self: *const ITsSbTarget, pNumSessions: ?*u32) HRESULT {
         return self.vtable.get_NumSessions(self, pNumSessions);
     }
-    pub fn get_NumPendingConnections(self: *const ITsSbTarget, pNumPendingConnections: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_NumPendingConnections(self: *const ITsSbTarget, pNumPendingConnections: ?*u32) HRESULT {
         return self.vtable.get_NumPendingConnections(self, pNumPendingConnections);
     }
-    pub fn get_TargetLoad(self: *const ITsSbTarget, pTargetLoad: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetLoad(self: *const ITsSbTarget, pTargetLoad: ?*u32) HRESULT {
         return self.vtable.get_TargetLoad(self, pTargetLoad);
     }
 };
@@ -2944,78 +2961,78 @@ pub const ITsSbTaskInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TargetId: *const fn(
+        get_TargetId: *const fn (
             self: *const ITsSbTaskInfo,
             pName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StartTime: *const fn(
+        get_StartTime: *const fn (
             self: *const ITsSbTaskInfo,
             pStartTime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EndTime: *const fn(
+        get_EndTime: *const fn (
             self: *const ITsSbTaskInfo,
             pEndTime: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Deadline: *const fn(
+        get_Deadline: *const fn (
             self: *const ITsSbTaskInfo,
             pDeadline: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Identifier: *const fn(
+        get_Identifier: *const fn (
             self: *const ITsSbTaskInfo,
             pIdentifier: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Label: *const fn(
+        get_Label: *const fn (
             self: *const ITsSbTaskInfo,
             pLabel: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Context: *const fn(
+        get_Context: *const fn (
             self: *const ITsSbTaskInfo,
             pContext: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Plugin: *const fn(
+        get_Plugin: *const fn (
             self: *const ITsSbTaskInfo,
             pPlugin: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Status: *const fn(
+        get_Status: *const fn (
             self: *const ITsSbTaskInfo,
             pStatus: ?*RDV_TASK_STATUS,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_TargetId(self: *const ITsSbTaskInfo, pName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TargetId(self: *const ITsSbTaskInfo, pName: ?*?BSTR) HRESULT {
         return self.vtable.get_TargetId(self, pName);
     }
-    pub fn get_StartTime(self: *const ITsSbTaskInfo, pStartTime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartTime(self: *const ITsSbTaskInfo, pStartTime: ?*FILETIME) HRESULT {
         return self.vtable.get_StartTime(self, pStartTime);
     }
-    pub fn get_EndTime(self: *const ITsSbTaskInfo, pEndTime: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_EndTime(self: *const ITsSbTaskInfo, pEndTime: ?*FILETIME) HRESULT {
         return self.vtable.get_EndTime(self, pEndTime);
     }
-    pub fn get_Deadline(self: *const ITsSbTaskInfo, pDeadline: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_Deadline(self: *const ITsSbTaskInfo, pDeadline: ?*FILETIME) HRESULT {
         return self.vtable.get_Deadline(self, pDeadline);
     }
-    pub fn get_Identifier(self: *const ITsSbTaskInfo, pIdentifier: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Identifier(self: *const ITsSbTaskInfo, pIdentifier: ?*?BSTR) HRESULT {
         return self.vtable.get_Identifier(self, pIdentifier);
     }
-    pub fn get_Label(self: *const ITsSbTaskInfo, pLabel: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Label(self: *const ITsSbTaskInfo, pLabel: ?*?BSTR) HRESULT {
         return self.vtable.get_Label(self, pLabel);
     }
-    pub fn get_Context(self: *const ITsSbTaskInfo, pContext: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn get_Context(self: *const ITsSbTaskInfo, pContext: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.get_Context(self, pContext);
     }
-    pub fn get_Plugin(self: *const ITsSbTaskInfo, pPlugin: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Plugin(self: *const ITsSbTaskInfo, pPlugin: ?*?BSTR) HRESULT {
         return self.vtable.get_Plugin(self, pPlugin);
     }
-    pub fn get_Status(self: *const ITsSbTaskInfo, pStatus: ?*RDV_TASK_STATUS) callconv(.@"inline") HRESULT {
+    pub inline fn get_Status(self: *const ITsSbTaskInfo, pStatus: ?*RDV_TASK_STATUS) HRESULT {
         return self.vtable.get_Status(self, pStatus);
     }
 };
@@ -3026,11 +3043,11 @@ pub const IID_ITsSbTaskPlugin = &IID_ITsSbTaskPlugin_Value;
 pub const ITsSbTaskPlugin = extern union {
     pub const VTable = extern struct {
         base: ITsSbPlugin.VTable,
-        InitializeTaskPlugin: *const fn(
+        InitializeTaskPlugin: *const fn (
             self: *const ITsSbTaskPlugin,
             pITsSbTaskPluginNotifySink: ?*ITsSbTaskPluginNotifySink,
         ) callconv(.winapi) HRESULT,
-        SetTaskQueue: *const fn(
+        SetTaskQueue: *const fn (
             self: *const ITsSbTaskPlugin,
             pszHostName: ?BSTR,
             SbTaskInfoSize: u32,
@@ -3040,10 +3057,10 @@ pub const ITsSbTaskPlugin = extern union {
     vtable: *const VTable,
     ITsSbPlugin: ITsSbPlugin,
     IUnknown: IUnknown,
-    pub fn InitializeTaskPlugin(self: *const ITsSbTaskPlugin, pITsSbTaskPluginNotifySink: ?*ITsSbTaskPluginNotifySink) callconv(.@"inline") HRESULT {
+    pub inline fn InitializeTaskPlugin(self: *const ITsSbTaskPlugin, pITsSbTaskPluginNotifySink: ?*ITsSbTaskPluginNotifySink) HRESULT {
         return self.vtable.InitializeTaskPlugin(self, pITsSbTaskPluginNotifySink);
     }
-    pub fn SetTaskQueue(self: *const ITsSbTaskPlugin, pszHostName: ?BSTR, SbTaskInfoSize: u32, pITsSbTaskInfo: [*]?*ITsSbTaskInfo) callconv(.@"inline") HRESULT {
+    pub inline fn SetTaskQueue(self: *const ITsSbTaskPlugin, pszHostName: ?BSTR, SbTaskInfoSize: u32, pITsSbTaskInfo: [*]?*ITsSbTaskInfo) HRESULT {
         return self.vtable.SetTaskQueue(self, pszHostName, SbTaskInfoSize, pITsSbTaskInfo);
     }
 };
@@ -3054,7 +3071,7 @@ pub const IID_ITsSbTaskPluginNotifySink = &IID_ITsSbTaskPluginNotifySink_Value;
 pub const ITsSbTaskPluginNotifySink = extern union {
     pub const VTable = extern struct {
         base: ITsSbBaseNotifySink.VTable,
-        OnSetTaskTime: *const fn(
+        OnSetTaskTime: *const fn (
             self: *const ITsSbTaskPluginNotifySink,
             szTargetName: ?BSTR,
             TaskStartTime: FILETIME,
@@ -3066,18 +3083,18 @@ pub const ITsSbTaskPluginNotifySink = extern union {
             dwTaskStatus: u32,
             saContext: ?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        OnDeleteTaskTime: *const fn(
+        OnDeleteTaskTime: *const fn (
             self: *const ITsSbTaskPluginNotifySink,
             szTargetName: ?BSTR,
             szTaskIdentifier: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        OnUpdateTaskStatus: *const fn(
+        OnUpdateTaskStatus: *const fn (
             self: *const ITsSbTaskPluginNotifySink,
             szTargetName: ?BSTR,
             TaskIdentifier: ?BSTR,
             TaskStatus: RDV_TASK_STATUS,
         ) callconv(.winapi) HRESULT,
-        OnReportTasks: *const fn(
+        OnReportTasks: *const fn (
             self: *const ITsSbTaskPluginNotifySink,
             szHostName: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -3085,16 +3102,16 @@ pub const ITsSbTaskPluginNotifySink = extern union {
     vtable: *const VTable,
     ITsSbBaseNotifySink: ITsSbBaseNotifySink,
     IUnknown: IUnknown,
-    pub fn OnSetTaskTime(self: *const ITsSbTaskPluginNotifySink, szTargetName: ?BSTR, TaskStartTime: FILETIME, TaskEndTime: FILETIME, TaskDeadline: FILETIME, szTaskLabel: ?BSTR, szTaskIdentifier: ?BSTR, szTaskPlugin: ?BSTR, dwTaskStatus: u32, saContext: ?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn OnSetTaskTime(self: *const ITsSbTaskPluginNotifySink, szTargetName: ?BSTR, TaskStartTime: FILETIME, TaskEndTime: FILETIME, TaskDeadline: FILETIME, szTaskLabel: ?BSTR, szTaskIdentifier: ?BSTR, szTaskPlugin: ?BSTR, dwTaskStatus: u32, saContext: ?*SAFEARRAY) HRESULT {
         return self.vtable.OnSetTaskTime(self, szTargetName, TaskStartTime, TaskEndTime, TaskDeadline, szTaskLabel, szTaskIdentifier, szTaskPlugin, dwTaskStatus, saContext);
     }
-    pub fn OnDeleteTaskTime(self: *const ITsSbTaskPluginNotifySink, szTargetName: ?BSTR, szTaskIdentifier: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnDeleteTaskTime(self: *const ITsSbTaskPluginNotifySink, szTargetName: ?BSTR, szTaskIdentifier: ?BSTR) HRESULT {
         return self.vtable.OnDeleteTaskTime(self, szTargetName, szTaskIdentifier);
     }
-    pub fn OnUpdateTaskStatus(self: *const ITsSbTaskPluginNotifySink, szTargetName: ?BSTR, TaskIdentifier: ?BSTR, TaskStatus: RDV_TASK_STATUS) callconv(.@"inline") HRESULT {
+    pub inline fn OnUpdateTaskStatus(self: *const ITsSbTaskPluginNotifySink, szTargetName: ?BSTR, TaskIdentifier: ?BSTR, TaskStatus: RDV_TASK_STATUS) HRESULT {
         return self.vtable.OnUpdateTaskStatus(self, szTargetName, TaskIdentifier, TaskStatus);
     }
-    pub fn OnReportTasks(self: *const ITsSbTaskPluginNotifySink, szHostName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnReportTasks(self: *const ITsSbTaskPluginNotifySink, szHostName: ?BSTR) HRESULT {
         return self.vtable.OnReportTasks(self, szHostName);
     }
 };
@@ -3105,29 +3122,29 @@ pub const IID_IWorkspace = &IID_IWorkspace_Value;
 pub const IWorkspace = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetWorkspaceNames: *const fn(
+        GetWorkspaceNames: *const fn (
             self: *const IWorkspace,
             psaWkspNames: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        StartRemoteApplication: *const fn(
+        StartRemoteApplication: *const fn (
             self: *const IWorkspace,
             bstrWorkspaceId: ?BSTR,
             psaParams: ?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        GetProcessId: *const fn(
+        GetProcessId: *const fn (
             self: *const IWorkspace,
             pulProcessId: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetWorkspaceNames(self: *const IWorkspace, psaWkspNames: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn GetWorkspaceNames(self: *const IWorkspace, psaWkspNames: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.GetWorkspaceNames(self, psaWkspNames);
     }
-    pub fn StartRemoteApplication(self: *const IWorkspace, bstrWorkspaceId: ?BSTR, psaParams: ?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn StartRemoteApplication(self: *const IWorkspace, bstrWorkspaceId: ?BSTR, psaParams: ?*SAFEARRAY) HRESULT {
         return self.vtable.StartRemoteApplication(self, bstrWorkspaceId, psaParams);
     }
-    pub fn GetProcessId(self: *const IWorkspace, pulProcessId: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetProcessId(self: *const IWorkspace, pulProcessId: ?*u32) HRESULT {
         return self.vtable.GetProcessId(self, pulProcessId);
     }
 };
@@ -3138,7 +3155,7 @@ pub const IID_IWorkspace2 = &IID_IWorkspace2_Value;
 pub const IWorkspace2 = extern union {
     pub const VTable = extern struct {
         base: IWorkspace.VTable,
-        StartRemoteApplicationEx: *const fn(
+        StartRemoteApplicationEx: *const fn (
             self: *const IWorkspace2,
             bstrWorkspaceId: ?BSTR,
             bstrRequestingAppId: ?BSTR,
@@ -3151,7 +3168,7 @@ pub const IWorkspace2 = extern union {
     vtable: *const VTable,
     IWorkspace: IWorkspace,
     IUnknown: IUnknown,
-    pub fn StartRemoteApplicationEx(self: *const IWorkspace2, bstrWorkspaceId: ?BSTR, bstrRequestingAppId: ?BSTR, bstrRequestingAppFamilyName: ?BSTR, bLaunchIntoImmersiveClient: VARIANT_BOOL, bstrImmersiveClientActivationContext: ?BSTR, psaParams: ?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn StartRemoteApplicationEx(self: *const IWorkspace2, bstrWorkspaceId: ?BSTR, bstrRequestingAppId: ?BSTR, bstrRequestingAppFamilyName: ?BSTR, bLaunchIntoImmersiveClient: VARIANT_BOOL, bstrImmersiveClientActivationContext: ?BSTR, psaParams: ?*SAFEARRAY) HRESULT {
         return self.vtable.StartRemoteApplicationEx(self, bstrWorkspaceId, bstrRequestingAppId, bstrRequestingAppFamilyName, bLaunchIntoImmersiveClient, bstrImmersiveClientActivationContext, psaParams);
     }
 };
@@ -3162,7 +3179,7 @@ pub const IID_IWorkspace3 = &IID_IWorkspace3_Value;
 pub const IWorkspace3 = extern union {
     pub const VTable = extern struct {
         base: IWorkspace2.VTable,
-        GetClaimsToken2: *const fn(
+        GetClaimsToken2: *const fn (
             self: *const IWorkspace3,
             bstrClaimsHint: ?BSTR,
             bstrUserHint: ?BSTR,
@@ -3171,7 +3188,7 @@ pub const IWorkspace3 = extern union {
             rectCredUiParent: RECT,
             pbstrAccessToken: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        SetClaimsToken: *const fn(
+        SetClaimsToken: *const fn (
             self: *const IWorkspace3,
             bstrAccessToken: ?BSTR,
             ullAccessTokenExpiration: u64,
@@ -3182,10 +3199,10 @@ pub const IWorkspace3 = extern union {
     IWorkspace2: IWorkspace2,
     IWorkspace: IWorkspace,
     IUnknown: IUnknown,
-    pub fn GetClaimsToken2(self: *const IWorkspace3, bstrClaimsHint: ?BSTR, bstrUserHint: ?BSTR, claimCookie: u32, hwndCredUiParent: u32, rectCredUiParent: RECT, pbstrAccessToken: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetClaimsToken2(self: *const IWorkspace3, bstrClaimsHint: ?BSTR, bstrUserHint: ?BSTR, claimCookie: u32, hwndCredUiParent: u32, rectCredUiParent: RECT, pbstrAccessToken: ?*?BSTR) HRESULT {
         return self.vtable.GetClaimsToken2(self, bstrClaimsHint, bstrUserHint, claimCookie, hwndCredUiParent, rectCredUiParent, pbstrAccessToken);
     }
-    pub fn SetClaimsToken(self: *const IWorkspace3, bstrAccessToken: ?BSTR, ullAccessTokenExpiration: u64, bstrRefreshToken: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn SetClaimsToken(self: *const IWorkspace3, bstrAccessToken: ?BSTR, ullAccessTokenExpiration: u64, bstrRefreshToken: ?BSTR) HRESULT {
         return self.vtable.SetClaimsToken(self, bstrAccessToken, ullAccessTokenExpiration, bstrRefreshToken);
     }
 };
@@ -3196,27 +3213,27 @@ pub const IID_IWorkspaceClientExt = &IID_IWorkspaceClientExt_Value;
 pub const IWorkspaceClientExt = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetResourceId: *const fn(
+        GetResourceId: *const fn (
             self: *const IWorkspaceClientExt,
             bstrWorkspaceId: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetResourceDisplayName: *const fn(
+        GetResourceDisplayName: *const fn (
             self: *const IWorkspaceClientExt,
             bstrWorkspaceDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        IssueDisconnect: *const fn(
+        IssueDisconnect: *const fn (
             self: *const IWorkspaceClientExt,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetResourceId(self: *const IWorkspaceClientExt, bstrWorkspaceId: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetResourceId(self: *const IWorkspaceClientExt, bstrWorkspaceId: ?*?BSTR) HRESULT {
         return self.vtable.GetResourceId(self, bstrWorkspaceId);
     }
-    pub fn GetResourceDisplayName(self: *const IWorkspaceClientExt, bstrWorkspaceDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetResourceDisplayName(self: *const IWorkspaceClientExt, bstrWorkspaceDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.GetResourceDisplayName(self, bstrWorkspaceDisplayName);
     }
-    pub fn IssueDisconnect(self: *const IWorkspaceClientExt) callconv(.@"inline") HRESULT {
+    pub inline fn IssueDisconnect(self: *const IWorkspaceClientExt) HRESULT {
         return self.vtable.IssueDisconnect(self);
     }
 };
@@ -3227,22 +3244,22 @@ pub const IID_IWorkspaceRegistration = &IID_IWorkspaceRegistration_Value;
 pub const IWorkspaceRegistration = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        AddResource: *const fn(
+        AddResource: *const fn (
             self: *const IWorkspaceRegistration,
             pUnk: ?*IWorkspaceClientExt,
             pdwCookie: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RemoveResource: *const fn(
+        RemoveResource: *const fn (
             self: *const IWorkspaceRegistration,
             dwCookieConnection: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn AddResource(self: *const IWorkspaceRegistration, pUnk: ?*IWorkspaceClientExt, pdwCookie: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn AddResource(self: *const IWorkspaceRegistration, pUnk: ?*IWorkspaceClientExt, pdwCookie: ?*u32) HRESULT {
         return self.vtable.AddResource(self, pUnk, pdwCookie);
     }
-    pub fn RemoveResource(self: *const IWorkspaceRegistration, dwCookieConnection: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveResource(self: *const IWorkspaceRegistration, dwCookieConnection: u32) HRESULT {
         return self.vtable.RemoveResource(self, dwCookieConnection);
     }
 };
@@ -3253,14 +3270,14 @@ pub const IID_IWorkspaceRegistration2 = &IID_IWorkspaceRegistration2_Value;
 pub const IWorkspaceRegistration2 = extern union {
     pub const VTable = extern struct {
         base: IWorkspaceRegistration.VTable,
-        AddResourceEx: *const fn(
+        AddResourceEx: *const fn (
             self: *const IWorkspaceRegistration2,
             pUnk: ?*IWorkspaceClientExt,
             bstrEventLogUploadAddress: ?BSTR,
             pdwCookie: ?*u32,
             correlationId: Guid,
         ) callconv(.winapi) HRESULT,
-        RemoveResourceEx: *const fn(
+        RemoveResourceEx: *const fn (
             self: *const IWorkspaceRegistration2,
             dwCookieConnection: u32,
             correlationId: Guid,
@@ -3269,10 +3286,10 @@ pub const IWorkspaceRegistration2 = extern union {
     vtable: *const VTable,
     IWorkspaceRegistration: IWorkspaceRegistration,
     IUnknown: IUnknown,
-    pub fn AddResourceEx(self: *const IWorkspaceRegistration2, pUnk: ?*IWorkspaceClientExt, bstrEventLogUploadAddress: ?BSTR, pdwCookie: ?*u32, correlationId: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn AddResourceEx(self: *const IWorkspaceRegistration2, pUnk: ?*IWorkspaceClientExt, bstrEventLogUploadAddress: ?BSTR, pdwCookie: ?*u32, correlationId: Guid) HRESULT {
         return self.vtable.AddResourceEx(self, pUnk, bstrEventLogUploadAddress, pdwCookie, correlationId);
     }
-    pub fn RemoveResourceEx(self: *const IWorkspaceRegistration2, dwCookieConnection: u32, correlationId: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveResourceEx(self: *const IWorkspaceRegistration2, dwCookieConnection: u32, correlationId: Guid) HRESULT {
         return self.vtable.RemoveResourceEx(self, dwCookieConnection, correlationId);
     }
 };
@@ -3283,11 +3300,11 @@ pub const IID_IWorkspaceReportMessage = &IID_IWorkspaceReportMessage_Value;
 pub const IWorkspaceReportMessage = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RegisterErrorLogMessage: *const fn(
+        RegisterErrorLogMessage: *const fn (
             self: *const IWorkspaceReportMessage,
             bstrMessage: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        IsErrorMessageRegistered: *const fn(
+        IsErrorMessageRegistered: *const fn (
             self: *const IWorkspaceReportMessage,
             bstrWkspId: ?BSTR,
             dwErrorType: u32,
@@ -3295,7 +3312,7 @@ pub const IWorkspaceReportMessage = extern union {
             dwErrorCode: u32,
             pfErrorExist: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        RegisterErrorEvent: *const fn(
+        RegisterErrorEvent: *const fn (
             self: *const IWorkspaceReportMessage,
             bstrWkspId: ?BSTR,
             dwErrorType: u32,
@@ -3305,13 +3322,13 @@ pub const IWorkspaceReportMessage = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RegisterErrorLogMessage(self: *const IWorkspaceReportMessage, bstrMessage: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterErrorLogMessage(self: *const IWorkspaceReportMessage, bstrMessage: ?BSTR) HRESULT {
         return self.vtable.RegisterErrorLogMessage(self, bstrMessage);
     }
-    pub fn IsErrorMessageRegistered(self: *const IWorkspaceReportMessage, bstrWkspId: ?BSTR, dwErrorType: u32, bstrErrorMessageType: ?BSTR, dwErrorCode: u32, pfErrorExist: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsErrorMessageRegistered(self: *const IWorkspaceReportMessage, bstrWkspId: ?BSTR, dwErrorType: u32, bstrErrorMessageType: ?BSTR, dwErrorCode: u32, pfErrorExist: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsErrorMessageRegistered(self, bstrWkspId, dwErrorType, bstrErrorMessageType, dwErrorCode, pfErrorExist);
     }
-    pub fn RegisterErrorEvent(self: *const IWorkspaceReportMessage, bstrWkspId: ?BSTR, dwErrorType: u32, bstrErrorMessageType: ?BSTR, dwErrorCode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn RegisterErrorEvent(self: *const IWorkspaceReportMessage, bstrWkspId: ?BSTR, dwErrorType: u32, bstrErrorMessageType: ?BSTR, dwErrorCode: u32) HRESULT {
         return self.vtable.RegisterErrorEvent(self, bstrWkspId, dwErrorType, bstrErrorMessageType, dwErrorCode);
     }
 };
@@ -3322,29 +3339,29 @@ pub const IID_IWorkspaceResTypeRegistry = &IID_IWorkspaceResTypeRegistry_Value;
 pub const IWorkspaceResTypeRegistry = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        AddResourceType: *const fn(
+        AddResourceType: *const fn (
             self: *const IWorkspaceResTypeRegistry,
             fMachineWide: VARIANT_BOOL,
             bstrFileExtension: ?BSTR,
             bstrLauncher: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        DeleteResourceType: *const fn(
+        DeleteResourceType: *const fn (
             self: *const IWorkspaceResTypeRegistry,
             fMachineWide: VARIANT_BOOL,
             bstrFileExtension: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        GetRegisteredFileExtensions: *const fn(
+        GetRegisteredFileExtensions: *const fn (
             self: *const IWorkspaceResTypeRegistry,
             fMachineWide: VARIANT_BOOL,
             psaFileExtensions: ?*?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        GetResourceTypeInfo: *const fn(
+        GetResourceTypeInfo: *const fn (
             self: *const IWorkspaceResTypeRegistry,
             fMachineWide: VARIANT_BOOL,
             bstrFileExtension: ?BSTR,
             pbstrLauncher: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        ModifyResourceType: *const fn(
+        ModifyResourceType: *const fn (
             self: *const IWorkspaceResTypeRegistry,
             fMachineWide: VARIANT_BOOL,
             bstrFileExtension: ?BSTR,
@@ -3354,19 +3371,19 @@ pub const IWorkspaceResTypeRegistry = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn AddResourceType(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR, bstrLauncher: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn AddResourceType(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR, bstrLauncher: ?BSTR) HRESULT {
         return self.vtable.AddResourceType(self, fMachineWide, bstrFileExtension, bstrLauncher);
     }
-    pub fn DeleteResourceType(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DeleteResourceType(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR) HRESULT {
         return self.vtable.DeleteResourceType(self, fMachineWide, bstrFileExtension);
     }
-    pub fn GetRegisteredFileExtensions(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, psaFileExtensions: ?*?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn GetRegisteredFileExtensions(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, psaFileExtensions: ?*?*SAFEARRAY) HRESULT {
         return self.vtable.GetRegisteredFileExtensions(self, fMachineWide, psaFileExtensions);
     }
-    pub fn GetResourceTypeInfo(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR, pbstrLauncher: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetResourceTypeInfo(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR, pbstrLauncher: ?*?BSTR) HRESULT {
         return self.vtable.GetResourceTypeInfo(self, fMachineWide, bstrFileExtension, pbstrLauncher);
     }
-    pub fn ModifyResourceType(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR, bstrLauncher: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ModifyResourceType(self: *const IWorkspaceResTypeRegistry, fMachineWide: VARIANT_BOOL, bstrFileExtension: ?BSTR, bstrLauncher: ?BSTR) HRESULT {
         return self.vtable.ModifyResourceType(self, fMachineWide, bstrFileExtension, bstrLauncher);
     }
 };
@@ -3377,11 +3394,11 @@ pub const IID_IWorkspaceScriptable = &IID_IWorkspaceScriptable_Value;
 pub const IWorkspaceScriptable = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        DisconnectWorkspace: *const fn(
+        DisconnectWorkspace: *const fn (
             self: *const IWorkspaceScriptable,
             bstrWorkspaceId: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        StartWorkspace: *const fn(
+        StartWorkspace: *const fn (
             self: *const IWorkspaceScriptable,
             bstrWorkspaceId: ?BSTR,
             bstrUserName: ?BSTR,
@@ -3390,26 +3407,26 @@ pub const IWorkspaceScriptable = extern union {
             lTimeout: i32,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        IsWorkspaceCredentialSpecified: *const fn(
+        IsWorkspaceCredentialSpecified: *const fn (
             self: *const IWorkspaceScriptable,
             bstrWorkspaceId: ?BSTR,
             bCountUnauthenticatedCredentials: VARIANT_BOOL,
             pbCredExist: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        IsWorkspaceSSOEnabled: *const fn(
+        IsWorkspaceSSOEnabled: *const fn (
             self: *const IWorkspaceScriptable,
             pbSSOEnabled: ?*VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        ClearWorkspaceCredential: *const fn(
+        ClearWorkspaceCredential: *const fn (
             self: *const IWorkspaceScriptable,
             bstrWorkspaceId: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        OnAuthenticated: *const fn(
+        OnAuthenticated: *const fn (
             self: *const IWorkspaceScriptable,
             bstrWorkspaceId: ?BSTR,
             bstrUserName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        DisconnectWorkspaceByFriendlyName: *const fn(
+        DisconnectWorkspaceByFriendlyName: *const fn (
             self: *const IWorkspaceScriptable,
             bstrWorkspaceFriendlyName: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -3417,25 +3434,25 @@ pub const IWorkspaceScriptable = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn DisconnectWorkspace(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DisconnectWorkspace(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR) HRESULT {
         return self.vtable.DisconnectWorkspace(self, bstrWorkspaceId);
     }
-    pub fn StartWorkspace(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR, bstrUserName: ?BSTR, bstrPassword: ?BSTR, bstrWorkspaceParams: ?BSTR, lTimeout: i32, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn StartWorkspace(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR, bstrUserName: ?BSTR, bstrPassword: ?BSTR, bstrWorkspaceParams: ?BSTR, lTimeout: i32, lFlags: i32) HRESULT {
         return self.vtable.StartWorkspace(self, bstrWorkspaceId, bstrUserName, bstrPassword, bstrWorkspaceParams, lTimeout, lFlags);
     }
-    pub fn IsWorkspaceCredentialSpecified(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR, bCountUnauthenticatedCredentials: VARIANT_BOOL, pbCredExist: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsWorkspaceCredentialSpecified(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR, bCountUnauthenticatedCredentials: VARIANT_BOOL, pbCredExist: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsWorkspaceCredentialSpecified(self, bstrWorkspaceId, bCountUnauthenticatedCredentials, pbCredExist);
     }
-    pub fn IsWorkspaceSSOEnabled(self: *const IWorkspaceScriptable, pbSSOEnabled: ?*VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn IsWorkspaceSSOEnabled(self: *const IWorkspaceScriptable, pbSSOEnabled: ?*VARIANT_BOOL) HRESULT {
         return self.vtable.IsWorkspaceSSOEnabled(self, pbSSOEnabled);
     }
-    pub fn ClearWorkspaceCredential(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ClearWorkspaceCredential(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR) HRESULT {
         return self.vtable.ClearWorkspaceCredential(self, bstrWorkspaceId);
     }
-    pub fn OnAuthenticated(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR, bstrUserName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnAuthenticated(self: *const IWorkspaceScriptable, bstrWorkspaceId: ?BSTR, bstrUserName: ?BSTR) HRESULT {
         return self.vtable.OnAuthenticated(self, bstrWorkspaceId, bstrUserName);
     }
-    pub fn DisconnectWorkspaceByFriendlyName(self: *const IWorkspaceScriptable, bstrWorkspaceFriendlyName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn DisconnectWorkspaceByFriendlyName(self: *const IWorkspaceScriptable, bstrWorkspaceFriendlyName: ?BSTR) HRESULT {
         return self.vtable.DisconnectWorkspaceByFriendlyName(self, bstrWorkspaceFriendlyName);
     }
 };
@@ -3446,7 +3463,7 @@ pub const IID_IWorkspaceScriptable2 = &IID_IWorkspaceScriptable2_Value;
 pub const IWorkspaceScriptable2 = extern union {
     pub const VTable = extern struct {
         base: IWorkspaceScriptable.VTable,
-        StartWorkspaceEx: *const fn(
+        StartWorkspaceEx: *const fn (
             self: *const IWorkspaceScriptable2,
             bstrWorkspaceId: ?BSTR,
             bstrWorkspaceFriendlyName: ?BSTR,
@@ -3458,7 +3475,7 @@ pub const IWorkspaceScriptable2 = extern union {
             lTimeout: i32,
             lFlags: i32,
         ) callconv(.winapi) HRESULT,
-        ResourceDismissed: *const fn(
+        ResourceDismissed: *const fn (
             self: *const IWorkspaceScriptable2,
             bstrWorkspaceId: ?BSTR,
             bstrWorkspaceFriendlyName: ?BSTR,
@@ -3468,10 +3485,10 @@ pub const IWorkspaceScriptable2 = extern union {
     IWorkspaceScriptable: IWorkspaceScriptable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn StartWorkspaceEx(self: *const IWorkspaceScriptable2, bstrWorkspaceId: ?BSTR, bstrWorkspaceFriendlyName: ?BSTR, bstrRedirectorName: ?BSTR, bstrUserName: ?BSTR, bstrPassword: ?BSTR, bstrAppContainer: ?BSTR, bstrWorkspaceParams: ?BSTR, lTimeout: i32, lFlags: i32) callconv(.@"inline") HRESULT {
+    pub inline fn StartWorkspaceEx(self: *const IWorkspaceScriptable2, bstrWorkspaceId: ?BSTR, bstrWorkspaceFriendlyName: ?BSTR, bstrRedirectorName: ?BSTR, bstrUserName: ?BSTR, bstrPassword: ?BSTR, bstrAppContainer: ?BSTR, bstrWorkspaceParams: ?BSTR, lTimeout: i32, lFlags: i32) HRESULT {
         return self.vtable.StartWorkspaceEx(self, bstrWorkspaceId, bstrWorkspaceFriendlyName, bstrRedirectorName, bstrUserName, bstrPassword, bstrAppContainer, bstrWorkspaceParams, lTimeout, lFlags);
     }
-    pub fn ResourceDismissed(self: *const IWorkspaceScriptable2, bstrWorkspaceId: ?BSTR, bstrWorkspaceFriendlyName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ResourceDismissed(self: *const IWorkspaceScriptable2, bstrWorkspaceId: ?BSTR, bstrWorkspaceFriendlyName: ?BSTR) HRESULT {
         return self.vtable.ResourceDismissed(self, bstrWorkspaceId, bstrWorkspaceFriendlyName);
     }
 };
@@ -3482,7 +3499,7 @@ pub const IID_IWorkspaceScriptable3 = &IID_IWorkspaceScriptable3_Value;
 pub const IWorkspaceScriptable3 = extern union {
     pub const VTable = extern struct {
         base: IWorkspaceScriptable2.VTable,
-        StartWorkspaceEx2: *const fn(
+        StartWorkspaceEx2: *const fn (
             self: *const IWorkspaceScriptable3,
             bstrWorkspaceId: ?BSTR,
             bstrWorkspaceFriendlyName: ?BSTR,
@@ -3502,7 +3519,7 @@ pub const IWorkspaceScriptable3 = extern union {
     IWorkspaceScriptable: IWorkspaceScriptable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn StartWorkspaceEx2(self: *const IWorkspaceScriptable3, bstrWorkspaceId: ?BSTR, bstrWorkspaceFriendlyName: ?BSTR, bstrRedirectorName: ?BSTR, bstrUserName: ?BSTR, bstrPassword: ?BSTR, bstrAppContainer: ?BSTR, bstrWorkspaceParams: ?BSTR, lTimeout: i32, lFlags: i32, bstrEventLogUploadAddress: ?BSTR, correlationId: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn StartWorkspaceEx2(self: *const IWorkspaceScriptable3, bstrWorkspaceId: ?BSTR, bstrWorkspaceFriendlyName: ?BSTR, bstrRedirectorName: ?BSTR, bstrUserName: ?BSTR, bstrPassword: ?BSTR, bstrAppContainer: ?BSTR, bstrWorkspaceParams: ?BSTR, lTimeout: i32, lFlags: i32, bstrEventLogUploadAddress: ?BSTR, correlationId: Guid) HRESULT {
         return self.vtable.StartWorkspaceEx2(self, bstrWorkspaceId, bstrWorkspaceFriendlyName, bstrRedirectorName, bstrUserName, bstrPassword, bstrAppContainer, bstrWorkspaceParams, lTimeout, lFlags, bstrEventLogUploadAddress, correlationId);
     }
 };
@@ -3512,7 +3529,7 @@ pub const IID_IWRdsEnhancedFastReconnectArbitrator = &IID_IWRdsEnhancedFastRecon
 pub const IWRdsEnhancedFastReconnectArbitrator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSessionForEnhancedFastReconnect: *const fn(
+        GetSessionForEnhancedFastReconnect: *const fn (
             self: *const IWRdsEnhancedFastReconnectArbitrator,
             pSessionIdArray: ?*i32,
             dwSessionCount: u32,
@@ -3521,7 +3538,7 @@ pub const IWRdsEnhancedFastReconnectArbitrator = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSessionForEnhancedFastReconnect(self: *const IWRdsEnhancedFastReconnectArbitrator, pSessionIdArray: ?*i32, dwSessionCount: u32, pResultSessionId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn GetSessionForEnhancedFastReconnect(self: *const IWRdsEnhancedFastReconnectArbitrator, pSessionIdArray: ?*i32, dwSessionCount: u32, pResultSessionId: ?*i32) HRESULT {
         return self.vtable.GetSessionForEnhancedFastReconnect(self, pSessionIdArray, dwSessionCount, pResultSessionId);
     }
 };
@@ -3532,16 +3549,16 @@ pub const IID_IWRdsGraphicsChannel = &IID_IWRdsGraphicsChannel_Value;
 pub const IWRdsGraphicsChannel = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Write: *const fn(
+        Write: *const fn (
             self: *const IWRdsGraphicsChannel,
             cbSize: u32,
             pBuffer: ?*u8,
             pContext: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IWRdsGraphicsChannel,
         ) callconv(.winapi) HRESULT,
-        Open: *const fn(
+        Open: *const fn (
             self: *const IWRdsGraphicsChannel,
             pChannelEvents: ?*IWRdsGraphicsChannelEvents,
             pOpenContext: ?*IUnknown,
@@ -3549,13 +3566,13 @@ pub const IWRdsGraphicsChannel = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Write(self: *const IWRdsGraphicsChannel, cbSize: u32, pBuffer: ?*u8, pContext: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Write(self: *const IWRdsGraphicsChannel, cbSize: u32, pBuffer: ?*u8, pContext: ?*IUnknown) HRESULT {
         return self.vtable.Write(self, cbSize, pBuffer, pContext);
     }
-    pub fn Close(self: *const IWRdsGraphicsChannel) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IWRdsGraphicsChannel) HRESULT {
         return self.vtable.Close(self);
     }
-    pub fn Open(self: *const IWRdsGraphicsChannel, pChannelEvents: ?*IWRdsGraphicsChannelEvents, pOpenContext: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Open(self: *const IWRdsGraphicsChannel, pChannelEvents: ?*IWRdsGraphicsChannelEvents, pOpenContext: ?*IUnknown) HRESULT {
         return self.vtable.Open(self, pChannelEvents, pOpenContext);
     }
 };
@@ -3566,27 +3583,27 @@ pub const IID_IWRdsGraphicsChannelEvents = &IID_IWRdsGraphicsChannelEvents_Value
 pub const IWRdsGraphicsChannelEvents = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnDataReceived: *const fn(
+        OnDataReceived: *const fn (
             self: *const IWRdsGraphicsChannelEvents,
             cbSize: u32,
             pBuffer: ?*u8,
         ) callconv(.winapi) HRESULT,
-        OnClose: *const fn(
+        OnClose: *const fn (
             self: *const IWRdsGraphicsChannelEvents,
         ) callconv(.winapi) HRESULT,
-        OnChannelOpened: *const fn(
+        OnChannelOpened: *const fn (
             self: *const IWRdsGraphicsChannelEvents,
             OpenResult: HRESULT,
             pOpenContext: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        OnDataSent: *const fn(
+        OnDataSent: *const fn (
             self: *const IWRdsGraphicsChannelEvents,
             pWriteContext: ?*IUnknown,
             bCancelled: BOOL,
             pBuffer: ?*u8,
             cbBuffer: u32,
         ) callconv(.winapi) HRESULT,
-        OnMetricsUpdate: *const fn(
+        OnMetricsUpdate: *const fn (
             self: *const IWRdsGraphicsChannelEvents,
             bandwidth: u32,
             RTT: u32,
@@ -3595,19 +3612,19 @@ pub const IWRdsGraphicsChannelEvents = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnDataReceived(self: *const IWRdsGraphicsChannelEvents, cbSize: u32, pBuffer: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn OnDataReceived(self: *const IWRdsGraphicsChannelEvents, cbSize: u32, pBuffer: ?*u8) HRESULT {
         return self.vtable.OnDataReceived(self, cbSize, pBuffer);
     }
-    pub fn OnClose(self: *const IWRdsGraphicsChannelEvents) callconv(.@"inline") HRESULT {
+    pub inline fn OnClose(self: *const IWRdsGraphicsChannelEvents) HRESULT {
         return self.vtable.OnClose(self);
     }
-    pub fn OnChannelOpened(self: *const IWRdsGraphicsChannelEvents, OpenResult: HRESULT, pOpenContext: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn OnChannelOpened(self: *const IWRdsGraphicsChannelEvents, OpenResult: HRESULT, pOpenContext: ?*IUnknown) HRESULT {
         return self.vtable.OnChannelOpened(self, OpenResult, pOpenContext);
     }
-    pub fn OnDataSent(self: *const IWRdsGraphicsChannelEvents, pWriteContext: ?*IUnknown, bCancelled: BOOL, pBuffer: ?*u8, cbBuffer: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnDataSent(self: *const IWRdsGraphicsChannelEvents, pWriteContext: ?*IUnknown, bCancelled: BOOL, pBuffer: ?*u8, cbBuffer: u32) HRESULT {
         return self.vtable.OnDataSent(self, pWriteContext, bCancelled, pBuffer, cbBuffer);
     }
-    pub fn OnMetricsUpdate(self: *const IWRdsGraphicsChannelEvents, bandwidth: u32, RTT: u32, lastSentByteIndex: u64) callconv(.@"inline") HRESULT {
+    pub inline fn OnMetricsUpdate(self: *const IWRdsGraphicsChannelEvents, bandwidth: u32, RTT: u32, lastSentByteIndex: u64) HRESULT {
         return self.vtable.OnMetricsUpdate(self, bandwidth, RTT, lastSentByteIndex);
     }
 };
@@ -3618,7 +3635,7 @@ pub const IID_IWRdsGraphicsChannelManager = &IID_IWRdsGraphicsChannelManager_Val
 pub const IWRdsGraphicsChannelManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateChannel: *const fn(
+        CreateChannel: *const fn (
             self: *const IWRdsGraphicsChannelManager,
             pszChannelName: ?*const u8,
             channelType: WRdsGraphicsChannelType,
@@ -3627,7 +3644,7 @@ pub const IWRdsGraphicsChannelManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateChannel(self: *const IWRdsGraphicsChannelManager, pszChannelName: ?*const u8, channelType: WRdsGraphicsChannelType, ppVirtualChannel: ?*?*IWRdsGraphicsChannel) callconv(.@"inline") HRESULT {
+    pub inline fn CreateChannel(self: *const IWRdsGraphicsChannelManager, pszChannelName: ?*const u8, channelType: WRdsGraphicsChannelType, ppVirtualChannel: ?*?*IWRdsGraphicsChannel) HRESULT {
         return self.vtable.CreateChannel(self, pszChannelName, channelType, ppVirtualChannel);
     }
 };
@@ -3638,68 +3655,68 @@ pub const IID_IWRdsProtocolConnection = &IID_IWRdsProtocolConnection_Value;
 pub const IWRdsProtocolConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetLogonErrorRedirector: *const fn(
+        GetLogonErrorRedirector: *const fn (
             self: *const IWRdsProtocolConnection,
             ppLogonErrorRedir: ?*?*IWRdsProtocolLogonErrorRedirector,
         ) callconv(.winapi) HRESULT,
-        AcceptConnection: *const fn(
+        AcceptConnection: *const fn (
             self: *const IWRdsProtocolConnection,
         ) callconv(.winapi) HRESULT,
-        GetClientData: *const fn(
+        GetClientData: *const fn (
             self: *const IWRdsProtocolConnection,
             pClientData: ?*WTS_CLIENT_DATA,
         ) callconv(.winapi) HRESULT,
-        GetClientMonitorData: *const fn(
+        GetClientMonitorData: *const fn (
             self: *const IWRdsProtocolConnection,
             pNumMonitors: ?*u32,
             pPrimaryMonitor: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetUserCredentials: *const fn(
+        GetUserCredentials: *const fn (
             self: *const IWRdsProtocolConnection,
             pUserCreds: ?*WTS_USER_CREDENTIAL,
         ) callconv(.winapi) HRESULT,
-        GetLicenseConnection: *const fn(
+        GetLicenseConnection: *const fn (
             self: *const IWRdsProtocolConnection,
             ppLicenseConnection: ?*?*IWRdsProtocolLicenseConnection,
         ) callconv(.winapi) HRESULT,
-        AuthenticateClientToSession: *const fn(
+        AuthenticateClientToSession: *const fn (
             self: *const IWRdsProtocolConnection,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        NotifySessionId: *const fn(
+        NotifySessionId: *const fn (
             self: *const IWRdsProtocolConnection,
             SessionId: ?*WTS_SESSION_ID,
             SessionHandle: HANDLE_PTR,
         ) callconv(.winapi) HRESULT,
-        GetInputHandles: *const fn(
+        GetInputHandles: *const fn (
             self: *const IWRdsProtocolConnection,
             pKeyboardHandle: ?*HANDLE_PTR,
             pMouseHandle: ?*HANDLE_PTR,
             pBeepHandle: ?*HANDLE_PTR,
         ) callconv(.winapi) HRESULT,
-        GetVideoHandle: *const fn(
+        GetVideoHandle: *const fn (
             self: *const IWRdsProtocolConnection,
             pVideoHandle: ?*HANDLE_PTR,
         ) callconv(.winapi) HRESULT,
-        ConnectNotify: *const fn(
+        ConnectNotify: *const fn (
             self: *const IWRdsProtocolConnection,
             SessionId: u32,
         ) callconv(.winapi) HRESULT,
-        IsUserAllowedToLogon: *const fn(
+        IsUserAllowedToLogon: *const fn (
             self: *const IWRdsProtocolConnection,
             SessionId: u32,
             UserToken: HANDLE_PTR,
             pDomainName: ?[*:0]u16,
             pUserName: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SessionArbitrationEnumeration: *const fn(
+        SessionArbitrationEnumeration: *const fn (
             self: *const IWRdsProtocolConnection,
             hUserToken: HANDLE_PTR,
             bSingleSessionPerUserEnabled: BOOL,
             pSessionIdArray: [*]u32,
             pdwSessionIdentifierCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        LogonNotify: *const fn(
+        LogonNotify: *const fn (
             self: *const IWRdsProtocolConnection,
             hClientToken: HANDLE_PTR,
             wszUserName: ?[*:0]u16,
@@ -3707,36 +3724,36 @@ pub const IWRdsProtocolConnection = extern union {
             SessionId: ?*WTS_SESSION_ID,
             pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS,
         ) callconv(.winapi) HRESULT,
-        PreDisconnect: *const fn(
+        PreDisconnect: *const fn (
             self: *const IWRdsProtocolConnection,
             DisconnectReason: u32,
         ) callconv(.winapi) HRESULT,
-        DisconnectNotify: *const fn(
+        DisconnectNotify: *const fn (
             self: *const IWRdsProtocolConnection,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IWRdsProtocolConnection,
         ) callconv(.winapi) HRESULT,
-        GetProtocolStatus: *const fn(
+        GetProtocolStatus: *const fn (
             self: *const IWRdsProtocolConnection,
             pProtocolStatus: ?*WTS_PROTOCOL_STATUS,
         ) callconv(.winapi) HRESULT,
-        GetLastInputTime: *const fn(
+        GetLastInputTime: *const fn (
             self: *const IWRdsProtocolConnection,
             pLastInputTime: ?*u64,
         ) callconv(.winapi) HRESULT,
-        SetErrorInfo: *const fn(
+        SetErrorInfo: *const fn (
             self: *const IWRdsProtocolConnection,
             ulError: u32,
         ) callconv(.winapi) HRESULT,
-        CreateVirtualChannel: *const fn(
+        CreateVirtualChannel: *const fn (
             self: *const IWRdsProtocolConnection,
             szEndpointName: ?[*:0]u8,
             bStatic: BOOL,
             RequestedPriority: u32,
             phChannel: ?*usize,
         ) callconv(.winapi) HRESULT,
-        QueryProperty: *const fn(
+        QueryProperty: *const fn (
             self: *const IWRdsProtocolConnection,
             QueryType: Guid,
             ulNumEntriesIn: u32,
@@ -3744,87 +3761,87 @@ pub const IWRdsProtocolConnection = extern union {
             pPropertyEntriesIn: [*]WTS_PROPERTY_VALUE,
             pPropertyEntriesOut: [*]WTS_PROPERTY_VALUE,
         ) callconv(.winapi) HRESULT,
-        GetShadowConnection: *const fn(
+        GetShadowConnection: *const fn (
             self: *const IWRdsProtocolConnection,
             ppShadowConnection: ?*?*IWRdsProtocolShadowConnection,
         ) callconv(.winapi) HRESULT,
-        NotifyCommandProcessCreated: *const fn(
+        NotifyCommandProcessCreated: *const fn (
             self: *const IWRdsProtocolConnection,
             SessionId: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetLogonErrorRedirector(self: *const IWRdsProtocolConnection, ppLogonErrorRedir: ?*?*IWRdsProtocolLogonErrorRedirector) callconv(.@"inline") HRESULT {
+    pub inline fn GetLogonErrorRedirector(self: *const IWRdsProtocolConnection, ppLogonErrorRedir: ?*?*IWRdsProtocolLogonErrorRedirector) HRESULT {
         return self.vtable.GetLogonErrorRedirector(self, ppLogonErrorRedir);
     }
-    pub fn AcceptConnection(self: *const IWRdsProtocolConnection) callconv(.@"inline") HRESULT {
+    pub inline fn AcceptConnection(self: *const IWRdsProtocolConnection) HRESULT {
         return self.vtable.AcceptConnection(self);
     }
-    pub fn GetClientData(self: *const IWRdsProtocolConnection, pClientData: ?*WTS_CLIENT_DATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetClientData(self: *const IWRdsProtocolConnection, pClientData: ?*WTS_CLIENT_DATA) HRESULT {
         return self.vtable.GetClientData(self, pClientData);
     }
-    pub fn GetClientMonitorData(self: *const IWRdsProtocolConnection, pNumMonitors: ?*u32, pPrimaryMonitor: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetClientMonitorData(self: *const IWRdsProtocolConnection, pNumMonitors: ?*u32, pPrimaryMonitor: ?*u32) HRESULT {
         return self.vtable.GetClientMonitorData(self, pNumMonitors, pPrimaryMonitor);
     }
-    pub fn GetUserCredentials(self: *const IWRdsProtocolConnection, pUserCreds: ?*WTS_USER_CREDENTIAL) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserCredentials(self: *const IWRdsProtocolConnection, pUserCreds: ?*WTS_USER_CREDENTIAL) HRESULT {
         return self.vtable.GetUserCredentials(self, pUserCreds);
     }
-    pub fn GetLicenseConnection(self: *const IWRdsProtocolConnection, ppLicenseConnection: ?*?*IWRdsProtocolLicenseConnection) callconv(.@"inline") HRESULT {
+    pub inline fn GetLicenseConnection(self: *const IWRdsProtocolConnection, ppLicenseConnection: ?*?*IWRdsProtocolLicenseConnection) HRESULT {
         return self.vtable.GetLicenseConnection(self, ppLicenseConnection);
     }
-    pub fn AuthenticateClientToSession(self: *const IWRdsProtocolConnection, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn AuthenticateClientToSession(self: *const IWRdsProtocolConnection, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.AuthenticateClientToSession(self, SessionId);
     }
-    pub fn NotifySessionId(self: *const IWRdsProtocolConnection, SessionId: ?*WTS_SESSION_ID, SessionHandle: HANDLE_PTR) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionId(self: *const IWRdsProtocolConnection, SessionId: ?*WTS_SESSION_ID, SessionHandle: HANDLE_PTR) HRESULT {
         return self.vtable.NotifySessionId(self, SessionId, SessionHandle);
     }
-    pub fn GetInputHandles(self: *const IWRdsProtocolConnection, pKeyboardHandle: ?*HANDLE_PTR, pMouseHandle: ?*HANDLE_PTR, pBeepHandle: ?*HANDLE_PTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetInputHandles(self: *const IWRdsProtocolConnection, pKeyboardHandle: ?*HANDLE_PTR, pMouseHandle: ?*HANDLE_PTR, pBeepHandle: ?*HANDLE_PTR) HRESULT {
         return self.vtable.GetInputHandles(self, pKeyboardHandle, pMouseHandle, pBeepHandle);
     }
-    pub fn GetVideoHandle(self: *const IWRdsProtocolConnection, pVideoHandle: ?*HANDLE_PTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetVideoHandle(self: *const IWRdsProtocolConnection, pVideoHandle: ?*HANDLE_PTR) HRESULT {
         return self.vtable.GetVideoHandle(self, pVideoHandle);
     }
-    pub fn ConnectNotify(self: *const IWRdsProtocolConnection, SessionId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectNotify(self: *const IWRdsProtocolConnection, SessionId: u32) HRESULT {
         return self.vtable.ConnectNotify(self, SessionId);
     }
-    pub fn IsUserAllowedToLogon(self: *const IWRdsProtocolConnection, SessionId: u32, UserToken: HANDLE_PTR, pDomainName: ?[*:0]u16, pUserName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn IsUserAllowedToLogon(self: *const IWRdsProtocolConnection, SessionId: u32, UserToken: HANDLE_PTR, pDomainName: ?[*:0]u16, pUserName: ?[*:0]u16) HRESULT {
         return self.vtable.IsUserAllowedToLogon(self, SessionId, UserToken, pDomainName, pUserName);
     }
-    pub fn SessionArbitrationEnumeration(self: *const IWRdsProtocolConnection, hUserToken: HANDLE_PTR, bSingleSessionPerUserEnabled: BOOL, pSessionIdArray: [*]u32, pdwSessionIdentifierCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SessionArbitrationEnumeration(self: *const IWRdsProtocolConnection, hUserToken: HANDLE_PTR, bSingleSessionPerUserEnabled: BOOL, pSessionIdArray: [*]u32, pdwSessionIdentifierCount: ?*u32) HRESULT {
         return self.vtable.SessionArbitrationEnumeration(self, hUserToken, bSingleSessionPerUserEnabled, pSessionIdArray, pdwSessionIdentifierCount);
     }
-    pub fn LogonNotify(self: *const IWRdsProtocolConnection, hClientToken: HANDLE_PTR, wszUserName: ?[*:0]u16, wszDomainName: ?[*:0]u16, SessionId: ?*WTS_SESSION_ID, pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS) callconv(.@"inline") HRESULT {
+    pub inline fn LogonNotify(self: *const IWRdsProtocolConnection, hClientToken: HANDLE_PTR, wszUserName: ?[*:0]u16, wszDomainName: ?[*:0]u16, SessionId: ?*WTS_SESSION_ID, pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS) HRESULT {
         return self.vtable.LogonNotify(self, hClientToken, wszUserName, wszDomainName, SessionId, pWRdsConnectionSettings);
     }
-    pub fn PreDisconnect(self: *const IWRdsProtocolConnection, DisconnectReason: u32) callconv(.@"inline") HRESULT {
+    pub inline fn PreDisconnect(self: *const IWRdsProtocolConnection, DisconnectReason: u32) HRESULT {
         return self.vtable.PreDisconnect(self, DisconnectReason);
     }
-    pub fn DisconnectNotify(self: *const IWRdsProtocolConnection) callconv(.@"inline") HRESULT {
+    pub inline fn DisconnectNotify(self: *const IWRdsProtocolConnection) HRESULT {
         return self.vtable.DisconnectNotify(self);
     }
-    pub fn Close(self: *const IWRdsProtocolConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IWRdsProtocolConnection) HRESULT {
         return self.vtable.Close(self);
     }
-    pub fn GetProtocolStatus(self: *const IWRdsProtocolConnection, pProtocolStatus: ?*WTS_PROTOCOL_STATUS) callconv(.@"inline") HRESULT {
+    pub inline fn GetProtocolStatus(self: *const IWRdsProtocolConnection, pProtocolStatus: ?*WTS_PROTOCOL_STATUS) HRESULT {
         return self.vtable.GetProtocolStatus(self, pProtocolStatus);
     }
-    pub fn GetLastInputTime(self: *const IWRdsProtocolConnection, pLastInputTime: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetLastInputTime(self: *const IWRdsProtocolConnection, pLastInputTime: ?*u64) HRESULT {
         return self.vtable.GetLastInputTime(self, pLastInputTime);
     }
-    pub fn SetErrorInfo(self: *const IWRdsProtocolConnection, ulError: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetErrorInfo(self: *const IWRdsProtocolConnection, ulError: u32) HRESULT {
         return self.vtable.SetErrorInfo(self, ulError);
     }
-    pub fn CreateVirtualChannel(self: *const IWRdsProtocolConnection, szEndpointName: ?[*:0]u8, bStatic: BOOL, RequestedPriority: u32, phChannel: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn CreateVirtualChannel(self: *const IWRdsProtocolConnection, szEndpointName: ?[*:0]u8, bStatic: BOOL, RequestedPriority: u32, phChannel: ?*usize) HRESULT {
         return self.vtable.CreateVirtualChannel(self, szEndpointName, bStatic, RequestedPriority, phChannel);
     }
-    pub fn QueryProperty(self: *const IWRdsProtocolConnection, QueryType: Guid, ulNumEntriesIn: u32, ulNumEntriesOut: u32, pPropertyEntriesIn: [*]WTS_PROPERTY_VALUE, pPropertyEntriesOut: [*]WTS_PROPERTY_VALUE) callconv(.@"inline") HRESULT {
+    pub inline fn QueryProperty(self: *const IWRdsProtocolConnection, QueryType: Guid, ulNumEntriesIn: u32, ulNumEntriesOut: u32, pPropertyEntriesIn: [*]WTS_PROPERTY_VALUE, pPropertyEntriesOut: [*]WTS_PROPERTY_VALUE) HRESULT {
         return self.vtable.QueryProperty(self, QueryType, ulNumEntriesIn, ulNumEntriesOut, pPropertyEntriesIn, pPropertyEntriesOut);
     }
-    pub fn GetShadowConnection(self: *const IWRdsProtocolConnection, ppShadowConnection: ?*?*IWRdsProtocolShadowConnection) callconv(.@"inline") HRESULT {
+    pub inline fn GetShadowConnection(self: *const IWRdsProtocolConnection, ppShadowConnection: ?*?*IWRdsProtocolShadowConnection) HRESULT {
         return self.vtable.GetShadowConnection(self, ppShadowConnection);
     }
-    pub fn NotifyCommandProcessCreated(self: *const IWRdsProtocolConnection, SessionId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyCommandProcessCreated(self: *const IWRdsProtocolConnection, SessionId: u32) HRESULT {
         return self.vtable.NotifyCommandProcessCreated(self, SessionId);
     }
 };
@@ -3835,41 +3852,41 @@ pub const IID_IWRdsProtocolConnectionCallback = &IID_IWRdsProtocolConnectionCall
 pub const IWRdsProtocolConnectionCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnReady: *const fn(
+        OnReady: *const fn (
             self: *const IWRdsProtocolConnectionCallback,
         ) callconv(.winapi) HRESULT,
-        BrokenConnection: *const fn(
+        BrokenConnection: *const fn (
             self: *const IWRdsProtocolConnectionCallback,
             Reason: u32,
             Source: u32,
         ) callconv(.winapi) HRESULT,
-        StopScreenUpdates: *const fn(
+        StopScreenUpdates: *const fn (
             self: *const IWRdsProtocolConnectionCallback,
         ) callconv(.winapi) HRESULT,
-        RedrawWindow: *const fn(
+        RedrawWindow: *const fn (
             self: *const IWRdsProtocolConnectionCallback,
             rect: ?*WTS_SMALL_RECT,
         ) callconv(.winapi) HRESULT,
-        GetConnectionId: *const fn(
+        GetConnectionId: *const fn (
             self: *const IWRdsProtocolConnectionCallback,
             pConnectionId: ?*u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnReady(self: *const IWRdsProtocolConnectionCallback) callconv(.@"inline") HRESULT {
+    pub inline fn OnReady(self: *const IWRdsProtocolConnectionCallback) HRESULT {
         return self.vtable.OnReady(self);
     }
-    pub fn BrokenConnection(self: *const IWRdsProtocolConnectionCallback, Reason: u32, Source: u32) callconv(.@"inline") HRESULT {
+    pub inline fn BrokenConnection(self: *const IWRdsProtocolConnectionCallback, Reason: u32, Source: u32) HRESULT {
         return self.vtable.BrokenConnection(self, Reason, Source);
     }
-    pub fn StopScreenUpdates(self: *const IWRdsProtocolConnectionCallback) callconv(.@"inline") HRESULT {
+    pub inline fn StopScreenUpdates(self: *const IWRdsProtocolConnectionCallback) HRESULT {
         return self.vtable.StopScreenUpdates(self);
     }
-    pub fn RedrawWindow(self: *const IWRdsProtocolConnectionCallback, rect: ?*WTS_SMALL_RECT) callconv(.@"inline") HRESULT {
+    pub inline fn RedrawWindow(self: *const IWRdsProtocolConnectionCallback, rect: ?*WTS_SMALL_RECT) HRESULT {
         return self.vtable.RedrawWindow(self, rect);
     }
-    pub fn GetConnectionId(self: *const IWRdsProtocolConnectionCallback, pConnectionId: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectionId(self: *const IWRdsProtocolConnectionCallback, pConnectionId: ?*u32) HRESULT {
         return self.vtable.GetConnectionId(self, pConnectionId);
     }
 };
@@ -3879,12 +3896,12 @@ pub const IID_IWRdsProtocolConnectionSettings = &IID_IWRdsProtocolConnectionSett
 pub const IWRdsProtocolConnectionSettings = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetConnectionSetting: *const fn(
+        SetConnectionSetting: *const fn (
             self: *const IWRdsProtocolConnectionSettings,
             PropertyID: Guid,
             pPropertyEntriesIn: ?*WTS_PROPERTY_VALUE,
         ) callconv(.winapi) HRESULT,
-        GetConnectionSetting: *const fn(
+        GetConnectionSetting: *const fn (
             self: *const IWRdsProtocolConnectionSettings,
             PropertyID: Guid,
             pPropertyEntriesOut: ?*WTS_PROPERTY_VALUE,
@@ -3892,10 +3909,10 @@ pub const IWRdsProtocolConnectionSettings = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetConnectionSetting(self: *const IWRdsProtocolConnectionSettings, PropertyID: Guid, pPropertyEntriesIn: ?*WTS_PROPERTY_VALUE) callconv(.@"inline") HRESULT {
+    pub inline fn SetConnectionSetting(self: *const IWRdsProtocolConnectionSettings, PropertyID: Guid, pPropertyEntriesIn: ?*WTS_PROPERTY_VALUE) HRESULT {
         return self.vtable.SetConnectionSetting(self, PropertyID, pPropertyEntriesIn);
     }
-    pub fn GetConnectionSetting(self: *const IWRdsProtocolConnectionSettings, PropertyID: Guid, pPropertyEntriesOut: ?*WTS_PROPERTY_VALUE) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectionSetting(self: *const IWRdsProtocolConnectionSettings, PropertyID: Guid, pPropertyEntriesOut: ?*WTS_PROPERTY_VALUE) HRESULT {
         return self.vtable.GetConnectionSetting(self, PropertyID, pPropertyEntriesOut);
     }
 };
@@ -3906,40 +3923,40 @@ pub const IID_IWRdsProtocolLicenseConnection = &IID_IWRdsProtocolLicenseConnecti
 pub const IWRdsProtocolLicenseConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RequestLicensingCapabilities: *const fn(
+        RequestLicensingCapabilities: *const fn (
             self: *const IWRdsProtocolLicenseConnection,
             ppLicenseCapabilities: ?*WTS_LICENSE_CAPABILITIES,
             pcbLicenseCapabilities: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SendClientLicense: *const fn(
+        SendClientLicense: *const fn (
             self: *const IWRdsProtocolLicenseConnection,
             pClientLicense: [*:0]u8,
             cbClientLicense: u32,
         ) callconv(.winapi) HRESULT,
-        RequestClientLicense: *const fn(
+        RequestClientLicense: *const fn (
             self: *const IWRdsProtocolLicenseConnection,
             Reserve1: [*:0]u8,
             Reserve2: u32,
             ppClientLicense: [*:0]u8,
             pcbClientLicense: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ProtocolComplete: *const fn(
+        ProtocolComplete: *const fn (
             self: *const IWRdsProtocolLicenseConnection,
             ulComplete: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RequestLicensingCapabilities(self: *const IWRdsProtocolLicenseConnection, ppLicenseCapabilities: ?*WTS_LICENSE_CAPABILITIES, pcbLicenseCapabilities: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RequestLicensingCapabilities(self: *const IWRdsProtocolLicenseConnection, ppLicenseCapabilities: ?*WTS_LICENSE_CAPABILITIES, pcbLicenseCapabilities: ?*u32) HRESULT {
         return self.vtable.RequestLicensingCapabilities(self, ppLicenseCapabilities, pcbLicenseCapabilities);
     }
-    pub fn SendClientLicense(self: *const IWRdsProtocolLicenseConnection, pClientLicense: [*:0]u8, cbClientLicense: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SendClientLicense(self: *const IWRdsProtocolLicenseConnection, pClientLicense: [*:0]u8, cbClientLicense: u32) HRESULT {
         return self.vtable.SendClientLicense(self, pClientLicense, cbClientLicense);
     }
-    pub fn RequestClientLicense(self: *const IWRdsProtocolLicenseConnection, Reserve1: [*:0]u8, Reserve2: u32, ppClientLicense: [*:0]u8, pcbClientLicense: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RequestClientLicense(self: *const IWRdsProtocolLicenseConnection, Reserve1: [*:0]u8, Reserve2: u32, ppClientLicense: [*:0]u8, pcbClientLicense: ?*u32) HRESULT {
         return self.vtable.RequestClientLicense(self, Reserve1, Reserve2, ppClientLicense, pcbClientLicense);
     }
-    pub fn ProtocolComplete(self: *const IWRdsProtocolLicenseConnection, ulComplete: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ProtocolComplete(self: *const IWRdsProtocolLicenseConnection, ulComplete: u32) HRESULT {
         return self.vtable.ProtocolComplete(self, ulComplete);
     }
 };
@@ -3950,28 +3967,28 @@ pub const IID_IWRdsProtocolListener = &IID_IWRdsProtocolListener_Value;
 pub const IWRdsProtocolListener = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSettings: *const fn(
+        GetSettings: *const fn (
             self: *const IWRdsProtocolListener,
             WRdsListenerSettingLevel: WRDS_LISTENER_SETTING_LEVEL,
             pWRdsListenerSettings: ?*WRDS_LISTENER_SETTINGS,
         ) callconv(.winapi) HRESULT,
-        StartListen: *const fn(
+        StartListen: *const fn (
             self: *const IWRdsProtocolListener,
             pCallback: ?*IWRdsProtocolListenerCallback,
         ) callconv(.winapi) HRESULT,
-        StopListen: *const fn(
+        StopListen: *const fn (
             self: *const IWRdsProtocolListener,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSettings(self: *const IWRdsProtocolListener, WRdsListenerSettingLevel: WRDS_LISTENER_SETTING_LEVEL, pWRdsListenerSettings: ?*WRDS_LISTENER_SETTINGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetSettings(self: *const IWRdsProtocolListener, WRdsListenerSettingLevel: WRDS_LISTENER_SETTING_LEVEL, pWRdsListenerSettings: ?*WRDS_LISTENER_SETTINGS) HRESULT {
         return self.vtable.GetSettings(self, WRdsListenerSettingLevel, pWRdsListenerSettings);
     }
-    pub fn StartListen(self: *const IWRdsProtocolListener, pCallback: ?*IWRdsProtocolListenerCallback) callconv(.@"inline") HRESULT {
+    pub inline fn StartListen(self: *const IWRdsProtocolListener, pCallback: ?*IWRdsProtocolListenerCallback) HRESULT {
         return self.vtable.StartListen(self, pCallback);
     }
-    pub fn StopListen(self: *const IWRdsProtocolListener) callconv(.@"inline") HRESULT {
+    pub inline fn StopListen(self: *const IWRdsProtocolListener) HRESULT {
         return self.vtable.StopListen(self);
     }
 };
@@ -3982,7 +3999,7 @@ pub const IID_IWRdsProtocolListenerCallback = &IID_IWRdsProtocolListenerCallback
 pub const IWRdsProtocolListenerCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnConnected: *const fn(
+        OnConnected: *const fn (
             self: *const IWRdsProtocolListenerCallback,
             pConnection: ?*IWRdsProtocolConnection,
             pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS,
@@ -3991,7 +4008,7 @@ pub const IWRdsProtocolListenerCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnConnected(self: *const IWRdsProtocolListenerCallback, pConnection: ?*IWRdsProtocolConnection, pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS, pCallback: ?*?*IWRdsProtocolConnectionCallback) callconv(.@"inline") HRESULT {
+    pub inline fn OnConnected(self: *const IWRdsProtocolListenerCallback, pConnection: ?*IWRdsProtocolConnection, pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS, pCallback: ?*?*IWRdsProtocolConnectionCallback) HRESULT {
         return self.vtable.OnConnected(self, pConnection, pWRdsConnectionSettings, pCallback);
     }
 };
@@ -4002,22 +4019,22 @@ pub const IID_IWRdsProtocolLogonErrorRedirector = &IID_IWRdsProtocolLogonErrorRe
 pub const IWRdsProtocolLogonErrorRedirector = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnBeginPainting: *const fn(
+        OnBeginPainting: *const fn (
             self: *const IWRdsProtocolLogonErrorRedirector,
         ) callconv(.winapi) HRESULT,
-        RedirectStatus: *const fn(
+        RedirectStatus: *const fn (
             self: *const IWRdsProtocolLogonErrorRedirector,
             pszMessage: ?[*:0]const u16,
             pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE,
         ) callconv(.winapi) HRESULT,
-        RedirectMessage: *const fn(
+        RedirectMessage: *const fn (
             self: *const IWRdsProtocolLogonErrorRedirector,
             pszCaption: ?[*:0]const u16,
             pszMessage: ?[*:0]const u16,
             uType: u32,
             pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE,
         ) callconv(.winapi) HRESULT,
-        RedirectLogonError: *const fn(
+        RedirectLogonError: *const fn (
             self: *const IWRdsProtocolLogonErrorRedirector,
             ntsStatus: i32,
             ntsSubstatus: i32,
@@ -4029,16 +4046,16 @@ pub const IWRdsProtocolLogonErrorRedirector = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnBeginPainting(self: *const IWRdsProtocolLogonErrorRedirector) callconv(.@"inline") HRESULT {
+    pub inline fn OnBeginPainting(self: *const IWRdsProtocolLogonErrorRedirector) HRESULT {
         return self.vtable.OnBeginPainting(self);
     }
-    pub fn RedirectStatus(self: *const IWRdsProtocolLogonErrorRedirector, pszMessage: ?[*:0]const u16, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) callconv(.@"inline") HRESULT {
+    pub inline fn RedirectStatus(self: *const IWRdsProtocolLogonErrorRedirector, pszMessage: ?[*:0]const u16, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) HRESULT {
         return self.vtable.RedirectStatus(self, pszMessage, pResponse);
     }
-    pub fn RedirectMessage(self: *const IWRdsProtocolLogonErrorRedirector, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) callconv(.@"inline") HRESULT {
+    pub inline fn RedirectMessage(self: *const IWRdsProtocolLogonErrorRedirector, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) HRESULT {
         return self.vtable.RedirectMessage(self, pszCaption, pszMessage, uType, pResponse);
     }
-    pub fn RedirectLogonError(self: *const IWRdsProtocolLogonErrorRedirector, ntsStatus: i32, ntsSubstatus: i32, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) callconv(.@"inline") HRESULT {
+    pub inline fn RedirectLogonError(self: *const IWRdsProtocolLogonErrorRedirector, ntsStatus: i32, ntsSubstatus: i32, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) HRESULT {
         return self.vtable.RedirectLogonError(self, ntsStatus, ntsSubstatus, pszCaption, pszMessage, uType, pResponse);
     }
 };
@@ -4049,65 +4066,65 @@ pub const IID_IWRdsProtocolManager = &IID_IWRdsProtocolManager_Value;
 pub const IWRdsProtocolManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IWRdsProtocolManager,
             pIWRdsSettings: ?*IWRdsProtocolSettings,
             pWRdsSettings: ?*WRDS_SETTINGS,
         ) callconv(.winapi) HRESULT,
-        CreateListener: *const fn(
+        CreateListener: *const fn (
             self: *const IWRdsProtocolManager,
             wszListenerName: ?[*:0]u16,
             pProtocolListener: ?*?*IWRdsProtocolListener,
         ) callconv(.winapi) HRESULT,
-        NotifyServiceStateChange: *const fn(
+        NotifyServiceStateChange: *const fn (
             self: *const IWRdsProtocolManager,
             pTSServiceStateChange: ?*WTS_SERVICE_STATE,
         ) callconv(.winapi) HRESULT,
-        NotifySessionOfServiceStart: *const fn(
+        NotifySessionOfServiceStart: *const fn (
             self: *const IWRdsProtocolManager,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        NotifySessionOfServiceStop: *const fn(
+        NotifySessionOfServiceStop: *const fn (
             self: *const IWRdsProtocolManager,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        NotifySessionStateChange: *const fn(
+        NotifySessionStateChange: *const fn (
             self: *const IWRdsProtocolManager,
             SessionId: ?*WTS_SESSION_ID,
             EventId: u32,
         ) callconv(.winapi) HRESULT,
-        NotifySettingsChange: *const fn(
+        NotifySettingsChange: *const fn (
             self: *const IWRdsProtocolManager,
             pWRdsSettings: ?*WRDS_SETTINGS,
         ) callconv(.winapi) HRESULT,
-        Uninitialize: *const fn(
+        Uninitialize: *const fn (
             self: *const IWRdsProtocolManager,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IWRdsProtocolManager, pIWRdsSettings: ?*IWRdsProtocolSettings, pWRdsSettings: ?*WRDS_SETTINGS) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IWRdsProtocolManager, pIWRdsSettings: ?*IWRdsProtocolSettings, pWRdsSettings: ?*WRDS_SETTINGS) HRESULT {
         return self.vtable.Initialize(self, pIWRdsSettings, pWRdsSettings);
     }
-    pub fn CreateListener(self: *const IWRdsProtocolManager, wszListenerName: ?[*:0]u16, pProtocolListener: ?*?*IWRdsProtocolListener) callconv(.@"inline") HRESULT {
+    pub inline fn CreateListener(self: *const IWRdsProtocolManager, wszListenerName: ?[*:0]u16, pProtocolListener: ?*?*IWRdsProtocolListener) HRESULT {
         return self.vtable.CreateListener(self, wszListenerName, pProtocolListener);
     }
-    pub fn NotifyServiceStateChange(self: *const IWRdsProtocolManager, pTSServiceStateChange: ?*WTS_SERVICE_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyServiceStateChange(self: *const IWRdsProtocolManager, pTSServiceStateChange: ?*WTS_SERVICE_STATE) HRESULT {
         return self.vtable.NotifyServiceStateChange(self, pTSServiceStateChange);
     }
-    pub fn NotifySessionOfServiceStart(self: *const IWRdsProtocolManager, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionOfServiceStart(self: *const IWRdsProtocolManager, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.NotifySessionOfServiceStart(self, SessionId);
     }
-    pub fn NotifySessionOfServiceStop(self: *const IWRdsProtocolManager, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionOfServiceStop(self: *const IWRdsProtocolManager, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.NotifySessionOfServiceStop(self, SessionId);
     }
-    pub fn NotifySessionStateChange(self: *const IWRdsProtocolManager, SessionId: ?*WTS_SESSION_ID, EventId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionStateChange(self: *const IWRdsProtocolManager, SessionId: ?*WTS_SESSION_ID, EventId: u32) HRESULT {
         return self.vtable.NotifySessionStateChange(self, SessionId, EventId);
     }
-    pub fn NotifySettingsChange(self: *const IWRdsProtocolManager, pWRdsSettings: ?*WRDS_SETTINGS) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySettingsChange(self: *const IWRdsProtocolManager, pWRdsSettings: ?*WRDS_SETTINGS) HRESULT {
         return self.vtable.NotifySettingsChange(self, pWRdsSettings);
     }
-    pub fn Uninitialize(self: *const IWRdsProtocolManager) callconv(.@"inline") HRESULT {
+    pub inline fn Uninitialize(self: *const IWRdsProtocolManager) HRESULT {
         return self.vtable.Uninitialize(self);
     }
 };
@@ -4118,13 +4135,13 @@ pub const IID_IWRdsProtocolSettings = &IID_IWRdsProtocolSettings_Value;
 pub const IWRdsProtocolSettings = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetSettings: *const fn(
+        GetSettings: *const fn (
             self: *const IWRdsProtocolSettings,
             WRdsSettingType: WRDS_SETTING_TYPE,
             WRdsSettingLevel: WRDS_SETTING_LEVEL,
             pWRdsSettings: ?*WRDS_SETTINGS,
         ) callconv(.winapi) HRESULT,
-        MergeSettings: *const fn(
+        MergeSettings: *const fn (
             self: *const IWRdsProtocolSettings,
             pWRdsSettings: ?*WRDS_SETTINGS,
             WRdsConnectionSettingLevel: WRDS_CONNECTION_SETTING_LEVEL,
@@ -4133,10 +4150,10 @@ pub const IWRdsProtocolSettings = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetSettings(self: *const IWRdsProtocolSettings, WRdsSettingType: WRDS_SETTING_TYPE, WRdsSettingLevel: WRDS_SETTING_LEVEL, pWRdsSettings: ?*WRDS_SETTINGS) callconv(.@"inline") HRESULT {
+    pub inline fn GetSettings(self: *const IWRdsProtocolSettings, WRdsSettingType: WRDS_SETTING_TYPE, WRdsSettingLevel: WRDS_SETTING_LEVEL, pWRdsSettings: ?*WRDS_SETTINGS) HRESULT {
         return self.vtable.GetSettings(self, WRdsSettingType, WRdsSettingLevel, pWRdsSettings);
     }
-    pub fn MergeSettings(self: *const IWRdsProtocolSettings, pWRdsSettings: ?*WRDS_SETTINGS, WRdsConnectionSettingLevel: WRDS_CONNECTION_SETTING_LEVEL, pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS) callconv(.@"inline") HRESULT {
+    pub inline fn MergeSettings(self: *const IWRdsProtocolSettings, pWRdsSettings: ?*WRDS_SETTINGS, WRdsConnectionSettingLevel: WRDS_CONNECTION_SETTING_LEVEL, pWRdsConnectionSettings: ?*WRDS_CONNECTION_SETTINGS) HRESULT {
         return self.vtable.MergeSettings(self, pWRdsSettings, WRdsConnectionSettingLevel, pWRdsConnectionSettings);
     }
 };
@@ -4147,10 +4164,10 @@ pub const IID_IWRdsProtocolShadowCallback = &IID_IWRdsProtocolShadowCallback_Val
 pub const IWRdsProtocolShadowCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        StopShadow: *const fn(
+        StopShadow: *const fn (
             self: *const IWRdsProtocolShadowCallback,
         ) callconv(.winapi) HRESULT,
-        InvokeTargetShadow: *const fn(
+        InvokeTargetShadow: *const fn (
             self: *const IWRdsProtocolShadowCallback,
             pTargetServerName: ?[*:0]u16,
             TargetSessionId: u32,
@@ -4167,10 +4184,10 @@ pub const IWRdsProtocolShadowCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn StopShadow(self: *const IWRdsProtocolShadowCallback) callconv(.@"inline") HRESULT {
+    pub inline fn StopShadow(self: *const IWRdsProtocolShadowCallback) HRESULT {
         return self.vtable.StopShadow(self);
     }
-    pub fn InvokeTargetShadow(self: *const IWRdsProtocolShadowCallback, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn InvokeTargetShadow(self: *const IWRdsProtocolShadowCallback, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) HRESULT {
         return self.vtable.InvokeTargetShadow(self, pTargetServerName, TargetSessionId, pParam1, Param1Size, pParam2, Param2Size, pParam3, Param3Size, pParam4, Param4Size, pClientName);
     }
 };
@@ -4181,7 +4198,7 @@ pub const IID_IWRdsProtocolShadowConnection = &IID_IWRdsProtocolShadowConnection
 pub const IWRdsProtocolShadowConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Start: *const fn(
+        Start: *const fn (
             self: *const IWRdsProtocolShadowConnection,
             pTargetServerName: ?[*:0]u16,
             TargetSessionId: u32,
@@ -4189,10 +4206,10 @@ pub const IWRdsProtocolShadowConnection = extern union {
             HotkeyModifiers: u16,
             pShadowCallback: ?*IWRdsProtocolShadowCallback,
         ) callconv(.winapi) HRESULT,
-        Stop: *const fn(
+        Stop: *const fn (
             self: *const IWRdsProtocolShadowConnection,
         ) callconv(.winapi) HRESULT,
-        DoTarget: *const fn(
+        DoTarget: *const fn (
             self: *const IWRdsProtocolShadowConnection,
             pParam1: [*:0]u8,
             Param1Size: u32,
@@ -4207,13 +4224,13 @@ pub const IWRdsProtocolShadowConnection = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Start(self: *const IWRdsProtocolShadowConnection, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, HotKeyVk: u8, HotkeyModifiers: u16, pShadowCallback: ?*IWRdsProtocolShadowCallback) callconv(.@"inline") HRESULT {
+    pub inline fn Start(self: *const IWRdsProtocolShadowConnection, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, HotKeyVk: u8, HotkeyModifiers: u16, pShadowCallback: ?*IWRdsProtocolShadowCallback) HRESULT {
         return self.vtable.Start(self, pTargetServerName, TargetSessionId, HotKeyVk, HotkeyModifiers, pShadowCallback);
     }
-    pub fn Stop(self: *const IWRdsProtocolShadowConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Stop(self: *const IWRdsProtocolShadowConnection) HRESULT {
         return self.vtable.Stop(self);
     }
-    pub fn DoTarget(self: *const IWRdsProtocolShadowConnection, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn DoTarget(self: *const IWRdsProtocolShadowConnection, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) HRESULT {
         return self.vtable.DoTarget(self, pParam1, Param1Size, pParam2, Param2Size, pParam3, Param3Size, pParam4, Param4Size, pClientName);
     }
 };
@@ -4223,37 +4240,37 @@ pub const IID_IWRdsWddmIddProps = &IID_IWRdsWddmIddProps_Value;
 pub const IWRdsWddmIddProps = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetHardwareId: *const fn(
+        GetHardwareId: *const fn (
             self: *const IWRdsWddmIddProps,
             pDisplayDriverHardwareId: [*:0]u16,
             Count: u32,
         ) callconv(.winapi) HRESULT,
-        OnDriverLoad: *const fn(
+        OnDriverLoad: *const fn (
             self: *const IWRdsWddmIddProps,
             SessionId: u32,
             DriverHandle: HANDLE_PTR,
         ) callconv(.winapi) HRESULT,
-        OnDriverUnload: *const fn(
+        OnDriverUnload: *const fn (
             self: *const IWRdsWddmIddProps,
             SessionId: u32,
         ) callconv(.winapi) HRESULT,
-        EnableWddmIdd: *const fn(
+        EnableWddmIdd: *const fn (
             self: *const IWRdsWddmIddProps,
             Enabled: BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetHardwareId(self: *const IWRdsWddmIddProps, pDisplayDriverHardwareId: [*:0]u16, Count: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetHardwareId(self: *const IWRdsWddmIddProps, pDisplayDriverHardwareId: [*:0]u16, Count: u32) HRESULT {
         return self.vtable.GetHardwareId(self, pDisplayDriverHardwareId, Count);
     }
-    pub fn OnDriverLoad(self: *const IWRdsWddmIddProps, SessionId: u32, DriverHandle: HANDLE_PTR) callconv(.@"inline") HRESULT {
+    pub inline fn OnDriverLoad(self: *const IWRdsWddmIddProps, SessionId: u32, DriverHandle: HANDLE_PTR) HRESULT {
         return self.vtable.OnDriverLoad(self, SessionId, DriverHandle);
     }
-    pub fn OnDriverUnload(self: *const IWRdsWddmIddProps, SessionId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnDriverUnload(self: *const IWRdsWddmIddProps, SessionId: u32) HRESULT {
         return self.vtable.OnDriverUnload(self, SessionId);
     }
-    pub fn EnableWddmIdd(self: *const IWRdsWddmIddProps, Enabled: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn EnableWddmIdd(self: *const IWRdsWddmIddProps, Enabled: BOOL) HRESULT {
         return self.vtable.EnableWddmIdd(self, Enabled);
     }
 };
@@ -4264,7 +4281,7 @@ pub const IID_IWTSBitmapRenderer = &IID_IWTSBitmapRenderer_Value;
 pub const IWTSBitmapRenderer = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Render: *const fn(
+        Render: *const fn (
             self: *const IWTSBitmapRenderer,
             imageFormat: Guid,
             dwWidth: u32,
@@ -4273,23 +4290,23 @@ pub const IWTSBitmapRenderer = extern union {
             cbImageBuffer: u32,
             pImageBuffer: [*:0]u8,
         ) callconv(.winapi) HRESULT,
-        GetRendererStatistics: *const fn(
+        GetRendererStatistics: *const fn (
             self: *const IWTSBitmapRenderer,
             pStatistics: ?*BITMAP_RENDERER_STATISTICS,
         ) callconv(.winapi) HRESULT,
-        RemoveMapping: *const fn(
+        RemoveMapping: *const fn (
             self: *const IWTSBitmapRenderer,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Render(self: *const IWTSBitmapRenderer, imageFormat: Guid, dwWidth: u32, dwHeight: u32, cbStride: i32, cbImageBuffer: u32, pImageBuffer: [*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn Render(self: *const IWTSBitmapRenderer, imageFormat: Guid, dwWidth: u32, dwHeight: u32, cbStride: i32, cbImageBuffer: u32, pImageBuffer: [*:0]u8) HRESULT {
         return self.vtable.Render(self, imageFormat, dwWidth, dwHeight, cbStride, cbImageBuffer, pImageBuffer);
     }
-    pub fn GetRendererStatistics(self: *const IWTSBitmapRenderer, pStatistics: ?*BITMAP_RENDERER_STATISTICS) callconv(.@"inline") HRESULT {
+    pub inline fn GetRendererStatistics(self: *const IWTSBitmapRenderer, pStatistics: ?*BITMAP_RENDERER_STATISTICS) HRESULT {
         return self.vtable.GetRendererStatistics(self, pStatistics);
     }
-    pub fn RemoveMapping(self: *const IWTSBitmapRenderer) callconv(.@"inline") HRESULT {
+    pub inline fn RemoveMapping(self: *const IWTSBitmapRenderer) HRESULT {
         return self.vtable.RemoveMapping(self);
     }
 };
@@ -4300,14 +4317,14 @@ pub const IID_IWTSBitmapRendererCallback = &IID_IWTSBitmapRendererCallback_Value
 pub const IWTSBitmapRendererCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnTargetSizeChanged: *const fn(
+        OnTargetSizeChanged: *const fn (
             self: *const IWTSBitmapRendererCallback,
             rcNewSize: RECT,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnTargetSizeChanged(self: *const IWTSBitmapRendererCallback, rcNewSize: RECT) callconv(.@"inline") HRESULT {
+    pub inline fn OnTargetSizeChanged(self: *const IWTSBitmapRendererCallback, rcNewSize: RECT) HRESULT {
         return self.vtable.OnTargetSizeChanged(self, rcNewSize);
     }
 };
@@ -4318,7 +4335,7 @@ pub const IID_IWTSBitmapRenderService = &IID_IWTSBitmapRenderService_Value;
 pub const IWTSBitmapRenderService = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetMappedRenderer: *const fn(
+        GetMappedRenderer: *const fn (
             self: *const IWTSBitmapRenderService,
             mappingId: u64,
             pMappedRendererCallback: ?*IWTSBitmapRendererCallback,
@@ -4327,7 +4344,7 @@ pub const IWTSBitmapRenderService = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetMappedRenderer(self: *const IWTSBitmapRenderService, mappingId: u64, pMappedRendererCallback: ?*IWTSBitmapRendererCallback, ppMappedRenderer: ?*?*IWTSBitmapRenderer) callconv(.@"inline") HRESULT {
+    pub inline fn GetMappedRenderer(self: *const IWTSBitmapRenderService, mappingId: u64, pMappedRendererCallback: ?*IWTSBitmapRendererCallback, ppMappedRenderer: ?*?*IWTSBitmapRenderer) HRESULT {
         return self.vtable.GetMappedRenderer(self, mappingId, pMappedRendererCallback, ppMappedRenderer);
     }
 };
@@ -4338,14 +4355,14 @@ pub const IID_IWTSListener = &IID_IWTSListener_Value;
 pub const IWTSListener = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetConfiguration: *const fn(
+        GetConfiguration: *const fn (
             self: *const IWTSListener,
             ppPropertyBag: ?*?*IPropertyBag,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetConfiguration(self: *const IWTSListener, ppPropertyBag: ?*?*IPropertyBag) callconv(.@"inline") HRESULT {
+    pub inline fn GetConfiguration(self: *const IWTSListener, ppPropertyBag: ?*?*IPropertyBag) HRESULT {
         return self.vtable.GetConfiguration(self, ppPropertyBag);
     }
 };
@@ -4356,7 +4373,7 @@ pub const IID_IWTSListenerCallback = &IID_IWTSListenerCallback_Value;
 pub const IWTSListenerCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnNewChannelConnection: *const fn(
+        OnNewChannelConnection: *const fn (
             self: *const IWTSListenerCallback,
             pChannel: ?*IWTSVirtualChannel,
             data: ?BSTR,
@@ -4366,7 +4383,7 @@ pub const IWTSListenerCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnNewChannelConnection(self: *const IWTSListenerCallback, pChannel: ?*IWTSVirtualChannel, data: ?BSTR, pbAccept: ?*BOOL, ppCallback: ?*?*IWTSVirtualChannelCallback) callconv(.@"inline") HRESULT {
+    pub inline fn OnNewChannelConnection(self: *const IWTSListenerCallback, pChannel: ?*IWTSVirtualChannel, data: ?BSTR, pbAccept: ?*BOOL, ppCallback: ?*?*IWTSVirtualChannelCallback) HRESULT {
         return self.vtable.OnNewChannelConnection(self, pChannel, data, pbAccept, ppCallback);
     }
 };
@@ -4377,33 +4394,33 @@ pub const IID_IWTSPlugin = &IID_IWTSPlugin_Value;
 pub const IWTSPlugin = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IWTSPlugin,
             pChannelMgr: ?*IWTSVirtualChannelManager,
         ) callconv(.winapi) HRESULT,
-        Connected: *const fn(
+        Connected: *const fn (
             self: *const IWTSPlugin,
         ) callconv(.winapi) HRESULT,
-        Disconnected: *const fn(
+        Disconnected: *const fn (
             self: *const IWTSPlugin,
             dwDisconnectCode: u32,
         ) callconv(.winapi) HRESULT,
-        Terminated: *const fn(
+        Terminated: *const fn (
             self: *const IWTSPlugin,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IWTSPlugin, pChannelMgr: ?*IWTSVirtualChannelManager) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IWTSPlugin, pChannelMgr: ?*IWTSVirtualChannelManager) HRESULT {
         return self.vtable.Initialize(self, pChannelMgr);
     }
-    pub fn Connected(self: *const IWTSPlugin) callconv(.@"inline") HRESULT {
+    pub inline fn Connected(self: *const IWTSPlugin) HRESULT {
         return self.vtable.Connected(self);
     }
-    pub fn Disconnected(self: *const IWTSPlugin, dwDisconnectCode: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Disconnected(self: *const IWTSPlugin, dwDisconnectCode: u32) HRESULT {
         return self.vtable.Disconnected(self, dwDisconnectCode);
     }
-    pub fn Terminated(self: *const IWTSPlugin) callconv(.@"inline") HRESULT {
+    pub inline fn Terminated(self: *const IWTSPlugin) HRESULT {
         return self.vtable.Terminated(self);
     }
 };
@@ -4414,7 +4431,7 @@ pub const IID_IWTSPluginServiceProvider = &IID_IWTSPluginServiceProvider_Value;
 pub const IWTSPluginServiceProvider = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetService: *const fn(
+        GetService: *const fn (
             self: *const IWTSPluginServiceProvider,
             ServiceId: Guid,
             ppunkObject: ?*?*IUnknown,
@@ -4422,7 +4439,7 @@ pub const IWTSPluginServiceProvider = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetService(self: *const IWTSPluginServiceProvider, ServiceId: Guid, ppunkObject: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn GetService(self: *const IWTSPluginServiceProvider, ServiceId: Guid, ppunkObject: ?*?*IUnknown) HRESULT {
         return self.vtable.GetService(self, ServiceId, ppunkObject);
     }
 };
@@ -4433,105 +4450,105 @@ pub const IID_IWTSProtocolConnection = &IID_IWTSProtocolConnection_Value;
 pub const IWTSProtocolConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetLogonErrorRedirector: *const fn(
+        GetLogonErrorRedirector: *const fn (
             self: *const IWTSProtocolConnection,
             ppLogonErrorRedir: ?*?*IWTSProtocolLogonErrorRedirector,
         ) callconv(.winapi) HRESULT,
-        SendPolicyData: *const fn(
+        SendPolicyData: *const fn (
             self: *const IWTSProtocolConnection,
             pPolicyData: ?*WTS_POLICY_DATA,
         ) callconv(.winapi) HRESULT,
-        AcceptConnection: *const fn(
+        AcceptConnection: *const fn (
             self: *const IWTSProtocolConnection,
         ) callconv(.winapi) HRESULT,
-        GetClientData: *const fn(
+        GetClientData: *const fn (
             self: *const IWTSProtocolConnection,
             pClientData: ?*WTS_CLIENT_DATA,
         ) callconv(.winapi) HRESULT,
-        GetUserCredentials: *const fn(
+        GetUserCredentials: *const fn (
             self: *const IWTSProtocolConnection,
             pUserCreds: ?*WTS_USER_CREDENTIAL,
         ) callconv(.winapi) HRESULT,
-        GetLicenseConnection: *const fn(
+        GetLicenseConnection: *const fn (
             self: *const IWTSProtocolConnection,
             ppLicenseConnection: ?*?*IWTSProtocolLicenseConnection,
         ) callconv(.winapi) HRESULT,
-        AuthenticateClientToSession: *const fn(
+        AuthenticateClientToSession: *const fn (
             self: *const IWTSProtocolConnection,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        NotifySessionId: *const fn(
+        NotifySessionId: *const fn (
             self: *const IWTSProtocolConnection,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        GetProtocolHandles: *const fn(
+        GetProtocolHandles: *const fn (
             self: *const IWTSProtocolConnection,
             pKeyboardHandle: ?*HANDLE_PTR,
             pMouseHandle: ?*HANDLE_PTR,
             pBeepHandle: ?*HANDLE_PTR,
             pVideoHandle: ?*HANDLE_PTR,
         ) callconv(.winapi) HRESULT,
-        ConnectNotify: *const fn(
+        ConnectNotify: *const fn (
             self: *const IWTSProtocolConnection,
             SessionId: u32,
         ) callconv(.winapi) HRESULT,
-        IsUserAllowedToLogon: *const fn(
+        IsUserAllowedToLogon: *const fn (
             self: *const IWTSProtocolConnection,
             SessionId: u32,
             UserToken: HANDLE_PTR,
             pDomainName: ?[*:0]u16,
             pUserName: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        SessionArbitrationEnumeration: *const fn(
+        SessionArbitrationEnumeration: *const fn (
             self: *const IWTSProtocolConnection,
             hUserToken: HANDLE_PTR,
             bSingleSessionPerUserEnabled: BOOL,
             pSessionIdArray: [*]u32,
             pdwSessionIdentifierCount: ?*u32,
         ) callconv(.winapi) HRESULT,
-        LogonNotify: *const fn(
+        LogonNotify: *const fn (
             self: *const IWTSProtocolConnection,
             hClientToken: HANDLE_PTR,
             wszUserName: ?[*:0]u16,
             wszDomainName: ?[*:0]u16,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        GetUserData: *const fn(
+        GetUserData: *const fn (
             self: *const IWTSProtocolConnection,
             pPolicyData: ?*WTS_POLICY_DATA,
             pClientData: ?*WTS_USER_DATA,
         ) callconv(.winapi) HRESULT,
-        DisconnectNotify: *const fn(
+        DisconnectNotify: *const fn (
             self: *const IWTSProtocolConnection,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IWTSProtocolConnection,
         ) callconv(.winapi) HRESULT,
-        GetProtocolStatus: *const fn(
+        GetProtocolStatus: *const fn (
             self: *const IWTSProtocolConnection,
             pProtocolStatus: ?*WTS_PROTOCOL_STATUS,
         ) callconv(.winapi) HRESULT,
-        GetLastInputTime: *const fn(
+        GetLastInputTime: *const fn (
             self: *const IWTSProtocolConnection,
             pLastInputTime: ?*u64,
         ) callconv(.winapi) HRESULT,
-        SetErrorInfo: *const fn(
+        SetErrorInfo: *const fn (
             self: *const IWTSProtocolConnection,
             ulError: u32,
         ) callconv(.winapi) HRESULT,
-        SendBeep: *const fn(
+        SendBeep: *const fn (
             self: *const IWTSProtocolConnection,
             Frequency: u32,
             Duration: u32,
         ) callconv(.winapi) HRESULT,
-        CreateVirtualChannel: *const fn(
+        CreateVirtualChannel: *const fn (
             self: *const IWTSProtocolConnection,
             szEndpointName: ?[*:0]u8,
             bStatic: BOOL,
             RequestedPriority: u32,
             phChannel: ?*usize,
         ) callconv(.winapi) HRESULT,
-        QueryProperty: *const fn(
+        QueryProperty: *const fn (
             self: *const IWTSProtocolConnection,
             QueryType: Guid,
             ulNumEntriesIn: u32,
@@ -4539,80 +4556,80 @@ pub const IWTSProtocolConnection = extern union {
             pPropertyEntriesIn: [*]WTS_PROPERTY_VALUE,
             pPropertyEntriesOut: [*]WTS_PROPERTY_VALUE,
         ) callconv(.winapi) HRESULT,
-        GetShadowConnection: *const fn(
+        GetShadowConnection: *const fn (
             self: *const IWTSProtocolConnection,
             ppShadowConnection: ?*?*IWTSProtocolShadowConnection,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetLogonErrorRedirector(self: *const IWTSProtocolConnection, ppLogonErrorRedir: ?*?*IWTSProtocolLogonErrorRedirector) callconv(.@"inline") HRESULT {
+    pub inline fn GetLogonErrorRedirector(self: *const IWTSProtocolConnection, ppLogonErrorRedir: ?*?*IWTSProtocolLogonErrorRedirector) HRESULT {
         return self.vtable.GetLogonErrorRedirector(self, ppLogonErrorRedir);
     }
-    pub fn SendPolicyData(self: *const IWTSProtocolConnection, pPolicyData: ?*WTS_POLICY_DATA) callconv(.@"inline") HRESULT {
+    pub inline fn SendPolicyData(self: *const IWTSProtocolConnection, pPolicyData: ?*WTS_POLICY_DATA) HRESULT {
         return self.vtable.SendPolicyData(self, pPolicyData);
     }
-    pub fn AcceptConnection(self: *const IWTSProtocolConnection) callconv(.@"inline") HRESULT {
+    pub inline fn AcceptConnection(self: *const IWTSProtocolConnection) HRESULT {
         return self.vtable.AcceptConnection(self);
     }
-    pub fn GetClientData(self: *const IWTSProtocolConnection, pClientData: ?*WTS_CLIENT_DATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetClientData(self: *const IWTSProtocolConnection, pClientData: ?*WTS_CLIENT_DATA) HRESULT {
         return self.vtable.GetClientData(self, pClientData);
     }
-    pub fn GetUserCredentials(self: *const IWTSProtocolConnection, pUserCreds: ?*WTS_USER_CREDENTIAL) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserCredentials(self: *const IWTSProtocolConnection, pUserCreds: ?*WTS_USER_CREDENTIAL) HRESULT {
         return self.vtable.GetUserCredentials(self, pUserCreds);
     }
-    pub fn GetLicenseConnection(self: *const IWTSProtocolConnection, ppLicenseConnection: ?*?*IWTSProtocolLicenseConnection) callconv(.@"inline") HRESULT {
+    pub inline fn GetLicenseConnection(self: *const IWTSProtocolConnection, ppLicenseConnection: ?*?*IWTSProtocolLicenseConnection) HRESULT {
         return self.vtable.GetLicenseConnection(self, ppLicenseConnection);
     }
-    pub fn AuthenticateClientToSession(self: *const IWTSProtocolConnection, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn AuthenticateClientToSession(self: *const IWTSProtocolConnection, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.AuthenticateClientToSession(self, SessionId);
     }
-    pub fn NotifySessionId(self: *const IWTSProtocolConnection, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionId(self: *const IWTSProtocolConnection, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.NotifySessionId(self, SessionId);
     }
-    pub fn GetProtocolHandles(self: *const IWTSProtocolConnection, pKeyboardHandle: ?*HANDLE_PTR, pMouseHandle: ?*HANDLE_PTR, pBeepHandle: ?*HANDLE_PTR, pVideoHandle: ?*HANDLE_PTR) callconv(.@"inline") HRESULT {
+    pub inline fn GetProtocolHandles(self: *const IWTSProtocolConnection, pKeyboardHandle: ?*HANDLE_PTR, pMouseHandle: ?*HANDLE_PTR, pBeepHandle: ?*HANDLE_PTR, pVideoHandle: ?*HANDLE_PTR) HRESULT {
         return self.vtable.GetProtocolHandles(self, pKeyboardHandle, pMouseHandle, pBeepHandle, pVideoHandle);
     }
-    pub fn ConnectNotify(self: *const IWTSProtocolConnection, SessionId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ConnectNotify(self: *const IWTSProtocolConnection, SessionId: u32) HRESULT {
         return self.vtable.ConnectNotify(self, SessionId);
     }
-    pub fn IsUserAllowedToLogon(self: *const IWTSProtocolConnection, SessionId: u32, UserToken: HANDLE_PTR, pDomainName: ?[*:0]u16, pUserName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn IsUserAllowedToLogon(self: *const IWTSProtocolConnection, SessionId: u32, UserToken: HANDLE_PTR, pDomainName: ?[*:0]u16, pUserName: ?[*:0]u16) HRESULT {
         return self.vtable.IsUserAllowedToLogon(self, SessionId, UserToken, pDomainName, pUserName);
     }
-    pub fn SessionArbitrationEnumeration(self: *const IWTSProtocolConnection, hUserToken: HANDLE_PTR, bSingleSessionPerUserEnabled: BOOL, pSessionIdArray: [*]u32, pdwSessionIdentifierCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SessionArbitrationEnumeration(self: *const IWTSProtocolConnection, hUserToken: HANDLE_PTR, bSingleSessionPerUserEnabled: BOOL, pSessionIdArray: [*]u32, pdwSessionIdentifierCount: ?*u32) HRESULT {
         return self.vtable.SessionArbitrationEnumeration(self, hUserToken, bSingleSessionPerUserEnabled, pSessionIdArray, pdwSessionIdentifierCount);
     }
-    pub fn LogonNotify(self: *const IWTSProtocolConnection, hClientToken: HANDLE_PTR, wszUserName: ?[*:0]u16, wszDomainName: ?[*:0]u16, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn LogonNotify(self: *const IWTSProtocolConnection, hClientToken: HANDLE_PTR, wszUserName: ?[*:0]u16, wszDomainName: ?[*:0]u16, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.LogonNotify(self, hClientToken, wszUserName, wszDomainName, SessionId);
     }
-    pub fn GetUserData(self: *const IWTSProtocolConnection, pPolicyData: ?*WTS_POLICY_DATA, pClientData: ?*WTS_USER_DATA) callconv(.@"inline") HRESULT {
+    pub inline fn GetUserData(self: *const IWTSProtocolConnection, pPolicyData: ?*WTS_POLICY_DATA, pClientData: ?*WTS_USER_DATA) HRESULT {
         return self.vtable.GetUserData(self, pPolicyData, pClientData);
     }
-    pub fn DisconnectNotify(self: *const IWTSProtocolConnection) callconv(.@"inline") HRESULT {
+    pub inline fn DisconnectNotify(self: *const IWTSProtocolConnection) HRESULT {
         return self.vtable.DisconnectNotify(self);
     }
-    pub fn Close(self: *const IWTSProtocolConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IWTSProtocolConnection) HRESULT {
         return self.vtable.Close(self);
     }
-    pub fn GetProtocolStatus(self: *const IWTSProtocolConnection, pProtocolStatus: ?*WTS_PROTOCOL_STATUS) callconv(.@"inline") HRESULT {
+    pub inline fn GetProtocolStatus(self: *const IWTSProtocolConnection, pProtocolStatus: ?*WTS_PROTOCOL_STATUS) HRESULT {
         return self.vtable.GetProtocolStatus(self, pProtocolStatus);
     }
-    pub fn GetLastInputTime(self: *const IWTSProtocolConnection, pLastInputTime: ?*u64) callconv(.@"inline") HRESULT {
+    pub inline fn GetLastInputTime(self: *const IWTSProtocolConnection, pLastInputTime: ?*u64) HRESULT {
         return self.vtable.GetLastInputTime(self, pLastInputTime);
     }
-    pub fn SetErrorInfo(self: *const IWTSProtocolConnection, ulError: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetErrorInfo(self: *const IWTSProtocolConnection, ulError: u32) HRESULT {
         return self.vtable.SetErrorInfo(self, ulError);
     }
-    pub fn SendBeep(self: *const IWTSProtocolConnection, Frequency: u32, Duration: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SendBeep(self: *const IWTSProtocolConnection, Frequency: u32, Duration: u32) HRESULT {
         return self.vtable.SendBeep(self, Frequency, Duration);
     }
-    pub fn CreateVirtualChannel(self: *const IWTSProtocolConnection, szEndpointName: ?[*:0]u8, bStatic: BOOL, RequestedPriority: u32, phChannel: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn CreateVirtualChannel(self: *const IWTSProtocolConnection, szEndpointName: ?[*:0]u8, bStatic: BOOL, RequestedPriority: u32, phChannel: ?*usize) HRESULT {
         return self.vtable.CreateVirtualChannel(self, szEndpointName, bStatic, RequestedPriority, phChannel);
     }
-    pub fn QueryProperty(self: *const IWTSProtocolConnection, QueryType: Guid, ulNumEntriesIn: u32, ulNumEntriesOut: u32, pPropertyEntriesIn: [*]WTS_PROPERTY_VALUE, pPropertyEntriesOut: [*]WTS_PROPERTY_VALUE) callconv(.@"inline") HRESULT {
+    pub inline fn QueryProperty(self: *const IWTSProtocolConnection, QueryType: Guid, ulNumEntriesIn: u32, ulNumEntriesOut: u32, pPropertyEntriesIn: [*]WTS_PROPERTY_VALUE, pPropertyEntriesOut: [*]WTS_PROPERTY_VALUE) HRESULT {
         return self.vtable.QueryProperty(self, QueryType, ulNumEntriesIn, ulNumEntriesOut, pPropertyEntriesIn, pPropertyEntriesOut);
     }
-    pub fn GetShadowConnection(self: *const IWTSProtocolConnection, ppShadowConnection: ?*?*IWTSProtocolShadowConnection) callconv(.@"inline") HRESULT {
+    pub inline fn GetShadowConnection(self: *const IWTSProtocolConnection, ppShadowConnection: ?*?*IWTSProtocolShadowConnection) HRESULT {
         return self.vtable.GetShadowConnection(self, ppShadowConnection);
     }
 };
@@ -4623,41 +4640,41 @@ pub const IID_IWTSProtocolConnectionCallback = &IID_IWTSProtocolConnectionCallba
 pub const IWTSProtocolConnectionCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnReady: *const fn(
+        OnReady: *const fn (
             self: *const IWTSProtocolConnectionCallback,
         ) callconv(.winapi) HRESULT,
-        BrokenConnection: *const fn(
+        BrokenConnection: *const fn (
             self: *const IWTSProtocolConnectionCallback,
             Reason: u32,
             Source: u32,
         ) callconv(.winapi) HRESULT,
-        StopScreenUpdates: *const fn(
+        StopScreenUpdates: *const fn (
             self: *const IWTSProtocolConnectionCallback,
         ) callconv(.winapi) HRESULT,
-        RedrawWindow: *const fn(
+        RedrawWindow: *const fn (
             self: *const IWTSProtocolConnectionCallback,
             rect: ?*WTS_SMALL_RECT,
         ) callconv(.winapi) HRESULT,
-        DisplayIOCtl: *const fn(
+        DisplayIOCtl: *const fn (
             self: *const IWTSProtocolConnectionCallback,
             DisplayIOCtl: ?*WTS_DISPLAY_IOCTL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnReady(self: *const IWTSProtocolConnectionCallback) callconv(.@"inline") HRESULT {
+    pub inline fn OnReady(self: *const IWTSProtocolConnectionCallback) HRESULT {
         return self.vtable.OnReady(self);
     }
-    pub fn BrokenConnection(self: *const IWTSProtocolConnectionCallback, Reason: u32, Source: u32) callconv(.@"inline") HRESULT {
+    pub inline fn BrokenConnection(self: *const IWTSProtocolConnectionCallback, Reason: u32, Source: u32) HRESULT {
         return self.vtable.BrokenConnection(self, Reason, Source);
     }
-    pub fn StopScreenUpdates(self: *const IWTSProtocolConnectionCallback) callconv(.@"inline") HRESULT {
+    pub inline fn StopScreenUpdates(self: *const IWTSProtocolConnectionCallback) HRESULT {
         return self.vtable.StopScreenUpdates(self);
     }
-    pub fn RedrawWindow(self: *const IWTSProtocolConnectionCallback, rect: ?*WTS_SMALL_RECT) callconv(.@"inline") HRESULT {
+    pub inline fn RedrawWindow(self: *const IWTSProtocolConnectionCallback, rect: ?*WTS_SMALL_RECT) HRESULT {
         return self.vtable.RedrawWindow(self, rect);
     }
-    pub fn DisplayIOCtl(self: *const IWTSProtocolConnectionCallback, _param_DisplayIOCtl: ?*WTS_DISPLAY_IOCTL) callconv(.@"inline") HRESULT {
+    pub inline fn DisplayIOCtl(self: *const IWTSProtocolConnectionCallback, _param_DisplayIOCtl: ?*WTS_DISPLAY_IOCTL) HRESULT {
         return self.vtable.DisplayIOCtl(self, _param_DisplayIOCtl);
     }
 };
@@ -4668,40 +4685,40 @@ pub const IID_IWTSProtocolLicenseConnection = &IID_IWTSProtocolLicenseConnection
 pub const IWTSProtocolLicenseConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        RequestLicensingCapabilities: *const fn(
+        RequestLicensingCapabilities: *const fn (
             self: *const IWTSProtocolLicenseConnection,
             ppLicenseCapabilities: ?*WTS_LICENSE_CAPABILITIES,
             pcbLicenseCapabilities: ?*u32,
         ) callconv(.winapi) HRESULT,
-        SendClientLicense: *const fn(
+        SendClientLicense: *const fn (
             self: *const IWTSProtocolLicenseConnection,
             pClientLicense: [*:0]u8,
             cbClientLicense: u32,
         ) callconv(.winapi) HRESULT,
-        RequestClientLicense: *const fn(
+        RequestClientLicense: *const fn (
             self: *const IWTSProtocolLicenseConnection,
             Reserve1: [*:0]u8,
             Reserve2: u32,
             ppClientLicense: [*:0]u8,
             pcbClientLicense: ?*u32,
         ) callconv(.winapi) HRESULT,
-        ProtocolComplete: *const fn(
+        ProtocolComplete: *const fn (
             self: *const IWTSProtocolLicenseConnection,
             ulComplete: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn RequestLicensingCapabilities(self: *const IWTSProtocolLicenseConnection, ppLicenseCapabilities: ?*WTS_LICENSE_CAPABILITIES, pcbLicenseCapabilities: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RequestLicensingCapabilities(self: *const IWTSProtocolLicenseConnection, ppLicenseCapabilities: ?*WTS_LICENSE_CAPABILITIES, pcbLicenseCapabilities: ?*u32) HRESULT {
         return self.vtable.RequestLicensingCapabilities(self, ppLicenseCapabilities, pcbLicenseCapabilities);
     }
-    pub fn SendClientLicense(self: *const IWTSProtocolLicenseConnection, pClientLicense: [*:0]u8, cbClientLicense: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SendClientLicense(self: *const IWTSProtocolLicenseConnection, pClientLicense: [*:0]u8, cbClientLicense: u32) HRESULT {
         return self.vtable.SendClientLicense(self, pClientLicense, cbClientLicense);
     }
-    pub fn RequestClientLicense(self: *const IWTSProtocolLicenseConnection, Reserve1: [*:0]u8, Reserve2: u32, ppClientLicense: [*:0]u8, pcbClientLicense: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn RequestClientLicense(self: *const IWTSProtocolLicenseConnection, Reserve1: [*:0]u8, Reserve2: u32, ppClientLicense: [*:0]u8, pcbClientLicense: ?*u32) HRESULT {
         return self.vtable.RequestClientLicense(self, Reserve1, Reserve2, ppClientLicense, pcbClientLicense);
     }
-    pub fn ProtocolComplete(self: *const IWTSProtocolLicenseConnection, ulComplete: u32) callconv(.@"inline") HRESULT {
+    pub inline fn ProtocolComplete(self: *const IWTSProtocolLicenseConnection, ulComplete: u32) HRESULT {
         return self.vtable.ProtocolComplete(self, ulComplete);
     }
 };
@@ -4712,20 +4729,20 @@ pub const IID_IWTSProtocolListener = &IID_IWTSProtocolListener_Value;
 pub const IWTSProtocolListener = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        StartListen: *const fn(
+        StartListen: *const fn (
             self: *const IWTSProtocolListener,
             pCallback: ?*IWTSProtocolListenerCallback,
         ) callconv(.winapi) HRESULT,
-        StopListen: *const fn(
+        StopListen: *const fn (
             self: *const IWTSProtocolListener,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn StartListen(self: *const IWTSProtocolListener, pCallback: ?*IWTSProtocolListenerCallback) callconv(.@"inline") HRESULT {
+    pub inline fn StartListen(self: *const IWTSProtocolListener, pCallback: ?*IWTSProtocolListenerCallback) HRESULT {
         return self.vtable.StartListen(self, pCallback);
     }
-    pub fn StopListen(self: *const IWTSProtocolListener) callconv(.@"inline") HRESULT {
+    pub inline fn StopListen(self: *const IWTSProtocolListener) HRESULT {
         return self.vtable.StopListen(self);
     }
 };
@@ -4736,7 +4753,7 @@ pub const IID_IWTSProtocolListenerCallback = &IID_IWTSProtocolListenerCallback_V
 pub const IWTSProtocolListenerCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnConnected: *const fn(
+        OnConnected: *const fn (
             self: *const IWTSProtocolListenerCallback,
             pConnection: ?*IWTSProtocolConnection,
             pCallback: ?*?*IWTSProtocolConnectionCallback,
@@ -4744,7 +4761,7 @@ pub const IWTSProtocolListenerCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnConnected(self: *const IWTSProtocolListenerCallback, pConnection: ?*IWTSProtocolConnection, pCallback: ?*?*IWTSProtocolConnectionCallback) callconv(.@"inline") HRESULT {
+    pub inline fn OnConnected(self: *const IWTSProtocolListenerCallback, pConnection: ?*IWTSProtocolConnection, pCallback: ?*?*IWTSProtocolConnectionCallback) HRESULT {
         return self.vtable.OnConnected(self, pConnection, pCallback);
     }
 };
@@ -4755,22 +4772,22 @@ pub const IID_IWTSProtocolLogonErrorRedirector = &IID_IWTSProtocolLogonErrorRedi
 pub const IWTSProtocolLogonErrorRedirector = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnBeginPainting: *const fn(
+        OnBeginPainting: *const fn (
             self: *const IWTSProtocolLogonErrorRedirector,
         ) callconv(.winapi) HRESULT,
-        RedirectStatus: *const fn(
+        RedirectStatus: *const fn (
             self: *const IWTSProtocolLogonErrorRedirector,
             pszMessage: ?[*:0]const u16,
             pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE,
         ) callconv(.winapi) HRESULT,
-        RedirectMessage: *const fn(
+        RedirectMessage: *const fn (
             self: *const IWTSProtocolLogonErrorRedirector,
             pszCaption: ?[*:0]const u16,
             pszMessage: ?[*:0]const u16,
             uType: u32,
             pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE,
         ) callconv(.winapi) HRESULT,
-        RedirectLogonError: *const fn(
+        RedirectLogonError: *const fn (
             self: *const IWTSProtocolLogonErrorRedirector,
             ntsStatus: i32,
             ntsSubstatus: i32,
@@ -4782,16 +4799,16 @@ pub const IWTSProtocolLogonErrorRedirector = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnBeginPainting(self: *const IWTSProtocolLogonErrorRedirector) callconv(.@"inline") HRESULT {
+    pub inline fn OnBeginPainting(self: *const IWTSProtocolLogonErrorRedirector) HRESULT {
         return self.vtable.OnBeginPainting(self);
     }
-    pub fn RedirectStatus(self: *const IWTSProtocolLogonErrorRedirector, pszMessage: ?[*:0]const u16, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) callconv(.@"inline") HRESULT {
+    pub inline fn RedirectStatus(self: *const IWTSProtocolLogonErrorRedirector, pszMessage: ?[*:0]const u16, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) HRESULT {
         return self.vtable.RedirectStatus(self, pszMessage, pResponse);
     }
-    pub fn RedirectMessage(self: *const IWTSProtocolLogonErrorRedirector, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) callconv(.@"inline") HRESULT {
+    pub inline fn RedirectMessage(self: *const IWTSProtocolLogonErrorRedirector, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) HRESULT {
         return self.vtable.RedirectMessage(self, pszCaption, pszMessage, uType, pResponse);
     }
-    pub fn RedirectLogonError(self: *const IWTSProtocolLogonErrorRedirector, ntsStatus: i32, ntsSubstatus: i32, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) callconv(.@"inline") HRESULT {
+    pub inline fn RedirectLogonError(self: *const IWTSProtocolLogonErrorRedirector, ntsStatus: i32, ntsSubstatus: i32, pszCaption: ?[*:0]const u16, pszMessage: ?[*:0]const u16, uType: u32, pResponse: ?*WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) HRESULT {
         return self.vtable.RedirectLogonError(self, ntsStatus, ntsSubstatus, pszCaption, pszMessage, uType, pResponse);
     }
 };
@@ -4802,24 +4819,24 @@ pub const IID_IWTSProtocolManager = &IID_IWTSProtocolManager_Value;
 pub const IWTSProtocolManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateListener: *const fn(
+        CreateListener: *const fn (
             self: *const IWTSProtocolManager,
             wszListenerName: ?[*:0]u16,
             pProtocolListener: ?*?*IWTSProtocolListener,
         ) callconv(.winapi) HRESULT,
-        NotifyServiceStateChange: *const fn(
+        NotifyServiceStateChange: *const fn (
             self: *const IWTSProtocolManager,
             pTSServiceStateChange: ?*WTS_SERVICE_STATE,
         ) callconv(.winapi) HRESULT,
-        NotifySessionOfServiceStart: *const fn(
+        NotifySessionOfServiceStart: *const fn (
             self: *const IWTSProtocolManager,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        NotifySessionOfServiceStop: *const fn(
+        NotifySessionOfServiceStop: *const fn (
             self: *const IWTSProtocolManager,
             SessionId: ?*WTS_SESSION_ID,
         ) callconv(.winapi) HRESULT,
-        NotifySessionStateChange: *const fn(
+        NotifySessionStateChange: *const fn (
             self: *const IWTSProtocolManager,
             SessionId: ?*WTS_SESSION_ID,
             EventId: u32,
@@ -4827,19 +4844,19 @@ pub const IWTSProtocolManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateListener(self: *const IWTSProtocolManager, wszListenerName: ?[*:0]u16, pProtocolListener: ?*?*IWTSProtocolListener) callconv(.@"inline") HRESULT {
+    pub inline fn CreateListener(self: *const IWTSProtocolManager, wszListenerName: ?[*:0]u16, pProtocolListener: ?*?*IWTSProtocolListener) HRESULT {
         return self.vtable.CreateListener(self, wszListenerName, pProtocolListener);
     }
-    pub fn NotifyServiceStateChange(self: *const IWTSProtocolManager, pTSServiceStateChange: ?*WTS_SERVICE_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn NotifyServiceStateChange(self: *const IWTSProtocolManager, pTSServiceStateChange: ?*WTS_SERVICE_STATE) HRESULT {
         return self.vtable.NotifyServiceStateChange(self, pTSServiceStateChange);
     }
-    pub fn NotifySessionOfServiceStart(self: *const IWTSProtocolManager, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionOfServiceStart(self: *const IWTSProtocolManager, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.NotifySessionOfServiceStart(self, SessionId);
     }
-    pub fn NotifySessionOfServiceStop(self: *const IWTSProtocolManager, SessionId: ?*WTS_SESSION_ID) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionOfServiceStop(self: *const IWTSProtocolManager, SessionId: ?*WTS_SESSION_ID) HRESULT {
         return self.vtable.NotifySessionOfServiceStop(self, SessionId);
     }
-    pub fn NotifySessionStateChange(self: *const IWTSProtocolManager, SessionId: ?*WTS_SESSION_ID, EventId: u32) callconv(.@"inline") HRESULT {
+    pub inline fn NotifySessionStateChange(self: *const IWTSProtocolManager, SessionId: ?*WTS_SESSION_ID, EventId: u32) HRESULT {
         return self.vtable.NotifySessionStateChange(self, SessionId, EventId);
     }
 };
@@ -4850,10 +4867,10 @@ pub const IID_IWTSProtocolShadowCallback = &IID_IWTSProtocolShadowCallback_Value
 pub const IWTSProtocolShadowCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        StopShadow: *const fn(
+        StopShadow: *const fn (
             self: *const IWTSProtocolShadowCallback,
         ) callconv(.winapi) HRESULT,
-        InvokeTargetShadow: *const fn(
+        InvokeTargetShadow: *const fn (
             self: *const IWTSProtocolShadowCallback,
             pTargetServerName: ?[*:0]u16,
             TargetSessionId: u32,
@@ -4870,10 +4887,10 @@ pub const IWTSProtocolShadowCallback = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn StopShadow(self: *const IWTSProtocolShadowCallback) callconv(.@"inline") HRESULT {
+    pub inline fn StopShadow(self: *const IWTSProtocolShadowCallback) HRESULT {
         return self.vtable.StopShadow(self);
     }
-    pub fn InvokeTargetShadow(self: *const IWTSProtocolShadowCallback, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn InvokeTargetShadow(self: *const IWTSProtocolShadowCallback, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) HRESULT {
         return self.vtable.InvokeTargetShadow(self, pTargetServerName, TargetSessionId, pParam1, Param1Size, pParam2, Param2Size, pParam3, Param3Size, pParam4, Param4Size, pClientName);
     }
 };
@@ -4884,7 +4901,7 @@ pub const IID_IWTSProtocolShadowConnection = &IID_IWTSProtocolShadowConnection_V
 pub const IWTSProtocolShadowConnection = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Start: *const fn(
+        Start: *const fn (
             self: *const IWTSProtocolShadowConnection,
             pTargetServerName: ?[*:0]u16,
             TargetSessionId: u32,
@@ -4892,10 +4909,10 @@ pub const IWTSProtocolShadowConnection = extern union {
             HotkeyModifiers: u16,
             pShadowCallback: ?*IWTSProtocolShadowCallback,
         ) callconv(.winapi) HRESULT,
-        Stop: *const fn(
+        Stop: *const fn (
             self: *const IWTSProtocolShadowConnection,
         ) callconv(.winapi) HRESULT,
-        DoTarget: *const fn(
+        DoTarget: *const fn (
             self: *const IWTSProtocolShadowConnection,
             pParam1: [*:0]u8,
             Param1Size: u32,
@@ -4910,13 +4927,13 @@ pub const IWTSProtocolShadowConnection = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Start(self: *const IWTSProtocolShadowConnection, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, HotKeyVk: u8, HotkeyModifiers: u16, pShadowCallback: ?*IWTSProtocolShadowCallback) callconv(.@"inline") HRESULT {
+    pub inline fn Start(self: *const IWTSProtocolShadowConnection, pTargetServerName: ?[*:0]u16, TargetSessionId: u32, HotKeyVk: u8, HotkeyModifiers: u16, pShadowCallback: ?*IWTSProtocolShadowCallback) HRESULT {
         return self.vtable.Start(self, pTargetServerName, TargetSessionId, HotKeyVk, HotkeyModifiers, pShadowCallback);
     }
-    pub fn Stop(self: *const IWTSProtocolShadowConnection) callconv(.@"inline") HRESULT {
+    pub inline fn Stop(self: *const IWTSProtocolShadowConnection) HRESULT {
         return self.vtable.Stop(self);
     }
-    pub fn DoTarget(self: *const IWTSProtocolShadowConnection, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn DoTarget(self: *const IWTSProtocolShadowConnection, pParam1: [*:0]u8, Param1Size: u32, pParam2: [*:0]u8, Param2Size: u32, pParam3: [*:0]u8, Param3Size: u32, pParam4: [*:0]u8, Param4Size: u32, pClientName: ?[*:0]u16) HRESULT {
         return self.vtable.DoTarget(self, pParam1, Param1Size, pParam2, Param2Size, pParam3, Param3Size, pParam4, Param4Size, pClientName);
     }
 };
@@ -4927,24 +4944,24 @@ pub const IID_IWTSSBPlugin = &IID_IWTSSBPlugin_Value;
 pub const IWTSSBPlugin = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IWTSSBPlugin,
             PluginCapabilities: ?*u32,
         ) callconv(.winapi) HRESULT,
-        WTSSBX_MachineChangeNotification: *const fn(
+        WTSSBX_MachineChangeNotification: *const fn (
             self: *const IWTSSBPlugin,
             NotificationType: WTSSBX_NOTIFICATION_TYPE,
             MachineId: i32,
             pMachineInfo: ?*WTSSBX_MACHINE_INFO,
         ) callconv(.winapi) HRESULT,
-        WTSSBX_SessionChangeNotification: *const fn(
+        WTSSBX_SessionChangeNotification: *const fn (
             self: *const IWTSSBPlugin,
             NotificationType: WTSSBX_NOTIFICATION_TYPE,
             MachineId: i32,
             NumOfSessions: u32,
             SessionInfo: [*]WTSSBX_SESSION_INFO,
         ) callconv(.winapi) HRESULT,
-        WTSSBX_GetMostSuitableServer: *const fn(
+        WTSSBX_GetMostSuitableServer: *const fn (
             self: *const IWTSSBPlugin,
             UserName: ?[*:0]u16,
             DomainName: ?[*:0]u16,
@@ -4952,10 +4969,10 @@ pub const IWTSSBPlugin = extern union {
             FarmName: ?[*:0]u16,
             pMachineId: ?*i32,
         ) callconv(.winapi) HRESULT,
-        Terminated: *const fn(
+        Terminated: *const fn (
             self: *const IWTSSBPlugin,
         ) callconv(.winapi) HRESULT,
-        WTSSBX_GetUserExternalSession: *const fn(
+        WTSSBX_GetUserExternalSession: *const fn (
             self: *const IWTSSBPlugin,
             UserName: ?[*:0]u16,
             DomainName: ?[*:0]u16,
@@ -4967,22 +4984,22 @@ pub const IWTSSBPlugin = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IWTSSBPlugin, PluginCapabilities: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IWTSSBPlugin, PluginCapabilities: ?*u32) HRESULT {
         return self.vtable.Initialize(self, PluginCapabilities);
     }
-    pub fn WTSSBX_MachineChangeNotification(self: *const IWTSSBPlugin, NotificationType: WTSSBX_NOTIFICATION_TYPE, MachineId: i32, pMachineInfo: ?*WTSSBX_MACHINE_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn WTSSBX_MachineChangeNotification(self: *const IWTSSBPlugin, NotificationType: WTSSBX_NOTIFICATION_TYPE, MachineId: i32, pMachineInfo: ?*WTSSBX_MACHINE_INFO) HRESULT {
         return self.vtable.WTSSBX_MachineChangeNotification(self, NotificationType, MachineId, pMachineInfo);
     }
-    pub fn WTSSBX_SessionChangeNotification(self: *const IWTSSBPlugin, NotificationType: WTSSBX_NOTIFICATION_TYPE, MachineId: i32, NumOfSessions: u32, SessionInfo: [*]WTSSBX_SESSION_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn WTSSBX_SessionChangeNotification(self: *const IWTSSBPlugin, NotificationType: WTSSBX_NOTIFICATION_TYPE, MachineId: i32, NumOfSessions: u32, SessionInfo: [*]WTSSBX_SESSION_INFO) HRESULT {
         return self.vtable.WTSSBX_SessionChangeNotification(self, NotificationType, MachineId, NumOfSessions, SessionInfo);
     }
-    pub fn WTSSBX_GetMostSuitableServer(self: *const IWTSSBPlugin, UserName: ?[*:0]u16, DomainName: ?[*:0]u16, ApplicationType: ?[*:0]u16, FarmName: ?[*:0]u16, pMachineId: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn WTSSBX_GetMostSuitableServer(self: *const IWTSSBPlugin, UserName: ?[*:0]u16, DomainName: ?[*:0]u16, ApplicationType: ?[*:0]u16, FarmName: ?[*:0]u16, pMachineId: ?*i32) HRESULT {
         return self.vtable.WTSSBX_GetMostSuitableServer(self, UserName, DomainName, ApplicationType, FarmName, pMachineId);
     }
-    pub fn Terminated(self: *const IWTSSBPlugin) callconv(.@"inline") HRESULT {
+    pub inline fn Terminated(self: *const IWTSSBPlugin) HRESULT {
         return self.vtable.Terminated(self);
     }
-    pub fn WTSSBX_GetUserExternalSession(self: *const IWTSSBPlugin, UserName: ?[*:0]u16, DomainName: ?[*:0]u16, ApplicationType: ?[*:0]u16, RedirectorInternalIP: ?*WTSSBX_IP_ADDRESS, pSessionId: ?*u32, pMachineConnectInfo: ?*WTSSBX_MACHINE_CONNECT_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn WTSSBX_GetUserExternalSession(self: *const IWTSSBPlugin, UserName: ?[*:0]u16, DomainName: ?[*:0]u16, ApplicationType: ?[*:0]u16, RedirectorInternalIP: ?*WTSSBX_IP_ADDRESS, pSessionId: ?*u32, pMachineConnectInfo: ?*WTSSBX_MACHINE_CONNECT_INFO) HRESULT {
         return self.vtable.WTSSBX_GetUserExternalSession(self, UserName, DomainName, ApplicationType, RedirectorInternalIP, pSessionId, pMachineConnectInfo);
     }
 };
@@ -4993,22 +5010,22 @@ pub const IID_IWTSVirtualChannel = &IID_IWTSVirtualChannel_Value;
 pub const IWTSVirtualChannel = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Write: *const fn(
+        Write: *const fn (
             self: *const IWTSVirtualChannel,
             cbSize: u32,
             pBuffer: [*:0]u8,
             pReserved: ?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        Close: *const fn(
+        Close: *const fn (
             self: *const IWTSVirtualChannel,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Write(self: *const IWTSVirtualChannel, cbSize: u32, pBuffer: [*:0]u8, pReserved: ?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Write(self: *const IWTSVirtualChannel, cbSize: u32, pBuffer: [*:0]u8, pReserved: ?*IUnknown) HRESULT {
         return self.vtable.Write(self, cbSize, pBuffer, pReserved);
     }
-    pub fn Close(self: *const IWTSVirtualChannel) callconv(.@"inline") HRESULT {
+    pub inline fn Close(self: *const IWTSVirtualChannel) HRESULT {
         return self.vtable.Close(self);
     }
 };
@@ -5019,21 +5036,21 @@ pub const IID_IWTSVirtualChannelCallback = &IID_IWTSVirtualChannelCallback_Value
 pub const IWTSVirtualChannelCallback = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnDataReceived: *const fn(
+        OnDataReceived: *const fn (
             self: *const IWTSVirtualChannelCallback,
             cbSize: u32,
             pBuffer: [*:0]u8,
         ) callconv(.winapi) HRESULT,
-        OnClose: *const fn(
+        OnClose: *const fn (
             self: *const IWTSVirtualChannelCallback,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnDataReceived(self: *const IWTSVirtualChannelCallback, cbSize: u32, pBuffer: [*:0]u8) callconv(.@"inline") HRESULT {
+    pub inline fn OnDataReceived(self: *const IWTSVirtualChannelCallback, cbSize: u32, pBuffer: [*:0]u8) HRESULT {
         return self.vtable.OnDataReceived(self, cbSize, pBuffer);
     }
-    pub fn OnClose(self: *const IWTSVirtualChannelCallback) callconv(.@"inline") HRESULT {
+    pub inline fn OnClose(self: *const IWTSVirtualChannelCallback) HRESULT {
         return self.vtable.OnClose(self);
     }
 };
@@ -5044,7 +5061,7 @@ pub const IID_IWTSVirtualChannelManager = &IID_IWTSVirtualChannelManager_Value;
 pub const IWTSVirtualChannelManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateListener: *const fn(
+        CreateListener: *const fn (
             self: *const IWTSVirtualChannelManager,
             pszChannelName: ?[*:0]const u8,
             uFlags: u32,
@@ -5054,7 +5071,7 @@ pub const IWTSVirtualChannelManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateListener(self: *const IWTSVirtualChannelManager, pszChannelName: ?[*:0]const u8, uFlags: u32, pListenerCallback: ?*IWTSListenerCallback, ppListener: ?*?*IWTSListener) callconv(.@"inline") HRESULT {
+    pub inline fn CreateListener(self: *const IWTSVirtualChannelManager, pszChannelName: ?[*:0]const u8, uFlags: u32, pListenerCallback: ?*IWTSListenerCallback, ppListener: ?*?*IWTSListener) HRESULT {
         return self.vtable.CreateListener(self, pszChannelName, uFlags, pListenerCallback, ppListener);
     }
 };
@@ -5083,14 +5100,14 @@ pub const PasswordEncodingUTF8 = PasswordEncodingType.@"8";
 pub const PasswordEncodingUTF16LE = PasswordEncodingType.@"16LE";
 pub const PasswordEncodingUTF16BE = PasswordEncodingType.@"16BE";
 
-pub const PCHANNEL_INIT_EVENT_FN = *const fn(
+pub const PCHANNEL_INIT_EVENT_FN = *const fn (
     pInitHandle: ?*anyopaque,
     event: u32,
     pData: ?*anyopaque,
     dataLength: u32,
 ) callconv(.winapi) void;
 
-pub const PCHANNEL_OPEN_EVENT_FN = *const fn(
+pub const PCHANNEL_OPEN_EVENT_FN = *const fn (
     openHandle: u32,
     event: u32,
     pData: ?*anyopaque,
@@ -5177,15 +5194,15 @@ pub const PRODUCT_INFOW = extern struct {
     ProductID: [4]u16,
 };
 
-pub const PVIRTUALCHANNELCLOSE = *const fn(
+pub const PVIRTUALCHANNELCLOSE = *const fn (
     openHandle: u32,
 ) callconv(.winapi) u32;
 
-pub const PVIRTUALCHANNELENTRY = *const fn(
+pub const PVIRTUALCHANNELENTRY = *const fn (
     pEntryPoints: ?*CHANNEL_ENTRY_POINTS,
 ) callconv(.winapi) BOOL;
 
-pub const PVIRTUALCHANNELINIT = *const fn(
+pub const PVIRTUALCHANNELINIT = *const fn (
     ppInitHandle: ?*?*anyopaque,
     pChannel: ?*CHANNEL_DEF,
     channelCount: i32,
@@ -5193,14 +5210,14 @@ pub const PVIRTUALCHANNELINIT = *const fn(
     pChannelInitEventProc: ?PCHANNEL_INIT_EVENT_FN,
 ) callconv(.winapi) u32;
 
-pub const PVIRTUALCHANNELOPEN = *const fn(
+pub const PVIRTUALCHANNELOPEN = *const fn (
     pInitHandle: ?*anyopaque,
     pOpenHandle: ?*u32,
     pChannelName: ?[*]u8,
     pChannelOpenEventProc: ?PCHANNEL_OPEN_EVENT_FN,
 ) callconv(.winapi) u32;
 
-pub const PVIRTUALCHANNELWRITE = *const fn(
+pub const PVIRTUALCHANNELWRITE = *const fn (
     openHandle: u32,
     pData: ?*anyopaque,
     dataLength: u32,
@@ -6126,7 +6143,7 @@ pub const WTS_SERVICE_NONE = WTS_RCM_SERVICE_STATE.NONE;
 pub const WTS_SERVICE_START = WTS_RCM_SERVICE_STATE.START;
 pub const WTS_SERVICE_STOP = WTS_RCM_SERVICE_STATE.STOP;
 
-pub const WTS_SECURITY_FLAGS = packed struct(u32) {
+pub const WTS_SECURITY_FLAGS = bitpack struct(u32) {
     QUERY_INFORMATION: u1 = 0,
     SET_INFORMATION: u1 = 0,
     RESET: u1 = 0,
@@ -6729,44 +6746,41 @@ pub const WTSUSERCONFIGW = extern struct {
     TerminalServerHomeDirDrive: [4]u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (20)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const APO_CONNECTION_PROPERTY = @import("../media/audio/apo.zig").APO_CONNECTION_PROPERTY;
+
 const BOOL = i32;
 const BOOLEAN = u8;
 const BSTR = *u16;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HANDLE_PTR = @import("../foundation.zig").HANDLE_PTR;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HSTRING = @import("../system/win_rt.zig").HSTRING;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IPropertyBag = @import("../system/com/structured_storage.zig").IPropertyBag;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const PSID = @import("../foundation.zig").PSID;
-const RECT = @import("../foundation.zig").RECT;
-const SAFEARRAY = @import("../system/com.zig").SAFEARRAY;
-const VARIANT = @import("../system/com.zig").VARIANT;
+
 const VARIANT_BOOL = i16;
-const WAVEFORMATEX = @import("../media/audio.zig").WAVEFORMATEX;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PCHANNEL_INIT_EVENT_FN")) { _ = PCHANNEL_INIT_EVENT_FN; }
-    if (@hasDecl(@This(), "PCHANNEL_OPEN_EVENT_FN")) { _ = PCHANNEL_OPEN_EVENT_FN; }
-    if (@hasDecl(@This(), "PVIRTUALCHANNELCLOSE")) { _ = PVIRTUALCHANNELCLOSE; }
-    if (@hasDecl(@This(), "PVIRTUALCHANNELENTRY")) { _ = PVIRTUALCHANNELENTRY; }
-    if (@hasDecl(@This(), "PVIRTUALCHANNELINIT")) { _ = PVIRTUALCHANNELINIT; }
-    if (@hasDecl(@This(), "PVIRTUALCHANNELOPEN")) { _ = PVIRTUALCHANNELOPEN; }
-    if (@hasDecl(@This(), "PVIRTUALCHANNELWRITE")) { _ = PVIRTUALCHANNELWRITE; }
+    if (@hasDecl(@This(), "PCHANNEL_INIT_EVENT_FN")) {
+        _ = PCHANNEL_INIT_EVENT_FN;
+    }
+    if (@hasDecl(@This(), "PCHANNEL_OPEN_EVENT_FN")) {
+        _ = PCHANNEL_OPEN_EVENT_FN;
+    }
+    if (@hasDecl(@This(), "PVIRTUALCHANNELCLOSE")) {
+        _ = PVIRTUALCHANNELCLOSE;
+    }
+    if (@hasDecl(@This(), "PVIRTUALCHANNELENTRY")) {
+        _ = PVIRTUALCHANNELENTRY;
+    }
+    if (@hasDecl(@This(), "PVIRTUALCHANNELINIT")) {
+        _ = PVIRTUALCHANNELINIT;
+    }
+    if (@hasDecl(@This(), "PVIRTUALCHANNELOPEN")) {
+        _ = PVIRTUALCHANNELOPEN;
+    }
+    if (@hasDecl(@This(), "PVIRTUALCHANNELWRITE")) {
+        _ = PVIRTUALCHANNELWRITE;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

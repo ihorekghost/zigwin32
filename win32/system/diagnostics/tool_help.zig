@@ -2,6 +2,9 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (3)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../../foundation.zig").HANDLE;
+const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
+
 pub const HF32_DEFAULT = @as(u32, 1);
 pub const HF32_SHARED = @as(u32, 2);
 pub const MAX_MODULE_NAME32 = @as(u32, 255);
@@ -9,7 +12,7 @@ pub const MAX_MODULE_NAME32 = @as(u32, 255);
 //--------------------------------------------------------------------------------
 // Section: Types (9)
 //--------------------------------------------------------------------------------
-pub const CREATE_TOOLHELP_SNAPSHOT_FLAGS = packed struct(u32) {
+pub const CREATE_TOOLHELP_SNAPSHOT_FLAGS = bitpack struct(u32) {
     SNAPHEAPLIST: u1 = 0,
     SNAPPROCESS: u1 = 0,
     SNAPTHREAD: u1 = 0,
@@ -146,17 +149,12 @@ pub const THREADENTRY32 = extern struct {
     dwFlags: u32,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
-const HANDLE = @import("../../foundation.zig").HANDLE;
-const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

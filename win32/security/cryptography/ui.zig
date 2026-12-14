@@ -2,6 +2,24 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (79)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../../foundation.zig").HANDLE;
+const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
+const HWND = @import("../../foundation.zig").HWND;
+const CERT_CHAIN_CONTEXT = @import("../../security/cryptography.zig").CERT_CHAIN_CONTEXT;
+const CERT_CONTEXT = @import("../../security/cryptography.zig").CERT_CONTEXT;
+const CRL_CONTEXT = @import("../../security/cryptography.zig").CRL_CONTEXT;
+const CRYPT_ATTRIBUTES = @import("../../security/cryptography.zig").CRYPT_ATTRIBUTES;
+const CRYPT_INTEGER_BLOB = @import("../../security/cryptography.zig").CRYPT_INTEGER_BLOB;
+const CRYPT_KEY_FLAGS = @import("../../security/cryptography.zig").CRYPT_KEY_FLAGS;
+const CRYPT_KEY_PROV_INFO = @import("../../security/cryptography.zig").CRYPT_KEY_PROV_INFO;
+const CTL_CONTEXT = @import("../../security/cryptography.zig").CTL_CONTEXT;
+const HCERTSTORE = @import("../../security/cryptography.zig").HCERTSTORE;
+const CRYPT_PROVIDER_DATA = @import("../../security/win_trust.zig").CRYPT_PROVIDER_DATA;
+const PROPSHEETPAGEA = @import("../../ui/controls.zig").PROPSHEETPAGEA;
+const PROPSHEETPAGEW = @import("../../ui/controls.zig").PROPSHEETPAGEW;
+const Guid = @import("../../zig.zig").Guid;
+const HRESULT = @import("../../zig.zig").HRESULT;
+
 pub const ACTION_REVOCATION_DEFAULT_CACHE = @as(u32, 131072);
 pub const ACTION_REVOCATION_DEFAULT_ONLINE = @as(u32, 65536);
 pub const CERT_CREDENTIAL_PROVIDER_ID = @as(i32, -509);
@@ -119,7 +137,7 @@ pub const CERT_SELECT_STRUCT_A = extern struct {
     hprov: usize,
 };
 
-pub const CERT_SELECT_STRUCT_FLAGS = packed struct(u32) {
+pub const CERT_SELECT_STRUCT_FLAGS = bitpack struct(u32) {
     HIDE_PROPERTIES: u1 = 0,
     ENABLEHOOK: u1 = 0,
     ALLOWMULTISELECT: u1 = 0,
@@ -233,7 +251,7 @@ pub const CERT_VIEWPROPERTIES_STRUCT_A = extern struct {
     arrayPropSheetPages: ?*PROPSHEETPAGEA,
 };
 
-pub const CERT_VIEWPROPERTIES_STRUCT_FLAGS = packed struct(u32) {
+pub const CERT_VIEWPROPERTIES_STRUCT_FLAGS = bitpack struct(u32) {
     ENABLEHOOK: u1 = 0,
     SHOW_HELP: u1 = 0,
     SHOW_HELPICON: u1 = 0,
@@ -316,7 +334,7 @@ pub const CRYPTUI_INITDIALOG_STRUCT = extern struct {
     pCertContext: ?*const CERT_CONTEXT,
 };
 
-pub const CRYPTUI_VIEWCERTIFICATE_FLAGS = packed struct(u32) {
+pub const CRYPTUI_VIEWCERTIFICATE_FLAGS = bitpack struct(u32) {
     HIDE_HIERARCHYPAGE: u1 = 0,
     HIDE_DETAILPAGE: u1 = 0,
     DISABLE_EDITPROPERTIES: u1 = 0,
@@ -583,7 +601,7 @@ pub const CRYPTUI_WIZ_EXPORT_CRL_CONTEXT = CRYPTUI_WIZ_EXPORT_SUBJECT.RL_CONTEXT
 pub const CRYPTUI_WIZ_EXPORT_CERT_STORE = CRYPTUI_WIZ_EXPORT_SUBJECT.ERT_STORE;
 pub const CRYPTUI_WIZ_EXPORT_CERT_STORE_CERTIFICATES_ONLY = CRYPTUI_WIZ_EXPORT_SUBJECT.ERT_STORE_CERTIFICATES_ONLY;
 
-pub const CRYPTUI_WIZ_FLAGS = packed struct(u32) {
+pub const CRYPTUI_WIZ_FLAGS = bitpack struct(u32) {
     NO_UI: u1 = 0,
     IGNORE_NO_UI_FLAG_FOR_CSPS: u1 = 0,
     _2: u1 = 0,
@@ -675,68 +693,59 @@ pub const CTL_MODIFY_REQUEST_ADD_TRUSTED = CTL_MODIFY_REQUEST_OPERATION.ADD_TRUS
 pub const CTL_MODIFY_REQUEST_ADD_NOT_TRUSTED = CTL_MODIFY_REQUEST_OPERATION.ADD_NOT_TRUSTED;
 pub const CTL_MODIFY_REQUEST_REMOVE = CTL_MODIFY_REQUEST_OPERATION.REMOVE;
 
-pub const PFNCFILTERPROC = *const fn(
+pub const PFNCFILTERPROC = *const fn (
     pCertContext: ?*const CERT_CONTEXT,
     pfInitialSelectedCert: ?*BOOL,
     pvCallbackData: ?*anyopaque,
 ) callconv(.winapi) BOOL;
 
-pub const PFNCMFILTERPROC = *const fn(
+pub const PFNCMFILTERPROC = *const fn (
     pCertContext: ?*const CERT_CONTEXT,
     param1: LPARAM,
     param2: u32,
     param3: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PFNCMHOOKPROC = *const fn(
+pub const PFNCMHOOKPROC = *const fn (
     hwndDialog: ?HWND,
     message: u32,
     wParam: WPARAM,
     lParam: LPARAM,
 ) callconv(.winapi) u32;
 
-pub const PFNTRUSTHELPER = *const fn(
+pub const PFNTRUSTHELPER = *const fn (
     pCertContext: ?*const CERT_CONTEXT,
     lCustData: LPARAM,
     fLeafCertificate: BOOL,
     pbTrustBlob: ?*u8,
 ) callconv(.winapi) HRESULT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (20)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
-const CERT_CHAIN_CONTEXT = @import("../../security/cryptography.zig").CERT_CHAIN_CONTEXT;
-const CERT_CONTEXT = @import("../../security/cryptography.zig").CERT_CONTEXT;
-const CRL_CONTEXT = @import("../../security/cryptography.zig").CRL_CONTEXT;
-const CRYPT_ATTRIBUTES = @import("../../security/cryptography.zig").CRYPT_ATTRIBUTES;
-const CRYPT_INTEGER_BLOB = @import("../../security/cryptography.zig").CRYPT_INTEGER_BLOB;
-const CRYPT_KEY_FLAGS = @import("../../security/cryptography.zig").CRYPT_KEY_FLAGS;
-const CRYPT_KEY_PROV_INFO = @import("../../security/cryptography.zig").CRYPT_KEY_PROV_INFO;
-const CRYPT_PROVIDER_DATA = @import("../../security/win_trust.zig").CRYPT_PROVIDER_DATA;
-const CTL_CONTEXT = @import("../../security/cryptography.zig").CTL_CONTEXT;
-const HANDLE = @import("../../foundation.zig").HANDLE;
-const HCERTSTORE = @import("../../security/cryptography.zig").HCERTSTORE;
-const HINSTANCE = @import("../../foundation.zig").HINSTANCE;
-const HRESULT = @import("../../zig.zig").HRESULT;
-const HWND = @import("../../foundation.zig").HWND;
+
 const LPARAM = isize;
-const PROPSHEETPAGEA = @import("../../ui/controls.zig").PROPSHEETPAGEA;
-const PROPSHEETPAGEW = @import("../../ui/controls.zig").PROPSHEETPAGEW;
+
 const WPARAM = usize;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PFNCFILTERPROC")) { _ = PFNCFILTERPROC; }
-    if (@hasDecl(@This(), "PFNCMFILTERPROC")) { _ = PFNCMFILTERPROC; }
-    if (@hasDecl(@This(), "PFNCMHOOKPROC")) { _ = PFNCMHOOKPROC; }
-    if (@hasDecl(@This(), "PFNTRUSTHELPER")) { _ = PFNTRUSTHELPER; }
+    if (@hasDecl(@This(), "PFNCFILTERPROC")) {
+        _ = PFNCFILTERPROC;
+    }
+    if (@hasDecl(@This(), "PFNCMFILTERPROC")) {
+        _ = PFNCMFILTERPROC;
+    }
+    if (@hasDecl(@This(), "PFNCMHOOKPROC")) {
+        _ = PFNCMHOOKPROC;
+    }
+    if (@hasDecl(@This(), "PFNTRUSTHELPER")) {
+        _ = PFNTRUSTHELPER;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

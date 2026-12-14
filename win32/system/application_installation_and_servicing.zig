@@ -2,6 +2,19 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (613)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HINSTANCE = @import("../foundation.zig").HINSTANCE;
+const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
+const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
+const IDispatch = @import("../system/com.zig").IDispatch;
+const IStream = @import("../system/com.zig").IStream;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const SAFEARRAY = @import("../system/com.zig").SAFEARRAY;
+const ACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA = @import("../system/windows_programming.zig").ACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const _WIN32_MSI = @as(u32, 500);
 pub const _WIN32_MSM = @as(u32, 100);
 pub const APPLY_OPTION_FAIL_IF_CLOSE = @as(u32, 2);
@@ -742,7 +755,7 @@ pub const ADVERTISEFLAGS = enum(i32) {
 pub const ADVERTISEFLAGS_MACHINEASSIGN = ADVERTISEFLAGS.MACHINEASSIGN;
 pub const ADVERTISEFLAGS_USERASSIGN = ADVERTISEFLAGS.USERASSIGN;
 
-pub const ASM_BIND_FLAGS = packed struct(u32) {
+pub const ASM_BIND_FLAGS = bitpack struct(u32) {
     FORCE_CACHE_INSTALL: u1 = 0,
     RFS_INTEGRITY_CHECK: u1 = 0,
     RFS_MODULE_CHECK: u1 = 0,
@@ -940,31 +953,31 @@ pub const IID_IAssemblyCache = &IID_IAssemblyCache_Value;
 pub const IAssemblyCache = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        UninstallAssembly: *const fn(
+        UninstallAssembly: *const fn (
             self: *const IAssemblyCache,
             dwFlags: u32,
             pszAssemblyName: ?[*:0]const u16,
             pRefData: ?*FUSION_INSTALL_REFERENCE,
             pulDisposition: ?*IASSEMBLYCACHE_UNINSTALL_DISPOSITION,
         ) callconv(.winapi) HRESULT,
-        QueryAssemblyInfo: *const fn(
+        QueryAssemblyInfo: *const fn (
             self: *const IAssemblyCache,
             dwFlags: QUERYASMINFO_FLAGS,
             pszAssemblyName: ?[*:0]const u16,
             pAsmInfo: ?*ASSEMBLY_INFO,
         ) callconv(.winapi) HRESULT,
-        CreateAssemblyCacheItem: *const fn(
+        CreateAssemblyCacheItem: *const fn (
             self: *const IAssemblyCache,
             dwFlags: u32,
             pvReserved: ?*anyopaque,
             ppAsmItem: ?*?*IAssemblyCacheItem,
             pszAssemblyName: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Reserved: *const fn(
+        Reserved: *const fn (
             self: *const IAssemblyCache,
             ppUnk: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
-        InstallAssembly: *const fn(
+        InstallAssembly: *const fn (
             self: *const IAssemblyCache,
             dwFlags: u32,
             pszManifestFilePath: ?[*:0]const u16,
@@ -973,19 +986,19 @@ pub const IAssemblyCache = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn UninstallAssembly(self: *const IAssemblyCache, dwFlags: u32, pszAssemblyName: ?[*:0]const u16, pRefData: ?*FUSION_INSTALL_REFERENCE, pulDisposition: ?*IASSEMBLYCACHE_UNINSTALL_DISPOSITION) callconv(.@"inline") HRESULT {
+    pub inline fn UninstallAssembly(self: *const IAssemblyCache, dwFlags: u32, pszAssemblyName: ?[*:0]const u16, pRefData: ?*FUSION_INSTALL_REFERENCE, pulDisposition: ?*IASSEMBLYCACHE_UNINSTALL_DISPOSITION) HRESULT {
         return self.vtable.UninstallAssembly(self, dwFlags, pszAssemblyName, pRefData, pulDisposition);
     }
-    pub fn QueryAssemblyInfo(self: *const IAssemblyCache, dwFlags: QUERYASMINFO_FLAGS, pszAssemblyName: ?[*:0]const u16, pAsmInfo: ?*ASSEMBLY_INFO) callconv(.@"inline") HRESULT {
+    pub inline fn QueryAssemblyInfo(self: *const IAssemblyCache, dwFlags: QUERYASMINFO_FLAGS, pszAssemblyName: ?[*:0]const u16, pAsmInfo: ?*ASSEMBLY_INFO) HRESULT {
         return self.vtable.QueryAssemblyInfo(self, dwFlags, pszAssemblyName, pAsmInfo);
     }
-    pub fn CreateAssemblyCacheItem(self: *const IAssemblyCache, dwFlags: u32, pvReserved: ?*anyopaque, ppAsmItem: ?*?*IAssemblyCacheItem, pszAssemblyName: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn CreateAssemblyCacheItem(self: *const IAssemblyCache, dwFlags: u32, pvReserved: ?*anyopaque, ppAsmItem: ?*?*IAssemblyCacheItem, pszAssemblyName: ?[*:0]const u16) HRESULT {
         return self.vtable.CreateAssemblyCacheItem(self, dwFlags, pvReserved, ppAsmItem, pszAssemblyName);
     }
-    pub fn Reserved(self: *const IAssemblyCache, ppUnk: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn Reserved(self: *const IAssemblyCache, ppUnk: ?*?*IUnknown) HRESULT {
         return self.vtable.Reserved(self, ppUnk);
     }
-    pub fn InstallAssembly(self: *const IAssemblyCache, dwFlags: u32, pszManifestFilePath: ?[*:0]const u16, pRefData: ?*FUSION_INSTALL_REFERENCE) callconv(.@"inline") HRESULT {
+    pub inline fn InstallAssembly(self: *const IAssemblyCache, dwFlags: u32, pszManifestFilePath: ?[*:0]const u16, pRefData: ?*FUSION_INSTALL_REFERENCE) HRESULT {
         return self.vtable.InstallAssembly(self, dwFlags, pszManifestFilePath, pRefData);
     }
 };
@@ -1007,7 +1020,7 @@ pub const IID_IAssemblyCacheItem = &IID_IAssemblyCacheItem_Value;
 pub const IAssemblyCacheItem = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        CreateStream: *const fn(
+        CreateStream: *const fn (
             self: *const IAssemblyCacheItem,
             dwFlags: u32,
             pszStreamName: ?[*:0]const u16,
@@ -1016,24 +1029,24 @@ pub const IAssemblyCacheItem = extern union {
             ppIStream: ?*?*IStream,
             puliMaxSize: ?*ULARGE_INTEGER,
         ) callconv(.winapi) HRESULT,
-        Commit: *const fn(
+        Commit: *const fn (
             self: *const IAssemblyCacheItem,
             dwFlags: u32,
             pulDisposition: ?*u32,
         ) callconv(.winapi) HRESULT,
-        AbortItem: *const fn(
+        AbortItem: *const fn (
             self: *const IAssemblyCacheItem,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn CreateStream(self: *const IAssemblyCacheItem, dwFlags: u32, pszStreamName: ?[*:0]const u16, dwFormat: u32, dwFormatFlags: u32, ppIStream: ?*?*IStream, puliMaxSize: ?*ULARGE_INTEGER) callconv(.@"inline") HRESULT {
+    pub inline fn CreateStream(self: *const IAssemblyCacheItem, dwFlags: u32, pszStreamName: ?[*:0]const u16, dwFormat: u32, dwFormatFlags: u32, ppIStream: ?*?*IStream, puliMaxSize: ?*ULARGE_INTEGER) HRESULT {
         return self.vtable.CreateStream(self, dwFlags, pszStreamName, dwFormat, dwFormatFlags, ppIStream, puliMaxSize);
     }
-    pub fn Commit(self: *const IAssemblyCacheItem, dwFlags: u32, pulDisposition: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Commit(self: *const IAssemblyCacheItem, dwFlags: u32, pulDisposition: ?*u32) HRESULT {
         return self.vtable.Commit(self, dwFlags, pulDisposition);
     }
-    pub fn AbortItem(self: *const IAssemblyCacheItem) callconv(.@"inline") HRESULT {
+    pub inline fn AbortItem(self: *const IAssemblyCacheItem) HRESULT {
         return self.vtable.AbortItem(self);
     }
 };
@@ -1044,28 +1057,28 @@ pub const IID_IAssemblyName = &IID_IAssemblyName_Value;
 pub const IAssemblyName = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IAssemblyName,
             PropertyId: u32,
             pvProperty: ?*anyopaque,
             cbProperty: u32,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IAssemblyName,
             PropertyId: u32,
             pvProperty: ?*anyopaque,
             pcbProperty: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Finalize: *const fn(
+        Finalize: *const fn (
             self: *const IAssemblyName,
         ) callconv(.winapi) HRESULT,
-        GetDisplayName: *const fn(
+        GetDisplayName: *const fn (
             self: *const IAssemblyName,
             szDisplayName: ?[*:0]u16,
             pccDisplayName: ?*u32,
             dwDisplayFlags: u32,
         ) callconv(.winapi) HRESULT,
-        Reserved: *const fn(
+        Reserved: *const fn (
             self: *const IAssemblyName,
             refIID: ?*const Guid,
             pUnkReserved1: ?*IUnknown,
@@ -1076,53 +1089,53 @@ pub const IAssemblyName = extern union {
             cbReserved: u32,
             ppReserved: ?*?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        GetName: *const fn(
+        GetName: *const fn (
             self: *const IAssemblyName,
             lpcwBuffer: ?*u32,
             pwzName: ?[*:0]u16,
         ) callconv(.winapi) HRESULT,
-        GetVersion: *const fn(
+        GetVersion: *const fn (
             self: *const IAssemblyName,
             pdwVersionHi: ?*u32,
             pdwVersionLow: ?*u32,
         ) callconv(.winapi) HRESULT,
-        IsEqual: *const fn(
+        IsEqual: *const fn (
             self: *const IAssemblyName,
             pName: ?*IAssemblyName,
             dwCmpFlags: u32,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IAssemblyName,
             pName: ?*?*IAssemblyName,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn SetProperty(self: *const IAssemblyName, PropertyId: u32, pvProperty: ?*anyopaque, cbProperty: u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IAssemblyName, PropertyId: u32, pvProperty: ?*anyopaque, cbProperty: u32) HRESULT {
         return self.vtable.SetProperty(self, PropertyId, pvProperty, cbProperty);
     }
-    pub fn GetProperty(self: *const IAssemblyName, PropertyId: u32, pvProperty: ?*anyopaque, pcbProperty: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IAssemblyName, PropertyId: u32, pvProperty: ?*anyopaque, pcbProperty: ?*u32) HRESULT {
         return self.vtable.GetProperty(self, PropertyId, pvProperty, pcbProperty);
     }
-    pub fn Finalize(self: *const IAssemblyName) callconv(.@"inline") HRESULT {
+    pub inline fn Finalize(self: *const IAssemblyName) HRESULT {
         return self.vtable.Finalize(self);
     }
-    pub fn GetDisplayName(self: *const IAssemblyName, szDisplayName: ?[*:0]u16, pccDisplayName: ?*u32, dwDisplayFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetDisplayName(self: *const IAssemblyName, szDisplayName: ?[*:0]u16, pccDisplayName: ?*u32, dwDisplayFlags: u32) HRESULT {
         return self.vtable.GetDisplayName(self, szDisplayName, pccDisplayName, dwDisplayFlags);
     }
-    pub fn Reserved(self: *const IAssemblyName, refIID: ?*const Guid, pUnkReserved1: ?*IUnknown, pUnkReserved2: ?*IUnknown, szReserved: ?[*:0]const u16, llReserved: i64, pvReserved: ?*anyopaque, cbReserved: u32, ppReserved: ?*?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn Reserved(self: *const IAssemblyName, refIID: ?*const Guid, pUnkReserved1: ?*IUnknown, pUnkReserved2: ?*IUnknown, szReserved: ?[*:0]const u16, llReserved: i64, pvReserved: ?*anyopaque, cbReserved: u32, ppReserved: ?*?*anyopaque) HRESULT {
         return self.vtable.Reserved(self, refIID, pUnkReserved1, pUnkReserved2, szReserved, llReserved, pvReserved, cbReserved, ppReserved);
     }
-    pub fn GetName(self: *const IAssemblyName, lpcwBuffer: ?*u32, pwzName: ?[*:0]u16) callconv(.@"inline") HRESULT {
+    pub inline fn GetName(self: *const IAssemblyName, lpcwBuffer: ?*u32, pwzName: ?[*:0]u16) HRESULT {
         return self.vtable.GetName(self, lpcwBuffer, pwzName);
     }
-    pub fn GetVersion(self: *const IAssemblyName, pdwVersionHi: ?*u32, pdwVersionLow: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetVersion(self: *const IAssemblyName, pdwVersionHi: ?*u32, pdwVersionLow: ?*u32) HRESULT {
         return self.vtable.GetVersion(self, pdwVersionHi, pdwVersionLow);
     }
-    pub fn IsEqual(self: *const IAssemblyName, pName: ?*IAssemblyName, dwCmpFlags: u32) callconv(.@"inline") HRESULT {
+    pub inline fn IsEqual(self: *const IAssemblyName, pName: ?*IAssemblyName, dwCmpFlags: u32) HRESULT {
         return self.vtable.IsEqual(self, pName, dwCmpFlags);
     }
-    pub fn Clone(self: *const IAssemblyName, pName: ?*?*IAssemblyName) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IAssemblyName, pName: ?*?*IAssemblyName) HRESULT {
         return self.vtable.Clone(self, pName);
     }
 };
@@ -1132,36 +1145,36 @@ pub const IID_IEnumMsmDependency = &IID_IEnumMsmDependency_Value;
 pub const IEnumMsmDependency = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumMsmDependency,
             cFetch: u32,
             rgmsmDependencies: ?*?*IMsmDependency,
             pcFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumMsmDependency,
             cSkip: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumMsmDependency,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumMsmDependency,
             pemsmDependencies: ?*?*IEnumMsmDependency,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumMsmDependency, cFetch: u32, rgmsmDependencies: ?*?*IMsmDependency, pcFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumMsmDependency, cFetch: u32, rgmsmDependencies: ?*?*IMsmDependency, pcFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, cFetch, rgmsmDependencies, pcFetched);
     }
-    pub fn Skip(self: *const IEnumMsmDependency, cSkip: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumMsmDependency, cSkip: u32) HRESULT {
         return self.vtable.Skip(self, cSkip);
     }
-    pub fn Reset(self: *const IEnumMsmDependency) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumMsmDependency) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumMsmDependency, pemsmDependencies: ?*?*IEnumMsmDependency) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumMsmDependency, pemsmDependencies: ?*?*IEnumMsmDependency) HRESULT {
         return self.vtable.Clone(self, pemsmDependencies);
     }
 };
@@ -1171,36 +1184,36 @@ pub const IID_IEnumMsmError = &IID_IEnumMsmError_Value;
 pub const IEnumMsmError = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumMsmError,
             cFetch: u32,
             rgmsmErrors: ?*?*IMsmError,
             pcFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumMsmError,
             cSkip: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumMsmError,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumMsmError,
             pemsmErrors: ?*?*IEnumMsmError,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumMsmError, cFetch: u32, rgmsmErrors: ?*?*IMsmError, pcFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumMsmError, cFetch: u32, rgmsmErrors: ?*?*IMsmError, pcFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, cFetch, rgmsmErrors, pcFetched);
     }
-    pub fn Skip(self: *const IEnumMsmError, cSkip: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumMsmError, cSkip: u32) HRESULT {
         return self.vtable.Skip(self, cSkip);
     }
-    pub fn Reset(self: *const IEnumMsmError) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumMsmError) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumMsmError, pemsmErrors: ?*?*IEnumMsmError) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumMsmError, pemsmErrors: ?*?*IEnumMsmError) HRESULT {
         return self.vtable.Clone(self, pemsmErrors);
     }
 };
@@ -1210,36 +1223,36 @@ pub const IID_IEnumMsmString = &IID_IEnumMsmString_Value;
 pub const IEnumMsmString = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Next: *const fn(
+        Next: *const fn (
             self: *const IEnumMsmString,
             cFetch: u32,
             rgbstrStrings: ?*?BSTR,
             pcFetched: ?*u32,
         ) callconv(.winapi) HRESULT,
-        Skip: *const fn(
+        Skip: *const fn (
             self: *const IEnumMsmString,
             cSkip: u32,
         ) callconv(.winapi) HRESULT,
-        Reset: *const fn(
+        Reset: *const fn (
             self: *const IEnumMsmString,
         ) callconv(.winapi) HRESULT,
-        Clone: *const fn(
+        Clone: *const fn (
             self: *const IEnumMsmString,
             pemsmStrings: ?*?*IEnumMsmString,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Next(self: *const IEnumMsmString, cFetch: u32, rgbstrStrings: ?*?BSTR, pcFetched: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn Next(self: *const IEnumMsmString, cFetch: u32, rgbstrStrings: ?*?BSTR, pcFetched: ?*u32) HRESULT {
         return self.vtable.Next(self, cFetch, rgbstrStrings, pcFetched);
     }
-    pub fn Skip(self: *const IEnumMsmString, cSkip: u32) callconv(.@"inline") HRESULT {
+    pub inline fn Skip(self: *const IEnumMsmString, cSkip: u32) HRESULT {
         return self.vtable.Skip(self, cSkip);
     }
-    pub fn Reset(self: *const IEnumMsmString) callconv(.@"inline") HRESULT {
+    pub inline fn Reset(self: *const IEnumMsmString) HRESULT {
         return self.vtable.Reset(self);
     }
-    pub fn Clone(self: *const IEnumMsmString, pemsmStrings: ?*?*IEnumMsmString) callconv(.@"inline") HRESULT {
+    pub inline fn Clone(self: *const IEnumMsmString, pemsmStrings: ?*?*IEnumMsmString) HRESULT {
         return self.vtable.Clone(self, pemsmStrings);
     }
 };
@@ -1249,18 +1262,18 @@ pub const IID_IMsmDependencies = &IID_IMsmDependencies_Value;
 pub const IMsmDependencies = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IMsmDependencies,
             Item: i32,
             Return: ?*?*IMsmDependency,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IMsmDependencies,
             Count: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IMsmDependencies,
             NewEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -1268,13 +1281,13 @@ pub const IMsmDependencies = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IMsmDependencies, Item: i32, Return: ?*?*IMsmDependency) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IMsmDependencies, Item: i32, Return: ?*?*IMsmDependency) HRESULT {
         return self.vtable.get_Item(self, Item, Return);
     }
-    pub fn get_Count(self: *const IMsmDependencies, Count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IMsmDependencies, Count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, Count);
     }
-    pub fn get__NewEnum(self: *const IMsmDependencies, NewEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IMsmDependencies, NewEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, NewEnum);
     }
 };
@@ -1285,17 +1298,17 @@ pub const IMsmDependency = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Module: *const fn(
+        get_Module: *const fn (
             self: *const IMsmDependency,
             Module: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Language: *const fn(
+        get_Language: *const fn (
             self: *const IMsmDependency,
             Language: ?*i16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Version: *const fn(
+        get_Version: *const fn (
             self: *const IMsmDependency,
             Version: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -1303,13 +1316,13 @@ pub const IMsmDependency = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Module(self: *const IMsmDependency, Module: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Module(self: *const IMsmDependency, Module: ?*?BSTR) HRESULT {
         return self.vtable.get_Module(self, Module);
     }
-    pub fn get_Language(self: *const IMsmDependency, Language: ?*i16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Language(self: *const IMsmDependency, Language: ?*i16) HRESULT {
         return self.vtable.get_Language(self, Language);
     }
-    pub fn get_Version(self: *const IMsmDependency, Version: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Version(self: *const IMsmDependency, Version: ?*?BSTR) HRESULT {
         return self.vtable.get_Version(self, Version);
     }
 };
@@ -1320,37 +1333,37 @@ pub const IMsmError = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Type: *const fn(
+        get_Type: *const fn (
             self: *const IMsmError,
             ErrorType: ?*msmErrorType,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Path: *const fn(
+        get_Path: *const fn (
             self: *const IMsmError,
             ErrorPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Language: *const fn(
+        get_Language: *const fn (
             self: *const IMsmError,
             ErrorLanguage: ?*i16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DatabaseTable: *const fn(
+        get_DatabaseTable: *const fn (
             self: *const IMsmError,
             ErrorTable: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DatabaseKeys: *const fn(
+        get_DatabaseKeys: *const fn (
             self: *const IMsmError,
             ErrorKeys: ?*?*IMsmStrings,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ModuleTable: *const fn(
+        get_ModuleTable: *const fn (
             self: *const IMsmError,
             ErrorTable: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ModuleKeys: *const fn(
+        get_ModuleKeys: *const fn (
             self: *const IMsmError,
             ErrorKeys: ?*?*IMsmStrings,
         ) callconv(.winapi) HRESULT,
@@ -1358,25 +1371,25 @@ pub const IMsmError = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Type(self: *const IMsmError, ErrorType: ?*msmErrorType) callconv(.@"inline") HRESULT {
+    pub inline fn get_Type(self: *const IMsmError, ErrorType: ?*msmErrorType) HRESULT {
         return self.vtable.get_Type(self, ErrorType);
     }
-    pub fn get_Path(self: *const IMsmError, ErrorPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Path(self: *const IMsmError, ErrorPath: ?*?BSTR) HRESULT {
         return self.vtable.get_Path(self, ErrorPath);
     }
-    pub fn get_Language(self: *const IMsmError, ErrorLanguage: ?*i16) callconv(.@"inline") HRESULT {
+    pub inline fn get_Language(self: *const IMsmError, ErrorLanguage: ?*i16) HRESULT {
         return self.vtable.get_Language(self, ErrorLanguage);
     }
-    pub fn get_DatabaseTable(self: *const IMsmError, ErrorTable: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DatabaseTable(self: *const IMsmError, ErrorTable: ?*?BSTR) HRESULT {
         return self.vtable.get_DatabaseTable(self, ErrorTable);
     }
-    pub fn get_DatabaseKeys(self: *const IMsmError, ErrorKeys: ?*?*IMsmStrings) callconv(.@"inline") HRESULT {
+    pub inline fn get_DatabaseKeys(self: *const IMsmError, ErrorKeys: ?*?*IMsmStrings) HRESULT {
         return self.vtable.get_DatabaseKeys(self, ErrorKeys);
     }
-    pub fn get_ModuleTable(self: *const IMsmError, ErrorTable: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ModuleTable(self: *const IMsmError, ErrorTable: ?*?BSTR) HRESULT {
         return self.vtable.get_ModuleTable(self, ErrorTable);
     }
-    pub fn get_ModuleKeys(self: *const IMsmError, ErrorKeys: ?*?*IMsmStrings) callconv(.@"inline") HRESULT {
+    pub inline fn get_ModuleKeys(self: *const IMsmError, ErrorKeys: ?*?*IMsmStrings) HRESULT {
         return self.vtable.get_ModuleKeys(self, ErrorKeys);
     }
 };
@@ -1386,18 +1399,18 @@ pub const IID_IMsmErrors = &IID_IMsmErrors_Value;
 pub const IMsmErrors = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IMsmErrors,
             Item: i32,
             Return: ?*?*IMsmError,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IMsmErrors,
             Count: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IMsmErrors,
             NewEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -1405,13 +1418,13 @@ pub const IMsmErrors = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IMsmErrors, Item: i32, Return: ?*?*IMsmError) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IMsmErrors, Item: i32, Return: ?*?*IMsmError) HRESULT {
         return self.vtable.get_Item(self, Item, Return);
     }
-    pub fn get_Count(self: *const IMsmErrors, Count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IMsmErrors, Count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, Count);
     }
-    pub fn get__NewEnum(self: *const IMsmErrors, NewEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IMsmErrors, NewEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, NewEnum);
     }
 };
@@ -1422,7 +1435,7 @@ pub const IMsmGetFiles = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ModuleFiles: *const fn(
+        get_ModuleFiles: *const fn (
             self: *const IMsmGetFiles,
             Files: ?*?*IMsmStrings,
         ) callconv(.winapi) HRESULT,
@@ -1430,7 +1443,7 @@ pub const IMsmGetFiles = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_ModuleFiles(self: *const IMsmGetFiles, Files: ?*?*IMsmStrings) callconv(.@"inline") HRESULT {
+    pub inline fn get_ModuleFiles(self: *const IMsmGetFiles, Files: ?*?*IMsmStrings) HRESULT {
         return self.vtable.get_ModuleFiles(self, Files);
     }
 };
@@ -1440,57 +1453,57 @@ pub const IID_IMsmMerge = &IID_IMsmMerge_Value;
 pub const IMsmMerge = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        OpenDatabase: *const fn(
+        OpenDatabase: *const fn (
             self: *const IMsmMerge,
             Path: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        OpenModule: *const fn(
+        OpenModule: *const fn (
             self: *const IMsmMerge,
             Path: ?BSTR,
             Language: i16,
         ) callconv(.winapi) HRESULT,
-        CloseDatabase: *const fn(
+        CloseDatabase: *const fn (
             self: *const IMsmMerge,
             Commit: VARIANT_BOOL,
         ) callconv(.winapi) HRESULT,
-        CloseModule: *const fn(
+        CloseModule: *const fn (
             self: *const IMsmMerge,
         ) callconv(.winapi) HRESULT,
-        OpenLog: *const fn(
+        OpenLog: *const fn (
             self: *const IMsmMerge,
             Path: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        CloseLog: *const fn(
+        CloseLog: *const fn (
             self: *const IMsmMerge,
         ) callconv(.winapi) HRESULT,
-        Log: *const fn(
+        Log: *const fn (
             self: *const IMsmMerge,
             Message: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Errors: *const fn(
+        get_Errors: *const fn (
             self: *const IMsmMerge,
             Errors: ?*?*IMsmErrors,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Dependencies: *const fn(
+        get_Dependencies: *const fn (
             self: *const IMsmMerge,
             Dependencies: ?*?*IMsmDependencies,
         ) callconv(.winapi) HRESULT,
-        Merge: *const fn(
+        Merge: *const fn (
             self: *const IMsmMerge,
             Feature: ?BSTR,
             RedirectDir: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        Connect: *const fn(
+        Connect: *const fn (
             self: *const IMsmMerge,
             Feature: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        ExtractCAB: *const fn(
+        ExtractCAB: *const fn (
             self: *const IMsmMerge,
             FileName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        ExtractFiles: *const fn(
+        ExtractFiles: *const fn (
             self: *const IMsmMerge,
             Path: ?BSTR,
         ) callconv(.winapi) HRESULT,
@@ -1498,43 +1511,43 @@ pub const IMsmMerge = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn OpenDatabase(self: *const IMsmMerge, Path: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OpenDatabase(self: *const IMsmMerge, Path: ?BSTR) HRESULT {
         return self.vtable.OpenDatabase(self, Path);
     }
-    pub fn OpenModule(self: *const IMsmMerge, Path: ?BSTR, Language: i16) callconv(.@"inline") HRESULT {
+    pub inline fn OpenModule(self: *const IMsmMerge, Path: ?BSTR, Language: i16) HRESULT {
         return self.vtable.OpenModule(self, Path, Language);
     }
-    pub fn CloseDatabase(self: *const IMsmMerge, Commit: VARIANT_BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn CloseDatabase(self: *const IMsmMerge, Commit: VARIANT_BOOL) HRESULT {
         return self.vtable.CloseDatabase(self, Commit);
     }
-    pub fn CloseModule(self: *const IMsmMerge) callconv(.@"inline") HRESULT {
+    pub inline fn CloseModule(self: *const IMsmMerge) HRESULT {
         return self.vtable.CloseModule(self);
     }
-    pub fn OpenLog(self: *const IMsmMerge, Path: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn OpenLog(self: *const IMsmMerge, Path: ?BSTR) HRESULT {
         return self.vtable.OpenLog(self, Path);
     }
-    pub fn CloseLog(self: *const IMsmMerge) callconv(.@"inline") HRESULT {
+    pub inline fn CloseLog(self: *const IMsmMerge) HRESULT {
         return self.vtable.CloseLog(self);
     }
-    pub fn Log(self: *const IMsmMerge, Message: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Log(self: *const IMsmMerge, Message: ?BSTR) HRESULT {
         return self.vtable.Log(self, Message);
     }
-    pub fn get_Errors(self: *const IMsmMerge, Errors: ?*?*IMsmErrors) callconv(.@"inline") HRESULT {
+    pub inline fn get_Errors(self: *const IMsmMerge, Errors: ?*?*IMsmErrors) HRESULT {
         return self.vtable.get_Errors(self, Errors);
     }
-    pub fn get_Dependencies(self: *const IMsmMerge, Dependencies: ?*?*IMsmDependencies) callconv(.@"inline") HRESULT {
+    pub inline fn get_Dependencies(self: *const IMsmMerge, Dependencies: ?*?*IMsmDependencies) HRESULT {
         return self.vtable.get_Dependencies(self, Dependencies);
     }
-    pub fn Merge(self: *const IMsmMerge, Feature: ?BSTR, RedirectDir: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Merge(self: *const IMsmMerge, Feature: ?BSTR, RedirectDir: ?BSTR) HRESULT {
         return self.vtable.Merge(self, Feature, RedirectDir);
     }
-    pub fn Connect(self: *const IMsmMerge, Feature: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn Connect(self: *const IMsmMerge, Feature: ?BSTR) HRESULT {
         return self.vtable.Connect(self, Feature);
     }
-    pub fn ExtractCAB(self: *const IMsmMerge, FileName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ExtractCAB(self: *const IMsmMerge, FileName: ?BSTR) HRESULT {
         return self.vtable.ExtractCAB(self, FileName);
     }
-    pub fn ExtractFiles(self: *const IMsmMerge, Path: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ExtractFiles(self: *const IMsmMerge, Path: ?BSTR) HRESULT {
         return self.vtable.ExtractFiles(self, Path);
     }
 };
@@ -1544,18 +1557,18 @@ pub const IID_IMsmStrings = &IID_IMsmStrings_Value;
 pub const IMsmStrings = extern union {
     pub const VTable = extern struct {
         base: IDispatch.VTable,
-        get_Item: *const fn(
+        get_Item: *const fn (
             self: *const IMsmStrings,
             Item: i32,
             Return: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Count: *const fn(
+        get_Count: *const fn (
             self: *const IMsmStrings,
             Count: ?*i32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get__NewEnum: *const fn(
+        get__NewEnum: *const fn (
             self: *const IMsmStrings,
             NewEnum: ?*?*IUnknown,
         ) callconv(.winapi) HRESULT,
@@ -1563,13 +1576,13 @@ pub const IMsmStrings = extern union {
     vtable: *const VTable,
     IDispatch: IDispatch,
     IUnknown: IUnknown,
-    pub fn get_Item(self: *const IMsmStrings, Item: i32, Return: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Item(self: *const IMsmStrings, Item: i32, Return: ?*?BSTR) HRESULT {
         return self.vtable.get_Item(self, Item, Return);
     }
-    pub fn get_Count(self: *const IMsmStrings, Count: ?*i32) callconv(.@"inline") HRESULT {
+    pub inline fn get_Count(self: *const IMsmStrings, Count: ?*i32) HRESULT {
         return self.vtable.get_Count(self, Count);
     }
-    pub fn get__NewEnum(self: *const IMsmStrings, NewEnum: ?*?*IUnknown) callconv(.@"inline") HRESULT {
+    pub inline fn get__NewEnum(self: *const IMsmStrings, NewEnum: ?*?*IUnknown) HRESULT {
         return self.vtable.get__NewEnum(self, NewEnum);
     }
 };
@@ -1748,13 +1761,13 @@ pub const INSTALLTYPE_DEFAULT = INSTALLTYPE.DEFAULT;
 pub const INSTALLTYPE_NETWORK_IMAGE = INSTALLTYPE.NETWORK_IMAGE;
 pub const INSTALLTYPE_SINGLE_INSTANCE = INSTALLTYPE.SINGLE_INSTANCE;
 
-pub const INSTALLUI_HANDLERA = *const fn(
+pub const INSTALLUI_HANDLERA = *const fn (
     pvContext: ?*anyopaque,
     iMessageType: u32,
     szMessage: ?[*:0]const u8,
 ) callconv(.winapi) i32;
 
-pub const INSTALLUI_HANDLERW = *const fn(
+pub const INSTALLUI_HANDLERW = *const fn (
     pvContext: ?*anyopaque,
     iMessageType: u32,
     szMessage: ?[*:0]const u16,
@@ -1791,446 +1804,446 @@ pub const IPMApplicationInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProductID: *const fn(
+        get_ProductID: *const fn (
             self: *const IPMApplicationInfo,
             pProductID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InstanceID: *const fn(
+        get_InstanceID: *const fn (
             self: *const IPMApplicationInfo,
             pInstanceID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_OfferID: *const fn(
+        get_OfferID: *const fn (
             self: *const IPMApplicationInfo,
             pOfferID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DefaultTask: *const fn(
+        get_DefaultTask: *const fn (
             self: *const IPMApplicationInfo,
             pDefaultTask: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppTitle: *const fn(
+        get_AppTitle: *const fn (
             self: *const IPMApplicationInfo,
             pAppTitle: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IconPath: *const fn(
+        get_IconPath: *const fn (
             self: *const IPMApplicationInfo,
             pAppIconPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NotificationState: *const fn(
+        get_NotificationState: *const fn (
             self: *const IPMApplicationInfo,
             pIsNotified: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppInstallType: *const fn(
+        get_AppInstallType: *const fn (
             self: *const IPMApplicationInfo,
             pAppInstallType: ?*PM_APPLICATION_INSTALL_TYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_State: *const fn(
+        get_State: *const fn (
             self: *const IPMApplicationInfo,
             pState: ?*PM_APPLICATION_STATE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsRevoked: *const fn(
+        get_IsRevoked: *const fn (
             self: *const IPMApplicationInfo,
             pIsRevoked: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_UpdateAvailable: *const fn(
+        get_UpdateAvailable: *const fn (
             self: *const IPMApplicationInfo,
             pIsUpdateAvailable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InstallDate: *const fn(
+        get_InstallDate: *const fn (
             self: *const IPMApplicationInfo,
             pInstallDate: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsUninstallable: *const fn(
+        get_IsUninstallable: *const fn (
             self: *const IPMApplicationInfo,
             pIsUninstallable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsThemable: *const fn(
+        get_IsThemable: *const fn (
             self: *const IPMApplicationInfo,
             pIsThemable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsTrial: *const fn(
+        get_IsTrial: *const fn (
             self: *const IPMApplicationInfo,
             pIsTrial: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InstallPath: *const fn(
+        get_InstallPath: *const fn (
             self: *const IPMApplicationInfo,
             pInstallPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DataRoot: *const fn(
+        get_DataRoot: *const fn (
             self: *const IPMApplicationInfo,
             pDataRoot: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Genre: *const fn(
+        get_Genre: *const fn (
             self: *const IPMApplicationInfo,
             pGenre: ?*PM_APP_GENRE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Publisher: *const fn(
+        get_Publisher: *const fn (
             self: *const IPMApplicationInfo,
             pPublisher: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Author: *const fn(
+        get_Author: *const fn (
             self: *const IPMApplicationInfo,
             pAuthor: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IPMApplicationInfo,
             pDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Version: *const fn(
+        get_Version: *const fn (
             self: *const IPMApplicationInfo,
             pVersion: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMApplicationInfo,
             pImageUrn: ?*?BSTR,
             pParameters: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppPlatMajorVersion: *const fn(
+        get_AppPlatMajorVersion: *const fn (
             self: *const IPMApplicationInfo,
             pMajorVer: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppPlatMinorVersion: *const fn(
+        get_AppPlatMinorVersion: *const fn (
             self: *const IPMApplicationInfo,
             pMinorVer: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PublisherID: *const fn(
+        get_PublisherID: *const fn (
             self: *const IPMApplicationInfo,
             pPublisherID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsMultiCore: *const fn(
+        get_IsMultiCore: *const fn (
             self: *const IPMApplicationInfo,
             pIsMultiCore: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SID: *const fn(
+        get_SID: *const fn (
             self: *const IPMApplicationInfo,
             pSID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppPlatMajorVersionLightUp: *const fn(
+        get_AppPlatMajorVersionLightUp: *const fn (
             self: *const IPMApplicationInfo,
             pMajorVer: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AppPlatMinorVersionLightUp: *const fn(
+        get_AppPlatMinorVersionLightUp: *const fn (
             self: *const IPMApplicationInfo,
             pMinorVer: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_UpdateAvailable: *const fn(
+        set_UpdateAvailable: *const fn (
             self: *const IPMApplicationInfo,
             IsUpdateAvailable: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_NotificationState: *const fn(
+        set_NotificationState: *const fn (
             self: *const IPMApplicationInfo,
             IsNotified: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IconPath: *const fn(
+        set_IconPath: *const fn (
             self: *const IPMApplicationInfo,
             AppIconPath: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_UninstallableState: *const fn(
+        set_UninstallableState: *const fn (
             self: *const IPMApplicationInfo,
             IsUninstallable: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsPinableOnKidZone: *const fn(
+        get_IsPinableOnKidZone: *const fn (
             self: *const IPMApplicationInfo,
             pIsPinable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsOriginallyPreInstalled: *const fn(
+        get_IsOriginallyPreInstalled: *const fn (
             self: *const IPMApplicationInfo,
             pIsPreinstalled: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsInstallOnSD: *const fn(
+        get_IsInstallOnSD: *const fn (
             self: *const IPMApplicationInfo,
             pIsInstallOnSD: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsOptoutOnSD: *const fn(
+        get_IsOptoutOnSD: *const fn (
             self: *const IPMApplicationInfo,
             pIsOptoutOnSD: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsOptoutBackupRestore: *const fn(
+        get_IsOptoutBackupRestore: *const fn (
             self: *const IPMApplicationInfo,
             pIsOptoutBackupRestore: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_EnterpriseDisabled: *const fn(
+        set_EnterpriseDisabled: *const fn (
             self: *const IPMApplicationInfo,
             IsDisabled: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_EnterpriseUninstallable: *const fn(
+        set_EnterpriseUninstallable: *const fn (
             self: *const IPMApplicationInfo,
             IsUninstallable: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EnterpriseDisabled: *const fn(
+        get_EnterpriseDisabled: *const fn (
             self: *const IPMApplicationInfo,
             IsDisabled: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_EnterpriseUninstallable: *const fn(
+        get_EnterpriseUninstallable: *const fn (
             self: *const IPMApplicationInfo,
             IsUninstallable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsVisibleOnAppList: *const fn(
+        get_IsVisibleOnAppList: *const fn (
             self: *const IPMApplicationInfo,
             pIsVisible: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsInboxApp: *const fn(
+        get_IsInboxApp: *const fn (
             self: *const IPMApplicationInfo,
             pIsInboxApp: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StorageID: *const fn(
+        get_StorageID: *const fn (
             self: *const IPMApplicationInfo,
             pStorageID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StartAppBlob: *const fn(
+        get_StartAppBlob: *const fn (
             self: *const IPMApplicationInfo,
             pBlob: ?*PM_STARTAPPBLOB,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsMovable: *const fn(
+        get_IsMovable: *const fn (
             self: *const IPMApplicationInfo,
             pIsMovable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DeploymentAppEnumerationHubFilter: *const fn(
+        get_DeploymentAppEnumerationHubFilter: *const fn (
             self: *const IPMApplicationInfo,
             HubType: ?*PM_TILE_HUBTYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ModifiedDate: *const fn(
+        get_ModifiedDate: *const fn (
             self: *const IPMApplicationInfo,
             pModifiedDate: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsOriginallyRestored: *const fn(
+        get_IsOriginallyRestored: *const fn (
             self: *const IPMApplicationInfo,
             pIsRestored: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ShouldDeferMdilBind: *const fn(
+        get_ShouldDeferMdilBind: *const fn (
             self: *const IPMApplicationInfo,
             pfDeferMdilBind: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsFullyPreInstall: *const fn(
+        get_IsFullyPreInstall: *const fn (
             self: *const IPMApplicationInfo,
             pfIsFullyPreInstall: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IsMdilMaintenanceNeeded: *const fn(
+        set_IsMdilMaintenanceNeeded: *const fn (
             self: *const IPMApplicationInfo,
             fIsMdilMaintenanceNeeded: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_Title: *const fn(
+        set_Title: *const fn (
             self: *const IPMApplicationInfo,
             AppTitle: ?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_ProductID(self: *const IPMApplicationInfo, pProductID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProductID(self: *const IPMApplicationInfo, pProductID: ?*Guid) HRESULT {
         return self.vtable.get_ProductID(self, pProductID);
     }
-    pub fn get_InstanceID(self: *const IPMApplicationInfo, pInstanceID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_InstanceID(self: *const IPMApplicationInfo, pInstanceID: ?*Guid) HRESULT {
         return self.vtable.get_InstanceID(self, pInstanceID);
     }
-    pub fn get_OfferID(self: *const IPMApplicationInfo, pOfferID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_OfferID(self: *const IPMApplicationInfo, pOfferID: ?*Guid) HRESULT {
         return self.vtable.get_OfferID(self, pOfferID);
     }
-    pub fn get_DefaultTask(self: *const IPMApplicationInfo, pDefaultTask: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DefaultTask(self: *const IPMApplicationInfo, pDefaultTask: ?*?BSTR) HRESULT {
         return self.vtable.get_DefaultTask(self, pDefaultTask);
     }
-    pub fn get_AppTitle(self: *const IPMApplicationInfo, pAppTitle: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppTitle(self: *const IPMApplicationInfo, pAppTitle: ?*?BSTR) HRESULT {
         return self.vtable.get_AppTitle(self, pAppTitle);
     }
-    pub fn get_IconPath(self: *const IPMApplicationInfo, pAppIconPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_IconPath(self: *const IPMApplicationInfo, pAppIconPath: ?*?BSTR) HRESULT {
         return self.vtable.get_IconPath(self, pAppIconPath);
     }
-    pub fn get_NotificationState(self: *const IPMApplicationInfo, pIsNotified: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_NotificationState(self: *const IPMApplicationInfo, pIsNotified: ?*BOOL) HRESULT {
         return self.vtable.get_NotificationState(self, pIsNotified);
     }
-    pub fn get_AppInstallType(self: *const IPMApplicationInfo, pAppInstallType: ?*PM_APPLICATION_INSTALL_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppInstallType(self: *const IPMApplicationInfo, pAppInstallType: ?*PM_APPLICATION_INSTALL_TYPE) HRESULT {
         return self.vtable.get_AppInstallType(self, pAppInstallType);
     }
-    pub fn get_State(self: *const IPMApplicationInfo, pState: ?*PM_APPLICATION_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn get_State(self: *const IPMApplicationInfo, pState: ?*PM_APPLICATION_STATE) HRESULT {
         return self.vtable.get_State(self, pState);
     }
-    pub fn get_IsRevoked(self: *const IPMApplicationInfo, pIsRevoked: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsRevoked(self: *const IPMApplicationInfo, pIsRevoked: ?*BOOL) HRESULT {
         return self.vtable.get_IsRevoked(self, pIsRevoked);
     }
-    pub fn get_UpdateAvailable(self: *const IPMApplicationInfo, pIsUpdateAvailable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_UpdateAvailable(self: *const IPMApplicationInfo, pIsUpdateAvailable: ?*BOOL) HRESULT {
         return self.vtable.get_UpdateAvailable(self, pIsUpdateAvailable);
     }
-    pub fn get_InstallDate(self: *const IPMApplicationInfo, pInstallDate: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_InstallDate(self: *const IPMApplicationInfo, pInstallDate: ?*FILETIME) HRESULT {
         return self.vtable.get_InstallDate(self, pInstallDate);
     }
-    pub fn get_IsUninstallable(self: *const IPMApplicationInfo, pIsUninstallable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsUninstallable(self: *const IPMApplicationInfo, pIsUninstallable: ?*BOOL) HRESULT {
         return self.vtable.get_IsUninstallable(self, pIsUninstallable);
     }
-    pub fn get_IsThemable(self: *const IPMApplicationInfo, pIsThemable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsThemable(self: *const IPMApplicationInfo, pIsThemable: ?*BOOL) HRESULT {
         return self.vtable.get_IsThemable(self, pIsThemable);
     }
-    pub fn get_IsTrial(self: *const IPMApplicationInfo, pIsTrial: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsTrial(self: *const IPMApplicationInfo, pIsTrial: ?*BOOL) HRESULT {
         return self.vtable.get_IsTrial(self, pIsTrial);
     }
-    pub fn get_InstallPath(self: *const IPMApplicationInfo, pInstallPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InstallPath(self: *const IPMApplicationInfo, pInstallPath: ?*?BSTR) HRESULT {
         return self.vtable.get_InstallPath(self, pInstallPath);
     }
-    pub fn get_DataRoot(self: *const IPMApplicationInfo, pDataRoot: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DataRoot(self: *const IPMApplicationInfo, pDataRoot: ?*?BSTR) HRESULT {
         return self.vtable.get_DataRoot(self, pDataRoot);
     }
-    pub fn get_Genre(self: *const IPMApplicationInfo, pGenre: ?*PM_APP_GENRE) callconv(.@"inline") HRESULT {
+    pub inline fn get_Genre(self: *const IPMApplicationInfo, pGenre: ?*PM_APP_GENRE) HRESULT {
         return self.vtable.get_Genre(self, pGenre);
     }
-    pub fn get_Publisher(self: *const IPMApplicationInfo, pPublisher: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Publisher(self: *const IPMApplicationInfo, pPublisher: ?*?BSTR) HRESULT {
         return self.vtable.get_Publisher(self, pPublisher);
     }
-    pub fn get_Author(self: *const IPMApplicationInfo, pAuthor: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Author(self: *const IPMApplicationInfo, pAuthor: ?*?BSTR) HRESULT {
         return self.vtable.get_Author(self, pAuthor);
     }
-    pub fn get_Description(self: *const IPMApplicationInfo, pDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IPMApplicationInfo, pDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pDescription);
     }
-    pub fn get_Version(self: *const IPMApplicationInfo, pVersion: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Version(self: *const IPMApplicationInfo, pVersion: ?*?BSTR) HRESULT {
         return self.vtable.get_Version(self, pVersion);
     }
-    pub fn get_InvocationInfo(self: *const IPMApplicationInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMApplicationInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pImageUrn, pParameters);
     }
-    pub fn get_AppPlatMajorVersion(self: *const IPMApplicationInfo, pMajorVer: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppPlatMajorVersion(self: *const IPMApplicationInfo, pMajorVer: ?*u8) HRESULT {
         return self.vtable.get_AppPlatMajorVersion(self, pMajorVer);
     }
-    pub fn get_AppPlatMinorVersion(self: *const IPMApplicationInfo, pMinorVer: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppPlatMinorVersion(self: *const IPMApplicationInfo, pMinorVer: ?*u8) HRESULT {
         return self.vtable.get_AppPlatMinorVersion(self, pMinorVer);
     }
-    pub fn get_PublisherID(self: *const IPMApplicationInfo, pPublisherID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_PublisherID(self: *const IPMApplicationInfo, pPublisherID: ?*Guid) HRESULT {
         return self.vtable.get_PublisherID(self, pPublisherID);
     }
-    pub fn get_IsMultiCore(self: *const IPMApplicationInfo, pIsMultiCore: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsMultiCore(self: *const IPMApplicationInfo, pIsMultiCore: ?*BOOL) HRESULT {
         return self.vtable.get_IsMultiCore(self, pIsMultiCore);
     }
-    pub fn get_SID(self: *const IPMApplicationInfo, pSID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_SID(self: *const IPMApplicationInfo, pSID: ?*?BSTR) HRESULT {
         return self.vtable.get_SID(self, pSID);
     }
-    pub fn get_AppPlatMajorVersionLightUp(self: *const IPMApplicationInfo, pMajorVer: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppPlatMajorVersionLightUp(self: *const IPMApplicationInfo, pMajorVer: ?*u8) HRESULT {
         return self.vtable.get_AppPlatMajorVersionLightUp(self, pMajorVer);
     }
-    pub fn get_AppPlatMinorVersionLightUp(self: *const IPMApplicationInfo, pMinorVer: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn get_AppPlatMinorVersionLightUp(self: *const IPMApplicationInfo, pMinorVer: ?*u8) HRESULT {
         return self.vtable.get_AppPlatMinorVersionLightUp(self, pMinorVer);
     }
-    pub fn set_UpdateAvailable(self: *const IPMApplicationInfo, IsUpdateAvailable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_UpdateAvailable(self: *const IPMApplicationInfo, IsUpdateAvailable: BOOL) HRESULT {
         return self.vtable.set_UpdateAvailable(self, IsUpdateAvailable);
     }
-    pub fn set_NotificationState(self: *const IPMApplicationInfo, IsNotified: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_NotificationState(self: *const IPMApplicationInfo, IsNotified: BOOL) HRESULT {
         return self.vtable.set_NotificationState(self, IsNotified);
     }
-    pub fn set_IconPath(self: *const IPMApplicationInfo, AppIconPath: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn set_IconPath(self: *const IPMApplicationInfo, AppIconPath: ?BSTR) HRESULT {
         return self.vtable.set_IconPath(self, AppIconPath);
     }
-    pub fn set_UninstallableState(self: *const IPMApplicationInfo, IsUninstallable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_UninstallableState(self: *const IPMApplicationInfo, IsUninstallable: BOOL) HRESULT {
         return self.vtable.set_UninstallableState(self, IsUninstallable);
     }
-    pub fn get_IsPinableOnKidZone(self: *const IPMApplicationInfo, pIsPinable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsPinableOnKidZone(self: *const IPMApplicationInfo, pIsPinable: ?*BOOL) HRESULT {
         return self.vtable.get_IsPinableOnKidZone(self, pIsPinable);
     }
-    pub fn get_IsOriginallyPreInstalled(self: *const IPMApplicationInfo, pIsPreinstalled: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsOriginallyPreInstalled(self: *const IPMApplicationInfo, pIsPreinstalled: ?*BOOL) HRESULT {
         return self.vtable.get_IsOriginallyPreInstalled(self, pIsPreinstalled);
     }
-    pub fn get_IsInstallOnSD(self: *const IPMApplicationInfo, pIsInstallOnSD: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsInstallOnSD(self: *const IPMApplicationInfo, pIsInstallOnSD: ?*BOOL) HRESULT {
         return self.vtable.get_IsInstallOnSD(self, pIsInstallOnSD);
     }
-    pub fn get_IsOptoutOnSD(self: *const IPMApplicationInfo, pIsOptoutOnSD: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsOptoutOnSD(self: *const IPMApplicationInfo, pIsOptoutOnSD: ?*BOOL) HRESULT {
         return self.vtable.get_IsOptoutOnSD(self, pIsOptoutOnSD);
     }
-    pub fn get_IsOptoutBackupRestore(self: *const IPMApplicationInfo, pIsOptoutBackupRestore: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsOptoutBackupRestore(self: *const IPMApplicationInfo, pIsOptoutBackupRestore: ?*BOOL) HRESULT {
         return self.vtable.get_IsOptoutBackupRestore(self, pIsOptoutBackupRestore);
     }
-    pub fn set_EnterpriseDisabled(self: *const IPMApplicationInfo, IsDisabled: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_EnterpriseDisabled(self: *const IPMApplicationInfo, IsDisabled: BOOL) HRESULT {
         return self.vtable.set_EnterpriseDisabled(self, IsDisabled);
     }
-    pub fn set_EnterpriseUninstallable(self: *const IPMApplicationInfo, IsUninstallable: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_EnterpriseUninstallable(self: *const IPMApplicationInfo, IsUninstallable: BOOL) HRESULT {
         return self.vtable.set_EnterpriseUninstallable(self, IsUninstallable);
     }
-    pub fn get_EnterpriseDisabled(self: *const IPMApplicationInfo, IsDisabled: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnterpriseDisabled(self: *const IPMApplicationInfo, IsDisabled: ?*BOOL) HRESULT {
         return self.vtable.get_EnterpriseDisabled(self, IsDisabled);
     }
-    pub fn get_EnterpriseUninstallable(self: *const IPMApplicationInfo, IsUninstallable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_EnterpriseUninstallable(self: *const IPMApplicationInfo, IsUninstallable: ?*BOOL) HRESULT {
         return self.vtable.get_EnterpriseUninstallable(self, IsUninstallable);
     }
-    pub fn get_IsVisibleOnAppList(self: *const IPMApplicationInfo, pIsVisible: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsVisibleOnAppList(self: *const IPMApplicationInfo, pIsVisible: ?*BOOL) HRESULT {
         return self.vtable.get_IsVisibleOnAppList(self, pIsVisible);
     }
-    pub fn get_IsInboxApp(self: *const IPMApplicationInfo, pIsInboxApp: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsInboxApp(self: *const IPMApplicationInfo, pIsInboxApp: ?*BOOL) HRESULT {
         return self.vtable.get_IsInboxApp(self, pIsInboxApp);
     }
-    pub fn get_StorageID(self: *const IPMApplicationInfo, pStorageID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_StorageID(self: *const IPMApplicationInfo, pStorageID: ?*Guid) HRESULT {
         return self.vtable.get_StorageID(self, pStorageID);
     }
-    pub fn get_StartAppBlob(self: *const IPMApplicationInfo, pBlob: ?*PM_STARTAPPBLOB) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartAppBlob(self: *const IPMApplicationInfo, pBlob: ?*PM_STARTAPPBLOB) HRESULT {
         return self.vtable.get_StartAppBlob(self, pBlob);
     }
-    pub fn get_IsMovable(self: *const IPMApplicationInfo, pIsMovable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsMovable(self: *const IPMApplicationInfo, pIsMovable: ?*BOOL) HRESULT {
         return self.vtable.get_IsMovable(self, pIsMovable);
     }
-    pub fn get_DeploymentAppEnumerationHubFilter(self: *const IPMApplicationInfo, HubType: ?*PM_TILE_HUBTYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_DeploymentAppEnumerationHubFilter(self: *const IPMApplicationInfo, HubType: ?*PM_TILE_HUBTYPE) HRESULT {
         return self.vtable.get_DeploymentAppEnumerationHubFilter(self, HubType);
     }
-    pub fn get_ModifiedDate(self: *const IPMApplicationInfo, pModifiedDate: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_ModifiedDate(self: *const IPMApplicationInfo, pModifiedDate: ?*FILETIME) HRESULT {
         return self.vtable.get_ModifiedDate(self, pModifiedDate);
     }
-    pub fn get_IsOriginallyRestored(self: *const IPMApplicationInfo, pIsRestored: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsOriginallyRestored(self: *const IPMApplicationInfo, pIsRestored: ?*BOOL) HRESULT {
         return self.vtable.get_IsOriginallyRestored(self, pIsRestored);
     }
-    pub fn get_ShouldDeferMdilBind(self: *const IPMApplicationInfo, pfDeferMdilBind: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_ShouldDeferMdilBind(self: *const IPMApplicationInfo, pfDeferMdilBind: ?*BOOL) HRESULT {
         return self.vtable.get_ShouldDeferMdilBind(self, pfDeferMdilBind);
     }
-    pub fn get_IsFullyPreInstall(self: *const IPMApplicationInfo, pfIsFullyPreInstall: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsFullyPreInstall(self: *const IPMApplicationInfo, pfIsFullyPreInstall: ?*BOOL) HRESULT {
         return self.vtable.get_IsFullyPreInstall(self, pfIsFullyPreInstall);
     }
-    pub fn set_IsMdilMaintenanceNeeded(self: *const IPMApplicationInfo, fIsMdilMaintenanceNeeded: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_IsMdilMaintenanceNeeded(self: *const IPMApplicationInfo, fIsMdilMaintenanceNeeded: BOOL) HRESULT {
         return self.vtable.set_IsMdilMaintenanceNeeded(self, fIsMdilMaintenanceNeeded);
     }
-    pub fn set_Title(self: *const IPMApplicationInfo, AppTitle: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn set_Title(self: *const IPMApplicationInfo, AppTitle: ?BSTR) HRESULT {
         return self.vtable.set_Title(self, AppTitle);
     }
 };
@@ -2241,14 +2254,14 @@ pub const IPMApplicationInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMApplicationInfoEnumerator,
             ppAppInfo: ?*?*IPMApplicationInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMApplicationInfoEnumerator, ppAppInfo: ?*?*IPMApplicationInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMApplicationInfoEnumerator, ppAppInfo: ?*?*IPMApplicationInfo) HRESULT {
         return self.vtable.get_Next(self, ppAppInfo);
     }
 };
@@ -2259,118 +2272,118 @@ pub const IPMBackgroundServiceAgentInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProductID: *const fn(
+        get_ProductID: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pProductID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TaskID: *const fn(
+        get_TaskID: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pTaskID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BSAID: *const fn(
+        get_BSAID: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pBSAID: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BGSpecifier: *const fn(
+        get_BGSpecifier: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pBGSpecifier: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BGName: *const fn(
+        get_BGName: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pBGName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BGSource: *const fn(
+        get_BGSource: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pBGSource: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BGType: *const fn(
+        get_BGType: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pBGType: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsPeriodic: *const fn(
+        get_IsPeriodic: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pIsPeriodic: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsScheduled: *const fn(
+        get_IsScheduled: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pIsScheduled: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsScheduleAllowed: *const fn(
+        get_IsScheduleAllowed: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pIsScheduleAllowed: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Description: *const fn(
+        get_Description: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pDescription: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsLaunchOnBoot: *const fn(
+        get_IsLaunchOnBoot: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             pLaunchOnBoot: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IsScheduled: *const fn(
+        set_IsScheduled: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             IsScheduled: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IsScheduleAllowed: *const fn(
+        set_IsScheduleAllowed: *const fn (
             self: *const IPMBackgroundServiceAgentInfo,
             IsScheduleAllowed: BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_ProductID(self: *const IPMBackgroundServiceAgentInfo, pProductID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProductID(self: *const IPMBackgroundServiceAgentInfo, pProductID: ?*Guid) HRESULT {
         return self.vtable.get_ProductID(self, pProductID);
     }
-    pub fn get_TaskID(self: *const IPMBackgroundServiceAgentInfo, pTaskID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskID(self: *const IPMBackgroundServiceAgentInfo, pTaskID: ?*?BSTR) HRESULT {
         return self.vtable.get_TaskID(self, pTaskID);
     }
-    pub fn get_BSAID(self: *const IPMBackgroundServiceAgentInfo, pBSAID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_BSAID(self: *const IPMBackgroundServiceAgentInfo, pBSAID: ?*u32) HRESULT {
         return self.vtable.get_BSAID(self, pBSAID);
     }
-    pub fn get_BGSpecifier(self: *const IPMBackgroundServiceAgentInfo, pBGSpecifier: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BGSpecifier(self: *const IPMBackgroundServiceAgentInfo, pBGSpecifier: ?*?BSTR) HRESULT {
         return self.vtable.get_BGSpecifier(self, pBGSpecifier);
     }
-    pub fn get_BGName(self: *const IPMBackgroundServiceAgentInfo, pBGName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BGName(self: *const IPMBackgroundServiceAgentInfo, pBGName: ?*?BSTR) HRESULT {
         return self.vtable.get_BGName(self, pBGName);
     }
-    pub fn get_BGSource(self: *const IPMBackgroundServiceAgentInfo, pBGSource: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BGSource(self: *const IPMBackgroundServiceAgentInfo, pBGSource: ?*?BSTR) HRESULT {
         return self.vtable.get_BGSource(self, pBGSource);
     }
-    pub fn get_BGType(self: *const IPMBackgroundServiceAgentInfo, pBGType: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BGType(self: *const IPMBackgroundServiceAgentInfo, pBGType: ?*?BSTR) HRESULT {
         return self.vtable.get_BGType(self, pBGType);
     }
-    pub fn get_IsPeriodic(self: *const IPMBackgroundServiceAgentInfo, pIsPeriodic: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsPeriodic(self: *const IPMBackgroundServiceAgentInfo, pIsPeriodic: ?*BOOL) HRESULT {
         return self.vtable.get_IsPeriodic(self, pIsPeriodic);
     }
-    pub fn get_IsScheduled(self: *const IPMBackgroundServiceAgentInfo, pIsScheduled: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsScheduled(self: *const IPMBackgroundServiceAgentInfo, pIsScheduled: ?*BOOL) HRESULT {
         return self.vtable.get_IsScheduled(self, pIsScheduled);
     }
-    pub fn get_IsScheduleAllowed(self: *const IPMBackgroundServiceAgentInfo, pIsScheduleAllowed: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsScheduleAllowed(self: *const IPMBackgroundServiceAgentInfo, pIsScheduleAllowed: ?*BOOL) HRESULT {
         return self.vtable.get_IsScheduleAllowed(self, pIsScheduleAllowed);
     }
-    pub fn get_Description(self: *const IPMBackgroundServiceAgentInfo, pDescription: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Description(self: *const IPMBackgroundServiceAgentInfo, pDescription: ?*?BSTR) HRESULT {
         return self.vtable.get_Description(self, pDescription);
     }
-    pub fn get_IsLaunchOnBoot(self: *const IPMBackgroundServiceAgentInfo, pLaunchOnBoot: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsLaunchOnBoot(self: *const IPMBackgroundServiceAgentInfo, pLaunchOnBoot: ?*BOOL) HRESULT {
         return self.vtable.get_IsLaunchOnBoot(self, pLaunchOnBoot);
     }
-    pub fn set_IsScheduled(self: *const IPMBackgroundServiceAgentInfo, IsScheduled: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_IsScheduled(self: *const IPMBackgroundServiceAgentInfo, IsScheduled: BOOL) HRESULT {
         return self.vtable.set_IsScheduled(self, IsScheduled);
     }
-    pub fn set_IsScheduleAllowed(self: *const IPMBackgroundServiceAgentInfo, IsScheduleAllowed: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_IsScheduleAllowed(self: *const IPMBackgroundServiceAgentInfo, IsScheduleAllowed: BOOL) HRESULT {
         return self.vtable.set_IsScheduleAllowed(self, IsScheduleAllowed);
     }
 };
@@ -2381,14 +2394,14 @@ pub const IPMBackgroundServiceAgentInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMBackgroundServiceAgentInfoEnumerator,
             ppBSAInfo: ?*?*IPMBackgroundServiceAgentInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMBackgroundServiceAgentInfoEnumerator, ppBSAInfo: ?*?*IPMBackgroundServiceAgentInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMBackgroundServiceAgentInfoEnumerator, ppBSAInfo: ?*?*IPMBackgroundServiceAgentInfo) HRESULT {
         return self.vtable.get_Next(self, ppBSAInfo);
     }
 };
@@ -2399,54 +2412,54 @@ pub const IPMBackgroundWorkerInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProductID: *const fn(
+        get_ProductID: *const fn (
             self: *const IPMBackgroundWorkerInfo,
             pProductID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TaskID: *const fn(
+        get_TaskID: *const fn (
             self: *const IPMBackgroundWorkerInfo,
             pTaskID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BGName: *const fn(
+        get_BGName: *const fn (
             self: *const IPMBackgroundWorkerInfo,
             pBGName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MaxStartupLatency: *const fn(
+        get_MaxStartupLatency: *const fn (
             self: *const IPMBackgroundWorkerInfo,
             pMaxStartupLatency: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExpectedRuntime: *const fn(
+        get_ExpectedRuntime: *const fn (
             self: *const IPMBackgroundWorkerInfo,
             pExpectedRuntime: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsBootWorker: *const fn(
+        get_IsBootWorker: *const fn (
             self: *const IPMBackgroundWorkerInfo,
             pIsBootWorker: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_ProductID(self: *const IPMBackgroundWorkerInfo, pProductID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProductID(self: *const IPMBackgroundWorkerInfo, pProductID: ?*Guid) HRESULT {
         return self.vtable.get_ProductID(self, pProductID);
     }
-    pub fn get_TaskID(self: *const IPMBackgroundWorkerInfo, pTaskID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskID(self: *const IPMBackgroundWorkerInfo, pTaskID: ?*?BSTR) HRESULT {
         return self.vtable.get_TaskID(self, pTaskID);
     }
-    pub fn get_BGName(self: *const IPMBackgroundWorkerInfo, pBGName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BGName(self: *const IPMBackgroundWorkerInfo, pBGName: ?*?BSTR) HRESULT {
         return self.vtable.get_BGName(self, pBGName);
     }
-    pub fn get_MaxStartupLatency(self: *const IPMBackgroundWorkerInfo, pMaxStartupLatency: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MaxStartupLatency(self: *const IPMBackgroundWorkerInfo, pMaxStartupLatency: ?*u32) HRESULT {
         return self.vtable.get_MaxStartupLatency(self, pMaxStartupLatency);
     }
-    pub fn get_ExpectedRuntime(self: *const IPMBackgroundWorkerInfo, pExpectedRuntime: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExpectedRuntime(self: *const IPMBackgroundWorkerInfo, pExpectedRuntime: ?*u32) HRESULT {
         return self.vtable.get_ExpectedRuntime(self, pExpectedRuntime);
     }
-    pub fn get_IsBootWorker(self: *const IPMBackgroundWorkerInfo, pIsBootWorker: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsBootWorker(self: *const IPMBackgroundWorkerInfo, pIsBootWorker: ?*BOOL) HRESULT {
         return self.vtable.get_IsBootWorker(self, pIsBootWorker);
     }
 };
@@ -2457,14 +2470,14 @@ pub const IPMBackgroundWorkerInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMBackgroundWorkerInfoEnumerator,
             ppBWInfo: ?*?*IPMBackgroundWorkerInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMBackgroundWorkerInfoEnumerator, ppBWInfo: ?*?*IPMBackgroundWorkerInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMBackgroundWorkerInfoEnumerator, ppBWInfo: ?*?*IPMBackgroundWorkerInfo) HRESULT {
         return self.vtable.get_Next(self, ppBWInfo);
     }
 };
@@ -2474,56 +2487,56 @@ pub const IID_IPMDeploymentManager = &IID_IPMDeploymentManager_Value;
 pub const IPMDeploymentManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        ReportDownloadBegin: *const fn(
+        ReportDownloadBegin: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
         ) callconv(.winapi) HRESULT,
-        ReportDownloadProgress: *const fn(
+        ReportDownloadProgress: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
             usProgress: u16,
         ) callconv(.winapi) HRESULT,
-        ReportDownloadComplete: *const fn(
+        ReportDownloadComplete: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
             hrResult: HRESULT,
         ) callconv(.winapi) HRESULT,
-        BeginInstall: *const fn(
+        BeginInstall: *const fn (
             self: *const IPMDeploymentManager,
             pInstallInfo: ?*PM_INSTALLINFO,
         ) callconv(.winapi) HRESULT,
-        BeginUpdate: *const fn(
+        BeginUpdate: *const fn (
             self: *const IPMDeploymentManager,
             pUpdateInfo: ?*PM_UPDATEINFO,
         ) callconv(.winapi) HRESULT,
-        BeginDeployPackage: *const fn(
+        BeginDeployPackage: *const fn (
             self: *const IPMDeploymentManager,
             pInstallInfo: ?*PM_INSTALLINFO,
         ) callconv(.winapi) HRESULT,
-        BeginUpdateDeployedPackageLegacy: *const fn(
+        BeginUpdateDeployedPackageLegacy: *const fn (
             self: *const IPMDeploymentManager,
             pUpdateInfo: ?*PM_UPDATEINFO_LEGACY,
         ) callconv(.winapi) HRESULT,
-        BeginUninstall: *const fn(
+        BeginUninstall: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
         ) callconv(.winapi) HRESULT,
-        BeginEnterpriseAppInstall: *const fn(
+        BeginEnterpriseAppInstall: *const fn (
             self: *const IPMDeploymentManager,
             pInstallInfo: ?*PM_INSTALLINFO,
         ) callconv(.winapi) HRESULT,
-        BeginEnterpriseAppUpdate: *const fn(
+        BeginEnterpriseAppUpdate: *const fn (
             self: *const IPMDeploymentManager,
             pUpdateInfo: ?*PM_UPDATEINFO,
         ) callconv(.winapi) HRESULT,
-        BeginUpdateLicense: *const fn(
+        BeginUpdateLicense: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
             offerID: Guid,
             pbLicense: [*:0]u8,
             cbLicense: u32,
         ) callconv(.winapi) HRESULT,
-        GetLicenseChallenge: *const fn(
+        GetLicenseChallenge: *const fn (
             self: *const IPMDeploymentManager,
             PackagePath: ?BSTR,
             ppbChallenge: [*]?*u8,
@@ -2537,13 +2550,13 @@ pub const IPMDeploymentManager = extern union {
             ppbKGVValue: ?[*]?*u8,
             pcbKGVValue: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetLicenseChallengeByProductID: *const fn(
+        GetLicenseChallengeByProductID: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
             ppbChallenge: [*]?*u8,
             pcbLicense: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetLicenseChallengeByProductID2: *const fn(
+        GetLicenseChallengeByProductID2: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
             ppbChallenge: [*]?*u8,
@@ -2557,90 +2570,90 @@ pub const IPMDeploymentManager = extern union {
             ppbKGVValue: ?[*]?*u8,
             pcbKGVValue: ?*u32,
         ) callconv(.winapi) HRESULT,
-        RevokeLicense: *const fn(
+        RevokeLicense: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
         ) callconv(.winapi) HRESULT,
-        RebindMdilBinaries: *const fn(
+        RebindMdilBinaries: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
             FileNames: ?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        RebindAllMdilBinaries: *const fn(
+        RebindAllMdilBinaries: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
             InstanceID: Guid,
         ) callconv(.winapi) HRESULT,
-        RegenerateXbf: *const fn(
+        RegenerateXbf: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
             AssemblyPaths: ?*SAFEARRAY,
         ) callconv(.winapi) HRESULT,
-        GenerateXbfForCurrentLocale: *const fn(
+        GenerateXbfForCurrentLocale: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
         ) callconv(.winapi) HRESULT,
-        BeginProvision: *const fn(
+        BeginProvision: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
             XMLpath: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        BeginDeprovision: *const fn(
+        BeginDeprovision: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
         ) callconv(.winapi) HRESULT,
-        ReindexSQLCEDatabases: *const fn(
+        ReindexSQLCEDatabases: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
         ) callconv(.winapi) HRESULT,
-        SetApplicationsNeedMaintenance: *const fn(
+        SetApplicationsNeedMaintenance: *const fn (
             self: *const IPMDeploymentManager,
             RequiredMaintenanceOperations: u32,
             pcApplications: ?*u32,
         ) callconv(.winapi) HRESULT,
-        UpdateChamberProfile: *const fn(
+        UpdateChamberProfile: *const fn (
             self: *const IPMDeploymentManager,
             ProductID: Guid,
         ) callconv(.winapi) HRESULT,
-        EnterprisePolicyIsApplicationAllowed: *const fn(
+        EnterprisePolicyIsApplicationAllowed: *const fn (
             self: *const IPMDeploymentManager,
             productId: Guid,
             publisherName: ?[*:0]const u16,
             pIsAllowed: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        BeginUpdateDeployedPackage: *const fn(
+        BeginUpdateDeployedPackage: *const fn (
             self: *const IPMDeploymentManager,
             pUpdateInfo: ?*PM_UPDATEINFO,
         ) callconv(.winapi) HRESULT,
-        ReportRestoreCancelled: *const fn(
+        ReportRestoreCancelled: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
         ) callconv(.winapi) HRESULT,
-        ResolveResourceString: *const fn(
+        ResolveResourceString: *const fn (
             self: *const IPMDeploymentManager,
             resourceString: ?[*:0]const u16,
             pResolvedResourceString: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        UpdateCapabilitiesForModernApps: *const fn(
+        UpdateCapabilitiesForModernApps: *const fn (
             self: *const IPMDeploymentManager,
         ) callconv(.winapi) HRESULT,
-        ReportDownloadStatusUpdate: *const fn(
+        ReportDownloadStatusUpdate: *const fn (
             self: *const IPMDeploymentManager,
             productId: Guid,
         ) callconv(.winapi) HRESULT,
-        BeginUninstallWithOptions: *const fn(
+        BeginUninstallWithOptions: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
             removalOptions: u32,
         ) callconv(.winapi) HRESULT,
-        BindDeferredMdilBinaries: *const fn(
+        BindDeferredMdilBinaries: *const fn (
             self: *const IPMDeploymentManager,
         ) callconv(.winapi) HRESULT,
-        GenerateXamlLightupXbfForCurrentLocale: *const fn(
+        GenerateXamlLightupXbfForCurrentLocale: *const fn (
             self: *const IPMDeploymentManager,
             PackageFamilyName: ?BSTR,
         ) callconv(.winapi) HRESULT,
-        AddLicenseForAppx: *const fn(
+        AddLicenseForAppx: *const fn (
             self: *const IPMDeploymentManager,
             productID: Guid,
             pbLicense: [*:0]u8,
@@ -2648,115 +2661,115 @@ pub const IPMDeploymentManager = extern union {
             pbPlayReadyHeader: ?[*:0]u8,
             cbPlayReadyHeader: u32,
         ) callconv(.winapi) HRESULT,
-        FixJunctionsForAppsOnSDCard: *const fn(
+        FixJunctionsForAppsOnSDCard: *const fn (
             self: *const IPMDeploymentManager,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn ReportDownloadBegin(self: *const IPMDeploymentManager, productID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn ReportDownloadBegin(self: *const IPMDeploymentManager, productID: Guid) HRESULT {
         return self.vtable.ReportDownloadBegin(self, productID);
     }
-    pub fn ReportDownloadProgress(self: *const IPMDeploymentManager, productID: Guid, usProgress: u16) callconv(.@"inline") HRESULT {
+    pub inline fn ReportDownloadProgress(self: *const IPMDeploymentManager, productID: Guid, usProgress: u16) HRESULT {
         return self.vtable.ReportDownloadProgress(self, productID, usProgress);
     }
-    pub fn ReportDownloadComplete(self: *const IPMDeploymentManager, productID: Guid, hrResult: HRESULT) callconv(.@"inline") HRESULT {
+    pub inline fn ReportDownloadComplete(self: *const IPMDeploymentManager, productID: Guid, hrResult: HRESULT) HRESULT {
         return self.vtable.ReportDownloadComplete(self, productID, hrResult);
     }
-    pub fn BeginInstall(self: *const IPMDeploymentManager, pInstallInfo: ?*PM_INSTALLINFO) callconv(.@"inline") HRESULT {
+    pub inline fn BeginInstall(self: *const IPMDeploymentManager, pInstallInfo: ?*PM_INSTALLINFO) HRESULT {
         return self.vtable.BeginInstall(self, pInstallInfo);
     }
-    pub fn BeginUpdate(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO) callconv(.@"inline") HRESULT {
+    pub inline fn BeginUpdate(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO) HRESULT {
         return self.vtable.BeginUpdate(self, pUpdateInfo);
     }
-    pub fn BeginDeployPackage(self: *const IPMDeploymentManager, pInstallInfo: ?*PM_INSTALLINFO) callconv(.@"inline") HRESULT {
+    pub inline fn BeginDeployPackage(self: *const IPMDeploymentManager, pInstallInfo: ?*PM_INSTALLINFO) HRESULT {
         return self.vtable.BeginDeployPackage(self, pInstallInfo);
     }
-    pub fn BeginUpdateDeployedPackageLegacy(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO_LEGACY) callconv(.@"inline") HRESULT {
+    pub inline fn BeginUpdateDeployedPackageLegacy(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO_LEGACY) HRESULT {
         return self.vtable.BeginUpdateDeployedPackageLegacy(self, pUpdateInfo);
     }
-    pub fn BeginUninstall(self: *const IPMDeploymentManager, productID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn BeginUninstall(self: *const IPMDeploymentManager, productID: Guid) HRESULT {
         return self.vtable.BeginUninstall(self, productID);
     }
-    pub fn BeginEnterpriseAppInstall(self: *const IPMDeploymentManager, pInstallInfo: ?*PM_INSTALLINFO) callconv(.@"inline") HRESULT {
+    pub inline fn BeginEnterpriseAppInstall(self: *const IPMDeploymentManager, pInstallInfo: ?*PM_INSTALLINFO) HRESULT {
         return self.vtable.BeginEnterpriseAppInstall(self, pInstallInfo);
     }
-    pub fn BeginEnterpriseAppUpdate(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO) callconv(.@"inline") HRESULT {
+    pub inline fn BeginEnterpriseAppUpdate(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO) HRESULT {
         return self.vtable.BeginEnterpriseAppUpdate(self, pUpdateInfo);
     }
-    pub fn BeginUpdateLicense(self: *const IPMDeploymentManager, productID: Guid, offerID: Guid, pbLicense: [*:0]u8, cbLicense: u32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginUpdateLicense(self: *const IPMDeploymentManager, productID: Guid, offerID: Guid, pbLicense: [*:0]u8, cbLicense: u32) HRESULT {
         return self.vtable.BeginUpdateLicense(self, productID, offerID, pbLicense, cbLicense);
     }
-    pub fn GetLicenseChallenge(self: *const IPMDeploymentManager, PackagePath: ?BSTR, ppbChallenge: [*]?*u8, pcbChallenge: ?*u32, ppbKID: ?[*]?*u8, pcbKID: ?*u32, ppbDeviceID: ?[*]?*u8, pcbDeviceID: ?*u32, ppbSaltValue: ?[*]?*u8, pcbSaltValue: ?*u32, ppbKGVValue: ?[*]?*u8, pcbKGVValue: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLicenseChallenge(self: *const IPMDeploymentManager, PackagePath: ?BSTR, ppbChallenge: [*]?*u8, pcbChallenge: ?*u32, ppbKID: ?[*]?*u8, pcbKID: ?*u32, ppbDeviceID: ?[*]?*u8, pcbDeviceID: ?*u32, ppbSaltValue: ?[*]?*u8, pcbSaltValue: ?*u32, ppbKGVValue: ?[*]?*u8, pcbKGVValue: ?*u32) HRESULT {
         return self.vtable.GetLicenseChallenge(self, PackagePath, ppbChallenge, pcbChallenge, ppbKID, pcbKID, ppbDeviceID, pcbDeviceID, ppbSaltValue, pcbSaltValue, ppbKGVValue, pcbKGVValue);
     }
-    pub fn GetLicenseChallengeByProductID(self: *const IPMDeploymentManager, ProductID: Guid, ppbChallenge: [*]?*u8, pcbLicense: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLicenseChallengeByProductID(self: *const IPMDeploymentManager, ProductID: Guid, ppbChallenge: [*]?*u8, pcbLicense: ?*u32) HRESULT {
         return self.vtable.GetLicenseChallengeByProductID(self, ProductID, ppbChallenge, pcbLicense);
     }
-    pub fn GetLicenseChallengeByProductID2(self: *const IPMDeploymentManager, ProductID: Guid, ppbChallenge: [*]?*u8, pcbLicense: ?*u32, ppbKID: ?[*]?*u8, pcbKID: ?*u32, ppbDeviceID: ?[*]?*u8, pcbDeviceID: ?*u32, ppbSaltValue: ?[*]?*u8, pcbSaltValue: ?*u32, ppbKGVValue: ?[*]?*u8, pcbKGVValue: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetLicenseChallengeByProductID2(self: *const IPMDeploymentManager, ProductID: Guid, ppbChallenge: [*]?*u8, pcbLicense: ?*u32, ppbKID: ?[*]?*u8, pcbKID: ?*u32, ppbDeviceID: ?[*]?*u8, pcbDeviceID: ?*u32, ppbSaltValue: ?[*]?*u8, pcbSaltValue: ?*u32, ppbKGVValue: ?[*]?*u8, pcbKGVValue: ?*u32) HRESULT {
         return self.vtable.GetLicenseChallengeByProductID2(self, ProductID, ppbChallenge, pcbLicense, ppbKID, pcbKID, ppbDeviceID, pcbDeviceID, ppbSaltValue, pcbSaltValue, ppbKGVValue, pcbKGVValue);
     }
-    pub fn RevokeLicense(self: *const IPMDeploymentManager, productID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RevokeLicense(self: *const IPMDeploymentManager, productID: Guid) HRESULT {
         return self.vtable.RevokeLicense(self, productID);
     }
-    pub fn RebindMdilBinaries(self: *const IPMDeploymentManager, ProductID: Guid, FileNames: ?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn RebindMdilBinaries(self: *const IPMDeploymentManager, ProductID: Guid, FileNames: ?*SAFEARRAY) HRESULT {
         return self.vtable.RebindMdilBinaries(self, ProductID, FileNames);
     }
-    pub fn RebindAllMdilBinaries(self: *const IPMDeploymentManager, ProductID: Guid, InstanceID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn RebindAllMdilBinaries(self: *const IPMDeploymentManager, ProductID: Guid, InstanceID: Guid) HRESULT {
         return self.vtable.RebindAllMdilBinaries(self, ProductID, InstanceID);
     }
-    pub fn RegenerateXbf(self: *const IPMDeploymentManager, ProductID: Guid, AssemblyPaths: ?*SAFEARRAY) callconv(.@"inline") HRESULT {
+    pub inline fn RegenerateXbf(self: *const IPMDeploymentManager, ProductID: Guid, AssemblyPaths: ?*SAFEARRAY) HRESULT {
         return self.vtable.RegenerateXbf(self, ProductID, AssemblyPaths);
     }
-    pub fn GenerateXbfForCurrentLocale(self: *const IPMDeploymentManager, ProductID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn GenerateXbfForCurrentLocale(self: *const IPMDeploymentManager, ProductID: Guid) HRESULT {
         return self.vtable.GenerateXbfForCurrentLocale(self, ProductID);
     }
-    pub fn BeginProvision(self: *const IPMDeploymentManager, ProductID: Guid, XMLpath: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn BeginProvision(self: *const IPMDeploymentManager, ProductID: Guid, XMLpath: ?BSTR) HRESULT {
         return self.vtable.BeginProvision(self, ProductID, XMLpath);
     }
-    pub fn BeginDeprovision(self: *const IPMDeploymentManager, ProductID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn BeginDeprovision(self: *const IPMDeploymentManager, ProductID: Guid) HRESULT {
         return self.vtable.BeginDeprovision(self, ProductID);
     }
-    pub fn ReindexSQLCEDatabases(self: *const IPMDeploymentManager, ProductID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn ReindexSQLCEDatabases(self: *const IPMDeploymentManager, ProductID: Guid) HRESULT {
         return self.vtable.ReindexSQLCEDatabases(self, ProductID);
     }
-    pub fn SetApplicationsNeedMaintenance(self: *const IPMDeploymentManager, RequiredMaintenanceOperations: u32, pcApplications: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn SetApplicationsNeedMaintenance(self: *const IPMDeploymentManager, RequiredMaintenanceOperations: u32, pcApplications: ?*u32) HRESULT {
         return self.vtable.SetApplicationsNeedMaintenance(self, RequiredMaintenanceOperations, pcApplications);
     }
-    pub fn UpdateChamberProfile(self: *const IPMDeploymentManager, ProductID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateChamberProfile(self: *const IPMDeploymentManager, ProductID: Guid) HRESULT {
         return self.vtable.UpdateChamberProfile(self, ProductID);
     }
-    pub fn EnterprisePolicyIsApplicationAllowed(self: *const IPMDeploymentManager, productId: Guid, publisherName: ?[*:0]const u16, pIsAllowed: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn EnterprisePolicyIsApplicationAllowed(self: *const IPMDeploymentManager, productId: Guid, publisherName: ?[*:0]const u16, pIsAllowed: ?*BOOL) HRESULT {
         return self.vtable.EnterprisePolicyIsApplicationAllowed(self, productId, publisherName, pIsAllowed);
     }
-    pub fn BeginUpdateDeployedPackage(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO) callconv(.@"inline") HRESULT {
+    pub inline fn BeginUpdateDeployedPackage(self: *const IPMDeploymentManager, pUpdateInfo: ?*PM_UPDATEINFO) HRESULT {
         return self.vtable.BeginUpdateDeployedPackage(self, pUpdateInfo);
     }
-    pub fn ReportRestoreCancelled(self: *const IPMDeploymentManager, productID: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn ReportRestoreCancelled(self: *const IPMDeploymentManager, productID: Guid) HRESULT {
         return self.vtable.ReportRestoreCancelled(self, productID);
     }
-    pub fn ResolveResourceString(self: *const IPMDeploymentManager, resourceString: ?[*:0]const u16, pResolvedResourceString: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn ResolveResourceString(self: *const IPMDeploymentManager, resourceString: ?[*:0]const u16, pResolvedResourceString: ?*?BSTR) HRESULT {
         return self.vtable.ResolveResourceString(self, resourceString, pResolvedResourceString);
     }
-    pub fn UpdateCapabilitiesForModernApps(self: *const IPMDeploymentManager) callconv(.@"inline") HRESULT {
+    pub inline fn UpdateCapabilitiesForModernApps(self: *const IPMDeploymentManager) HRESULT {
         return self.vtable.UpdateCapabilitiesForModernApps(self);
     }
-    pub fn ReportDownloadStatusUpdate(self: *const IPMDeploymentManager, productId: Guid) callconv(.@"inline") HRESULT {
+    pub inline fn ReportDownloadStatusUpdate(self: *const IPMDeploymentManager, productId: Guid) HRESULT {
         return self.vtable.ReportDownloadStatusUpdate(self, productId);
     }
-    pub fn BeginUninstallWithOptions(self: *const IPMDeploymentManager, productID: Guid, removalOptions: u32) callconv(.@"inline") HRESULT {
+    pub inline fn BeginUninstallWithOptions(self: *const IPMDeploymentManager, productID: Guid, removalOptions: u32) HRESULT {
         return self.vtable.BeginUninstallWithOptions(self, productID, removalOptions);
     }
-    pub fn BindDeferredMdilBinaries(self: *const IPMDeploymentManager) callconv(.@"inline") HRESULT {
+    pub inline fn BindDeferredMdilBinaries(self: *const IPMDeploymentManager) HRESULT {
         return self.vtable.BindDeferredMdilBinaries(self);
     }
-    pub fn GenerateXamlLightupXbfForCurrentLocale(self: *const IPMDeploymentManager, PackageFamilyName: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn GenerateXamlLightupXbfForCurrentLocale(self: *const IPMDeploymentManager, PackageFamilyName: ?BSTR) HRESULT {
         return self.vtable.GenerateXamlLightupXbfForCurrentLocale(self, PackageFamilyName);
     }
-    pub fn AddLicenseForAppx(self: *const IPMDeploymentManager, productID: Guid, pbLicense: [*:0]u8, cbLicense: u32, pbPlayReadyHeader: ?[*:0]u8, cbPlayReadyHeader: u32) callconv(.@"inline") HRESULT {
+    pub inline fn AddLicenseForAppx(self: *const IPMDeploymentManager, productID: Guid, pbLicense: [*:0]u8, cbLicense: u32, pbPlayReadyHeader: ?[*:0]u8, cbPlayReadyHeader: u32) HRESULT {
         return self.vtable.AddLicenseForAppx(self, productID, pbLicense, cbLicense, pbPlayReadyHeader, cbPlayReadyHeader);
     }
-    pub fn FixJunctionsForAppsOnSDCard(self: *const IPMDeploymentManager) callconv(.@"inline") HRESULT {
+    pub inline fn FixJunctionsForAppsOnSDCard(self: *const IPMDeploymentManager) HRESULT {
         return self.vtable.FixJunctionsForAppsOnSDCard(self);
     }
 };
@@ -2766,100 +2779,100 @@ pub const IID_IPMEnumerationManager = &IID_IPMEnumerationManager_Value;
 pub const IPMEnumerationManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        get_AllApplications: *const fn(
+        get_AllApplications: *const fn (
             self: *const IPMEnumerationManager,
             ppAppEnum: ?*?*IPMApplicationInfoEnumerator,
             Filter: PM_ENUM_FILTER,
         ) callconv(.winapi) HRESULT,
-        get_AllTiles: *const fn(
+        get_AllTiles: *const fn (
             self: *const IPMEnumerationManager,
             ppTileEnum: ?*?*IPMTileInfoEnumerator,
             Filter: PM_ENUM_FILTER,
         ) callconv(.winapi) HRESULT,
-        get_AllTasks: *const fn(
+        get_AllTasks: *const fn (
             self: *const IPMEnumerationManager,
             ppTaskEnum: ?*?*IPMTaskInfoEnumerator,
             Filter: PM_ENUM_FILTER,
         ) callconv(.winapi) HRESULT,
-        get_AllExtensions: *const fn(
+        get_AllExtensions: *const fn (
             self: *const IPMEnumerationManager,
             ppExtensionEnum: ?*?*IPMExtensionInfoEnumerator,
             Filter: PM_ENUM_FILTER,
         ) callconv(.winapi) HRESULT,
-        get_AllBackgroundServiceAgents: *const fn(
+        get_AllBackgroundServiceAgents: *const fn (
             self: *const IPMEnumerationManager,
             ppBSAEnum: ?*?*IPMBackgroundServiceAgentInfoEnumerator,
             Filter: PM_ENUM_FILTER,
         ) callconv(.winapi) HRESULT,
-        get_AllBackgroundWorkers: *const fn(
+        get_AllBackgroundWorkers: *const fn (
             self: *const IPMEnumerationManager,
             ppBSWEnum: ?*?*IPMBackgroundWorkerInfoEnumerator,
             Filter: PM_ENUM_FILTER,
         ) callconv(.winapi) HRESULT,
-        get_ApplicationInfo: *const fn(
+        get_ApplicationInfo: *const fn (
             self: *const IPMEnumerationManager,
             ProductID: Guid,
             ppAppInfo: ?*?*IPMApplicationInfo,
         ) callconv(.winapi) HRESULT,
-        get_TileInfo: *const fn(
+        get_TileInfo: *const fn (
             self: *const IPMEnumerationManager,
             ProductID: Guid,
             TileID: ?BSTR,
             ppTileInfo: ?*?*IPMTileInfo,
         ) callconv(.winapi) HRESULT,
-        get_TaskInfo: *const fn(
+        get_TaskInfo: *const fn (
             self: *const IPMEnumerationManager,
             ProductID: Guid,
             TaskID: ?BSTR,
             ppTaskInfo: ?*?*IPMTaskInfo,
         ) callconv(.winapi) HRESULT,
-        get_TaskInfoEx: *const fn(
+        get_TaskInfoEx: *const fn (
             self: *const IPMEnumerationManager,
             ProductID: Guid,
             TaskID: ?[*:0]const u16,
             ppTaskInfo: ?*?*IPMTaskInfo,
         ) callconv(.winapi) HRESULT,
-        get_BackgroundServiceAgentInfo: *const fn(
+        get_BackgroundServiceAgentInfo: *const fn (
             self: *const IPMEnumerationManager,
             BSAID: u32,
             ppTaskInfo: ?*?*IPMBackgroundServiceAgentInfo,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AllLiveTileJobs: *const fn(
+        get_AllLiveTileJobs: *const fn (
             self: *const IPMEnumerationManager,
             ppLiveTileJobEnum: ?*?*IPMLiveTileJobInfoEnumerator,
         ) callconv(.winapi) HRESULT,
-        get_LiveTileJob: *const fn(
+        get_LiveTileJob: *const fn (
             self: *const IPMEnumerationManager,
             ProductID: Guid,
             TileID: ?BSTR,
             RecurrenceType: PM_LIVETILE_RECURRENCE_TYPE,
             ppLiveTileJobInfo: ?*?*IPMLiveTileJobInfo,
         ) callconv(.winapi) HRESULT,
-        get_ApplicationInfoExternal: *const fn(
+        get_ApplicationInfoExternal: *const fn (
             self: *const IPMEnumerationManager,
             ProductID: Guid,
             ppAppInfo: ?*?*IPMApplicationInfo,
         ) callconv(.winapi) HRESULT,
-        get_FileHandlerGenericLogo: *const fn(
+        get_FileHandlerGenericLogo: *const fn (
             self: *const IPMEnumerationManager,
             FileType: ?BSTR,
             LogoSize: PM_LOGO_SIZE,
             pLogo: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_ApplicationInfoFromAccessClaims: *const fn(
+        get_ApplicationInfoFromAccessClaims: *const fn (
             self: *const IPMEnumerationManager,
             SysAppID0: ?BSTR,
             SysAppID1: ?BSTR,
             ppAppInfo: ?*?*IPMApplicationInfo,
         ) callconv(.winapi) HRESULT,
-        get_StartTileEnumeratorBlob: *const fn(
+        get_StartTileEnumeratorBlob: *const fn (
             self: *const IPMEnumerationManager,
             Filter: PM_ENUM_FILTER,
             pcTiles: ?*u32,
             ppTileBlobs: [*]?*PM_STARTTILEBLOB,
         ) callconv(.winapi) HRESULT,
-        get_StartAppEnumeratorBlob: *const fn(
+        get_StartAppEnumeratorBlob: *const fn (
             self: *const IPMEnumerationManager,
             Filter: PM_ENUM_FILTER,
             pcApps: ?*u32,
@@ -2868,58 +2881,58 @@ pub const IPMEnumerationManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_AllApplications(self: *const IPMEnumerationManager, ppAppEnum: ?*?*IPMApplicationInfoEnumerator, Filter: PM_ENUM_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllApplications(self: *const IPMEnumerationManager, ppAppEnum: ?*?*IPMApplicationInfoEnumerator, Filter: PM_ENUM_FILTER) HRESULT {
         return self.vtable.get_AllApplications(self, ppAppEnum, Filter);
     }
-    pub fn get_AllTiles(self: *const IPMEnumerationManager, ppTileEnum: ?*?*IPMTileInfoEnumerator, Filter: PM_ENUM_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllTiles(self: *const IPMEnumerationManager, ppTileEnum: ?*?*IPMTileInfoEnumerator, Filter: PM_ENUM_FILTER) HRESULT {
         return self.vtable.get_AllTiles(self, ppTileEnum, Filter);
     }
-    pub fn get_AllTasks(self: *const IPMEnumerationManager, ppTaskEnum: ?*?*IPMTaskInfoEnumerator, Filter: PM_ENUM_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllTasks(self: *const IPMEnumerationManager, ppTaskEnum: ?*?*IPMTaskInfoEnumerator, Filter: PM_ENUM_FILTER) HRESULT {
         return self.vtable.get_AllTasks(self, ppTaskEnum, Filter);
     }
-    pub fn get_AllExtensions(self: *const IPMEnumerationManager, ppExtensionEnum: ?*?*IPMExtensionInfoEnumerator, Filter: PM_ENUM_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllExtensions(self: *const IPMEnumerationManager, ppExtensionEnum: ?*?*IPMExtensionInfoEnumerator, Filter: PM_ENUM_FILTER) HRESULT {
         return self.vtable.get_AllExtensions(self, ppExtensionEnum, Filter);
     }
-    pub fn get_AllBackgroundServiceAgents(self: *const IPMEnumerationManager, ppBSAEnum: ?*?*IPMBackgroundServiceAgentInfoEnumerator, Filter: PM_ENUM_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllBackgroundServiceAgents(self: *const IPMEnumerationManager, ppBSAEnum: ?*?*IPMBackgroundServiceAgentInfoEnumerator, Filter: PM_ENUM_FILTER) HRESULT {
         return self.vtable.get_AllBackgroundServiceAgents(self, ppBSAEnum, Filter);
     }
-    pub fn get_AllBackgroundWorkers(self: *const IPMEnumerationManager, ppBSWEnum: ?*?*IPMBackgroundWorkerInfoEnumerator, Filter: PM_ENUM_FILTER) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllBackgroundWorkers(self: *const IPMEnumerationManager, ppBSWEnum: ?*?*IPMBackgroundWorkerInfoEnumerator, Filter: PM_ENUM_FILTER) HRESULT {
         return self.vtable.get_AllBackgroundWorkers(self, ppBSWEnum, Filter);
     }
-    pub fn get_ApplicationInfo(self: *const IPMEnumerationManager, ProductID: Guid, ppAppInfo: ?*?*IPMApplicationInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationInfo(self: *const IPMEnumerationManager, ProductID: Guid, ppAppInfo: ?*?*IPMApplicationInfo) HRESULT {
         return self.vtable.get_ApplicationInfo(self, ProductID, ppAppInfo);
     }
-    pub fn get_TileInfo(self: *const IPMEnumerationManager, ProductID: Guid, TileID: ?BSTR, ppTileInfo: ?*?*IPMTileInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_TileInfo(self: *const IPMEnumerationManager, ProductID: Guid, TileID: ?BSTR, ppTileInfo: ?*?*IPMTileInfo) HRESULT {
         return self.vtable.get_TileInfo(self, ProductID, TileID, ppTileInfo);
     }
-    pub fn get_TaskInfo(self: *const IPMEnumerationManager, ProductID: Guid, TaskID: ?BSTR, ppTaskInfo: ?*?*IPMTaskInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskInfo(self: *const IPMEnumerationManager, ProductID: Guid, TaskID: ?BSTR, ppTaskInfo: ?*?*IPMTaskInfo) HRESULT {
         return self.vtable.get_TaskInfo(self, ProductID, TaskID, ppTaskInfo);
     }
-    pub fn get_TaskInfoEx(self: *const IPMEnumerationManager, ProductID: Guid, TaskID: ?[*:0]const u16, ppTaskInfo: ?*?*IPMTaskInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskInfoEx(self: *const IPMEnumerationManager, ProductID: Guid, TaskID: ?[*:0]const u16, ppTaskInfo: ?*?*IPMTaskInfo) HRESULT {
         return self.vtable.get_TaskInfoEx(self, ProductID, TaskID, ppTaskInfo);
     }
-    pub fn get_BackgroundServiceAgentInfo(self: *const IPMEnumerationManager, BSAID: u32, ppTaskInfo: ?*?*IPMBackgroundServiceAgentInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_BackgroundServiceAgentInfo(self: *const IPMEnumerationManager, BSAID: u32, ppTaskInfo: ?*?*IPMBackgroundServiceAgentInfo) HRESULT {
         return self.vtable.get_BackgroundServiceAgentInfo(self, BSAID, ppTaskInfo);
     }
-    pub fn get_AllLiveTileJobs(self: *const IPMEnumerationManager, ppLiveTileJobEnum: ?*?*IPMLiveTileJobInfoEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllLiveTileJobs(self: *const IPMEnumerationManager, ppLiveTileJobEnum: ?*?*IPMLiveTileJobInfoEnumerator) HRESULT {
         return self.vtable.get_AllLiveTileJobs(self, ppLiveTileJobEnum);
     }
-    pub fn get_LiveTileJob(self: *const IPMEnumerationManager, ProductID: Guid, TileID: ?BSTR, RecurrenceType: PM_LIVETILE_RECURRENCE_TYPE, ppLiveTileJobInfo: ?*?*IPMLiveTileJobInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_LiveTileJob(self: *const IPMEnumerationManager, ProductID: Guid, TileID: ?BSTR, RecurrenceType: PM_LIVETILE_RECURRENCE_TYPE, ppLiveTileJobInfo: ?*?*IPMLiveTileJobInfo) HRESULT {
         return self.vtable.get_LiveTileJob(self, ProductID, TileID, RecurrenceType, ppLiveTileJobInfo);
     }
-    pub fn get_ApplicationInfoExternal(self: *const IPMEnumerationManager, ProductID: Guid, ppAppInfo: ?*?*IPMApplicationInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationInfoExternal(self: *const IPMEnumerationManager, ProductID: Guid, ppAppInfo: ?*?*IPMApplicationInfo) HRESULT {
         return self.vtable.get_ApplicationInfoExternal(self, ProductID, ppAppInfo);
     }
-    pub fn get_FileHandlerGenericLogo(self: *const IPMEnumerationManager, FileType: ?BSTR, LogoSize: PM_LOGO_SIZE, pLogo: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_FileHandlerGenericLogo(self: *const IPMEnumerationManager, FileType: ?BSTR, LogoSize: PM_LOGO_SIZE, pLogo: ?*?BSTR) HRESULT {
         return self.vtable.get_FileHandlerGenericLogo(self, FileType, LogoSize, pLogo);
     }
-    pub fn get_ApplicationInfoFromAccessClaims(self: *const IPMEnumerationManager, SysAppID0: ?BSTR, SysAppID1: ?BSTR, ppAppInfo: ?*?*IPMApplicationInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationInfoFromAccessClaims(self: *const IPMEnumerationManager, SysAppID0: ?BSTR, SysAppID1: ?BSTR, ppAppInfo: ?*?*IPMApplicationInfo) HRESULT {
         return self.vtable.get_ApplicationInfoFromAccessClaims(self, SysAppID0, SysAppID1, ppAppInfo);
     }
-    pub fn get_StartTileEnumeratorBlob(self: *const IPMEnumerationManager, Filter: PM_ENUM_FILTER, pcTiles: ?*u32, ppTileBlobs: [*]?*PM_STARTTILEBLOB) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartTileEnumeratorBlob(self: *const IPMEnumerationManager, Filter: PM_ENUM_FILTER, pcTiles: ?*u32, ppTileBlobs: [*]?*PM_STARTTILEBLOB) HRESULT {
         return self.vtable.get_StartTileEnumeratorBlob(self, Filter, pcTiles, ppTileBlobs);
     }
-    pub fn get_StartAppEnumeratorBlob(self: *const IPMEnumerationManager, Filter: PM_ENUM_FILTER, pcApps: ?*u32, ppAppBlobs: [*]?*PM_STARTAPPBLOB) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartAppEnumeratorBlob(self: *const IPMEnumerationManager, Filter: PM_ENUM_FILTER, pcApps: ?*u32, ppAppBlobs: [*]?*PM_STARTAPPBLOB) HRESULT {
         return self.vtable.get_StartAppEnumeratorBlob(self, Filter, pcApps, ppAppBlobs);
     }
 };
@@ -2930,14 +2943,14 @@ pub const IPMExtensionCachedFileUpdaterInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupportsUpdates: *const fn(
+        get_SupportsUpdates: *const fn (
             self: *const IPMExtensionCachedFileUpdaterInfo,
             pSupportsUpdates: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_SupportsUpdates(self: *const IPMExtensionCachedFileUpdaterInfo, pSupportsUpdates: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupportsUpdates(self: *const IPMExtensionCachedFileUpdaterInfo, pSupportsUpdates: ?*BOOL) HRESULT {
         return self.vtable.get_SupportsUpdates(self, pSupportsUpdates);
     }
 };
@@ -2947,7 +2960,7 @@ pub const IID_IPMExtensionContractInfo = &IID_IPMExtensionContractInfo_Value;
 pub const IPMExtensionContractInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMExtensionContractInfo,
             pAUMID: ?*?BSTR,
             pArgs: ?*?BSTR,
@@ -2955,7 +2968,7 @@ pub const IPMExtensionContractInfo = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_InvocationInfo(self: *const IPMExtensionContractInfo, pAUMID: ?*?BSTR, pArgs: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMExtensionContractInfo, pAUMID: ?*?BSTR, pArgs: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pAUMID, pArgs);
     }
 };
@@ -2966,36 +2979,36 @@ pub const IPMExtensionFileExtensionInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Name: *const fn(
+        get_Name: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             pName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DisplayName: *const fn(
+        get_DisplayName: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             pDisplayName: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_Logo: *const fn(
+        get_Logo: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             LogoSize: PM_LOGO_SIZE,
             pLogo: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_ContentType: *const fn(
+        get_ContentType: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             FileType: ?BSTR,
             pContentType: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_FileType: *const fn(
+        get_FileType: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             ContentType: ?BSTR,
             pFileType: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             pImageUrn: ?*?BSTR,
             pParameters: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_AllFileTypes: *const fn(
+        get_AllFileTypes: *const fn (
             self: *const IPMExtensionFileExtensionInfo,
             pcbTypes: ?*u32,
             ppTypes: [*]?*?BSTR,
@@ -3003,25 +3016,25 @@ pub const IPMExtensionFileExtensionInfo = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Name(self: *const IPMExtensionFileExtensionInfo, pName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Name(self: *const IPMExtensionFileExtensionInfo, pName: ?*?BSTR) HRESULT {
         return self.vtable.get_Name(self, pName);
     }
-    pub fn get_DisplayName(self: *const IPMExtensionFileExtensionInfo, pDisplayName: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DisplayName(self: *const IPMExtensionFileExtensionInfo, pDisplayName: ?*?BSTR) HRESULT {
         return self.vtable.get_DisplayName(self, pDisplayName);
     }
-    pub fn get_Logo(self: *const IPMExtensionFileExtensionInfo, LogoSize: PM_LOGO_SIZE, pLogo: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Logo(self: *const IPMExtensionFileExtensionInfo, LogoSize: PM_LOGO_SIZE, pLogo: ?*?BSTR) HRESULT {
         return self.vtable.get_Logo(self, LogoSize, pLogo);
     }
-    pub fn get_ContentType(self: *const IPMExtensionFileExtensionInfo, FileType: ?BSTR, pContentType: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ContentType(self: *const IPMExtensionFileExtensionInfo, FileType: ?BSTR, pContentType: ?*?BSTR) HRESULT {
         return self.vtable.get_ContentType(self, FileType, pContentType);
     }
-    pub fn get_FileType(self: *const IPMExtensionFileExtensionInfo, ContentType: ?BSTR, pFileType: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_FileType(self: *const IPMExtensionFileExtensionInfo, ContentType: ?BSTR, pFileType: ?*?BSTR) HRESULT {
         return self.vtable.get_FileType(self, ContentType, pFileType);
     }
-    pub fn get_InvocationInfo(self: *const IPMExtensionFileExtensionInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMExtensionFileExtensionInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pImageUrn, pParameters);
     }
-    pub fn get_AllFileTypes(self: *const IPMExtensionFileExtensionInfo, pcbTypes: ?*u32, ppTypes: [*]?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllFileTypes(self: *const IPMExtensionFileExtensionInfo, pcbTypes: ?*u32, ppTypes: [*]?*?BSTR) HRESULT {
         return self.vtable.get_AllFileTypes(self, pcbTypes, ppTypes);
     }
 };
@@ -3031,23 +3044,23 @@ pub const IID_IPMExtensionFileOpenPickerInfo = &IID_IPMExtensionFileOpenPickerIn
 pub const IPMExtensionFileOpenPickerInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        get_AllFileTypes: *const fn(
+        get_AllFileTypes: *const fn (
             self: *const IPMExtensionFileOpenPickerInfo,
             pcTypes: ?*u32,
             ppTypes: [*]?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupportsAllFileTypes: *const fn(
+        get_SupportsAllFileTypes: *const fn (
             self: *const IPMExtensionFileOpenPickerInfo,
             pSupportsAllTypes: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_AllFileTypes(self: *const IPMExtensionFileOpenPickerInfo, pcTypes: ?*u32, ppTypes: [*]?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllFileTypes(self: *const IPMExtensionFileOpenPickerInfo, pcTypes: ?*u32, ppTypes: [*]?*?BSTR) HRESULT {
         return self.vtable.get_AllFileTypes(self, pcTypes, ppTypes);
     }
-    pub fn get_SupportsAllFileTypes(self: *const IPMExtensionFileOpenPickerInfo, pSupportsAllTypes: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupportsAllFileTypes(self: *const IPMExtensionFileOpenPickerInfo, pSupportsAllTypes: ?*BOOL) HRESULT {
         return self.vtable.get_SupportsAllFileTypes(self, pSupportsAllTypes);
     }
 };
@@ -3057,23 +3070,23 @@ pub const IID_IPMExtensionFileSavePickerInfo = &IID_IPMExtensionFileSavePickerIn
 pub const IPMExtensionFileSavePickerInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        get_AllFileTypes: *const fn(
+        get_AllFileTypes: *const fn (
             self: *const IPMExtensionFileSavePickerInfo,
             pcTypes: ?*u32,
             ppTypes: [*]?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupportsAllFileTypes: *const fn(
+        get_SupportsAllFileTypes: *const fn (
             self: *const IPMExtensionFileSavePickerInfo,
             pSupportsAllTypes: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_AllFileTypes(self: *const IPMExtensionFileSavePickerInfo, pcTypes: ?*u32, ppTypes: [*]?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllFileTypes(self: *const IPMExtensionFileSavePickerInfo, pcTypes: ?*u32, ppTypes: [*]?*?BSTR) HRESULT {
         return self.vtable.get_AllFileTypes(self, pcTypes, ppTypes);
     }
-    pub fn get_SupportsAllFileTypes(self: *const IPMExtensionFileSavePickerInfo, pSupportsAllTypes: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupportsAllFileTypes(self: *const IPMExtensionFileSavePickerInfo, pSupportsAllTypes: ?*BOOL) HRESULT {
         return self.vtable.get_SupportsAllFileTypes(self, pSupportsAllTypes);
     }
 };
@@ -3084,31 +3097,31 @@ pub const IPMExtensionInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupplierPID: *const fn(
+        get_SupplierPID: *const fn (
             self: *const IPMExtensionInfo,
             pSupplierPID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupplierTaskID: *const fn(
+        get_SupplierTaskID: *const fn (
             self: *const IPMExtensionInfo,
             pSupplierTID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Title: *const fn(
+        get_Title: *const fn (
             self: *const IPMExtensionInfo,
             pTitle: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IconPath: *const fn(
+        get_IconPath: *const fn (
             self: *const IPMExtensionInfo,
             pIconPath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ExtraFile: *const fn(
+        get_ExtraFile: *const fn (
             self: *const IPMExtensionInfo,
             pFilePath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMExtensionInfo,
             pImageUrn: ?*?BSTR,
             pParameters: ?*?BSTR,
@@ -3116,22 +3129,22 @@ pub const IPMExtensionInfo = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_SupplierPID(self: *const IPMExtensionInfo, pSupplierPID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupplierPID(self: *const IPMExtensionInfo, pSupplierPID: ?*Guid) HRESULT {
         return self.vtable.get_SupplierPID(self, pSupplierPID);
     }
-    pub fn get_SupplierTaskID(self: *const IPMExtensionInfo, pSupplierTID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupplierTaskID(self: *const IPMExtensionInfo, pSupplierTID: ?*?BSTR) HRESULT {
         return self.vtable.get_SupplierTaskID(self, pSupplierTID);
     }
-    pub fn get_Title(self: *const IPMExtensionInfo, pTitle: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Title(self: *const IPMExtensionInfo, pTitle: ?*?BSTR) HRESULT {
         return self.vtable.get_Title(self, pTitle);
     }
-    pub fn get_IconPath(self: *const IPMExtensionInfo, pIconPath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_IconPath(self: *const IPMExtensionInfo, pIconPath: ?*?BSTR) HRESULT {
         return self.vtable.get_IconPath(self, pIconPath);
     }
-    pub fn get_ExtraFile(self: *const IPMExtensionInfo, pFilePath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ExtraFile(self: *const IPMExtensionInfo, pFilePath: ?*?BSTR) HRESULT {
         return self.vtable.get_ExtraFile(self, pFilePath);
     }
-    pub fn get_InvocationInfo(self: *const IPMExtensionInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMExtensionInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pImageUrn, pParameters);
     }
 };
@@ -3142,14 +3155,14 @@ pub const IPMExtensionInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMExtensionInfoEnumerator,
             ppExtensionInfo: ?*?*IPMExtensionInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMExtensionInfoEnumerator, ppExtensionInfo: ?*?*IPMExtensionInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMExtensionInfoEnumerator, ppExtensionInfo: ?*?*IPMExtensionInfo) HRESULT {
         return self.vtable.get_Next(self, ppExtensionInfo);
     }
 };
@@ -3160,11 +3173,11 @@ pub const IPMExtensionProtocolInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Protocol: *const fn(
+        get_Protocol: *const fn (
             self: *const IPMExtensionProtocolInfo,
             pProtocol: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMExtensionProtocolInfo,
             pImageUrn: ?*?BSTR,
             pParameters: ?*?BSTR,
@@ -3172,10 +3185,10 @@ pub const IPMExtensionProtocolInfo = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Protocol(self: *const IPMExtensionProtocolInfo, pProtocol: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_Protocol(self: *const IPMExtensionProtocolInfo, pProtocol: ?*?BSTR) HRESULT {
         return self.vtable.get_Protocol(self, pProtocol);
     }
-    pub fn get_InvocationInfo(self: *const IPMExtensionProtocolInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMExtensionProtocolInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pImageUrn, pParameters);
     }
 };
@@ -3185,31 +3198,31 @@ pub const IID_IPMExtensionShareTargetInfo = &IID_IPMExtensionShareTargetInfo_Val
 pub const IPMExtensionShareTargetInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        get_AllFileTypes: *const fn(
+        get_AllFileTypes: *const fn (
             self: *const IPMExtensionShareTargetInfo,
             pcTypes: ?*u32,
             ppTypes: [*]?*?BSTR,
         ) callconv(.winapi) HRESULT,
-        get_AllDataFormats: *const fn(
+        get_AllDataFormats: *const fn (
             self: *const IPMExtensionShareTargetInfo,
             pcDataFormats: ?*u32,
             ppDataFormats: [*]?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SupportsAllFileTypes: *const fn(
+        get_SupportsAllFileTypes: *const fn (
             self: *const IPMExtensionShareTargetInfo,
             pSupportsAllTypes: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_AllFileTypes(self: *const IPMExtensionShareTargetInfo, pcTypes: ?*u32, ppTypes: [*]?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllFileTypes(self: *const IPMExtensionShareTargetInfo, pcTypes: ?*u32, ppTypes: [*]?*?BSTR) HRESULT {
         return self.vtable.get_AllFileTypes(self, pcTypes, ppTypes);
     }
-    pub fn get_AllDataFormats(self: *const IPMExtensionShareTargetInfo, pcDataFormats: ?*u32, ppDataFormats: [*]?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_AllDataFormats(self: *const IPMExtensionShareTargetInfo, pcDataFormats: ?*u32, ppDataFormats: [*]?*?BSTR) HRESULT {
         return self.vtable.get_AllDataFormats(self, pcDataFormats, ppDataFormats);
     }
-    pub fn get_SupportsAllFileTypes(self: *const IPMExtensionShareTargetInfo, pSupportsAllTypes: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SupportsAllFileTypes(self: *const IPMExtensionShareTargetInfo, pSupportsAllTypes: ?*BOOL) HRESULT {
         return self.vtable.get_SupportsAllFileTypes(self, pSupportsAllTypes);
     }
 };
@@ -3220,198 +3233,198 @@ pub const IPMLiveTileJobInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProductID: *const fn(
+        get_ProductID: *const fn (
             self: *const IPMLiveTileJobInfo,
             pProductID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TileID: *const fn(
+        get_TileID: *const fn (
             self: *const IPMLiveTileJobInfo,
             pTileID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NextSchedule: *const fn(
+        get_NextSchedule: *const fn (
             self: *const IPMLiveTileJobInfo,
             pNextSchedule: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_NextSchedule: *const fn(
+        set_NextSchedule: *const fn (
             self: *const IPMLiveTileJobInfo,
             ftNextSchedule: FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StartSchedule: *const fn(
+        get_StartSchedule: *const fn (
             self: *const IPMLiveTileJobInfo,
             pStartSchedule: ?*FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_StartSchedule: *const fn(
+        set_StartSchedule: *const fn (
             self: *const IPMLiveTileJobInfo,
             ftStartSchedule: FILETIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IntervalDuration: *const fn(
+        get_IntervalDuration: *const fn (
             self: *const IPMLiveTileJobInfo,
             pIntervalDuration: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IntervalDuration: *const fn(
+        set_IntervalDuration: *const fn (
             self: *const IPMLiveTileJobInfo,
             ulIntervalDuration: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RunForever: *const fn(
+        get_RunForever: *const fn (
             self: *const IPMLiveTileJobInfo,
             IsRunForever: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_RunForever: *const fn(
+        set_RunForever: *const fn (
             self: *const IPMLiveTileJobInfo,
             fRunForever: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_MaxRunCount: *const fn(
+        get_MaxRunCount: *const fn (
             self: *const IPMLiveTileJobInfo,
             pMaxRunCount: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_MaxRunCount: *const fn(
+        set_MaxRunCount: *const fn (
             self: *const IPMLiveTileJobInfo,
             ulMaxRunCount: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RunCount: *const fn(
+        get_RunCount: *const fn (
             self: *const IPMLiveTileJobInfo,
             pRunCount: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_RunCount: *const fn(
+        set_RunCount: *const fn (
             self: *const IPMLiveTileJobInfo,
             ulRunCount: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RecurrenceType: *const fn(
+        get_RecurrenceType: *const fn (
             self: *const IPMLiveTileJobInfo,
             pRecurrenceType: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_RecurrenceType: *const fn(
+        set_RecurrenceType: *const fn (
             self: *const IPMLiveTileJobInfo,
             ulRecurrenceType: u32,
         ) callconv(.winapi) HRESULT,
-        get_TileXML: *const fn(
+        get_TileXML: *const fn (
             self: *const IPMLiveTileJobInfo,
             pTileXml: [*]?*u8,
             pcbTileXml: ?*u32,
         ) callconv(.winapi) HRESULT,
-        set_TileXML: *const fn(
+        set_TileXML: *const fn (
             self: *const IPMLiveTileJobInfo,
             pTileXml: [*:0]u8,
             cbTileXml: u32,
         ) callconv(.winapi) HRESULT,
-        get_UrlXML: *const fn(
+        get_UrlXML: *const fn (
             self: *const IPMLiveTileJobInfo,
             pUrlXML: [*]?*u8,
             pcbUrlXML: ?*u32,
         ) callconv(.winapi) HRESULT,
-        set_UrlXML: *const fn(
+        set_UrlXML: *const fn (
             self: *const IPMLiveTileJobInfo,
             pUrlXML: [*:0]u8,
             cbUrlXML: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_AttemptCount: *const fn(
+        get_AttemptCount: *const fn (
             self: *const IPMLiveTileJobInfo,
             pAttemptCount: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_AttemptCount: *const fn(
+        set_AttemptCount: *const fn (
             self: *const IPMLiveTileJobInfo,
             ulAttemptCount: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DownloadState: *const fn(
+        get_DownloadState: *const fn (
             self: *const IPMLiveTileJobInfo,
             pDownloadState: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_DownloadState: *const fn(
+        set_DownloadState: *const fn (
             self: *const IPMLiveTileJobInfo,
             ulDownloadState: u32,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_ProductID(self: *const IPMLiveTileJobInfo, pProductID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProductID(self: *const IPMLiveTileJobInfo, pProductID: ?*Guid) HRESULT {
         return self.vtable.get_ProductID(self, pProductID);
     }
-    pub fn get_TileID(self: *const IPMLiveTileJobInfo, pTileID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TileID(self: *const IPMLiveTileJobInfo, pTileID: ?*?BSTR) HRESULT {
         return self.vtable.get_TileID(self, pTileID);
     }
-    pub fn get_NextSchedule(self: *const IPMLiveTileJobInfo, pNextSchedule: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_NextSchedule(self: *const IPMLiveTileJobInfo, pNextSchedule: ?*FILETIME) HRESULT {
         return self.vtable.get_NextSchedule(self, pNextSchedule);
     }
-    pub fn set_NextSchedule(self: *const IPMLiveTileJobInfo, ftNextSchedule: FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn set_NextSchedule(self: *const IPMLiveTileJobInfo, ftNextSchedule: FILETIME) HRESULT {
         return self.vtable.set_NextSchedule(self, ftNextSchedule);
     }
-    pub fn get_StartSchedule(self: *const IPMLiveTileJobInfo, pStartSchedule: ?*FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartSchedule(self: *const IPMLiveTileJobInfo, pStartSchedule: ?*FILETIME) HRESULT {
         return self.vtable.get_StartSchedule(self, pStartSchedule);
     }
-    pub fn set_StartSchedule(self: *const IPMLiveTileJobInfo, ftStartSchedule: FILETIME) callconv(.@"inline") HRESULT {
+    pub inline fn set_StartSchedule(self: *const IPMLiveTileJobInfo, ftStartSchedule: FILETIME) HRESULT {
         return self.vtable.set_StartSchedule(self, ftStartSchedule);
     }
-    pub fn get_IntervalDuration(self: *const IPMLiveTileJobInfo, pIntervalDuration: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_IntervalDuration(self: *const IPMLiveTileJobInfo, pIntervalDuration: ?*u32) HRESULT {
         return self.vtable.get_IntervalDuration(self, pIntervalDuration);
     }
-    pub fn set_IntervalDuration(self: *const IPMLiveTileJobInfo, ulIntervalDuration: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_IntervalDuration(self: *const IPMLiveTileJobInfo, ulIntervalDuration: u32) HRESULT {
         return self.vtable.set_IntervalDuration(self, ulIntervalDuration);
     }
-    pub fn get_RunForever(self: *const IPMLiveTileJobInfo, IsRunForever: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_RunForever(self: *const IPMLiveTileJobInfo, IsRunForever: ?*BOOL) HRESULT {
         return self.vtable.get_RunForever(self, IsRunForever);
     }
-    pub fn set_RunForever(self: *const IPMLiveTileJobInfo, fRunForever: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_RunForever(self: *const IPMLiveTileJobInfo, fRunForever: BOOL) HRESULT {
         return self.vtable.set_RunForever(self, fRunForever);
     }
-    pub fn get_MaxRunCount(self: *const IPMLiveTileJobInfo, pMaxRunCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_MaxRunCount(self: *const IPMLiveTileJobInfo, pMaxRunCount: ?*u32) HRESULT {
         return self.vtable.get_MaxRunCount(self, pMaxRunCount);
     }
-    pub fn set_MaxRunCount(self: *const IPMLiveTileJobInfo, ulMaxRunCount: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_MaxRunCount(self: *const IPMLiveTileJobInfo, ulMaxRunCount: u32) HRESULT {
         return self.vtable.set_MaxRunCount(self, ulMaxRunCount);
     }
-    pub fn get_RunCount(self: *const IPMLiveTileJobInfo, pRunCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_RunCount(self: *const IPMLiveTileJobInfo, pRunCount: ?*u32) HRESULT {
         return self.vtable.get_RunCount(self, pRunCount);
     }
-    pub fn set_RunCount(self: *const IPMLiveTileJobInfo, ulRunCount: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_RunCount(self: *const IPMLiveTileJobInfo, ulRunCount: u32) HRESULT {
         return self.vtable.set_RunCount(self, ulRunCount);
     }
-    pub fn get_RecurrenceType(self: *const IPMLiveTileJobInfo, pRecurrenceType: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_RecurrenceType(self: *const IPMLiveTileJobInfo, pRecurrenceType: ?*u32) HRESULT {
         return self.vtable.get_RecurrenceType(self, pRecurrenceType);
     }
-    pub fn set_RecurrenceType(self: *const IPMLiveTileJobInfo, ulRecurrenceType: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_RecurrenceType(self: *const IPMLiveTileJobInfo, ulRecurrenceType: u32) HRESULT {
         return self.vtable.set_RecurrenceType(self, ulRecurrenceType);
     }
-    pub fn get_TileXML(self: *const IPMLiveTileJobInfo, pTileXml: [*]?*u8, pcbTileXml: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_TileXML(self: *const IPMLiveTileJobInfo, pTileXml: [*]?*u8, pcbTileXml: ?*u32) HRESULT {
         return self.vtable.get_TileXML(self, pTileXml, pcbTileXml);
     }
-    pub fn set_TileXML(self: *const IPMLiveTileJobInfo, pTileXml: [*:0]u8, cbTileXml: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_TileXML(self: *const IPMLiveTileJobInfo, pTileXml: [*:0]u8, cbTileXml: u32) HRESULT {
         return self.vtable.set_TileXML(self, pTileXml, cbTileXml);
     }
-    pub fn get_UrlXML(self: *const IPMLiveTileJobInfo, pUrlXML: [*]?*u8, pcbUrlXML: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_UrlXML(self: *const IPMLiveTileJobInfo, pUrlXML: [*]?*u8, pcbUrlXML: ?*u32) HRESULT {
         return self.vtable.get_UrlXML(self, pUrlXML, pcbUrlXML);
     }
-    pub fn set_UrlXML(self: *const IPMLiveTileJobInfo, pUrlXML: [*:0]u8, cbUrlXML: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_UrlXML(self: *const IPMLiveTileJobInfo, pUrlXML: [*:0]u8, cbUrlXML: u32) HRESULT {
         return self.vtable.set_UrlXML(self, pUrlXML, cbUrlXML);
     }
-    pub fn get_AttemptCount(self: *const IPMLiveTileJobInfo, pAttemptCount: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_AttemptCount(self: *const IPMLiveTileJobInfo, pAttemptCount: ?*u32) HRESULT {
         return self.vtable.get_AttemptCount(self, pAttemptCount);
     }
-    pub fn set_AttemptCount(self: *const IPMLiveTileJobInfo, ulAttemptCount: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_AttemptCount(self: *const IPMLiveTileJobInfo, ulAttemptCount: u32) HRESULT {
         return self.vtable.set_AttemptCount(self, ulAttemptCount);
     }
-    pub fn get_DownloadState(self: *const IPMLiveTileJobInfo, pDownloadState: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_DownloadState(self: *const IPMLiveTileJobInfo, pDownloadState: ?*u32) HRESULT {
         return self.vtable.get_DownloadState(self, pDownloadState);
     }
-    pub fn set_DownloadState(self: *const IPMLiveTileJobInfo, ulDownloadState: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_DownloadState(self: *const IPMLiveTileJobInfo, ulDownloadState: u32) HRESULT {
         return self.vtable.set_DownloadState(self, ulDownloadState);
     }
 };
@@ -3422,14 +3435,14 @@ pub const IPMLiveTileJobInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMLiveTileJobInfoEnumerator,
             ppLiveTileJobInfo: ?*?*IPMLiveTileJobInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMLiveTileJobInfoEnumerator, ppLiveTileJobInfo: ?*?*IPMLiveTileJobInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMLiveTileJobInfoEnumerator, ppLiveTileJobInfo: ?*?*IPMLiveTileJobInfo) HRESULT {
         return self.vtable.get_Next(self, ppLiveTileJobInfo);
     }
 };
@@ -3440,174 +3453,174 @@ pub const IPMTaskInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProductID: *const fn(
+        get_ProductID: *const fn (
             self: *const IPMTaskInfo,
             pProductID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TaskID: *const fn(
+        get_TaskID: *const fn (
             self: *const IPMTaskInfo,
             pTaskID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_NavigationPage: *const fn(
+        get_NavigationPage: *const fn (
             self: *const IPMTaskInfo,
             pNavigationPage: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TaskTransition: *const fn(
+        get_TaskTransition: *const fn (
             self: *const IPMTaskInfo,
             pTaskTransition: ?*PM_TASK_TRANSITION,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_RuntimeType: *const fn(
+        get_RuntimeType: *const fn (
             self: *const IPMTaskInfo,
             pRuntimetype: ?*PACKMAN_RUNTIME,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ActivationPolicy: *const fn(
+        get_ActivationPolicy: *const fn (
             self: *const IPMTaskInfo,
             pActivationPolicy: ?*PM_ACTIVATION_POLICY,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TaskType: *const fn(
+        get_TaskType: *const fn (
             self: *const IPMTaskInfo,
             pTaskType: ?*PM_TASK_TYPE,
         ) callconv(.winapi) HRESULT,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMTaskInfo,
             pImageUrn: ?*?BSTR,
             pParameters: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ImagePath: *const fn(
+        get_ImagePath: *const fn (
             self: *const IPMTaskInfo,
             pImagePath: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ImageParams: *const fn(
+        get_ImageParams: *const fn (
             self: *const IPMTaskInfo,
             pImageParams: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InstallRootFolder: *const fn(
+        get_InstallRootFolder: *const fn (
             self: *const IPMTaskInfo,
             pInstallRootFolder: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_DataRootFolder: *const fn(
+        get_DataRootFolder: *const fn (
             self: *const IPMTaskInfo,
             pDataRootFolder: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsSingleInstanceHost: *const fn(
+        get_IsSingleInstanceHost: *const fn (
             self: *const IPMTaskInfo,
             pIsSingleInstanceHost: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsInteropEnabled: *const fn(
+        get_IsInteropEnabled: *const fn (
             self: *const IPMTaskInfo,
             pIsInteropEnabled: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ApplicationState: *const fn(
+        get_ApplicationState: *const fn (
             self: *const IPMTaskInfo,
             pApplicationState: ?*PM_APPLICATION_STATE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_InstallType: *const fn(
+        get_InstallType: *const fn (
             self: *const IPMTaskInfo,
             pInstallType: ?*PM_APPLICATION_INSTALL_TYPE,
         ) callconv(.winapi) HRESULT,
-        get_Version: *const fn(
+        get_Version: *const fn (
             self: *const IPMTaskInfo,
             pTargetMajorVersion: ?*u8,
             pTargetMinorVersion: ?*u8,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BitsPerPixel: *const fn(
+        get_BitsPerPixel: *const fn (
             self: *const IPMTaskInfo,
             pBitsPerPixel: ?*u16,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_SuppressesDehydration: *const fn(
+        get_SuppressesDehydration: *const fn (
             self: *const IPMTaskInfo,
             pSuppressesDehydration: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_BackgroundExecutionAbilities: *const fn(
+        get_BackgroundExecutionAbilities: *const fn (
             self: *const IPMTaskInfo,
             pBackgroundExecutionAbilities: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsOptedForExtendedMem: *const fn(
+        get_IsOptedForExtendedMem: *const fn (
             self: *const IPMTaskInfo,
             pIsOptedIn: ?*BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_ProductID(self: *const IPMTaskInfo, pProductID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProductID(self: *const IPMTaskInfo, pProductID: ?*Guid) HRESULT {
         return self.vtable.get_ProductID(self, pProductID);
     }
-    pub fn get_TaskID(self: *const IPMTaskInfo, pTaskID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskID(self: *const IPMTaskInfo, pTaskID: ?*?BSTR) HRESULT {
         return self.vtable.get_TaskID(self, pTaskID);
     }
-    pub fn get_NavigationPage(self: *const IPMTaskInfo, pNavigationPage: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_NavigationPage(self: *const IPMTaskInfo, pNavigationPage: ?*?BSTR) HRESULT {
         return self.vtable.get_NavigationPage(self, pNavigationPage);
     }
-    pub fn get_TaskTransition(self: *const IPMTaskInfo, pTaskTransition: ?*PM_TASK_TRANSITION) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskTransition(self: *const IPMTaskInfo, pTaskTransition: ?*PM_TASK_TRANSITION) HRESULT {
         return self.vtable.get_TaskTransition(self, pTaskTransition);
     }
-    pub fn get_RuntimeType(self: *const IPMTaskInfo, pRuntimetype: ?*PACKMAN_RUNTIME) callconv(.@"inline") HRESULT {
+    pub inline fn get_RuntimeType(self: *const IPMTaskInfo, pRuntimetype: ?*PACKMAN_RUNTIME) HRESULT {
         return self.vtable.get_RuntimeType(self, pRuntimetype);
     }
-    pub fn get_ActivationPolicy(self: *const IPMTaskInfo, pActivationPolicy: ?*PM_ACTIVATION_POLICY) callconv(.@"inline") HRESULT {
+    pub inline fn get_ActivationPolicy(self: *const IPMTaskInfo, pActivationPolicy: ?*PM_ACTIVATION_POLICY) HRESULT {
         return self.vtable.get_ActivationPolicy(self, pActivationPolicy);
     }
-    pub fn get_TaskType(self: *const IPMTaskInfo, pTaskType: ?*PM_TASK_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskType(self: *const IPMTaskInfo, pTaskType: ?*PM_TASK_TYPE) HRESULT {
         return self.vtable.get_TaskType(self, pTaskType);
     }
-    pub fn get_InvocationInfo(self: *const IPMTaskInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMTaskInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pImageUrn, pParameters);
     }
-    pub fn get_ImagePath(self: *const IPMTaskInfo, pImagePath: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ImagePath(self: *const IPMTaskInfo, pImagePath: ?*?BSTR) HRESULT {
         return self.vtable.get_ImagePath(self, pImagePath);
     }
-    pub fn get_ImageParams(self: *const IPMTaskInfo, pImageParams: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_ImageParams(self: *const IPMTaskInfo, pImageParams: ?*?BSTR) HRESULT {
         return self.vtable.get_ImageParams(self, pImageParams);
     }
-    pub fn get_InstallRootFolder(self: *const IPMTaskInfo, pInstallRootFolder: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InstallRootFolder(self: *const IPMTaskInfo, pInstallRootFolder: ?*?BSTR) HRESULT {
         return self.vtable.get_InstallRootFolder(self, pInstallRootFolder);
     }
-    pub fn get_DataRootFolder(self: *const IPMTaskInfo, pDataRootFolder: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_DataRootFolder(self: *const IPMTaskInfo, pDataRootFolder: ?*?BSTR) HRESULT {
         return self.vtable.get_DataRootFolder(self, pDataRootFolder);
     }
-    pub fn get_IsSingleInstanceHost(self: *const IPMTaskInfo, pIsSingleInstanceHost: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsSingleInstanceHost(self: *const IPMTaskInfo, pIsSingleInstanceHost: ?*BOOL) HRESULT {
         return self.vtable.get_IsSingleInstanceHost(self, pIsSingleInstanceHost);
     }
-    pub fn get_IsInteropEnabled(self: *const IPMTaskInfo, pIsInteropEnabled: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsInteropEnabled(self: *const IPMTaskInfo, pIsInteropEnabled: ?*BOOL) HRESULT {
         return self.vtable.get_IsInteropEnabled(self, pIsInteropEnabled);
     }
-    pub fn get_ApplicationState(self: *const IPMTaskInfo, pApplicationState: ?*PM_APPLICATION_STATE) callconv(.@"inline") HRESULT {
+    pub inline fn get_ApplicationState(self: *const IPMTaskInfo, pApplicationState: ?*PM_APPLICATION_STATE) HRESULT {
         return self.vtable.get_ApplicationState(self, pApplicationState);
     }
-    pub fn get_InstallType(self: *const IPMTaskInfo, pInstallType: ?*PM_APPLICATION_INSTALL_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_InstallType(self: *const IPMTaskInfo, pInstallType: ?*PM_APPLICATION_INSTALL_TYPE) HRESULT {
         return self.vtable.get_InstallType(self, pInstallType);
     }
-    pub fn get_Version(self: *const IPMTaskInfo, pTargetMajorVersion: ?*u8, pTargetMinorVersion: ?*u8) callconv(.@"inline") HRESULT {
+    pub inline fn get_Version(self: *const IPMTaskInfo, pTargetMajorVersion: ?*u8, pTargetMinorVersion: ?*u8) HRESULT {
         return self.vtable.get_Version(self, pTargetMajorVersion, pTargetMinorVersion);
     }
-    pub fn get_BitsPerPixel(self: *const IPMTaskInfo, pBitsPerPixel: ?*u16) callconv(.@"inline") HRESULT {
+    pub inline fn get_BitsPerPixel(self: *const IPMTaskInfo, pBitsPerPixel: ?*u16) HRESULT {
         return self.vtable.get_BitsPerPixel(self, pBitsPerPixel);
     }
-    pub fn get_SuppressesDehydration(self: *const IPMTaskInfo, pSuppressesDehydration: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_SuppressesDehydration(self: *const IPMTaskInfo, pSuppressesDehydration: ?*BOOL) HRESULT {
         return self.vtable.get_SuppressesDehydration(self, pSuppressesDehydration);
     }
-    pub fn get_BackgroundExecutionAbilities(self: *const IPMTaskInfo, pBackgroundExecutionAbilities: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_BackgroundExecutionAbilities(self: *const IPMTaskInfo, pBackgroundExecutionAbilities: ?*?BSTR) HRESULT {
         return self.vtable.get_BackgroundExecutionAbilities(self, pBackgroundExecutionAbilities);
     }
-    pub fn get_IsOptedForExtendedMem(self: *const IPMTaskInfo, pIsOptedIn: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsOptedForExtendedMem(self: *const IPMTaskInfo, pIsOptedIn: ?*BOOL) HRESULT {
         return self.vtable.get_IsOptedForExtendedMem(self, pIsOptedIn);
     }
 };
@@ -3618,14 +3631,14 @@ pub const IPMTaskInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMTaskInfoEnumerator,
             ppTaskInfo: ?*?*IPMTaskInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMTaskInfoEnumerator, ppTaskInfo: ?*?*IPMTaskInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMTaskInfoEnumerator, ppTaskInfo: ?*?*IPMTaskInfo) HRESULT {
         return self.vtable.get_Next(self, ppTaskInfo);
     }
 };
@@ -3636,198 +3649,198 @@ pub const IPMTileInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_ProductID: *const fn(
+        get_ProductID: *const fn (
             self: *const IPMTileInfo,
             pProductID: ?*Guid,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TileID: *const fn(
+        get_TileID: *const fn (
             self: *const IPMTileInfo,
             pTileID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TemplateType: *const fn(
+        get_TemplateType: *const fn (
             self: *const IPMTileInfo,
             pTemplateType: ?*TILE_TEMPLATE_TYPE,
         ) callconv(.winapi) HRESULT,
-        get_HubPinnedState: *const fn(
+        get_HubPinnedState: *const fn (
             self: *const IPMTileInfo,
             HubType: PM_TILE_HUBTYPE,
             pPinned: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        get_HubPosition: *const fn(
+        get_HubPosition: *const fn (
             self: *const IPMTileInfo,
             HubType: PM_TILE_HUBTYPE,
             pPosition: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsNotified: *const fn(
+        get_IsNotified: *const fn (
             self: *const IPMTileInfo,
             pIsNotified: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsDefault: *const fn(
+        get_IsDefault: *const fn (
             self: *const IPMTileInfo,
             pIsDefault: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TaskID: *const fn(
+        get_TaskID: *const fn (
             self: *const IPMTileInfo,
             pTaskID: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_TileType: *const fn(
+        get_TileType: *const fn (
             self: *const IPMTileInfo,
             pStartTileType: ?*PM_STARTTILE_TYPE,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsThemable: *const fn(
+        get_IsThemable: *const fn (
             self: *const IPMTileInfo,
             pIsThemable: ?*BOOL,
         ) callconv(.winapi) HRESULT,
-        get_PropertyById: *const fn(
+        get_PropertyById: *const fn (
             self: *const IPMTileInfo,
             PropID: u32,
             ppPropInfo: ?*?*IPMTilePropertyInfo,
         ) callconv(.winapi) HRESULT,
-        get_InvocationInfo: *const fn(
+        get_InvocationInfo: *const fn (
             self: *const IPMTileInfo,
             pImageUrn: ?*?BSTR,
             pParameters: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PropertyEnum: *const fn(
+        get_PropertyEnum: *const fn (
             self: *const IPMTileInfo,
             ppTilePropEnum: ?*?*IPMTilePropertyEnumerator,
         ) callconv(.winapi) HRESULT,
-        get_HubTileSize: *const fn(
+        get_HubTileSize: *const fn (
             self: *const IPMTileInfo,
             HubType: PM_TILE_HUBTYPE,
             pSize: ?*PM_TILE_SIZE,
         ) callconv(.winapi) HRESULT,
-        set_HubPosition: *const fn(
+        set_HubPosition: *const fn (
             self: *const IPMTileInfo,
             HubType: PM_TILE_HUBTYPE,
             Position: u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_NotifiedState: *const fn(
+        set_NotifiedState: *const fn (
             self: *const IPMTileInfo,
             Notified: BOOL,
         ) callconv(.winapi) HRESULT,
-        set_HubPinnedState: *const fn(
+        set_HubPinnedState: *const fn (
             self: *const IPMTileInfo,
             HubType: PM_TILE_HUBTYPE,
             Pinned: BOOL,
         ) callconv(.winapi) HRESULT,
-        set_HubTileSize: *const fn(
+        set_HubTileSize: *const fn (
             self: *const IPMTileInfo,
             HubType: PM_TILE_HUBTYPE,
             Size: PM_TILE_SIZE,
         ) callconv(.winapi) HRESULT,
-        set_InvocationInfo: *const fn(
+        set_InvocationInfo: *const fn (
             self: *const IPMTileInfo,
             TaskName: ?BSTR,
             TaskParameters: ?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_StartTileBlob: *const fn(
+        get_StartTileBlob: *const fn (
             self: *const IPMTileInfo,
             pBlob: ?*PM_STARTTILEBLOB,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsRestoring: *const fn(
+        get_IsRestoring: *const fn (
             self: *const IPMTileInfo,
             pIsRestoring: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_IsAutoRestoreDisabled: *const fn(
+        get_IsAutoRestoreDisabled: *const fn (
             self: *const IPMTileInfo,
             pIsAutoRestoreDisabled: ?*BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IsRestoring: *const fn(
+        set_IsRestoring: *const fn (
             self: *const IPMTileInfo,
             Restoring: BOOL,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_IsAutoRestoreDisabled: *const fn(
+        set_IsAutoRestoreDisabled: *const fn (
             self: *const IPMTileInfo,
             AutoRestoreDisabled: BOOL,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_ProductID(self: *const IPMTileInfo, pProductID: ?*Guid) callconv(.@"inline") HRESULT {
+    pub inline fn get_ProductID(self: *const IPMTileInfo, pProductID: ?*Guid) HRESULT {
         return self.vtable.get_ProductID(self, pProductID);
     }
-    pub fn get_TileID(self: *const IPMTileInfo, pTileID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TileID(self: *const IPMTileInfo, pTileID: ?*?BSTR) HRESULT {
         return self.vtable.get_TileID(self, pTileID);
     }
-    pub fn get_TemplateType(self: *const IPMTileInfo, pTemplateType: ?*TILE_TEMPLATE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_TemplateType(self: *const IPMTileInfo, pTemplateType: ?*TILE_TEMPLATE_TYPE) HRESULT {
         return self.vtable.get_TemplateType(self, pTemplateType);
     }
-    pub fn get_HubPinnedState(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, pPinned: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_HubPinnedState(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, pPinned: ?*BOOL) HRESULT {
         return self.vtable.get_HubPinnedState(self, HubType, pPinned);
     }
-    pub fn get_HubPosition(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, pPosition: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_HubPosition(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, pPosition: ?*u32) HRESULT {
         return self.vtable.get_HubPosition(self, HubType, pPosition);
     }
-    pub fn get_IsNotified(self: *const IPMTileInfo, pIsNotified: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsNotified(self: *const IPMTileInfo, pIsNotified: ?*BOOL) HRESULT {
         return self.vtable.get_IsNotified(self, pIsNotified);
     }
-    pub fn get_IsDefault(self: *const IPMTileInfo, pIsDefault: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsDefault(self: *const IPMTileInfo, pIsDefault: ?*BOOL) HRESULT {
         return self.vtable.get_IsDefault(self, pIsDefault);
     }
-    pub fn get_TaskID(self: *const IPMTileInfo, pTaskID: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_TaskID(self: *const IPMTileInfo, pTaskID: ?*?BSTR) HRESULT {
         return self.vtable.get_TaskID(self, pTaskID);
     }
-    pub fn get_TileType(self: *const IPMTileInfo, pStartTileType: ?*PM_STARTTILE_TYPE) callconv(.@"inline") HRESULT {
+    pub inline fn get_TileType(self: *const IPMTileInfo, pStartTileType: ?*PM_STARTTILE_TYPE) HRESULT {
         return self.vtable.get_TileType(self, pStartTileType);
     }
-    pub fn get_IsThemable(self: *const IPMTileInfo, pIsThemable: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsThemable(self: *const IPMTileInfo, pIsThemable: ?*BOOL) HRESULT {
         return self.vtable.get_IsThemable(self, pIsThemable);
     }
-    pub fn get_PropertyById(self: *const IPMTileInfo, PropID: u32, ppPropInfo: ?*?*IPMTilePropertyInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_PropertyById(self: *const IPMTileInfo, PropID: u32, ppPropInfo: ?*?*IPMTilePropertyInfo) HRESULT {
         return self.vtable.get_PropertyById(self, PropID, ppPropInfo);
     }
-    pub fn get_InvocationInfo(self: *const IPMTileInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_InvocationInfo(self: *const IPMTileInfo, pImageUrn: ?*?BSTR, pParameters: ?*?BSTR) HRESULT {
         return self.vtable.get_InvocationInfo(self, pImageUrn, pParameters);
     }
-    pub fn get_PropertyEnum(self: *const IPMTileInfo, ppTilePropEnum: ?*?*IPMTilePropertyEnumerator) callconv(.@"inline") HRESULT {
+    pub inline fn get_PropertyEnum(self: *const IPMTileInfo, ppTilePropEnum: ?*?*IPMTilePropertyEnumerator) HRESULT {
         return self.vtable.get_PropertyEnum(self, ppTilePropEnum);
     }
-    pub fn get_HubTileSize(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, pSize: ?*PM_TILE_SIZE) callconv(.@"inline") HRESULT {
+    pub inline fn get_HubTileSize(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, pSize: ?*PM_TILE_SIZE) HRESULT {
         return self.vtable.get_HubTileSize(self, HubType, pSize);
     }
-    pub fn set_HubPosition(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, Position: u32) callconv(.@"inline") HRESULT {
+    pub inline fn set_HubPosition(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, Position: u32) HRESULT {
         return self.vtable.set_HubPosition(self, HubType, Position);
     }
-    pub fn set_NotifiedState(self: *const IPMTileInfo, Notified: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_NotifiedState(self: *const IPMTileInfo, Notified: BOOL) HRESULT {
         return self.vtable.set_NotifiedState(self, Notified);
     }
-    pub fn set_HubPinnedState(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, Pinned: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_HubPinnedState(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, Pinned: BOOL) HRESULT {
         return self.vtable.set_HubPinnedState(self, HubType, Pinned);
     }
-    pub fn set_HubTileSize(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, Size: PM_TILE_SIZE) callconv(.@"inline") HRESULT {
+    pub inline fn set_HubTileSize(self: *const IPMTileInfo, HubType: PM_TILE_HUBTYPE, Size: PM_TILE_SIZE) HRESULT {
         return self.vtable.set_HubTileSize(self, HubType, Size);
     }
-    pub fn set_InvocationInfo(self: *const IPMTileInfo, TaskName: ?BSTR, TaskParameters: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn set_InvocationInfo(self: *const IPMTileInfo, TaskName: ?BSTR, TaskParameters: ?BSTR) HRESULT {
         return self.vtable.set_InvocationInfo(self, TaskName, TaskParameters);
     }
-    pub fn get_StartTileBlob(self: *const IPMTileInfo, pBlob: ?*PM_STARTTILEBLOB) callconv(.@"inline") HRESULT {
+    pub inline fn get_StartTileBlob(self: *const IPMTileInfo, pBlob: ?*PM_STARTTILEBLOB) HRESULT {
         return self.vtable.get_StartTileBlob(self, pBlob);
     }
-    pub fn get_IsRestoring(self: *const IPMTileInfo, pIsRestoring: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsRestoring(self: *const IPMTileInfo, pIsRestoring: ?*BOOL) HRESULT {
         return self.vtable.get_IsRestoring(self, pIsRestoring);
     }
-    pub fn get_IsAutoRestoreDisabled(self: *const IPMTileInfo, pIsAutoRestoreDisabled: ?*BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn get_IsAutoRestoreDisabled(self: *const IPMTileInfo, pIsAutoRestoreDisabled: ?*BOOL) HRESULT {
         return self.vtable.get_IsAutoRestoreDisabled(self, pIsAutoRestoreDisabled);
     }
-    pub fn set_IsRestoring(self: *const IPMTileInfo, Restoring: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_IsRestoring(self: *const IPMTileInfo, Restoring: BOOL) HRESULT {
         return self.vtable.set_IsRestoring(self, Restoring);
     }
-    pub fn set_IsAutoRestoreDisabled(self: *const IPMTileInfo, AutoRestoreDisabled: BOOL) callconv(.@"inline") HRESULT {
+    pub inline fn set_IsAutoRestoreDisabled(self: *const IPMTileInfo, AutoRestoreDisabled: BOOL) HRESULT {
         return self.vtable.set_IsAutoRestoreDisabled(self, AutoRestoreDisabled);
     }
 };
@@ -3838,14 +3851,14 @@ pub const IPMTileInfoEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMTileInfoEnumerator,
             ppTileInfo: ?*?*IPMTileInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMTileInfoEnumerator, ppTileInfo: ?*?*IPMTileInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMTileInfoEnumerator, ppTileInfo: ?*?*IPMTileInfo) HRESULT {
         return self.vtable.get_Next(self, ppTileInfo);
     }
 };
@@ -3856,14 +3869,14 @@ pub const IPMTilePropertyEnumerator = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_Next: *const fn(
+        get_Next: *const fn (
             self: *const IPMTilePropertyEnumerator,
             ppPropInfo: ?*?*IPMTilePropertyInfo,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_Next(self: *const IPMTilePropertyEnumerator, ppPropInfo: ?*?*IPMTilePropertyInfo) callconv(.@"inline") HRESULT {
+    pub inline fn get_Next(self: *const IPMTilePropertyEnumerator, ppPropInfo: ?*?*IPMTilePropertyInfo) HRESULT {
         return self.vtable.get_Next(self, ppPropInfo);
     }
 };
@@ -3874,30 +3887,30 @@ pub const IPMTilePropertyInfo = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PropertyID: *const fn(
+        get_PropertyID: *const fn (
             self: *const IPMTilePropertyInfo,
             pPropID: ?*u32,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        get_PropertyValue: *const fn(
+        get_PropertyValue: *const fn (
             self: *const IPMTilePropertyInfo,
             pPropValue: ?*?BSTR,
         ) callconv(.winapi) HRESULT,
         // TODO: this function has a "SpecialName", should Zig do anything with this?
-        set_Property: *const fn(
+        set_Property: *const fn (
             self: *const IPMTilePropertyInfo,
             PropValue: ?BSTR,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn get_PropertyID(self: *const IPMTilePropertyInfo, pPropID: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn get_PropertyID(self: *const IPMTilePropertyInfo, pPropID: ?*u32) HRESULT {
         return self.vtable.get_PropertyID(self, pPropID);
     }
-    pub fn get_PropertyValue(self: *const IPMTilePropertyInfo, pPropValue: ?*?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn get_PropertyValue(self: *const IPMTilePropertyInfo, pPropValue: ?*?BSTR) HRESULT {
         return self.vtable.get_PropertyValue(self, pPropValue);
     }
-    pub fn set_Property(self: *const IPMTilePropertyInfo, PropValue: ?BSTR) callconv(.@"inline") HRESULT {
+    pub inline fn set_Property(self: *const IPMTilePropertyInfo, PropValue: ?BSTR) HRESULT {
         return self.vtable.set_Property(self, PropValue);
     }
 };
@@ -3907,61 +3920,61 @@ pub const IID_IValidate = &IID_IValidate_Value;
 pub const IValidate = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OpenDatabase: *const fn(
+        OpenDatabase: *const fn (
             self: *const IValidate,
             szDatabase: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        OpenCUB: *const fn(
+        OpenCUB: *const fn (
             self: *const IValidate,
             szCUBFile: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        CloseDatabase: *const fn(
+        CloseDatabase: *const fn (
             self: *const IValidate,
         ) callconv(.winapi) HRESULT,
-        CloseCUB: *const fn(
+        CloseCUB: *const fn (
             self: *const IValidate,
         ) callconv(.winapi) HRESULT,
-        SetDisplay: *const fn(
+        SetDisplay: *const fn (
             self: *const IValidate,
             pDisplayFunction: ?LPDISPLAYVAL,
             pContext: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        SetStatus: *const fn(
+        SetStatus: *const fn (
             self: *const IValidate,
             pStatusFunction: ?LPEVALCOMCALLBACK,
             pContext: ?*anyopaque,
         ) callconv(.winapi) HRESULT,
-        Validate: *const fn(
+        Validate: *const fn (
             self: *const IValidate,
             wzICEs: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OpenDatabase(self: *const IValidate, szDatabase: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn OpenDatabase(self: *const IValidate, szDatabase: ?[*:0]const u16) HRESULT {
         return self.vtable.OpenDatabase(self, szDatabase);
     }
-    pub fn OpenCUB(self: *const IValidate, szCUBFile: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn OpenCUB(self: *const IValidate, szCUBFile: ?[*:0]const u16) HRESULT {
         return self.vtable.OpenCUB(self, szCUBFile);
     }
-    pub fn CloseDatabase(self: *const IValidate) callconv(.@"inline") HRESULT {
+    pub inline fn CloseDatabase(self: *const IValidate) HRESULT {
         return self.vtable.CloseDatabase(self);
     }
-    pub fn CloseCUB(self: *const IValidate) callconv(.@"inline") HRESULT {
+    pub inline fn CloseCUB(self: *const IValidate) HRESULT {
         return self.vtable.CloseCUB(self);
     }
-    pub fn SetDisplay(self: *const IValidate, pDisplayFunction: ?LPDISPLAYVAL, pContext: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn SetDisplay(self: *const IValidate, pDisplayFunction: ?LPDISPLAYVAL, pContext: ?*anyopaque) HRESULT {
         return self.vtable.SetDisplay(self, pDisplayFunction, pContext);
     }
-    pub fn SetStatus(self: *const IValidate, pStatusFunction: ?LPEVALCOMCALLBACK, pContext: ?*anyopaque) callconv(.@"inline") HRESULT {
+    pub inline fn SetStatus(self: *const IValidate, pStatusFunction: ?LPEVALCOMCALLBACK, pContext: ?*anyopaque) HRESULT {
         return self.vtable.SetStatus(self, pStatusFunction, pContext);
     }
-    pub fn Validate(self: *const IValidate, wzICEs: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Validate(self: *const IValidate, wzICEs: ?[*:0]const u16) HRESULT {
         return self.vtable.Validate(self, wzICEs);
     }
 };
 
-pub const LPDISPLAYVAL = *const fn(
+pub const LPDISPLAYVAL = *const fn (
     pContext: ?*anyopaque,
     uiType: RESULTTYPES,
     szwVal: ?[*:0]const u16,
@@ -3969,7 +3982,7 @@ pub const LPDISPLAYVAL = *const fn(
     szwLocation: ?[*:0]const u16,
 ) callconv(.winapi) BOOL;
 
-pub const LPEVALCOMCALLBACK = *const fn(
+pub const LPEVALCOMCALLBACK = *const fn (
     iStatus: STATUSTYPES,
     szData: ?[*:0]const u16,
     pContext: ?*anyopaque,
@@ -4834,7 +4847,7 @@ pub const PATCH_RETAIN_RANGE = extern struct {
     OffsetInNewFile: u32,
 };
 
-pub const PINSTALLUI_HANDLER_RECORD = *const fn(
+pub const PINSTALLUI_HANDLER_RECORD = *const fn (
     pvContext: ?*anyopaque,
     iMessageType: u32,
     hRecord: MSIHANDLE,
@@ -5240,13 +5253,13 @@ pub const PMSIHANDLE = extern struct {
 const CLSID_PMSvc_Value = Guid.initString("b9e511fc-e364-497a-a121-b7b3612cedce");
 pub const CLSID_PMSvc = &CLSID_PMSvc_Value;
 
-pub const PPATCH_PROGRESS_CALLBACK = *const fn(
+pub const PPATCH_PROGRESS_CALLBACK = *const fn (
     CallbackContext: ?*anyopaque,
     CurrentPosition: u32,
     MaximumPosition: u32,
 ) callconv(.winapi) BOOL;
 
-pub const PPATCH_SYMLOAD_CALLBACK = *const fn(
+pub const PPATCH_SYMLOAD_CALLBACK = *const fn (
     WhichFile: u32,
     SymbolFileName: ?[*:0]const u8,
     SymType: u32,
@@ -5262,7 +5275,7 @@ pub const PROTECTED_FILE_DATA = extern struct {
     FileNumber: u32,
 };
 
-pub const QUERYASMINFO_FLAGS = packed struct(u32) {
+pub const QUERYASMINFO_FLAGS = bitpack struct(u32) {
     E: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -5512,39 +5525,40 @@ pub const USERINFOSTATE_UNKNOWN = USERINFOSTATE.UNKNOWN;
 pub const USERINFOSTATE_ABSENT = USERINFOSTATE.ABSENT;
 pub const USERINFOSTATE_PRESENT = USERINFOSTATE.PRESENT;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (15)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
-const ACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA = @import("../system/windows_programming.zig").ACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA;
+
 const BOOL = i32;
 const BSTR = *u16;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HINSTANCE = @import("../foundation.zig").HINSTANCE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const IDispatch = @import("../system/com.zig").IDispatch;
-const IStream = @import("../system/com.zig").IStream;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const LARGE_INTEGER = @import("../foundation.zig").LARGE_INTEGER;
-const SAFEARRAY = @import("../system/com.zig").SAFEARRAY;
-const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
+
 const VARIANT_BOOL = i16;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "INSTALLUI_HANDLERA")) { _ = INSTALLUI_HANDLERA; }
-    if (@hasDecl(@This(), "INSTALLUI_HANDLERW")) { _ = INSTALLUI_HANDLERW; }
-    if (@hasDecl(@This(), "LPDISPLAYVAL")) { _ = LPDISPLAYVAL; }
-    if (@hasDecl(@This(), "LPEVALCOMCALLBACK")) { _ = LPEVALCOMCALLBACK; }
-    if (@hasDecl(@This(), "PINSTALLUI_HANDLER_RECORD")) { _ = PINSTALLUI_HANDLER_RECORD; }
-    if (@hasDecl(@This(), "PPATCH_PROGRESS_CALLBACK")) { _ = PPATCH_PROGRESS_CALLBACK; }
-    if (@hasDecl(@This(), "PPATCH_SYMLOAD_CALLBACK")) { _ = PPATCH_SYMLOAD_CALLBACK; }
+    if (@hasDecl(@This(), "INSTALLUI_HANDLERA")) {
+        _ = INSTALLUI_HANDLERA;
+    }
+    if (@hasDecl(@This(), "INSTALLUI_HANDLERW")) {
+        _ = INSTALLUI_HANDLERW;
+    }
+    if (@hasDecl(@This(), "LPDISPLAYVAL")) {
+        _ = LPDISPLAYVAL;
+    }
+    if (@hasDecl(@This(), "LPEVALCOMCALLBACK")) {
+        _ = LPEVALCOMCALLBACK;
+    }
+    if (@hasDecl(@This(), "PINSTALLUI_HANDLER_RECORD")) {
+        _ = PINSTALLUI_HANDLER_RECORD;
+    }
+    if (@hasDecl(@This(), "PPATCH_PROGRESS_CALLBACK")) {
+        _ = PPATCH_PROGRESS_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PPATCH_SYMLOAD_CALLBACK")) {
+        _ = PPATCH_SYMLOAD_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

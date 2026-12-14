@@ -6,7 +6,7 @@
 //--------------------------------------------------------------------------------
 // Section: Types (1)
 //--------------------------------------------------------------------------------
-pub const REGISTER_APPLICATION_RESTART_FLAGS = packed struct(u32) {
+pub const REGISTER_APPLICATION_RESTART_FLAGS = bitpack struct(u32) {
     CRASH: u1 = 0,
     HANG: u1 = 0,
     PATCH: u1 = 0,
@@ -45,15 +45,12 @@ pub const RESTART_NO_HANG = REGISTER_APPLICATION_RESTART_FLAGS{ .HANG = 1 };
 pub const RESTART_NO_PATCH = REGISTER_APPLICATION_RESTART_FLAGS{ .PATCH = 1 };
 pub const RESTART_NO_REBOOT = REGISTER_APPLICATION_RESTART_FLAGS{ .REBOOT = 1 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (0)
 //--------------------------------------------------------------------------------
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

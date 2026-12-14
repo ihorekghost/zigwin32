@@ -2,6 +2,11 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (28)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../../foundation.zig").HANDLE;
+const CRYPT_INTEGER_BLOB = @import("../../security/cryptography.zig").CRYPT_INTEGER_BLOB;
+const SIP_INDIRECT_DATA = @import("../../security/cryptography/sip.zig").SIP_INDIRECT_DATA;
+const Guid = @import("../../zig.zig").Guid;
+
 pub const CRYPTCAT_ADDCATALOG_HARDLINK = @as(u32, 1);
 pub const CRYPTCAT_ADDCATALOG_NONE = @as(u32, 0);
 pub const CRYPTCAT_ATTR_AUTHENTICATED = @as(u32, 268435456);
@@ -39,7 +44,7 @@ pub const CATALOG_INFO = extern struct {
     wszCatalogFile: [260]u16,
 };
 
-pub const CRYPTCAT_OPEN_FLAGS = packed struct(u32) {
+pub const CRYPTCAT_OPEN_FLAGS = bitpack struct(u32) {
     CREATENEW: u1 = 0,
     ALWAYS: u1 = 0,
     EXISTING: u1 = 0,
@@ -159,29 +164,25 @@ pub const MS_ADDINFO_CATALOGMEMBER = extern struct {
     pMember: ?*CRYPTCATMEMBER,
 };
 
-pub const PFN_CDF_PARSE_ERROR_CALLBACK = *const fn(
+pub const PFN_CDF_PARSE_ERROR_CALLBACK = *const fn (
     dwErrorArea: u32,
     dwLocalError: u32,
     pwszLine: ?[*:0]u16,
 ) callconv(.winapi) void;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (5)
 //--------------------------------------------------------------------------------
-const Guid = @import("../../zig.zig").Guid;
+
 const BOOL = i32;
-const CRYPT_INTEGER_BLOB = @import("../../security/cryptography.zig").CRYPT_INTEGER_BLOB;
-const HANDLE = @import("../../foundation.zig").HANDLE;
-const SIP_INDIRECT_DATA = @import("../../security/cryptography/sip.zig").SIP_INDIRECT_DATA;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "PFN_CDF_PARSE_ERROR_CALLBACK")) { _ = PFN_CDF_PARSE_ERROR_CALLBACK; }
+    if (@hasDecl(@This(), "PFN_CDF_PARSE_ERROR_CALLBACK")) {
+        _ = PFN_CDF_PARSE_ERROR_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

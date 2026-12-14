@@ -2,6 +2,20 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (919)
 //--------------------------------------------------------------------------------
+const FILETIME = @import("../foundation.zig").FILETIME;
+const HANDLE = @import("../foundation.zig").HANDLE;
+const HWND = @import("../foundation.zig").HWND;
+const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
+const SecPkgContext_Bindings = @import("../security/authentication/identity.zig").SecPkgContext_Bindings;
+const SecPkgContext_CipherInfo = @import("../security/authentication/identity.zig").SecPkgContext_CipherInfo;
+const SecPkgContext_ConnectionInfo = @import("../security/authentication/identity.zig").SecPkgContext_ConnectionInfo;
+const CERT_CHAIN_CONTEXT = @import("../security/cryptography.zig").CERT_CHAIN_CONTEXT;
+const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
+const IUnknown = @import("../system/com.zig").IUnknown;
+const IInspectable = @import("../system/win_rt.zig").IInspectable;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const ANY_CACHE_ENTRY = @as(u32, 4294967295);
 pub const APP_CACHE_ENTRY_TYPE_EXPLICIT = @as(u32, 2);
 pub const APP_CACHE_ENTRY_TYPE_FALLBACK = @as(u32, 4);
@@ -1011,7 +1025,7 @@ pub const CACHE_CONFIG_USER_MODE_FC = CACHE_CONFIG.USER_MODE_FC;
 pub const CACHE_CONFIG_CONTENT_USAGE_FC = CACHE_CONFIG.CONTENT_USAGE_FC;
 pub const CACHE_CONFIG_STICKY_CONTENT_USAGE_FC = CACHE_CONFIG.STICKY_CONTENT_USAGE_FC;
 
-pub const CACHE_OPERATOR = *const fn(
+pub const CACHE_OPERATOR = *const fn (
     pcei: ?*INTERNET_CACHE_ENTRY_INFOA,
     pcbcei: ?*u32,
     pOpData: ?*anyopaque,
@@ -1076,7 +1090,7 @@ pub const GOPHER_ASK_ATTRIBUTE_TYPE = extern struct {
     QuestionText: ?*i8,
 };
 
-pub const GOPHER_ATTRIBUTE_ENUMERATOR = *const fn(
+pub const GOPHER_ATTRIBUTE_ENUMERATOR = *const fn (
     lpAttributeInfo: ?*GOPHER_ATTRIBUTE_TYPE,
     dwError: u32,
 ) callconv(.winapi) BOOL;
@@ -1238,7 +1252,7 @@ pub const GOPHER_VIEW_ATTRIBUTE_TYPE = extern struct {
     Size: u32,
 };
 
-pub const HTTP_ADDREQ_FLAG = packed struct(u32) {
+pub const HTTP_ADDREQ_FLAG = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -1280,14 +1294,14 @@ pub const HTTP_ADDREQ_FLAG_COALESCE_WITH_COMMA = HTTP_ADDREQ_FLAG{ .COALESCE = 1
 pub const HTTP_ADDREQ_FLAG_COALESCE_WITH_SEMICOLON = HTTP_ADDREQ_FLAG{ .COALESCE_WITH_SEMICOLON = 1 };
 pub const HTTP_ADDREQ_FLAG_REPLACE = HTTP_ADDREQ_FLAG{ .REPLACE = 1 };
 
-pub const HTTP_POLICY_EXTENSION_INIT = *const fn(
+pub const HTTP_POLICY_EXTENSION_INIT = *const fn (
     Version: HTTP_POLICY_EXTENSION_VERSION,
     Type: HTTP_POLICY_EXTENSION_TYPE,
     pvData: ?*anyopaque,
     cbData: u32,
 ) callconv(.winapi) u32;
 
-pub const HTTP_POLICY_EXTENSION_SHUTDOWN = *const fn(
+pub const HTTP_POLICY_EXTENSION_SHUTDOWN = *const fn (
     Type: HTTP_POLICY_EXTENSION_TYPE,
 ) callconv(.winapi) u32;
 
@@ -1397,11 +1411,11 @@ pub const IID_IDialBranding = &IID_IDialBranding_Value;
 pub const IDialBranding = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IDialBranding,
             pwzConnectoid: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        GetBitmap: *const fn(
+        GetBitmap: *const fn (
             self: *const IDialBranding,
             dwIndex: u32,
             phBitmap: ?*?HBITMAP,
@@ -1409,10 +1423,10 @@ pub const IDialBranding = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IDialBranding, pwzConnectoid: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IDialBranding, pwzConnectoid: ?[*:0]const u16) HRESULT {
         return self.vtable.Initialize(self, pwzConnectoid);
     }
-    pub fn GetBitmap(self: *const IDialBranding, dwIndex: u32, phBitmap: ?*?HBITMAP) callconv(.@"inline") HRESULT {
+    pub inline fn GetBitmap(self: *const IDialBranding, dwIndex: u32, phBitmap: ?*?HBITMAP) HRESULT {
         return self.vtable.GetBitmap(self, dwIndex, phBitmap);
     }
 };
@@ -1422,58 +1436,58 @@ pub const IID_IDialEngine = &IID_IDialEngine_Value;
 pub const IDialEngine = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        Initialize: *const fn(
+        Initialize: *const fn (
             self: *const IDialEngine,
             pwzConnectoid: ?[*:0]const u16,
             pIDES: ?*IDialEventSink,
         ) callconv(.winapi) HRESULT,
-        GetProperty: *const fn(
+        GetProperty: *const fn (
             self: *const IDialEngine,
             pwzProperty: ?[*:0]const u16,
             pwzValue: ?[*:0]u16,
             dwBufSize: u32,
         ) callconv(.winapi) HRESULT,
-        SetProperty: *const fn(
+        SetProperty: *const fn (
             self: *const IDialEngine,
             pwzProperty: ?[*:0]const u16,
             pwzValue: ?[*:0]const u16,
         ) callconv(.winapi) HRESULT,
-        Dial: *const fn(
+        Dial: *const fn (
             self: *const IDialEngine,
         ) callconv(.winapi) HRESULT,
-        HangUp: *const fn(
+        HangUp: *const fn (
             self: *const IDialEngine,
         ) callconv(.winapi) HRESULT,
-        GetConnectedState: *const fn(
+        GetConnectedState: *const fn (
             self: *const IDialEngine,
             pdwState: ?*u32,
         ) callconv(.winapi) HRESULT,
-        GetConnectHandle: *const fn(
+        GetConnectHandle: *const fn (
             self: *const IDialEngine,
             pdwHandle: ?*usize,
         ) callconv(.winapi) HRESULT,
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn Initialize(self: *const IDialEngine, pwzConnectoid: ?[*:0]const u16, pIDES: ?*IDialEventSink) callconv(.@"inline") HRESULT {
+    pub inline fn Initialize(self: *const IDialEngine, pwzConnectoid: ?[*:0]const u16, pIDES: ?*IDialEventSink) HRESULT {
         return self.vtable.Initialize(self, pwzConnectoid, pIDES);
     }
-    pub fn GetProperty(self: *const IDialEngine, pwzProperty: ?[*:0]const u16, pwzValue: ?[*:0]u16, dwBufSize: u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetProperty(self: *const IDialEngine, pwzProperty: ?[*:0]const u16, pwzValue: ?[*:0]u16, dwBufSize: u32) HRESULT {
         return self.vtable.GetProperty(self, pwzProperty, pwzValue, dwBufSize);
     }
-    pub fn SetProperty(self: *const IDialEngine, pwzProperty: ?[*:0]const u16, pwzValue: ?[*:0]const u16) callconv(.@"inline") HRESULT {
+    pub inline fn SetProperty(self: *const IDialEngine, pwzProperty: ?[*:0]const u16, pwzValue: ?[*:0]const u16) HRESULT {
         return self.vtable.SetProperty(self, pwzProperty, pwzValue);
     }
-    pub fn Dial(self: *const IDialEngine) callconv(.@"inline") HRESULT {
+    pub inline fn Dial(self: *const IDialEngine) HRESULT {
         return self.vtable.Dial(self);
     }
-    pub fn HangUp(self: *const IDialEngine) callconv(.@"inline") HRESULT {
+    pub inline fn HangUp(self: *const IDialEngine) HRESULT {
         return self.vtable.HangUp(self);
     }
-    pub fn GetConnectedState(self: *const IDialEngine, pdwState: ?*u32) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectedState(self: *const IDialEngine, pdwState: ?*u32) HRESULT {
         return self.vtable.GetConnectedState(self, pdwState);
     }
-    pub fn GetConnectHandle(self: *const IDialEngine, pdwHandle: ?*usize) callconv(.@"inline") HRESULT {
+    pub inline fn GetConnectHandle(self: *const IDialEngine, pdwHandle: ?*usize) HRESULT {
         return self.vtable.GetConnectHandle(self, pdwHandle);
     }
 };
@@ -1483,7 +1497,7 @@ pub const IID_IDialEventSink = &IID_IDialEventSink_Value;
 pub const IDialEventSink = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        OnEvent: *const fn(
+        OnEvent: *const fn (
             self: *const IDialEventSink,
             dwEvent: u32,
             dwStatus: u32,
@@ -1491,7 +1505,7 @@ pub const IDialEventSink = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn OnEvent(self: *const IDialEventSink, dwEvent: u32, dwStatus: u32) callconv(.@"inline") HRESULT {
+    pub inline fn OnEvent(self: *const IDialEventSink, dwEvent: u32, dwStatus: u32) HRESULT {
         return self.vtable.OnEvent(self, dwEvent, dwStatus);
     }
 };
@@ -1722,7 +1736,7 @@ pub const INTERNET_CONNECTED_INFO = extern struct {
     dwFlags: u32,
 };
 
-pub const INTERNET_CONNECTION = packed struct(u32) {
+pub const INTERNET_CONNECTION = bitpack struct(u32) {
     CONNECTION_MODEM: u1 = 0,
     CONNECTION_LAN: u1 = 0,
     CONNECTION_PROXY: u1 = 0,
@@ -2004,7 +2018,7 @@ pub const IID_IProofOfPossessionCookieInfoManager = &IID_IProofOfPossessionCooki
 pub const IProofOfPossessionCookieInfoManager = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCookieInfoForUri: *const fn(
+        GetCookieInfoForUri: *const fn (
             self: *const IProofOfPossessionCookieInfoManager,
             uri: ?[*:0]const u16,
             cookieInfoCount: ?*u32,
@@ -2013,7 +2027,7 @@ pub const IProofOfPossessionCookieInfoManager = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCookieInfoForUri(self: *const IProofOfPossessionCookieInfoManager, uri: ?[*:0]const u16, cookieInfoCount: ?*u32, cookieInfo: [*]?*ProofOfPossessionCookieInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetCookieInfoForUri(self: *const IProofOfPossessionCookieInfoManager, uri: ?[*:0]const u16, cookieInfoCount: ?*u32, cookieInfo: [*]?*ProofOfPossessionCookieInfo) HRESULT {
         return self.vtable.GetCookieInfoForUri(self, uri, cookieInfoCount, cookieInfo);
     }
 };
@@ -2023,7 +2037,7 @@ pub const IID_IProofOfPossessionCookieInfoManager2 = &IID_IProofOfPossessionCook
 pub const IProofOfPossessionCookieInfoManager2 = extern union {
     pub const VTable = extern struct {
         base: IUnknown.VTable,
-        GetCookieInfoWithUriForAccount: *const fn(
+        GetCookieInfoWithUriForAccount: *const fn (
             self: *const IProofOfPossessionCookieInfoManager2,
             webAccount: ?*IInspectable,
             uri: ?[*:0]const u16,
@@ -2033,12 +2047,12 @@ pub const IProofOfPossessionCookieInfoManager2 = extern union {
     };
     vtable: *const VTable,
     IUnknown: IUnknown,
-    pub fn GetCookieInfoWithUriForAccount(self: *const IProofOfPossessionCookieInfoManager2, webAccount: ?*IInspectable, uri: ?[*:0]const u16, cookieInfoCount: ?*u32, cookieInfo: [*]?*ProofOfPossessionCookieInfo) callconv(.@"inline") HRESULT {
+    pub inline fn GetCookieInfoWithUriForAccount(self: *const IProofOfPossessionCookieInfoManager2, webAccount: ?*IInspectable, uri: ?[*:0]const u16, cookieInfoCount: ?*u32, cookieInfo: [*]?*ProofOfPossessionCookieInfo) HRESULT {
         return self.vtable.GetCookieInfoWithUriForAccount(self, webAccount, uri, cookieInfoCount, cookieInfo);
     }
 };
 
-pub const LPINTERNET_STATUS_CALLBACK = *const fn(
+pub const LPINTERNET_STATUS_CALLBACK = *const fn (
     hInternet: ?*anyopaque,
     dwContext: usize,
     dwInternetStatus: u32,
@@ -2052,25 +2066,25 @@ pub const OutgoingCookieState = extern struct {
     pszLocation: ?[*:0]const u8,
 };
 
-pub const PFN_AUTH_NOTIFY = *const fn(
+pub const PFN_AUTH_NOTIFY = *const fn (
     param0: usize,
     param1: u32,
     param2: ?*anyopaque,
 ) callconv(.winapi) u32;
 
-pub const PFN_DIAL_HANDLER = *const fn(
+pub const PFN_DIAL_HANDLER = *const fn (
     param0: ?HWND,
     param1: ?[*:0]const u8,
     param2: u32,
     param3: ?*u32,
 ) callconv(.winapi) u32;
 
-pub const pfnInternetDeInitializeAutoProxyDll = *const fn(
+pub const pfnInternetDeInitializeAutoProxyDll = *const fn (
     lpszMime: ?[*:0]u8,
     dwReserved: u32,
 ) callconv(.winapi) BOOL;
 
-pub const pfnInternetGetProxyInfo = *const fn(
+pub const pfnInternetGetProxyInfo = *const fn (
     lpszUrl: ?[*:0]const u8,
     dwUrlLength: u32,
     lpszUrlHostName: ?[*:0]u8,
@@ -2079,7 +2093,7 @@ pub const pfnInternetGetProxyInfo = *const fn(
     lpdwProxyHostNameLength: ?*u32,
 ) callconv(.winapi) BOOL;
 
-pub const pfnInternetInitializeAutoProxyDll = *const fn(
+pub const pfnInternetInitializeAutoProxyDll = *const fn (
     dwVersion: u32,
     lpszDownloadedTempFile: ?[*:0]u8,
     lpszMime: ?[*:0]u8,
@@ -2097,7 +2111,7 @@ pub const ProofOfPossessionCookieInfo = extern struct {
 const CLSID_ProofOfPossessionCookieInfoManager_Value = Guid.initString("a9927f85-a304-4390-8b23-a75f1c668600");
 pub const CLSID_ProofOfPossessionCookieInfoManager = &CLSID_ProofOfPossessionCookieInfoManager_Value;
 
-pub const PROXY_AUTO_DETECT_TYPE = packed struct(u32) {
+pub const PROXY_AUTO_DETECT_TYPE = bitpack struct(u32) {
     HCP: u1 = 0,
     NS_A: u1 = 0,
     _2: u1 = 0,
@@ -2253,41 +2267,46 @@ pub const WPAD_CACHE_DELETE = enum(i32) {
 pub const WPAD_CACHE_DELETE_CURRENT = WPAD_CACHE_DELETE.CURRENT;
 pub const WPAD_CACHE_DELETE_ALL = WPAD_CACHE_DELETE.ALL;
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (14)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOL = i32;
-const CERT_CHAIN_CONTEXT = @import("../security/cryptography.zig").CERT_CHAIN_CONTEXT;
-const CERT_CONTEXT = @import("../security/cryptography.zig").CERT_CONTEXT;
-const FILETIME = @import("../foundation.zig").FILETIME;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HBITMAP = @import("../graphics/gdi.zig").HBITMAP;
-const HRESULT = @import("../zig.zig").HRESULT;
-const HWND = @import("../foundation.zig").HWND;
-const IInspectable = @import("../system/win_rt.zig").IInspectable;
-const IUnknown = @import("../system/com.zig").IUnknown;
-const SecPkgContext_Bindings = @import("../security/authentication/identity.zig").SecPkgContext_Bindings;
-const SecPkgContext_CipherInfo = @import("../security/authentication/identity.zig").SecPkgContext_CipherInfo;
-const SecPkgContext_ConnectionInfo = @import("../security/authentication/identity.zig").SecPkgContext_ConnectionInfo;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "CACHE_OPERATOR")) { _ = CACHE_OPERATOR; }
-    if (@hasDecl(@This(), "GOPHER_ATTRIBUTE_ENUMERATOR")) { _ = GOPHER_ATTRIBUTE_ENUMERATOR; }
-    if (@hasDecl(@This(), "HTTP_POLICY_EXTENSION_INIT")) { _ = HTTP_POLICY_EXTENSION_INIT; }
-    if (@hasDecl(@This(), "HTTP_POLICY_EXTENSION_SHUTDOWN")) { _ = HTTP_POLICY_EXTENSION_SHUTDOWN; }
-    if (@hasDecl(@This(), "LPINTERNET_STATUS_CALLBACK")) { _ = LPINTERNET_STATUS_CALLBACK; }
-    if (@hasDecl(@This(), "PFN_AUTH_NOTIFY")) { _ = PFN_AUTH_NOTIFY; }
-    if (@hasDecl(@This(), "PFN_DIAL_HANDLER")) { _ = PFN_DIAL_HANDLER; }
-    if (@hasDecl(@This(), "pfnInternetDeInitializeAutoProxyDll")) { _ = pfnInternetDeInitializeAutoProxyDll; }
-    if (@hasDecl(@This(), "pfnInternetGetProxyInfo")) { _ = pfnInternetGetProxyInfo; }
-    if (@hasDecl(@This(), "pfnInternetInitializeAutoProxyDll")) { _ = pfnInternetInitializeAutoProxyDll; }
+    if (@hasDecl(@This(), "CACHE_OPERATOR")) {
+        _ = CACHE_OPERATOR;
+    }
+    if (@hasDecl(@This(), "GOPHER_ATTRIBUTE_ENUMERATOR")) {
+        _ = GOPHER_ATTRIBUTE_ENUMERATOR;
+    }
+    if (@hasDecl(@This(), "HTTP_POLICY_EXTENSION_INIT")) {
+        _ = HTTP_POLICY_EXTENSION_INIT;
+    }
+    if (@hasDecl(@This(), "HTTP_POLICY_EXTENSION_SHUTDOWN")) {
+        _ = HTTP_POLICY_EXTENSION_SHUTDOWN;
+    }
+    if (@hasDecl(@This(), "LPINTERNET_STATUS_CALLBACK")) {
+        _ = LPINTERNET_STATUS_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PFN_AUTH_NOTIFY")) {
+        _ = PFN_AUTH_NOTIFY;
+    }
+    if (@hasDecl(@This(), "PFN_DIAL_HANDLER")) {
+        _ = PFN_DIAL_HANDLER;
+    }
+    if (@hasDecl(@This(), "pfnInternetDeInitializeAutoProxyDll")) {
+        _ = pfnInternetDeInitializeAutoProxyDll;
+    }
+    if (@hasDecl(@This(), "pfnInternetGetProxyInfo")) {
+        _ = pfnInternetGetProxyInfo;
+    }
+    if (@hasDecl(@This(), "pfnInternetInitializeAutoProxyDll")) {
+        _ = pfnInternetInitializeAutoProxyDll;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

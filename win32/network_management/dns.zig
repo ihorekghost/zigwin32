@@ -2,6 +2,8 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (232)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+
 pub const DNS_ADDR_MAX_SOCKADDR_LENGTH = @as(u32, 32);
 pub const DNS_ADDRESS_STRING_LENGTH = @as(u32, 65);
 pub const DNS_APP_SETTINGS_EXCLUSIVE_SERVERS = @as(u32, 1);
@@ -640,7 +642,7 @@ pub const DNS_OPT_DATA = extern struct {
     Data: [1]u8,
 };
 
-pub const DNS_PROXY_COMPLETION_ROUTINE = *const fn(
+pub const DNS_PROXY_COMPLETION_ROUTINE = *const fn (
     completionContext: ?*anyopaque,
     status: i32,
 ) callconv(.winapi) void;
@@ -674,7 +676,7 @@ pub const DNS_QUERY_CANCEL = extern struct {
     Reserved: [32]u8,
 };
 
-pub const DNS_QUERY_OPTIONS = packed struct(u32) {
+pub const DNS_QUERY_OPTIONS = bitpack struct(u32) {
     ACCEPT_TRUNCATED_RESPONSE: u1 = 0,
     USE_TCP_ONLY: u1 = 0,
     NO_RECURSION: u1 = 0,
@@ -712,7 +714,7 @@ pub const DNS_QUERY_OPTIONS = packed struct(u32) {
     // REQUEST_VERSION2 (bit index 1) conflicts with USE_TCP_ONLY
     // RESULTS_VERSION1 (bit index 0) conflicts with ACCEPT_TRUNCATED_RESPONSE
 };
-pub const DNS_QUERY_STANDARD = DNS_QUERY_OPTIONS{ };
+pub const DNS_QUERY_STANDARD = DNS_QUERY_OPTIONS{};
 pub const DNS_QUERY_ACCEPT_TRUNCATED_RESPONSE = DNS_QUERY_OPTIONS{ .ACCEPT_TRUNCATED_RESPONSE = 1 };
 pub const DNS_QUERY_USE_TCP_ONLY = DNS_QUERY_OPTIONS{ .USE_TCP_ONLY = 1 };
 pub const DNS_QUERY_NO_RECURSION = DNS_QUERY_OPTIONS{ .NO_RECURSION = 1 };
@@ -1395,8 +1397,6 @@ pub const IP4_ARRAY = extern struct {
     AddrArray: [1]u32,
 };
 
-
-
 pub const MDNS_QUERY_HANDLE = extern struct {
     nameBuf: [256]u16,
     wType: u16,
@@ -1418,36 +1418,36 @@ pub const MDNS_QUERY_REQUEST = extern struct {
     ulResendCount: u32,
 };
 
-pub const PDNS_QUERY_COMPLETION_ROUTINE = *const fn(
+pub const PDNS_QUERY_COMPLETION_ROUTINE = *const fn (
     pQueryContext: ?*anyopaque,
     pQueryResults: ?*DNS_QUERY_RESULT,
 ) callconv(.winapi) void;
 
-pub const PDNS_SERVICE_BROWSE_CALLBACK = *const fn(
+pub const PDNS_SERVICE_BROWSE_CALLBACK = *const fn (
     Status: u32,
     pQueryContext: ?*anyopaque,
     pDnsRecord: ?*DNS_RECORDW,
 ) callconv(.winapi) void;
 
-pub const PDNS_SERVICE_REGISTER_COMPLETE = *const fn(
+pub const PDNS_SERVICE_REGISTER_COMPLETE = *const fn (
     Status: u32,
     pQueryContext: ?*anyopaque,
     pInstance: ?*DNS_SERVICE_INSTANCE,
 ) callconv(.winapi) void;
 
-pub const PDNS_SERVICE_RESOLVE_COMPLETE = *const fn(
+pub const PDNS_SERVICE_RESOLVE_COMPLETE = *const fn (
     Status: u32,
     pQueryContext: ?*anyopaque,
     pInstance: ?*DNS_SERVICE_INSTANCE,
 ) callconv(.winapi) void;
 
-pub const PMDNS_QUERY_CALLBACK = *const fn(
+pub const PMDNS_QUERY_CALLBACK = *const fn (
     pQueryContext: ?*anyopaque,
     pQueryHandle: ?*MDNS_QUERY_HANDLE,
     pQueryResults: ?*DNS_QUERY_RESULT,
 ) callconv(.winapi) void;
 
-pub const IP6_ADDRESS = switch(@import("../zig.zig").arch) {
+pub const IP6_ADDRESS = switch (@import("../zig.zig").arch) {
     .X64, .Arm64 => extern union {
         IP6Qword: [2]u64,
         IP6Dword: [4]u32,
@@ -1465,20 +1465,29 @@ pub const IP6_ADDRESS = switch(@import("../zig.zig").arch) {
 // Section: Imports (2)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HANDLE = @import("../foundation.zig").HANDLE;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "DNS_PROXY_COMPLETION_ROUTINE")) { _ = DNS_PROXY_COMPLETION_ROUTINE; }
-    if (@hasDecl(@This(), "PDNS_QUERY_COMPLETION_ROUTINE")) { _ = PDNS_QUERY_COMPLETION_ROUTINE; }
-    if (@hasDecl(@This(), "PDNS_SERVICE_BROWSE_CALLBACK")) { _ = PDNS_SERVICE_BROWSE_CALLBACK; }
-    if (@hasDecl(@This(), "PDNS_SERVICE_REGISTER_COMPLETE")) { _ = PDNS_SERVICE_REGISTER_COMPLETE; }
-    if (@hasDecl(@This(), "PDNS_SERVICE_RESOLVE_COMPLETE")) { _ = PDNS_SERVICE_RESOLVE_COMPLETE; }
-    if (@hasDecl(@This(), "PMDNS_QUERY_CALLBACK")) { _ = PMDNS_QUERY_CALLBACK; }
+    if (@hasDecl(@This(), "DNS_PROXY_COMPLETION_ROUTINE")) {
+        _ = DNS_PROXY_COMPLETION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PDNS_QUERY_COMPLETION_ROUTINE")) {
+        _ = PDNS_QUERY_COMPLETION_ROUTINE;
+    }
+    if (@hasDecl(@This(), "PDNS_SERVICE_BROWSE_CALLBACK")) {
+        _ = PDNS_SERVICE_BROWSE_CALLBACK;
+    }
+    if (@hasDecl(@This(), "PDNS_SERVICE_REGISTER_COMPLETE")) {
+        _ = PDNS_SERVICE_REGISTER_COMPLETE;
+    }
+    if (@hasDecl(@This(), "PDNS_SERVICE_RESOLVE_COMPLETE")) {
+        _ = PDNS_SERVICE_RESOLVE_COMPLETE;
+    }
+    if (@hasDecl(@This(), "PMDNS_QUERY_CALLBACK")) {
+        _ = PMDNS_QUERY_CALLBACK;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

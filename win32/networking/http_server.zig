@@ -2,6 +2,14 @@
 //--------------------------------------------------------------------------------
 // Section: Constants (96)
 //--------------------------------------------------------------------------------
+const HANDLE = @import("../foundation.zig").HANDLE;
+const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
+const SOCKADDR = @import("../networking/win_sock.zig").SOCKADDR;
+const SOCKADDR_STORAGE = @import("../networking/win_sock.zig").SOCKADDR_STORAGE;
+const PSECURITY_DESCRIPTOR = @import("../security.zig").PSECURITY_DESCRIPTOR;
+const Guid = @import("../zig.zig").Guid;
+const HRESULT = @import("../zig.zig").HRESULT;
+
 pub const HTTP_AUTH_ENABLE_BASIC = @as(u32, 1);
 pub const HTTP_AUTH_ENABLE_DIGEST = @as(u32, 2);
 pub const HTTP_AUTH_ENABLE_KERBEROS = @as(u32, 16);
@@ -405,7 +413,7 @@ pub const HttpHeaderWwwAuthenticate = HTTP_HEADER_ID.IfMatch;
 pub const HttpHeaderResponseMaximum = HTTP_HEADER_ID.IfModifiedSince;
 pub const HttpHeaderMaximum = HTTP_HEADER_ID.RequestMaximum;
 
-pub const HTTP_INITIALIZE = packed struct(u32) {
+pub const HTTP_INITIALIZE = bitpack struct(u32) {
     SERVER: u1 = 0,
     CONFIG: u1 = 0,
     _2: u1 = 0,
@@ -1382,23 +1390,14 @@ pub const HTTPAPI_VERSION = extern struct {
     HttpApiMinorVersion: u16,
 };
 
-
 //--------------------------------------------------------------------------------
 // Section: Imports (8)
 //--------------------------------------------------------------------------------
-const Guid = @import("../zig.zig").Guid;
+
 const BOOLEAN = u8;
-const HANDLE = @import("../foundation.zig").HANDLE;
-const HRESULT = @import("../zig.zig").HRESULT;
-const PSECURITY_DESCRIPTOR = @import("../security.zig").PSECURITY_DESCRIPTOR;
-const SOCKADDR = @import("../networking/win_sock.zig").SOCKADDR;
-const SOCKADDR_STORAGE = @import("../networking/win_sock.zig").SOCKADDR_STORAGE;
-const ULARGE_INTEGER = @import("../foundation.zig").ULARGE_INTEGER;
 
 test {
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;

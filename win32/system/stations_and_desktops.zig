@@ -6,7 +6,10 @@
 //--------------------------------------------------------------------------------
 // Section: Types (13)
 //--------------------------------------------------------------------------------
-pub const BROADCAST_SYSTEM_MESSAGE_FLAGS = packed struct(u32) {
+const HWND = @import("../foundation.zig").HWND;
+const LUID = @import("../foundation.zig").LUID;
+
+pub const BROADCAST_SYSTEM_MESSAGE_FLAGS = bitpack struct(u32) {
     QUERY: u1 = 0,
     IGNORECURRENTTASK: u1 = 0,
     FLUSHDISK: u1 = 0,
@@ -52,7 +55,7 @@ pub const BSF_SENDNOTIFYMESSAGE = BROADCAST_SYSTEM_MESSAGE_FLAGS{ .SENDNOTIFYMES
 pub const BSF_LUID = BROADCAST_SYSTEM_MESSAGE_FLAGS{ .LUID = 1 };
 pub const BSF_RETURNHDESK = BROADCAST_SYSTEM_MESSAGE_FLAGS{ .RETURNHDESK = 1 };
 
-pub const BROADCAST_SYSTEM_MESSAGE_INFO = packed struct(u32) {
+pub const BROADCAST_SYSTEM_MESSAGE_INFO = bitpack struct(u32) {
     _0: u1 = 0,
     _1: u1 = 0,
     _2: u1 = 0,
@@ -86,7 +89,7 @@ pub const BROADCAST_SYSTEM_MESSAGE_INFO = packed struct(u32) {
     _30: u1 = 0,
     _31: u1 = 0,
 };
-pub const BSM_ALLCOMPONENTS = BROADCAST_SYSTEM_MESSAGE_INFO{ };
+pub const BSM_ALLCOMPONENTS = BROADCAST_SYSTEM_MESSAGE_INFO{};
 pub const BSM_ALLDESKTOPS = BROADCAST_SYSTEM_MESSAGE_INFO{ .LLDESKTOPS = 1 };
 pub const BSM_APPLICATIONS = BROADCAST_SYSTEM_MESSAGE_INFO{ .PPLICATIONS = 1 };
 
@@ -133,23 +136,23 @@ pub const DESKTOP_CONTROL_FLAGS = enum(u32) {
 };
 pub const DF_ALLOWOTHERACCOUNTHOOK = DESKTOP_CONTROL_FLAGS.K;
 
-pub const DESKTOPENUMPROCA = *const fn(
+pub const DESKTOPENUMPROCA = *const fn (
     param0: ?[*:0]u8,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const DESKTOPENUMPROCW = *const fn(
+pub const DESKTOPENUMPROCW = *const fn (
     param0: ?[*:0]u16,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
 // TODO: this type has a FreeFunc 'CloseDesktop', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HDESK = *opaque{};
+pub const HDESK = *opaque {};
 
 // TODO: this type has a FreeFunc 'CloseWindowStation', what can Zig do with this information?
 // TODO: this type has an InvalidHandleValue of '0', what can Zig do with this information?
-pub const HWINSTA = *opaque{};
+pub const HWINSTA = *opaque {};
 
 pub const USER_OBJECT_INFORMATION_INDEX = enum(u32) {
     FLAGS = 1,
@@ -172,35 +175,39 @@ pub const USEROBJECTFLAGS = extern struct {
     dwFlags: u32,
 };
 
-pub const WINSTAENUMPROCA = *const fn(
+pub const WINSTAENUMPROCA = *const fn (
     param0: ?[*:0]u8,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
 
-pub const WINSTAENUMPROCW = *const fn(
+pub const WINSTAENUMPROCW = *const fn (
     param0: ?[*:0]u16,
     param1: LPARAM,
 ) callconv(.winapi) BOOL;
-
 
 //--------------------------------------------------------------------------------
 // Section: Imports (4)
 //--------------------------------------------------------------------------------
 const BOOL = i32;
-const HWND = @import("../foundation.zig").HWND;
+
 const LPARAM = isize;
-const LUID = @import("../foundation.zig").LUID;
 
 test {
     // The following '_ = <FuncPtrType>' lines are a workaround for https://github.com/ziglang/zig/issues/4476
-    if (@hasDecl(@This(), "DESKTOPENUMPROCA")) { _ = DESKTOPENUMPROCA; }
-    if (@hasDecl(@This(), "DESKTOPENUMPROCW")) { _ = DESKTOPENUMPROCW; }
-    if (@hasDecl(@This(), "WINSTAENUMPROCA")) { _ = WINSTAENUMPROCA; }
-    if (@hasDecl(@This(), "WINSTAENUMPROCW")) { _ = WINSTAENUMPROCW; }
+    if (@hasDecl(@This(), "DESKTOPENUMPROCA")) {
+        _ = DESKTOPENUMPROCA;
+    }
+    if (@hasDecl(@This(), "DESKTOPENUMPROCW")) {
+        _ = DESKTOPENUMPROCW;
+    }
+    if (@hasDecl(@This(), "WINSTAENUMPROCA")) {
+        _ = WINSTAENUMPROCA;
+    }
+    if (@hasDecl(@This(), "WINSTAENUMPROCW")) {
+        _ = WINSTAENUMPROCW;
+    }
 
-    @setEvalBranchQuota(
-        comptime @import("std").meta.declarations(@This()).len * 3
-    );
+    @setEvalBranchQuota(comptime @import("std").meta.declarations(@This()).len * 3);
 
     // reference all the pub declarations
     if (!@import("builtin").is_test) return;
