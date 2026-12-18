@@ -1,11 +1,13 @@
 //! This module is maintained by hand and is copied to the generated code directory
 const std = @import("std");
+pub const L = std.unicode.utf8ToUtf16LeStringLiteral;
 const builtin = @import("builtin");
+
+const mod_root = @import("../win32.zig");
 
 const zig_atleast_15 = builtin.zig_version.order(.{ .major = 0, .minor = 15, .patch = 0 }) != .lt;
 const zig_atleast_16 = builtin.zig_version.order(.{ .major = 0, .minor = 16, .patch = 0 }) != .lt;
 
-const mod_root = @import("../win32.zig");
 const win32 = struct {
     const BOOL = i32;
     const WIN32_ERROR = mod_root.foundation.WIN32_ERROR;
@@ -45,8 +47,6 @@ const win32 = struct {
     const GetClientRect = mod_root.user32.GetClientRect;
     const GetDpiForWindow = mod_root.user32.GetDpiForWindow;
 };
-
-pub const L = std.unicode.utf8ToUtf16LeStringLiteral;
 
 pub const Arch = enum { X86, X64, Arm64 };
 pub const arch: Arch = switch (builtin.target.cpu.arch) {
@@ -96,7 +96,7 @@ fn hexVal(c: u8) u4 {
 
 // TODO: is this in the standard lib somewhere?
 fn decodeHexByte(hex: [2]u8) u8 {
-    return @as(u8, @intCast(hexVal(hex[0]))) << 4 | hexVal(hex[1]);
+    return (@as(u8, @intCast(hexVal(hex[0]))) << 4) | hexVal(hex[1]);
 }
 
 pub const PropertyKey = extern struct {
@@ -110,7 +110,7 @@ pub const PropertyKey = extern struct {
     }
 };
 
-pub const HRESULT = bitpack struct (u32) {
+pub const HRESULT = bitpack struct(u32) {
     code: u16,
     facility: u11,
     x: u1,
@@ -118,7 +118,9 @@ pub const HRESULT = bitpack struct (u32) {
     customer: u1,
     reserved: u1,
     failed: bool,
-    pub fn fromInt(i: u32) HRESULT { return @bitCast(i); }
+    pub fn fromInt(i: u32) HRESULT {
+        return @bitCast(i);
+    }
 
     pub const format = if (@import("builtin").zig_version.order(.{ .major = 0, .minor = 15, .patch = 0 }) == .lt)
         formatLegacy
@@ -379,19 +381,19 @@ pub const has_window_longptr = switch (arch) {
 
 pub fn getWindowLongPtrA(hwnd: win32.HWND, index: i32) usize {
     if (!has_window_longptr) @compileError("this arch does not have GetWindowLongPtr");
-    return @bitCast(win32.GetWindowLongPtrA(hwnd, @enumFromInt(index)));
+    return @bitCast(win32.GetWindowLongPtrA(hwnd, @fromBackingInt(@intCast(index))));
 }
 pub fn getWindowLongPtrW(hwnd: win32.HWND, index: i32) usize {
     if (!has_window_longptr) @compileError("this arch does not have GetWindowLongPtr");
-    return @bitCast(win32.GetWindowLongPtrW(hwnd, @enumFromInt(index)));
+    return @bitCast(win32.GetWindowLongPtrW(hwnd, @fromBackingInt(@intCast(index))));
 }
 pub fn setWindowLongPtrA(hwnd: win32.HWND, index: i32, value: usize) usize {
     if (!has_window_longptr) @compileError("this arch does not have SetWindowLongPtr");
-    return @bitCast(win32.SetWindowLongPtrA(hwnd, @enumFromInt(index), @bitCast(value)));
+    return @bitCast(win32.SetWindowLongPtrA(hwnd, @fromBackingInt(@intCast(index)), @bitCast(value)));
 }
 pub fn setWindowLongPtrW(hwnd: win32.HWND, index: i32, value: usize) usize {
     if (!has_window_longptr) @compileError("this arch does not have SetWindowLongPtr");
-    return @bitCast(win32.SetWindowLongPtrW(hwnd, @enumFromInt(index), @bitCast(value)));
+    return @bitCast(win32.SetWindowLongPtrW(hwnd, @fromBackingInt(@intCast(index)), @bitCast(value)));
 }
 
 /// calls DpiForWindow, panics on failure
@@ -465,8 +467,8 @@ fn typedConst2(comptime ReturnType: type, comptime SwitchType: type, comptime va
             else => target_type_error,
         },
         .@"enum" => |enum_info| switch (@typeInfo(@TypeOf(value))) {
-            .int => return @enumFromInt(@as(enum_info.tag_type, @bitCast(value))),
-            .comptime_int => return @enumFromInt(value),
+            .int => return @fromBackingInt(@intCast(@as(enum_info.tag_type, @bitCast(value)))),
+            .comptime_int => return @fromBackingInt(@intCast(value)),
             else => @compileError(value_type_error),
         },
         .@"struct" => |struct_info| {
@@ -507,7 +509,7 @@ fn typedConst2_0_13(comptime ReturnType: type, comptime SwitchType: type, compti
             else => target_type_error,
         },
         .Enum => switch (@typeInfo(@TypeOf(value))) {
-            .Int => return @as(ReturnType, @enumFromInt(value)),
+            .Int => return @as(ReturnType, @fromBackingInt(@intCast(value))),
             else => target_type_error,
         },
         else => @compileError(target_type_error),
